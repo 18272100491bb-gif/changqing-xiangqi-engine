@@ -1,0 +1,64 @@
+{
+ "match_id": "dose-r35",
+ "description": "算力剂量实测：v5.16r 对 v5.16r，唯一变量每步时限 6s vs 24s，双臂均解除深度上限（depth=99 哨兵）。",
+ "opponent": {
+  "temp": 120.0,
+  "multipv": 8,
+  "depth": 10
+ },
+ "seed_base": 20261217,
+ "games_per_arm_color": 100,
+ "criterion": {
+  "metric": "pooled score rate (W + D/2), B24 minus A6, percentage points",
+  "diff_min_points": 5.0,
+  "reading": "diff >= +5 -> C full hot-loop port justified on strength; diff < +5 -> not justified. Pre-registered before any game; do not bend."
+ },
+ "arms": {
+  "A6": {
+   "engine_module": "engine_v516r",
+   "engine_file_sha256": "96414ce6c8727b31490cf0d8a1dd3e01438f7c995ae610bb9d777b1dfa8b5bd1",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 6.0,
+    "tt_mode": "flat",
+    "mate_scan": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "2b1ka3/3Ran3/2n1b4/p1CCp1p1p/9/2P1P4/6P1P/4K4/3r2r2/5cB1c w",
+     "2bakab2/9/2n3n1r/p1p1p1p1p/9/2P5r/P2cP2c1/B1NRC3N/2C1A4/4KAB1R b",
+     "C3kabr1/4a4/2n6/p3p3p/2P1C1pn1/3r1c3/P3P3P/N8/4AR2N/R1B1KAB2 b"
+    ],
+    "nodes": [
+     13925,
+     82858,
+     27131
+    ]
+   }
+  },
+  "B24": {
+   "engine_module": "engine_v516r",
+   "engine_file_sha256": "96414ce6c8727b31490cf0d8a1dd3e01438f7c995ae610bb9d777b1dfa8b5bd1",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 24.0,
+    "tt_mode": "flat",
+    "mate_scan": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "2b1ka3/3Ran3/2n1b4/p1CCp1p1p/9/2P1P4/6P1P/4K4/3r2r2/5cB1c w",
+     "2bakab2/9/2n3n1r/p1p1p1p1p/9/2P5r/P2cP2c1/B1NRC3N/2C1A4/4KAB1R b",
+     "C3kabr1/4a4/2n6/p3p3p/2P1C1pn1/3r1c3/P3P3P/N8/4AR2N/R1B1KAB2 b"
+    ],
+    "nodes": [
+     13925,
+     82858,
+     27131
+    ]
+   }
+  }
+ }
+}
