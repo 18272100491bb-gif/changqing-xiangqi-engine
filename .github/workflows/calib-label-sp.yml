@@ -55,5 +55,5 @@ jobs:
         with:
           name: calib-label-sps-shard${{ matrix.shard }}
           path: |
-            calib-label-sps-shard${{ matrix.shard }}.json
+            calib-labels-sp-shard${{ matrix.shard }}.json
             calib-label-sp-shard${{ matrix.shard }}.log
