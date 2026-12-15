@@ -1,0 +1,276 @@
+{
+ "n": 15,
+ "match": 15,
+ "cases": [
+  {
+   "idx": 4,
+   "ply": 51,
+   "bad": "f5f9",
+   "orig": {
+    "pick": "c6c5",
+    "score": 667,
+    "seconds": 3.4,
+    "completed_depth": 5
+   },
+   "fix": {
+    "pick": "c6c5",
+    "score": 667,
+    "seconds": 3.38,
+    "completed_depth": 5
+   },
+   "match": true
+  },
+  {
+   "idx": 7,
+   "ply": 45,
+   "bad": "e5e8",
+   "orig": {
+    "pick": "e5e8",
+    "score": 863,
+    "seconds": 6.01,
+    "completed_depth": 5
+   },
+   "fix": {
+    "pick": "e5e8",
+    "score": 863,
+    "seconds": 6.07,
+    "completed_depth": 5
+   },
+   "match": true
+  },
+  {
+   "idx": 12,
+   "ply": 87,
+   "bad": "d5e5",
+   "orig": {
+    "pick": "g3g4",
+    "score": 742,
+    "seconds": 4.03,
+    "completed_depth": 6
+   },
+   "fix": {
+    "pick": "g3g4",
+    "score": 742,
+    "seconds": 3.89,
+    "completed_depth": 6
+   },
+   "match": true
+  },
+  {
+   "idx": 13,
+   "ply": 31,
+   "bad": "e5e8",
+   "orig": {
+    "pick": "b4a2",
+    "score": 645,
+    "seconds": 3.18,
+    "completed_depth": 6
+   },
+   "fix": {
+    "pick": "b4a2",
+    "score": 645,
+    "seconds": 3.24,
+    "completed_depth": 6
+   },
+   "match": true
+  },
+  {
+   "idx": 14,
+   "ply": 63,
+   "bad": "d1f2",
+   "orig": {
+    "pick": "d1f2",
+    "score": 880,
+    "seconds": 5.02,
+    "completed_depth": 5
+   },
+   "fix": {
+    "pick": "d1f2",
+    "score": 880,
+    "seconds": 4.98,
+    "completed_depth": 5
+   },
+   "match": true
+  },
+  {
+   "idx": 22,
+   "ply": 21,
+   "bad": "g2f4",
+   "orig": {
+    "pick": "g2f4",
+    "score": 483,
+    "seconds": 5.49,
+    "completed_depth": 5
+   },
+   "fix": {
+    "pick": "g2f4",
+    "score": 483,
+    "seconds": 6.05,
+    "completed_depth": 5
+   },
+   "match": true
+  },
+  {
+   "idx": 23,
+   "ply": 27,
+   "bad": "g2h0",
+   "orig": {
+    "pick": "c2c6",
+    "score": 761,
+    "seconds": 4.74,
+    "completed_depth": 4
+   },
+   "fix": {
+    "pick": "c2c6",
+    "score": 761,
+    "seconds": 4.73,
+    "completed_depth": 4
+   },
+   "match": true
+  },
+  {
+   "idx": 25,
+   "ply": 23,
+   "bad": "e1d2",
+   "orig": {
+    "pick": "e1d2",
+    "score": 178,
+    "seconds": 6.04,
+    "completed_depth": 5
+   },
+   "fix": {
+    "pick": "e1d2",
+    "score": 178,
+    "seconds": 6.02,
+    "completed_depth": 5
+   },
+   "match": true
+  },
+  {
+   "idx": 30,
+   "ply": 41,
+   "bad": "e0e1",
+   "orig": {
+    "pick": "d0e1",
+    "score": 1244,
+    "seconds": 4.38,
+    "completed_depth": 6
+   },
+   "fix": {
+    "pick": "d0e1",
+    "score": 1244,
+    "seconds": 4.28,
+    "completed_depth": 6
+   },
+   "match": true
+  },
+  {
+   "idx": 39,
+   "ply": 145,
+   "bad": "g9h9",
+   "orig": {
+    "pick": "g9h9",
+    "score": 835,
+    "seconds": 1.9,
+    "completed_depth": 6
+   },
+   "fix": {
+    "pick": "g9h9",
+    "score": 835,
+    "seconds": 1.89,
+    "completed_depth": 6
+   },
+   "match": true
+  },
+  {
+   "idx": 40,
+   "ply": 185,
+   "bad": "f2e1",
+   "orig": {
+    "pick": "e2c4",
+    "score": -874,
+    "seconds": 1.37,
+    "completed_depth": 6
+   },
+   "fix": {
+    "pick": "e2c4",
+    "score": -874,
+    "seconds": 1.3,
+    "completed_depth": 6
+   },
+   "match": true
+  },
+  {
+   "idx": 41,
+   "ply": 61,
+   "bad": "e6e8",
+   "orig": {
+    "pick": "c0e2",
+    "score": 726,
+    "seconds": 1.54,
+    "completed_depth": 6
+   },
+   "fix": {
+    "pick": "c0e2",
+    "score": 726,
+    "seconds": 1.47,
+    "completed_depth": 6
+   },
+   "match": true
+  },
+  {
+   "idx": 44,
+   "ply": 25,
+   "bad": "f8e8",
+   "orig": {
+    "pick": "b8b7",
+    "score": 644,
+    "seconds": 4.24,
+    "completed_depth": 4
+   },
+   "fix": {
+    "pick": "b8b7",
+    "score": 644,
+    "seconds": 4.14,
+    "completed_depth": 4
+   },
+   "match": true
+  },
+  {
+   "idx": 47,
+   "ply": 35,
+   "bad": "a1d1",
+   "orig": {
+    "pick": "a1d1",
+    "score": 569,
+    "seconds": 3.39,
+    "completed_depth": 4
+   },
+   "fix": {
+    "pick": "a1d1",
+    "score": 569,
+    "seconds": 3.35,
+    "completed_depth": 4
+   },
+   "match": true
+  },
+  {
+   "idx": 49,
+   "ply": 59,
+   "bad": "h4d4",
+   "orig": {
+    "pick": "c4c5",
+    "score": 226,
+    "seconds": 5.95,
+    "completed_depth": 5
+   },
+   "fix": {
+    "pick": "c4c5",
+    "score": 226,
+    "seconds": 5.91,
+    "completed_depth": 5
+   },
+   "match": true
+  }
+ ]
+}
