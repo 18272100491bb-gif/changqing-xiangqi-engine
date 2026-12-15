@@ -1,0 +1,68 @@
+name: xiangqi-review-blk4-v516
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: '分片数（13局均分）'
+        default: '13'
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      shard_list: ${{ steps.mk.outputs.shard_list }}
+    steps:
+      - id: mk
+        run: |
+          python3 -c "
+          import json, os
+          n = int('${{ inputs.shards }}')
+          print('shard_list=' + json.dumps(list(range(n))), file=open(os.environ['GITHUB_OUTPUT'], 'a'))
+          "
+  review:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(needs.prep.outputs.shard_list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PyPy 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: 'pypy-3.10'
+      - name: Resources
+        run: |
+          echo "nproc: $(nproc)"; free -h
+          python -c "import sys; print(sys.version)"
+      - name: Cache Pikafish build + NNUE
+        id: pika-cache
+        uses: actions/cache@v4
+        with:
+          path: Pikafish
+          key: pikafish-build-20261215-v1
+      - name: Build Pikafish
+        if: steps.pika-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
+          cd Pikafish/src && make -j build ARCH=x86-64
+          curl -L -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+          ls -la pikafish pikafish.nnue
+      - name: Run review blk4 shard
+        env:
+          REVIEW_SHARD_INDEX: ${{ matrix.shard }}
+          REVIEW_SHARD_TOTAL: ${{ inputs.shards }}
+        run: |
+          set -o pipefail
+          python review_blk4_v516.py 2>&1 | tee review-blk4-shard${{ matrix.shard }}.log
+          ls -la review-blk4-*.json
+      - name: Upload review results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-blk4-shard${{ matrix.shard }}
+          path: |
+            review-blk4-*.json
+            review-blk4-shard${{ matrix.shard }}.log
