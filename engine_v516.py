@@ -6,6 +6,12 @@
 ②根同分平台打破：与最高分差距 ≤10cp 的候选组全窗重搜取精确分（同深度），
 仍同分（组≤4）再 +1 深度重搜——治同分平台盲选（14 条 tie-flip、#22/#39 型）；
 ③基线 depth5→6、单步时限 4s→6s（depth7 实测无增益不上）。
+第二十一轮预算保护（第二十轮探针 #44 故障：主搜索吃满 6.0s 顶格，复核与
+主搜索共用同一 deadline，复核组 6 个只跑完 4 个被截断，半成品精确分打乱
+顺序、坏手登顶）：mate_scan 开时主搜索 deadline 提前到总时限的 72%，
+剩余 28% 专留复核，复核 deadline 仍为硬顶 t_start+总时限；复核（含 +1
+深度深挖）任一步超时则整组精确分作废、回退 scout 排序——半成品精确分
+不许混入排序。评估与 mate_scan 改型逐字未动，总口径仍 depth6/6s。
 v5.15 = v5.14 + 第十五轮复盘清单逐项探针后保留的改动（逐项可消融，
 开关见 _AB/_NEW 与 Engine(tt_mode/mate_scan)）：
 ①去泡沫二期：bench_v515 校准定位的第二泡沫源单项（结果见报告第十六轮）；
@@ -881,10 +887,12 @@ class Engine:
         top = max(c['score'] for c in pool)
         group = [c for c in pool if c['score'] >= top - 10]
         rechecked = deepened = 0
+        aborted = 0
         if len(group) > 1 and completed >= 2:
             saved_deadline = self.deadline
             self.deadline = (t_start + self.time_limit
                              if self.time_limit else None)
+            ok = True
             try:
                 for c in group:
                     c['exact'] = self._root_move_value(
@@ -900,12 +908,21 @@ class Engine:
                             big_r, big_b, seen)
                         deepened += 1
             except TimeoutError:
-                pass
+                # 第二十一轮原子性：复核没整组跑完（含深挖阶段）就整组
+                # 作废，回退 scout 排序——半成品精确分混入比不复核更糟
+                # （第二十轮 #44 实证：4/6 半成品把坏手送上顶）。
+                ok = False
             finally:
                 self.deadline = saved_deadline
-            for c in group:
-                if c['exact'] is not None:
-                    c['score'] = c['exact']
+            if ok:
+                for c in group:
+                    if c['exact'] is not None:
+                        c['score'] = c['exact']
+            else:
+                aborted = 1
+                rechecked = deepened = 0
+                for c in group:
+                    c['exact'] = None
         best_score = max(c['score'] for c in pool)
         band = [c for c in pool if c['score'] >= best_score - 10]
         pick = min(band, key=lambda c: (c['threat'], -c['score'], c['ord']))
@@ -913,6 +930,7 @@ class Engine:
                  'root_tie_group': len(group),
                  'root_rechecked': rechecked,
                  'root_deepened': deepened,
+                 'root_recheck_aborted': aborted,
                  'root_band': len(band)}
         return pick['move'], pick['score'], stats
 
@@ -1121,7 +1139,13 @@ class Engine:
         big_r = sum(1 for p in board if p is not None and p in 'RNC')
         big_b = sum(1 for p in board if p is not None and p in 'rnc')
         completed = 0
-        self.deadline = _time() + self.time_limit if self.time_limit else None
+        # 第二十一轮预算保护：mate_scan 开且有限时，主搜索只用总时限的
+        # 72%，剩余 28% 专留 _root_select 复核（复核 deadline 仍是硬顶
+        # t_start+总时限）。主搜索吃满顶格会把复核饿死（#44 故障）。
+        main_budget = self.time_limit
+        if self.time_limit and self.mate_scan:
+            main_budget = self.time_limit * 0.72
+        self.deadline = t_start + main_budget if self.time_limit else None
         try:
             for d in range(1, self.depth + 1):
                 iter_t0 = _time()
@@ -1161,10 +1185,11 @@ class Engine:
                     now = _time()
                     if now > self.deadline:
                         break
-                    # 软停：下一层预计耗时（本层x2）超限则不再开新层，
-                    # 省下注定超时丢弃的搜索时间（不改已完成层结果）
+                    # 软停：下一层预计耗时（本层x2）超主搜索预算则不再
+                    # 开新层，省下注定超时丢弃的搜索时间（不改已完成层
+                    # 结果）；预算口径与 deadline 一致（复核预留后 72%）
                     if d >= 3 and d < self.depth and \
-                            (now - t_start) + (now - iter_t0) * 2.0 > self.time_limit:
+                            (now - t_start) + (now - iter_t0) * 2.0 > main_budget:
                         break
         except TimeoutError:
             pass
