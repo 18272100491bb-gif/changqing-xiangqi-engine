@@ -1,0 +1,50 @@
+name: xiangqi-tm-flags-r34
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: '分片数'
+        default: '4'
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      shard_list: ${{ steps.mk.outputs.shard_list }}
+    steps:
+      - id: mk
+        run: |
+          python3 -c "
+          import json, os
+          n = int('${{ inputs.shards }}')
+          print('shard_list=' + json.dumps(list(range(n))), file=open(os.environ['GITHUB_OUTPUT'], 'a'))
+          "
+  tm:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(needs.prep.outputs.shard_list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PyPy 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: 'pypy-3.10'
+      - name: Build instrumented engine + run flags
+        env:
+          TM_SHARD_INDEX: ${{ matrix.shard }}
+          TM_SHARD_TOTAL: ${{ inputs.shards }}
+        run: |
+          python build_tm34.py
+          python tm_flags.py 2>&1 | tee tm-flags-shard${{ matrix.shard }}.log
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tm-flags-shard${{ matrix.shard }}
+          path: |
+            tm-flags-result-shard${{ matrix.shard }}.json
+            tm-flags-shard${{ matrix.shard }}.log
