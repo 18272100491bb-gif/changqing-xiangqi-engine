@@ -1,0 +1,64 @@
+{
+ "match_id": "fix-r35",
+ "description": "qsearch 死剪枝修复对照赛：v5.29 vs v5.16r，定版构造 depth6/6s，每臂每色 50 局。",
+ "opponent": {
+  "temp": 120.0,
+  "multipv": 8,
+  "depth": 10
+ },
+ "seed_base": 20261218,
+ "games_per_arm_color": 50,
+ "criterion": {
+  "metric": "pooled score rate (W + D/2), FIX minus CTL, percentage points",
+  "diff_min_points": 5.0,
+  "reading": "pooled diff >= +5 AND red diff >= -5 AND black diff >= -5 AND probe bad picks <= control same-round probe -> v5.29 merges as candidate baseline; otherwise killed. Pre-registered."
+ },
+ "arms": {
+  "CTL": {
+   "engine_module": "engine_v516r",
+   "engine_file_sha256": "96414ce6c8727b31490cf0d8a1dd3e01438f7c995ae610bb9d777b1dfa8b5bd1",
+   "kwargs": {
+    "depth": 6,
+    "time_limit": 6.0,
+    "tt_mode": "flat",
+    "mate_scan": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "2b1ka3/3Ran3/2n1b4/p1CCp1p1p/9/2P1P4/6P1P/4K4/3r2r2/5cB1c w",
+     "2bakab2/9/2n3n1r/p1p1p1p1p/9/2P5r/P2cP2c1/B1NRC3N/2C1A4/4KAB1R b",
+     "C3kabr1/4a4/2n6/p3p3p/2P1C1pn1/3r1c3/P3P3P/N8/4AR2N/R1B1KAB2 b"
+    ],
+    "nodes": [
+     13925,
+     82858,
+     27131
+    ]
+   }
+  },
+  "FIX": {
+   "engine_module": "engine_v529",
+   "engine_file_sha256": "e791ddc2328a0b8475142338e59ca13bb4b1b77fc7c72250b7e07b7f0cca9018",
+   "kwargs": {
+    "depth": 6,
+    "time_limit": 6.0,
+    "tt_mode": "flat",
+    "mate_scan": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "2b1ka3/3Ran3/2n1b4/p1CCp1p1p/9/2P1P4/6P1P/4K4/3r2r2/5cB1c w",
+     "2bakab2/9/2n3n1r/p1p1p1p1p/9/2P5r/P2cP2c1/B1NRC3N/2C1A4/4KAB1R b",
+     "C3kabr1/4a4/2n6/p3p3p/2P1C1pn1/3r1c3/P3P3P/N8/4AR2N/R1B1KAB2 b"
+    ],
+    "nodes": [
+     12026,
+     60273,
+     28798
+    ]
+   }
+  }
+ }
+}
