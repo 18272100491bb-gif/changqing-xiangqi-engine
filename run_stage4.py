@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """阶段4 验证：咱执红 vs 阶段4 模拟对手（MultiPV8 depth10 softmax，温度 T 由 env 定）。
 口径沿用阶段2/3：T=220≈Elo1530、T=170≈Elo1650；阶段4 T 由校准轮定死后全轮不变。
-env: ENGINE_VER=v514|v515|v516（默认 v515）、TEMP（默认 120）、GAMES（默认 50）、
+env: ENGINE_VER=v514|v515|v516|v517（默认 v515）、TEMP（默认 120）、GAMES（默认 50）、
      SHARD_INDEX/SHARD_TOTAL、POOL_SIZE（默认 3）、TT_MODE=dict|flat、MATE_SCAN=0|1、
      EVAL_NEW（透传给 engine 的新项开关，最终配置在工作流里定死）、
-     DEPTH/TIME_LIMIT（咱搜索口径：v516 默认 6/6.0，其余默认 5/4.0）。
+     DEPTH/TIME_LIMIT（咱搜索口径：v517 默认 6/8.0、v516 默认 6/6.0，其余默认 5/4.0）。
 落盘：逐局文件 + 分片汇总都用 tmp+os.replace 原子写（修上轮并发写坏毛病）；
 已落盘的局跳过（续跑安全）。
 用法: python3 run_stage4.py
@@ -56,10 +56,13 @@ def play_one(idx):
     moves, log, seen, no_cap = [], [], {}, 0
     result, reason = 'draw', '步数上限'
     kw = {}
-    if VER in ('v515', 'v516'):
+    if VER in ('v515', 'v516', 'v517'):
         kw = {'tt_mode': TT_MODE, 'mate_scan': MATE_SCAN}
-    depth = int(os.environ.get('DEPTH', '6' if VER == 'v516' else '5'))
-    tl = float(os.environ.get('TIME_LIMIT', '6.0' if VER == 'v516' else '4.0'))
+    depth = int(os.environ.get('DEPTH',
+                                '6' if VER in ('v516', 'v517') else '5'))
+    tl = float(os.environ.get('TIME_LIMIT',
+                              '8.0' if VER == 'v517' else
+                              '6.0' if VER == 'v516' else '4.0'))
     red = ev.Engine(depth=depth, time_limit=tl, **kw)
     t0 = time.time()
     try:
@@ -102,7 +105,7 @@ def play_one(idx):
     finally:
         pika.close()
     g = {'game_index': idx, 'opening': opening, 'our_color': 'red', 'stage': 4,
-         'temp': TEMP, 'engine_version': VER, 'tt_mode': TT_MODE if VER in ('v515', 'v516') else 'dict',
+         'temp': TEMP, 'engine_version': VER, 'tt_mode': TT_MODE if VER in ('v515', 'v516', 'v517') else 'dict',
          'mate_scan': MATE_SCAN if VER in ('v515', 'v516') else False,
          'depth': depth, 'time_limit': tl,
          'seed': seed, 'result': result, 'reason': reason,
