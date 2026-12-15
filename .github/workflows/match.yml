@@ -1,0 +1,31 @@
+name: xiangqi-match
+on:
+  workflow_dispatch:
+    inputs:
+      games:
+        description: '局数'
+        default: '50'
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Pikafish
+        run: |
+          git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
+          cd Pikafish/src && make -j build ARCH=x86-64
+          mkdir -p ../../net && cd ../../net
+          curl -L -o net.nnue https://github.com/official-pikafish/Networks/releases/download/20241220/pikafish.nnue || true
+          ls -la
+      - name: Run matches
+        run: |
+          python3 run_stage3_v514.py || true
+          ls -la *.json 2>/dev/null | head
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: match-results
+          path: |
+            *.json
+            *.log
