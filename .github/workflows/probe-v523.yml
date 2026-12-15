@@ -1,0 +1,55 @@
+name: xiangqi-probe-v523
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: '分片数'
+        default: '8'
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      shard_list: ${{ steps.mk.outputs.shard_list }}
+    steps:
+      - id: mk
+        run: |
+          python3 -c "
+          import json, os
+          n = int('${{ inputs.shards }}')
+          print('shard_list=' + json.dumps(list(range(n))), file=open(os.environ['GITHUB_OUTPUT'], 'a'))
+          "
+  probe:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(needs.prep.outputs.shard_list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PyPy 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: 'pypy-3.10'
+      - name: Resources
+        run: |
+          echo "nproc: $(nproc)"; free -h
+          python -c "import sys; print(sys.version)"
+      - name: Run probe shard
+        env:
+          PROBE_SHARD_INDEX: ${{ matrix.shard }}
+          PROBE_SHARD_TOTAL: ${{ inputs.shards }}
+          EVAL_NEW: ''
+          EVAL_ABLATE: ''
+        run: |
+          python probe_v523.py 2>&1 | tee probe-v523-shard${{ matrix.shard }}.log
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe-v523-shard${{ matrix.shard }}
+          path: |
+            probe-v523-result-shard*.json
+            probe-v523-shard${{ matrix.shard }}.log
