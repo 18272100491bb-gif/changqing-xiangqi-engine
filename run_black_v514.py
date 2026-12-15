@@ -78,15 +78,19 @@ def play_one(arg):
 
 def run_level(level):
     n = int(os.environ.get('GAMES_PER_LEVEL', '50'))
-    with Pool(2) as pool:
-        games = pool.map(play_one, [(level, i) for i in range(n)])
+    si = int(os.environ.get('SHARD_INDEX', '0'))
+    st = int(os.environ.get('SHARD_TOTAL', '1'))
+    idxs = [i for i in range(n) if i % st == si]
+    with Pool(int(os.environ.get('POOL_SIZE', '2'))) as pool:
+        games = pool.map(play_one, [(level, i) for i in idxs])
     games.sort(key=lambda g: g['game_index'])
-    json.dump(games, open(os.path.join(BASE, f'results-blk{level}-v514.json'), 'w'),
+    suffix = f'-shard{si}of{st}' if st > 1 else ''
+    json.dump(games, open(os.path.join(BASE, f'results-blk{level}-v514{suffix}.json'), 'w'),
               ensure_ascii=False, indent=1)
     w = sum(g['result']=='black_win' for g in games)
     d = sum(g['result']=='draw' for g in games)
     l = sum(g['result']=='red_win' for g in games)
-    print(f'BLK{level} v514 {len(games)}局 {w}W {d}D {l}L winrate={w/len(games):.1%} score={(w+d/2)/len(games):.1%}', flush=True)
+    print(f'BLK{level} v514 shard{si}/{st} {len(games)}局 {w}W {d}D {l}L winrate={w/max(1,len(games)):.1%} score={(w+d/2)/max(1,len(games)):.1%}', flush=True)
 
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'all'
