@@ -20,7 +20,7 @@ class Pika:
                                   text=True, bufsize=1, cwd=os.path.join(BASE, 'Pikafish/src'))
         self.send('uci'); self.wait('uciok')
         self.send('setoption name Threads value 1')
-        self.send('setoption name Hash value 32')
+        self.send('setoption name Hash value 128')
         self.send(f'setoption name MultiPV value {multipv}')
         self.send('isready'); self.wait('readyok')
     def send(self, s):

@@ -1,0 +1,32 @@
+name: xiangqi-black-match
+on:
+  workflow_dispatch:
+    inputs:
+      games:
+        description: '每关局数'
+        default: '50'
+jobs:
+  black-match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Pikafish
+        run: |
+          git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
+          cd Pikafish/src && make -j build ARCH=x86-64
+          curl -L -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+          ls -la pikafish pikafish.nnue
+      - name: Run black validation (lv2 + lv3)
+        run: |
+          GAMES_PER_LEVEL=${{ inputs.games }} python3 run_black_v514.py all 2>&1 | tee black-run.log
+          ls -la blk*.json results-blk*.json
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: black-match-results
+          path: |
+            blk*.json
+            results-blk*.json
+            black-run.log
