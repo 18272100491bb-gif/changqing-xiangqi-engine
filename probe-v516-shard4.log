@@ -1,0 +1,9 @@
+s4 14 v515 d1f2 bad
+s4 14 v516 d1f2 bad
+s4 14 v516_notl d1f2 bad
+s4 40 v515 e2c4 ok
+s4 40 v516 e2c4 ok
+s4 40 v516_notl e2c4 ok
+blk3 31 v515 d5a5 ok
+blk3 31 v516 d5a5 ok
+PROBE shard4/6: 3 cases; s4 2: v516_ship picked_bad=1, v515_d6 picked_bad=1
