@@ -1,0 +1,83 @@
+[
+ {
+  "tag": "blk3",
+  "idx": 2,
+  "ply": 58,
+  "bad": "e9d9",
+  "best": "f4f8",
+  "threat_after_e9d9": 1,
+  "threat_after_f4f8": 0,
+  "scan_False": {
+   "move": "e9d9",
+   "val": 1923,
+   "picked_bad": true,
+   "picked_best": false,
+   "worst": null,
+   "seconds": 2.18,
+   "depth": 5
+  },
+  "scan_True": {
+   "move": "g9e7",
+   "val": 1923,
+   "picked_bad": false,
+   "picked_best": false,
+   "worst": 0,
+   "seconds": 2.03,
+   "depth": 5
+  }
+ },
+ {
+  "tag": "blk3",
+  "idx": 31,
+  "ply": 24,
+  "bad": "g7e8",
+  "best": "d9e8",
+  "threat_after_g7e8": 1,
+  "threat_after_d9e8": 0,
+  "scan_False": {
+   "move": "g7e8",
+   "val": 600,
+   "picked_bad": true,
+   "picked_best": false,
+   "worst": null,
+   "seconds": 2.08,
+   "depth": 4
+  },
+  "scan_True": {
+   "move": "g7i8",
+   "val": 600,
+   "picked_bad": false,
+   "picked_best": false,
+   "worst": 0,
+   "seconds": 1.9,
+   "depth": 4
+  }
+ },
+ {
+  "tag": "blk2",
+  "idx": 44,
+  "ply": 56,
+  "bad": "h0g0",
+  "best": "h0h7",
+  "threat_after_h0g0": 0,
+  "threat_after_h0h7": 0,
+  "scan_False": {
+   "move": "h0g0",
+   "val": 905,
+   "picked_bad": true,
+   "picked_best": false,
+   "worst": null,
+   "seconds": 2.01,
+   "depth": 4
+  },
+  "scan_True": {
+   "move": "h0g0",
+   "val": 905,
+   "picked_bad": true,
+   "picked_best": false,
+   "worst": 0,
+   "seconds": 2.63,
+   "depth": 5
+  }
+ }
+]
