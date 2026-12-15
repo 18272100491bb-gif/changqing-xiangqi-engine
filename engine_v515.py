@@ -33,7 +33,10 @@ from array import array as _array
 # 默认全关/全开与最终定版一致；探针脚本用环境变量切换做单项消融。
 _AB = frozenset(x for x in os.environ.get('EVAL_ABLATE', '').split(',') if x)
 _NEW = frozenset(x for x in os.environ.get('EVAL_NEW',
-    'deepknight,caprebate').split(',') if x)
+    '').split(',') if x)
+# 定版（第十六轮探针结论）：③deepknight、④caprebate 探针均未过，默认全关；
+# ①去泡沫二期消融未定位到单一泡沫源项，评估与 v5.14 完全一致；
+# 保留项 = ②mate_scan（Engine 默认开）+ ⑤flat TT（Engine 默认）。
 
 START_FEN = "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
 # v5.2 子力重标：车≈双马/马炮，兵过河渐涨（原车600/兵60 换子判断失真）
@@ -744,7 +747,7 @@ class Engine:
     SEE 近似全部保留；提速靠预置表+Zobrist键+TT先探+qsearch只生成吃子。
     默认 depth=5、time_limit=4.0（v5.4 时限口径，防重复罚400）。"""
     def __init__(self, depth=5, time_limit=4.0, use_book=True,
-                 tt_mode='dict', mate_scan=False):
+                 tt_mode='flat', mate_scan=True):
         self.depth = depth
         self.time_limit = time_limit
         self.use_book = use_book

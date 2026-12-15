@@ -1,0 +1,72 @@
+{
+ "full v5.14": {
+  "n": 2772,
+  "pearson": 0.586,
+  "mae": 2061,
+  "bias": -749,
+  "cal_mae": 2072
+ },
+ "-combo": {
+  "n": 2772,
+  "pearson": 0.583,
+  "mae": 2002,
+  "bias": -666,
+  "cal_mae": 2065
+ },
+ "-advamp": {
+  "n": 2772,
+  "pearson": 0.588,
+  "mae": 2036,
+  "bias": -717,
+  "cal_mae": 2071
+ },
+ "-mob": {
+  "n": 2772,
+  "pearson": 0.582,
+  "mae": 2032,
+  "bias": -697,
+  "cal_mae": 2079
+ },
+ "-knightbonus": {
+  "n": 2772,
+  "pearson": 0.582,
+  "mae": 2030,
+  "bias": -718,
+  "cal_mae": 2083
+ },
+ "-combo-advamp": {
+  "n": 2772,
+  "pearson": 0.585,
+  "mae": 1979,
+  "bias": -635,
+  "cal_mae": 2065
+ },
+ "-mob-combo": {
+  "n": 2772,
+  "pearson": 0.579,
+  "mae": 1974,
+  "bias": -614,
+  "cal_mae": 2074
+ },
+ "-mob-combo-advamp": {
+  "n": 2772,
+  "pearson": 0.58,
+  "mae": 1951,
+  "bias": -583,
+  "cal_mae": 2074
+ },
+ "-hang(ctrl)": {
+  "n": 2772,
+  "pearson": 0.589,
+  "mae": 2041,
+  "bias": -735,
+  "cal_mae": 2070
+ },
+ "-pin(ctrl)": {
+  "n": 2772,
+  "pearson": 0.585,
+  "mae": 2058,
+  "bias": -745,
+  "cal_mae": 2072
+ }
+}
