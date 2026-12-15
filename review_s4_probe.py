@@ -91,7 +91,7 @@ def review_one(pk, g):
         else:
             evals.append(to_red(score, side))
         bests.append(best)
-    our = g['our_color']
+    our = 'r' if g['our_color'] in ('r', 'red') else 'b'
     sign = 1 if our == 'r' else -1
     rows = []
     for i, m in enumerate(moves):
@@ -191,7 +191,7 @@ def main():
                 p = nr['probe']
                 info = (f"nr ply={nr['ply']} {nr['move']} leak={nr['leak']} kind={nr['kind']} "
                         f"flip d5={p['d5']['flip']} d6={p['d6']['flip']} d7={p['d7']['flip']}")
-            print(f"done {g['tag']} #{g['idx']} plies={g['plies']} {time.time()-t:.0f}s {info}", flush=True)
+            print(f"done {g['tag']} #{g['idx']} plies={rec['plies']} {time.time()-t:.0f}s {info}", flush=True)
     finally:
         pk.close()
 

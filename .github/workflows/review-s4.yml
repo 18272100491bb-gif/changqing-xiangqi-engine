@@ -55,6 +55,7 @@ jobs:
           REVIEW_SHARD_INDEX: ${{ matrix.shard }}
           REVIEW_SHARD_TOTAL: ${{ inputs.shards }}
         run: |
+          set -o pipefail
           python review_s4_probe.py 2>&1 | tee review-s4-shard${{ matrix.shard }}.log
           ls -la review-s4-*.json
       - name: Upload review results
