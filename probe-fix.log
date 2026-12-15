@@ -1,0 +1,16 @@
+case 4: orig=c6c5 fix=c6c5 match=True
+case 7: orig=e5e8 fix=e5e8 match=True
+case 12: orig=g3g4 fix=g3g4 match=True
+case 13: orig=b4a2 fix=b4a2 match=True
+case 14: orig=d1f2 fix=d1f2 match=True
+case 22: orig=g2f4 fix=g2f4 match=True
+case 23: orig=c2c6 fix=c2c6 match=True
+case 25: orig=e1d2 fix=e1d2 match=True
+case 30: orig=d0e1 fix=d0e1 match=True
+case 39: orig=g9h9 fix=g9h9 match=True
+case 40: orig=e2c4 fix=e2c4 match=True
+case 41: orig=c0e2 fix=c0e2 match=True
+case 44: orig=b8b7 fix=b8b7 match=True
+case 47: orig=a1d1 fix=a1d1 match=True
+case 49: orig=c4c5 fix=c4c5 match=True
+PROBE-FIX: 15/15 identical picks

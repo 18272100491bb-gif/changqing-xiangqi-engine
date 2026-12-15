@@ -1,0 +1,84 @@
+name: xiangqi-black-v528
+on:
+  workflow_dispatch:
+    inputs:
+      games:
+        description: '每关局数'
+        default: '50'
+      shards:
+        description: '每关分片数（job数=关数×分片）'
+        default: '10'
+      levels:
+        description: '跑哪几关（JSON数组，如 [4] 只跑lv4）'
+        default: '[4]'
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      shard_list: ${{ steps.mk.outputs.shard_list }}
+      level_list: ${{ steps.mk.outputs.level_list }}
+    steps:
+      - id: mk
+        run: |
+          python3 -c "
+          import json, os
+          n = int('${{ inputs.shards }}')
+          out = open(os.environ['GITHUB_OUTPUT'], 'a')
+          print('shard_list=' + json.dumps(list(range(n))), file=out)
+          print('level_list=' + '${{ inputs.levels }}', file=out)
+          "
+  black-v528:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        level: ${{ fromJSON(needs.prep.outputs.level_list) }}
+        shard: ${{ fromJSON(needs.prep.outputs.shard_list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PyPy 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: 'pypy-3.10'
+      - name: Resources
+        run: |
+          echo "nproc: $(nproc)"; free -h; df -h . | tail -1
+          python -c "import sys; print(sys.version)"
+      - name: Cache Pikafish build + NNUE
+        id: pika-cache
+        uses: actions/cache@v4
+        with:
+          path: Pikafish
+          key: pikafish-build-20261215-v1
+      - name: Build Pikafish
+        if: steps.pika-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
+          cd Pikafish/src && make -j build ARCH=x86-64
+          curl -L -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+          ls -la pikafish pikafish.nnue
+      - name: Run black v523 validation shard
+        env:
+          GAMES_PER_LEVEL: ${{ inputs.games }}
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_TOTAL: ${{ inputs.shards }}
+          POOL_SIZE: '3'
+        run: |
+          ( while true; do echo "=== sample $(date '+%T') ==="; free -h | head -2; ps aux --sort=-%mem | head -9; sleep 60; done > resource-lv${{ matrix.level }}-shard${{ matrix.shard }}.log 2>&1 ) &
+          SAMPLER=$!
+          python run_black_v528.py ${{ matrix.level }} 2>&1 | tee black-v528-run-lv${{ matrix.level }}-shard${{ matrix.shard }}.log
+          kill $SAMPLER || true
+          ls -la blk${{ matrix.level }}v523-game-*.json results-blk${{ matrix.level }}-v523*.json
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: black-v528-lv${{ matrix.level }}-shard${{ matrix.shard }}
+          path: |
+            blk${{ matrix.level }}v523-game-*.json
+            results-blk${{ matrix.level }}-v523*.json
+            black-v528-run-lv${{ matrix.level }}-shard${{ matrix.shard }}.log
+            resource-lv${{ matrix.level }}-shard${{ matrix.shard }}.log

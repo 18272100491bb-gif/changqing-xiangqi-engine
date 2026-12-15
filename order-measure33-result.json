@@ -1,0 +1,1 @@
+{"tot": {"ms_nodes": 4238, "tt_present": 471, "ms_cut": 2083, "ms_cut_first": 1418, "ms_cut_tt": 119, "ms_cut_cap": 1369}, "first_move_cutoff_rate": 0.6807, "tt_present_rate": 0.1111, "tt_cut_share": 0.0571, "cap_cut_share": 0.6572}
