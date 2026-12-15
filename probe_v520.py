@@ -105,7 +105,7 @@ def do_case(kind, idx, board, color, seen, bad, best, extra=None):
     print(kind, idx, 'v518', rec['v518']['pick'],
           'bad' if rec['v518']['picked_bad'] else 'ok',
           f"{rec['v518']['seconds']}s", flush=True)
-    rec['v520'] = run_cfg(e19, e20.Engine(depth=6, time_limit=8.0,
+    rec['v520'] = run_cfg(e20, e20.Engine(depth=6, time_limit=8.0,
                                           use_book=False),
                           board, color, seen, bad, best,
                           dump_threats=(kind == 'blk4' and idx == 43))
@@ -121,12 +121,12 @@ def main():
     st = int(os.environ.get('PROBE_SHARD_TOTAL', '1'))
     cases = []
     for p in json.load(open(os.path.join(BASE, 'probe-blk4-positions.json'))):
-        board = board_plain(e19, p['moves_prefix'])
+        board = board_plain(e20, p['moves_prefix'])
         cases.append(('blk4', p['idx'], board, 'b', None, p['bad'],
                       p['best20'], {'ply': p['ply'],
                                     'leak20': p['leak20']}))
     for p in json.load(open(os.path.join(BASE, 'probe-s4-positions.json'))):
-        board, seen = board_seen(e19, p['moves_prefix'])
+        board, seen = board_seen(e20, p['moves_prefix'])
         cases.append(('s4', p['idx'], board, 'r', seen, p['bad'],
                       p['best20'], {'ply': p['ply'],
                                     'leak20': p['leak20']}))
@@ -141,7 +141,7 @@ def main():
         g = games[(tag, idx)]
         rev = reviews[(tag, idx)]
         row = next(r for r in rev['our_moves'] if r['ply'] == ply)
-        board = board_plain(e19, g['moves'][:ply - 1])
+        board = board_plain(e20, g['moves'][:ply - 1])
         cases.append((tag, idx, board, g['our_color'], None,
                       row['move'], row['best'], {'ply': ply}))
     mine = [c for i, c in enumerate(cases) if i % st == si]
