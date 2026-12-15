@@ -67,9 +67,10 @@ def to_red(score, side):
 def main():
     si = int(os.environ.get('LABEL_SHARD_INDEX', '0'))
     st = int(os.environ.get('LABEL_SHARD_TOTAL', '1'))
-    pos = json.load(open(os.path.join(BASE, 'calib-positions.json')))
+    pos = json.load(open(os.path.join(BASE, os.environ.get('CALIB_POS', 'calib-positions.json'))))
     mine = [p for i, p in enumerate(pos) if i % st == si]
-    out_fn = os.path.join(BASE, f'calib-labels-shard{si}.json')
+    tag = os.environ.get('CALIB_TAG', '')
+    out_fn = os.path.join(BASE, f'calib-labels-{tag}shard{si}.json' if tag else f'calib-labels-shard{si}.json')
     done = {}
     if os.path.exists(out_fn):
         for r in json.load(open(out_fn)):
