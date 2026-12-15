@@ -1,0 +1,27 @@
+name: xiangqi-ceval-r34
+on:
+  workflow_dispatch:
+jobs:
+  ceval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PyPy 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: 'pypy-3.10'
+      - name: Bench C eval skeleton (PyPy caliber)
+        env:
+          EVAL_NEW: ''
+          EVAL_ABLATE: ''
+        run: |
+          python bench_ceval.py 2>&1 | tee ceval-run.log
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceval-r34
+          path: |
+            ceval-result.json
+            ceval-run.log
