@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       engine_ver:
-        description: '引擎版本 v514|v515'
+        description: '引擎版本 v514|v515|v516'
         default: 'v515'
       temp:
         description: '阶段4对手 softmax 温度 T'
