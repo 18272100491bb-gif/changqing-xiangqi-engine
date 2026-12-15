@@ -1,0 +1,91 @@
+{
+ "round": 34,
+ "confirm_match": {
+  "caliber": "depth6/6.0s both arms, paired openings+seeds, stage4 sim T=120, 200 red + 200 black per arm",
+  "v528": {
+   "red": {
+    "w": 137,
+    "d": 22,
+    "l": 41,
+    "winrate": 0.685,
+    "score": 0.74
+   },
+   "black": {
+    "w": 120,
+    "d": 35,
+    "l": 45,
+    "winrate": 0.6,
+    "score": 0.6875
+   },
+   "pooled_score": 0.7137
+  },
+  "v516r": {
+   "red": {
+    "w": 144,
+    "d": 24,
+    "l": 32,
+    "winrate": 0.72,
+    "score": 0.78
+   },
+   "black": {
+    "w": 124,
+    "d": 33,
+    "l": 43,
+    "winrate": 0.62,
+    "score": 0.7025
+   },
+   "pooled_score": 0.7412
+  },
+  "pooled_diff_pts": -2.75,
+  "ci95_pts": [
+   -8.34,
+   2.84
+  ],
+  "preregistered_rule": "confirm if diff > 0 and CI lower bound >= -1 pt",
+  "verdict": "NOT CONFIRMED"
+ },
+ "tm_flags": {
+  "cases": 28,
+  "bad_picks": 12,
+  "flags": {
+   "F1": {
+    "precision": 0.19,
+    "recall": 0.25
+   },
+   "F2ge2": {
+    "precision": 0.42,
+    "recall": 0.83
+   },
+   "F3": {
+    "precision": 0.38,
+    "recall": 0.42
+   },
+   "F4": {
+    "precision": 0.44,
+    "recall": 1.0,
+    "trigger_rate": 0.96
+   },
+   "F_any": {
+    "precision": 0.43,
+    "recall": 1.0,
+    "trigger_rate": 1.0
+   }
+  },
+  "preregistered_rule": "pass if any flag has precision>=0.5 and recall>=0.5",
+  "verdict": "DEAD - direction closed"
+ },
+ "c_skeleton": {
+  "eval_equality_7272": "PASS (0 mismatches)",
+  "bench_equality_33": "PASS (nodes/val/best identical, 1697784 nodes)",
+  "throughput_speedup_path_incl_encode": 4.89,
+  "throughput_speedup_raw": 7.84,
+  "bench_endtoend_speedup": 1.29,
+  "preregistered_gate": "fail if any equality fails or throughput speedup < 5x",
+  "verdict": "EQUALITY PASS, THROUGHPUT GATE NOT MET (4.89x on usable path)"
+ },
+ "space": {
+  "engine": "v5.28 (upgraded by predecessor this round)",
+  "archive_check": "stats 6W/2L/1D unchanged; game id15 loads complete; 15 rows in games table",
+  "verdict": "UPGRADED, ARCHIVE INTACT"
+ }
+}
