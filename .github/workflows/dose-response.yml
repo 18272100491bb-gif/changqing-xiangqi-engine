@@ -1,0 +1,50 @@
+name: xiangqi-dose-response-r33
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: '分片数'
+        default: '12'
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      shard_list: ${{ steps.mk.outputs.shard_list }}
+    steps:
+      - id: mk
+        run: |
+          python3 -c "
+          import json, os
+          n = int('${{ inputs.shards }}')
+          print('shard_list=' + json.dumps(list(range(n))), file=open(os.environ['GITHUB_OUTPUT'], 'a'))
+          "
+  dose:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(needs.prep.outputs.shard_list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PyPy 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: 'pypy-3.10'
+      - name: Run dose-response shard
+        env:
+          DOSE_SHARD_INDEX: ${{ matrix.shard }}
+          DOSE_SHARD_TOTAL: ${{ inputs.shards }}
+        run: |
+          set -o pipefail
+          python dose_response.py 2>&1 | tee dose-shard${{ matrix.shard }}.log
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dose-shard${{ matrix.shard }}
+          path: |
+            dose-result-shard${{ matrix.shard }}.json
+            dose-shard${{ matrix.shard }}.log
