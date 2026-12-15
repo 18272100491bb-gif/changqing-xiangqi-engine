@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """阶段4 验证：咱执红 vs 阶段4 模拟对手（MultiPV8 depth10 softmax，温度 T 由 env 定）。
 口径沿用阶段2/3：T=220≈Elo1530、T=170≈Elo1650；阶段4 T 由校准轮定死后全轮不变。
-env: ENGINE_VER=v514|v515|v516|v517|v518|v519|v520|v516r|v516b|v516c|v521（默认 v515）、TEMP（默认 120）、GAMES（默认 50）、
+env: ENGINE_VER=v514|v515|v516|v517|v518|v519|v520|v516r|v516b|v516c|v521|v522（默认 v515）、TEMP（默认 120）、GAMES（默认 50）、
      SHARD_INDEX/SHARD_TOTAL、POOL_SIZE（默认 3）、TT_MODE=dict|flat、MATE_SCAN=0|1、
      EVAL_NEW（透传给 engine 的新项开关，最终配置在工作流里定死）、
      DEPTH/TIME_LIMIT（咱搜索口径：v517/v518/v519 默认 6/8.0、v516 默认 6/6.0，其余默认 5/4.0）。
@@ -57,17 +57,18 @@ def play_one(idx):
     result, reason = 'draw', '步数上限'
     kw = {}
     if VER in ('v515', 'v516', 'v517', 'v518', 'v519', 'v520',
-               'v516r', 'v516b', 'v516c', 'v521'):
+               'v516r', 'v516b', 'v516c', 'v521', 'v522'):
         kw = {'tt_mode': TT_MODE, 'mate_scan': MATE_SCAN}
-    if VER == 'v521':
-        kw['tt_persistent'] = True  # v5.21 唯一差异：TT 跨步保留
+    if VER in ('v521', 'v522'):
+        kw['tt_persistent'] = True  # v5.21 起：TT 跨步保留（v522 默认已开）
     depth = int(os.environ.get('DEPTH',
+                                '12' if VER == 'v522' else
                                 '6' if VER in ('v516', 'v517', 'v518', 'v519', 'v520',
                                                'v516r', 'v516b', 'v516c', 'v521') else '5'))
     tl = float(os.environ.get('TIME_LIMIT',
                               '8.0' if VER in ('v517', 'v518', 'v519', 'v520') else
                               '10.0' if VER == 'v516c' else
-                              '6.0' if VER in ('v516', 'v516r', 'v516b', 'v521') else '4.0'))
+                              '6.0' if VER in ('v516', 'v516r', 'v516b', 'v521', 'v522') else '4.0'))
     red = ev.Engine(depth=depth, time_limit=tl, **kw)
     t0 = time.time()
     try:
@@ -110,9 +111,9 @@ def play_one(idx):
     finally:
         pika.close()
     g = {'game_index': idx, 'opening': opening, 'our_color': 'red', 'stage': 4,
-         'temp': TEMP, 'engine_version': VER, 'tt_mode': TT_MODE if VER in ('v515', 'v516', 'v517', 'v518', 'v519', 'v520', 'v516r', 'v516b', 'v516c', 'v521') else 'dict',
-         'mate_scan': MATE_SCAN if VER in ('v515', 'v516', 'v518', 'v519', 'v520', 'v516r', 'v516b', 'v516c', 'v521') else False,
-         'tt_persistent': VER == 'v521',
+         'temp': TEMP, 'engine_version': VER, 'tt_mode': TT_MODE if VER in ('v515', 'v516', 'v517', 'v518', 'v519', 'v520', 'v516r', 'v516b', 'v516c', 'v521', 'v522') else 'dict',
+         'mate_scan': MATE_SCAN if VER in ('v515', 'v516', 'v518', 'v519', 'v520', 'v516r', 'v516b', 'v516c', 'v521', 'v522') else False,
+         'tt_persistent': VER in ('v521', 'v522'),
          'depth': depth, 'time_limit': tl,
          'seed': seed, 'result': result, 'reason': reason,
          'plies': len(moves), 'moves': moves, 'log': log,
