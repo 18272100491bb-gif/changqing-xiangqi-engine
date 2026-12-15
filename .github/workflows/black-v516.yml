@@ -6,20 +6,26 @@ on:
         description: '每关局数'
         default: '50'
       shards:
-        description: '每关分片数（job数=2关×分片）'
+        description: '每关分片数（job数=关数×分片）'
         default: '10'
+      levels:
+        description: '跑哪几关（JSON数组，如 [4] 只跑lv4）'
+        default: '[3, 4]'
 jobs:
   prep:
     runs-on: ubuntu-latest
     outputs:
       shard_list: ${{ steps.mk.outputs.shard_list }}
+      level_list: ${{ steps.mk.outputs.level_list }}
     steps:
       - id: mk
         run: |
           python3 -c "
           import json, os
           n = int('${{ inputs.shards }}')
-          print('shard_list=' + json.dumps(list(range(n))), file=open(os.environ['GITHUB_OUTPUT'], 'a'))
+          out = open(os.environ['GITHUB_OUTPUT'], 'a')
+          print('shard_list=' + json.dumps(list(range(n))), file=out)
+          print('level_list=' + '${{ inputs.levels }}', file=out)
           "
   black-v516:
     needs: prep
@@ -29,7 +35,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        level: [3, 4]
+        level: ${{ fromJSON(needs.prep.outputs.level_list) }}
         shard: ${{ fromJSON(needs.prep.outputs.shard_list) }}
     steps:
       - uses: actions/checkout@v4
