@@ -48,6 +48,11 @@ from array import array as _array
 _AB = frozenset(x for x in os.environ.get('EVAL_ABLATE', '').split(',') if x)
 _NEW = frozenset(x for x in os.environ.get('EVAL_NEW',
     '').split(',') if x)
+# r38 线2 候选修正开关（默认关，定版口径不受影响）：R38_EVAL 取值
+# hang45=R38C1 悬子罚30%->45% / combo35=R38C2 组合进攻70->35 /
+# pawn110=R38C3 兵 base x1.10。见 round38/eval-attribution.md。
+_R38 = frozenset(x for x in os.environ.get('R38_EVAL',
+    '').split(',') if x)
 # 定版（第十六轮探针结论）：③deepknight、④caprebate 探针均未过，默认全关；
 # ①去泡沫二期消融未定位到单一泡沫源项，评估与 v5.14 完全一致；
 # 保留项 = ②mate_scan（Engine 默认开）+ ⑤flat TT（Engine 默认）。
@@ -561,6 +566,8 @@ def evaluate(board):
     a_bonus, a_early, k_home, k_adv = _A_BONUS, _A_EARLY, _K_HOME, _K_ADV
     for i, p in pieces:
         v = base_tab[p][i]
+        if 'pawn110' in _R38 and p in 'Pp':  # R38C3
+            v = v * 11 // 10
         if p in 'RNBAKCP':
             threat, support = threat_r, support_r
             if p == 'N':
@@ -679,6 +686,8 @@ def evaluate(board):
                         break
     # 悬子惩罚（攻击图已在首趟算清）
     hang_pen = _HANG_PEN
+    if 'hang45' in _R38:  # R38C1
+        hang_pen = {p: VALP[p] * 45 // 100 for p in 'RNCrnc'}
     if 'hang' not in _AB:
         for i, p in pieces:
             if p in 'RNC':
@@ -710,10 +719,11 @@ def evaluate(board):
                     score += 40
     # 组合进攻
     if 'combo' not in _AB:
+        _combo_w = 35 if 'combo35' in _R38 else 70  # R38C2
         if attackers_r >= 2:
-            score += (attackers_r - 1) * 70
+            score += (attackers_r - 1) * _combo_w
         if attackers_b >= 2:
-            score -= (attackers_b - 1) * 70
+            score -= (attackers_b - 1) * _combo_w
     # 九宫安全
     for g, adv_cnt, pr, kp, sign, king_dest, threat in (
             (guards_r, advisors_r, press_r, king_r, 1, KING_DEST_R, threat_r),
