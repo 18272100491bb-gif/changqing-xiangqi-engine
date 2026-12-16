@@ -66,8 +66,9 @@ jobs:
             if [ ! -x Pikafish/src/pikafish ]; then
               rm -rf Pikafish
               git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
-              cd Pikafish/src && make -j build ARCH=x86-64
-              curl -L -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+              cd Pikafish/src && make -j2 build ARCH=x86-64
+              curl -fL -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+              test $(stat -c%s pikafish.nnue) -gt 40000000 || { echo "NNUE download looks wrong (too small)"; exit 1; }
             else
               echo "Pikafish restored from cache"
             fi
