@@ -111,7 +111,7 @@ def triage(path, pf):
         if j not in V:
             V[j], pf_best[j] = pf.eval16(fens[j])
         if j + 1 not in V:
-            V[j + 1], _ = pf.eval16(fens[j + 1])
+            V[j + 1], pf_best[j + 1] = pf.eval16(fens[j + 1])
         turn = 'r' if j % 2 == 0 else 'b'
         if turn == our:
             swing = V[j] + V[j + 1]  # E_before - E_after（我方视角）
