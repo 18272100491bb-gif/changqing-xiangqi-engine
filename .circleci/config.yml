@@ -47,8 +47,12 @@ jobs:
       - run:
           name: Install toolchain (gcc/g++/make/git/curl + pypy3 if available)
           command: |
-            sudo apt-get update
-            sudo apt-get install -y build-essential git curl
+            for attempt in 1 2 3; do
+              sudo apt-get update && sudo apt-get install -y --fix-missing build-essential git curl && break
+              echo "apt attempt $attempt failed (upstream may be transient); retrying in 15s"
+              sleep 15
+            done
+            gcc --version && make --version | head -1 && git --version
             sudo apt-get install -y pypy3 || echo "pypy3 unavailable; play step will fall back to CPython (fingerprint nodes are interpreter-independent)"
 
       - restore_cache:
