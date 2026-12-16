@@ -63,6 +63,16 @@ def _load():
     lib.cs_seen_clear.restype = None
     lib.cs_seen_add.restype = None
     lib.cs_seen_add.argtypes = [ctypes.c_char_p]
+    lib.cs_set_flags.restype = None
+    lib.cs_set_flags.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_int]
+    lib.cs_last_salvaged.restype = ctypes.c_int
+    lib.cs_last_main_frac.restype = ctypes.c_double
+    lib.cs_iter_times.restype = ctypes.c_int
+    lib.cs_iter_times.argtypes = [ctypes.POINTER(ctypes.c_double),
+                                  ctypes.c_int]
+    lib.cs_counters.restype = None
+    lib.cs_counters.argtypes = [ctypes.POINTER(ctypes.c_longlong)] * 3 + \
+                               [ctypes.POINTER(ctypes.c_longlong)]
     _lib = lib
     return lib
 
@@ -75,7 +85,8 @@ class Engine:
     """接口同 engine_v516r.Engine（定版口径 kwargs）。"""
 
     def __init__(self, depth=6, time_limit=6.0, use_book=True,
-                 tt_mode='flat', mate_scan=True):
+                 tt_mode='flat', mate_scan=True, tmfix=False,
+                 qsfix=False, lazyeval=False):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -83,14 +94,27 @@ class Engine:
         self.use_book = use_book
         self.tt_mode = tt_mode
         self.mate_scan = mate_scan
+        # 第三十七轮开关（默认关 = 第三十六轮定版语义）
+        self.tmfix = tmfix
+        self.qsfix = qsfix
+        self.lazyeval = lazyeval
         self.nodes = 0
         self.last_stats = {}
         self._lib = _load()
+
+    def iter_times(self):
+        """最近一次 best_move 各完成迭代的耗时（秒），线 2 测量用。"""
+        buf = (ctypes.c_double * 128)()
+        n = self._lib.cs_iter_times(buf, 128)
+        return [buf[i] for i in range(min(n, 128))]
 
     def best_move(self, board, color, seen=None, max_nodes=0):
         lib = self._lib
         t_start = time.time()
         lib.cs_reset()
+        lib.cs_set_flags(1 if self.tmfix else 0,
+                         1 if self.qsfix else 0,
+                         1 if self.lazyeval else 0)
         self.nodes = 0
         moves = _py.legal_moves(board, color)
         if not moves:
@@ -138,7 +162,19 @@ class Engine:
                  'nodes': out_nodes.value, 'tt_size': out_tt.value,
                  'mate_scan_worst': (scan[1].value if scan[0].value
                                      else None),
-                 'seconds': round(time.time() - t_start, 3)}
+                 'seconds': round(time.time() - t_start, 3),
+                 'salvaged': lib.cs_last_salvaged(),
+                 'main_frac': round(lib.cs_last_main_frac(), 4)}
+        _qs = ctypes.c_longlong(0)
+        _ls = ctypes.c_longlong(0)
+        _lt = ctypes.c_longlong(0)
+        _hist = (ctypes.c_longlong * 6)()
+        lib.cs_counters(ctypes.byref(_qs), ctypes.byref(_ls),
+                        ctypes.byref(_lt), _hist)
+        stats['qsfix_triggers'] = _qs.value
+        stats['lazy_skips'] = _ls.value
+        stats['lazy_total'] = _lt.value
+        stats['lazy_hist'] = [int(x) for x in _hist]
         if scan[0].value:
             stats.update({'root_tie_group': scan[2].value,
                           'root_rechecked': scan[3].value,

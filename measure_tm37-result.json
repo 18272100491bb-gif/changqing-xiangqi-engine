@@ -1,0 +1,12 @@
+{
+ "positions": 73,
+ "mean_depth_baseline": 8.41,
+ "recheck_share_n": 49,
+ "recheck_share_mean": 0.4359,
+ "recheck_share_p50": 0.4429,
+ "recheck_share_p95": 0.643,
+ "TM_FRAC": 0.82,
+ "iter_ratio_n": 240,
+ "iter_ratio_median": 2.405,
+ "TM_COEF": 2.5
+}

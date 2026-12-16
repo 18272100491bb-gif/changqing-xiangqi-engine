@@ -1,0 +1,50 @@
+name: xiangqi-triage-r37
+
+# 第三十七轮线 1：阶段 5 败局 41 局分流（PF depth16 轨迹 + C 24 秒重搜）。
+on:
+  workflow_dispatch:
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Pikafish build + NNUE
+        id: pika-cache
+        uses: actions/cache@v4
+        with:
+          path: Pikafish
+          key: pikafish-build-20261215-v1
+      - name: Build Pikafish
+        if: steps.pika-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
+          cd Pikafish/src && make -j build ARCH=x86-64
+          curl -L -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build C libs
+        run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
+      - name: triage shard
+        run: |
+          set -o pipefail
+          FILES=$(ls stage5-losses/*.json | awk -v k=${{ matrix.shard }} 'NR % 8 == k')
+          echo "shard ${{ matrix.shard }}: $FILES"
+          python3 triage37.py $FILES | tee triage-shard${{ matrix.shard }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: triage37-shard${{ matrix.shard }}
+          path: |
+            triage37-*.json
+            triage-shard*.log
+          if-no-files-found: ignore

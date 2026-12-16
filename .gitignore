@@ -3,3 +3,4 @@ __pycache__/
 fuzz36_plain
 fuzz36_asan
 startpos36.bin
+Pikafish/

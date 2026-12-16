@@ -1,0 +1,41 @@
+name: xiangqi-gates-r37
+
+# 第三十七轮线 2/3 判据门：tmfix A 门等价回归 + 遥测配对门 + 普查计数。
+on:
+  workflow_dispatch:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build C libs
+        run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
+      - name: A-gate tmfix equivalence (499)
+        run: |
+          set -o pipefail
+          python3 check_a_tmfix37.py | tee gates-a-tmfix.log
+      - name: census37 switch node census
+        run: |
+          set -o pipefail
+          python3 census37.py | tee gates-census.log
+      - name: telemetry37 paired depth gate
+        run: |
+          set -o pipefail
+          python3 telemetry37.py | tee gates-telemetry.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gates37-results
+          path: |
+            check_a_tmfix37-result.json
+            census37-result.json
+            telemetry37-result.json
+            gates-*.log
+          if-no-files-found: ignore

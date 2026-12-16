@@ -42,9 +42,57 @@
 #include <string.h>
 #include <time.h>
 #include "zobrist_tables.h"
+#include "eval_tables.h"
 #include "cboard.c"
 
 extern int eval_board(const signed char *b);
+
+/* 第三十七轮开关（默认全关 = 第三十六轮定版语义，逐位不变）：
+ * g_tmfix   线 2 限时模式修复包（回收半截迭代 / 预算比例 / 软停止系数）；
+ * g_qsfix   线 3① qsearch 死剪枝改落子后测（v5.29 语义）；
+ * g_lazyeval 线 3② qsearch stand-pat 惰性评估（cheap=子力+PST，
+ *           仅截断侧，裕度 TM_LAZY_MARGIN）。
+ * TM_FRAC / TM_COEF 为线 2 实测后写死的值（测量方法见 round37 预注册：
+ * 复核耗时 p95 占比 + 迭代耗时比中位数，遥测 73 局面 @6s 基线口径）。 */
+#define TM_FRAC 0.82
+#define TM_COEF 2.5
+#define TM_LAZY_MARGIN 400
+static int g_tmfix = 0, g_qsfix = 0, g_lazyeval = 0;
+static int g_salvaged = 0;
+static long long g_qsfix_trig = 0;
+static long long g_lazy_skip = 0, g_lazy_tot = 0;
+static long long g_lazy_hist[6] = {0, 0, 0, 0, 0, 0}; /* |full-cheap| 分桶 */
+static double g_main_end_frac = -1.0;
+static double g_iter_times[128];
+static int g_iter_n = 0;
+
+void cs_set_flags(int tmfix, int qsfix, int lazyeval) {
+    g_tmfix = tmfix; g_qsfix = qsfix; g_lazyeval = lazyeval;
+}
+int cs_last_salvaged(void) { return g_salvaged; }
+double cs_last_main_frac(void) { return g_main_end_frac; }
+int cs_iter_times(double *out, int max) {
+    int n = g_iter_n < max ? g_iter_n : max;
+    for (int i = 0; i < n; i++) out[i] = g_iter_times[i];
+    return g_iter_n;
+}
+void cs_counters(long long *qs, long long *ls, long long *lt,
+                 long long *hist) {
+    *qs = g_qsfix_trig; *ls = g_lazy_skip; *lt = g_lazy_tot;
+    for (int i = 0; i < 6; i++) hist[i] = g_lazy_hist[i];
+}
+
+/* cheap 评估：仅子力+PST（BASE 表红黑分表，红视角做差）。 */
+static int eval_cheap(void) {
+    int s = 0;
+    for (int i = 0; i < 90; i++) {
+        signed char p = B[i];
+        if (p == EMPTY) continue;
+        if (p < 7) s += BASE[p][i];
+        else s -= BASE[p][i];
+    }
+    return s;
+}
 
 #define INF 1000000000
 #define TT_SIZE (1 << 19)
@@ -327,7 +375,22 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked) {
         }
         return alpha;
     }
-    int stand = eval_board(B) * (color == 0 ? 1 : -1);
+    int stand;
+    if (g_lazyeval) {
+        int cheap = eval_cheap() * (color == 0 ? 1 : -1);
+        g_lazy_tot++;
+        if (cheap - TM_LAZY_MARGIN >= beta) {
+            g_lazy_skip++;
+            return beta;
+        }
+        stand = eval_board(B) * (color == 0 ? 1 : -1);
+        int d = stand - cheap;
+        if (d < 0) d = -d;
+        g_lazy_hist[d < 100 ? 0 : d < 250 ? 1 : d < 400 ? 2 :
+                    d < 650 ? 3 : d < 850 ? 4 : 5]++;
+    } else {
+        stand = eval_board(B) * (color == 0 ? 1 : -1);
+    }
     if (stand >= beta) return beta;
     if (stand > alpha) alpha = stand;
     if (ply > 24) return alpha;
@@ -337,15 +400,31 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked) {
         int move = ord[i];
         int frm = move / 90, to = move % 90;
         signed char cap = B[to];
+        signed char piece = B[frm];
         if (stand + VALP_T[TYPEOF(cap)] + 200 < alpha) continue;
-        /* 死剪枝原样保留（bug 兼容）：落子前测，第三合取恒假，
-         * 与 Python 行为逐字一致（永不触发）。 */
-        if (VALP_T[TYPEOF(B[frm])] > VALP_T[TYPEOF(cap)] + 150 &&
-            attacked(B, to, opp) && !attacked(B, to, color))
-            continue;
-        bd_make(move);
-        int val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1);
-        bd_unmake();
+        int val;
+        if (g_qsfix) {
+            /* 第三十七轮线 3①：落子后测守备（v5.29 语义逐字）——
+             * 大子吃小子、落点被对方攻击且无己方支援才跳过。 */
+            bd_make(move);
+            if (VALP_T[TYPEOF(piece)] > VALP_T[TYPEOF(cap)] + 150 &&
+                attacked(B, to, opp) && !attacked(B, to, color)) {
+                g_qsfix_trig++;
+                bd_unmake();
+                continue;
+            }
+            val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1);
+            bd_unmake();
+        } else {
+            /* 死剪枝原样保留（bug 兼容）：落子前测，第三合取恒假，
+             * 与 Python 行为逐字一致（永不触发）。 */
+            if (VALP_T[TYPEOF(B[frm])] > VALP_T[TYPEOF(cap)] + 150 &&
+                attacked(B, to, opp) && !attacked(B, to, color))
+                continue;
+            bd_make(move);
+            val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1);
+            bd_unmake();
+        }
         if (g_aborted) return 0;
         if (val >= beta) return beta;
         if (val > alpha) alpha = val;
@@ -551,6 +630,10 @@ void cs_reset(void) {
     memset(history_tbl, 0, sizeof(history_tbl));
     g_nodes = 0;
     g_aborted = 0;
+    g_qsfix_trig = 0;
+    g_lazy_skip = 0;
+    g_lazy_tot = 0;
+    for (int i = 0; i < 6; i++) g_lazy_hist[i] = 0;
 }
 
 /* best_move 的搜索部分（开局库由 Python 包装层处理，时机与 Python
@@ -590,10 +673,14 @@ int cs_root(const signed char *board, int color, int depth_cap,
     int bestm = ordered[0], best = -INF;
     double t_start = now_s();
     double main_budget = time_limit;
-    if (time_limit > 0 && mate_scan) main_budget = time_limit * 0.72;
+    if (time_limit > 0 && mate_scan)
+        main_budget = time_limit * (g_tmfix ? TM_FRAC : 0.72);
     g_deadline_set = time_limit > 0;
     g_deadline = t_start + main_budget;
     int completed = 0;
+    g_salvaged = 0;
+    g_iter_n = 0;
+    g_main_end_frac = -1.0;
     int rs_scores[MAXMV], rs_moves[MAXMV], rs_n = 0;
     int opp = color ^ 1;
     for (int d = 1; d <= depth_cap; d++) {
@@ -628,10 +715,28 @@ int cs_root(const signed char *board, int color, int depth_cap,
             if (val > cur_best) { cur_best = val; cur_m = move; }
             if (cur_best > alpha) alpha = cur_best;
         }
-        if (iter_aborted) break;
+        if (iter_aborted) {
+            /* 第三十七轮线 2①（tmfix）：半截迭代已完整搜完 ≥1 个
+             * 根着法（首个即上一迭代 PV 着法）时采纳其根分数与
+             * 最佳着法，不再整组丢弃；completed 记该迭代深度。 */
+            if (g_tmfix && sn >= 1) {
+                bestm = cur_m;
+                best = cur_best;
+                completed = d;
+                rs_n = sn;
+                for (int i = 0; i < sn; i++) {
+                    rs_scores[i] = sc_scores[i];
+                    rs_moves[i] = sc_moves[i];
+                }
+                g_salvaged = 1;
+            }
+            break;
+        }
         bestm = cur_m;
         best = cur_best;
         completed = d;
+        if (g_iter_n < 128)
+            g_iter_times[g_iter_n++] = now_s() - iter_t0;
         rs_n = sn;
         for (int i = 0; i < sn; i++) {
             rs_scores[i] = sc_scores[i];
@@ -653,10 +758,13 @@ int cs_root(const signed char *board, int color, int depth_cap,
             double now1 = now_s();
             if (now1 > g_deadline) break;
             if (d >= 3 && d < depth_cap &&
-                (now1 - t_start) + (now1 - iter_t0) * 2.0 > main_budget)
+                (now1 - t_start) + (now1 - iter_t0) *
+                    (g_tmfix ? TM_COEF : 2.0) > main_budget)
                 break;
         }
     }
+    if (time_limit > 0)
+        g_main_end_frac = (now_s() - t_start) / time_limit;
     g_deadline_set = 0;
     if (mate_scan && rs_n > 0) {
         /* Python 语义：主循环的 TimeoutError 被 best_move 捕获后，

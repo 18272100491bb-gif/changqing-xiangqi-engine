@@ -1,0 +1,126 @@
+{
+ "base": {
+  "depth5": {
+   "nodes": 3308358,
+   "qsfix_triggers": 0,
+   "lazy_skips": 0,
+   "lazy_total": 0,
+   "lazy_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "depth6": {
+   "nodes": 8941393,
+   "qsfix_triggers": 0,
+   "lazy_skips": 0,
+   "lazy_total": 0,
+   "lazy_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "depth5_node_delta_pct": 0.0
+ },
+ "qsfix": {
+  "depth5": {
+   "nodes": 2900581,
+   "qsfix_triggers": 187751,
+   "lazy_skips": 0,
+   "lazy_total": 0,
+   "lazy_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "depth6": {
+   "nodes": 7749488,
+   "qsfix_triggers": 457199,
+   "lazy_skips": 0,
+   "lazy_total": 0,
+   "lazy_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "depth5_node_delta_pct": -12.33
+ },
+ "lazyeval": {
+  "depth5": {
+   "nodes": 3374099,
+   "qsfix_triggers": 0,
+   "lazy_skips": 490443,
+   "lazy_total": 1849139,
+   "lazy_hist": [
+    334205,
+    441971,
+    305343,
+    225832,
+    42319,
+    9026
+   ]
+  },
+  "depth6": {
+   "nodes": 9284059,
+   "qsfix_triggers": 0,
+   "lazy_skips": 1604737,
+   "lazy_total": 4956664,
+   "lazy_hist": [
+    875920,
+    1122730,
+    755328,
+    507500,
+    77800,
+    12649
+   ]
+  },
+  "depth5_node_delta_pct": 1.99
+ },
+ "tmfix": {
+  "depth5": {
+   "nodes": 3308358,
+   "qsfix_triggers": 0,
+   "lazy_skips": 0,
+   "lazy_total": 0,
+   "lazy_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "depth6": {
+   "nodes": 8941393,
+   "qsfix_triggers": 0,
+   "lazy_skips": 0,
+   "lazy_total": 0,
+   "lazy_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "depth5_node_delta_pct": 0.0
+ }
+}

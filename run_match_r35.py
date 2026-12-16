@@ -183,7 +183,14 @@ def play_one(idx):
             if len(moves) == 0:
                 uci = opening
             elif ours_turn:
-                move, _ = ours.best_move(board, turn, seen=set(seen))
+                # 第三十七轮泛化：清单可给臂登记 max_nodes（固定节点
+                # 预算口径），未登记者逐字旧行为（不传该参数）。
+                if 'max_nodes' in SPEC:
+                    move, _ = ours.best_move(board, turn,
+                                             seen=set(seen),
+                                             max_nodes=int(SPEC['max_nodes']))
+                else:
+                    move, _ = ours.best_move(board, turn, seen=set(seen))
                 st = ours.last_stats
                 tele = {'completed_depth': st.get('completed_depth'),
                         'seconds': st.get('seconds'),
