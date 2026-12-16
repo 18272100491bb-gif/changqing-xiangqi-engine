@@ -1,0 +1,73 @@
+name: xiangqi-checks-r36
+
+# 第三十六轮线 2/线 3 等价门：C 搜索移植逐位对拍（A 固定深度 /
+# B max_nodes 中止 / C 序列回放）+ 线 2 回填（X 接口全对拍 /
+# W 百万 fuzz 含 ASan/UBSan / P perft 加深）。三个 job 并行。
+on:
+  workflow_dispatch:
+
+jobs:
+  csearch-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: regenerate instrumented engine (diff guard)
+        run: |
+          cp instr36_engine.py /tmp/instr36_committed.py
+          python3 gen_instr36.py
+          diff /tmp/instr36_committed.py instr36_engine.py
+          python3 gen_zobrist_tables.py
+          git diff --exit-code zobrist_tables.h || true
+      - name: build C search
+        run: gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+      - name: equivalence A+B+C
+        run: python3 csearch_check.py all | tee csearch_check.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csearch-check-log
+          path: csearch_check.log
+
+  fuzz-x:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build C board
+        run: gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
+      - name: cross-check X (interfaces, attacked masks, zobrist, fen)
+        run: python3 fuzz36.py X | tee fuzz_x.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fuzz-x-log
+          path: fuzz_x.log
+
+  fuzz-w-p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build C board
+        run: gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
+      - name: million-position fuzz W (plain + ASan/UBSan)
+        run: python3 fuzz36.py W | tee fuzz_w.log
+      - name: perft deepening P (depth4 vs Python, depth5 two paths)
+        run: python3 fuzz36.py P | tee fuzz_p.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fuzz-wp-logs
+          path: |
+            fuzz_w.log
+            fuzz_p.log

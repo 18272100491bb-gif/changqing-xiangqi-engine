@@ -12,6 +12,8 @@
  * 本文件只负责棋盘/着法层；评估由 eval_c.c 的 eval_board 提供，
  * bd_eval() 直接在常驻棋盘上调用它。 */
 #include <string.h>
+#include <stdlib.h>
+#include "zobrist_tables.h"
 
 extern int eval_board(const signed char *b);
 
@@ -100,8 +102,14 @@ int bd_in_check(int color) {
     return attacked(B, kp, color ^ 1);
 }
 
+/* 90 格攻击掩码（by 方）：out[i]=1 表示 i 格被 by 方攻击。
+ * fuzz 全对拍用（Python is_attacked 逐格比对）。 */
+void bd_attacked_all(int by, unsigned char *out) {
+    for (int i = 0; i < 90; i++) out[i] = attacked(B, i, by) ? 1 : 0;
+}
+
 /* 伪合法着生成（不含合法性过滤），返回数；moves 编码 from*90+to。 */
-static int gen_pseudo(int color, int *mv) {
+static int gen_pseudo2(int color, int captures_only, int *mv) {
     int n = 0;
     static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
     for (int i = 0; i < 90; i++) {
@@ -116,7 +124,7 @@ static int gen_pseudo(int color, int *mv) {
                     nx += DIRS[d][0]; ny += DIRS[d][1];
                     if (nx < 0 || nx > 8 || ny < 0 || ny > 9) break;
                     int to = ny * 9 + nx;
-                    if (B[to] == EMPTY) mv[n++] = i * 90 + to;
+                    if (B[to] == EMPTY) { if (!captures_only) mv[n++] = i * 90 + to; }
                     else { if (FOE(B[to], color)) mv[n++] = i * 90 + to; break; }
                 }
             }
@@ -128,7 +136,7 @@ static int gen_pseudo(int color, int *mv) {
                     if (nx < 0 || nx > 8 || ny < 0 || ny > 9) break;
                     int to = ny * 9 + nx;
                     if (!screen) {
-                        if (B[to] == EMPTY) mv[n++] = i * 90 + to;
+                        if (B[to] == EMPTY) { if (!captures_only) mv[n++] = i * 90 + to; }
                         else screen = 1;
                     } else if (B[to] != EMPTY) {
                         if (FOE(B[to], color)) mv[n++] = i * 90 + to;
@@ -145,7 +153,7 @@ static int gen_pseudo(int color, int *mv) {
                 if (nx < 0 || nx > 8 || ny < 0 || ny > 9) continue;
                 if (B[(y + KD[k][3]) * 9 + (x + KD[k][2])] != EMPTY) continue;
                 int to = ny * 9 + nx;
-                if (B[to] == EMPTY || FOE(B[to], color)) mv[n++] = i * 90 + to;
+                if ((B[to] == EMPTY && !captures_only) || FOE(B[to], color)) mv[n++] = i * 90 + to;
             }
         } else if (t == 2) { /* 象/相 */
             static const int BD[4][2] = {{2, 2}, {2, -2}, {-2, 2}, {-2, -2}};
@@ -156,7 +164,7 @@ static int gen_pseudo(int color, int *mv) {
                 if (B[(y + BD[k][1] / 2) * 9 + (x + BD[k][0] / 2)] != EMPTY)
                     continue;
                 int to = ny * 9 + nx;
-                if (B[to] == EMPTY || FOE(B[to], color)) mv[n++] = i * 90 + to;
+                if ((B[to] == EMPTY && !captures_only) || FOE(B[to], color)) mv[n++] = i * 90 + to;
             }
         } else if (t == 3) { /* 仕/士 */
             static const int AD[4][2] = {{1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
@@ -166,7 +174,7 @@ static int gen_pseudo(int color, int *mv) {
                 if (color == 0 ? (ny < 7 || ny > 9) : (ny < 0 || ny > 2))
                     continue;
                 int to = ny * 9 + nx;
-                if (B[to] == EMPTY || FOE(B[to], color)) mv[n++] = i * 90 + to;
+                if ((B[to] == EMPTY && !captures_only) || FOE(B[to], color)) mv[n++] = i * 90 + to;
             }
         } else if (t == 4) { /* 将/帅：九宫内正交一步（飞将只入攻击判定） */
             for (int d = 0; d < 4; d++) {
@@ -175,23 +183,23 @@ static int gen_pseudo(int color, int *mv) {
                 if (color == 0 ? (ny < 7 || ny > 9) : (ny < 0 || ny > 2))
                     continue;
                 int to = ny * 9 + nx;
-                if (B[to] == EMPTY || FOE(B[to], color)) mv[n++] = i * 90 + to;
+                if ((B[to] == EMPTY && !captures_only) || FOE(B[to], color)) mv[n++] = i * 90 + to;
             }
         } else { /* 兵/卒 */
             int fwd = color == 0 ? -1 : 1;
             int ny = y + fwd;
             if (ny >= 0 && ny < 10) {
                 int to = ny * 9 + x;
-                if (B[to] == EMPTY || FOE(B[to], color)) mv[n++] = i * 90 + to;
+                if ((B[to] == EMPTY && !captures_only) || FOE(B[to], color)) mv[n++] = i * 90 + to;
             }
             if (color == 0 ? (y <= 4) : (y >= 5)) {
                 if (x > 0) {
                     int to = y * 9 + x - 1;
-                    if (B[to] == EMPTY || FOE(B[to], color)) mv[n++] = i * 90 + to;
+                    if ((B[to] == EMPTY && !captures_only) || FOE(B[to], color)) mv[n++] = i * 90 + to;
                 }
                 if (x < 8) {
                     int to = y * 9 + x + 1;
-                    if (B[to] == EMPTY || FOE(B[to], color)) mv[n++] = i * 90 + to;
+                    if ((B[to] == EMPTY && !captures_only) || FOE(B[to], color)) mv[n++] = i * 90 + to;
                 }
             }
         }
@@ -216,6 +224,8 @@ void bd_unmake(void) {
     B[to] = undo_cap[undo_sp];
 }
 
+static int gen_pseudo(int color, int *mv) { return gen_pseudo2(color, 0, mv); }
+
 /* 合法着生成：伪合法 → 排除吃将帅 → 落子实测自家将帅不被攻击。 */
 int bd_gen(int color, int *moves_out) {
     int pseudo[256];
@@ -235,6 +245,82 @@ int bd_gen(int color, int *moves_out) {
     return out;
 }
 
+/* 第三十六轮回填：搜索专用接口（语义基准仍为 engine_v516r）。
+ * - bd_gen2(color, captures_only)：captures_only=1 时只生成吃子着，
+ *   对应 Python pseudo_moves(captures_only=True) 再过 _legal_filter；
+ *   合法性过滤与 bd_gen 同（落子实测）。bd_gen = bd_gen2(color, 0)。
+ * - bd_has_legal(color, checked)：对应 has_legal_move 的可早退语义，
+ *   checked 为调用方已知的将军状态（0/1），找到第一个合法着即返回 1。
+ * - bd_attacked(sq, by)：落子后 is_attacked 的直接暴露（attacked 本体）。
+ * - bd_fen(color, out)：对应 to_fen(board, color) 的字符串（含 " w"/" b"）。
+ * - bd_zobrist(color)：按 zobrist_tables.h 全量重算（增量对拍用）。 */
+static int gen_pseudo2(int color, int captures_only, int *mv);
+int bd_gen2(int color, int captures_only, int *moves_out) {
+    int pseudo[512];
+    int n = gen_pseudo2(color, captures_only, pseudo);
+    int kp = king_sq(color);
+    if (kp < 0) return 0;
+    int out = 0;
+    for (int i = 0; i < n; i++) {
+        int move = pseudo[i];
+        int frm = move / 90, to = move % 90;
+        if (B[to] == 4 || B[to] == 11) continue; /* 不吃将帅 */
+        bd_make(move);
+        int nkp = (frm == kp) ? to : kp;
+        if (!attacked(B, nkp, color ^ 1)) moves_out[out++] = move;
+        bd_unmake();
+    }
+    return out;
+}
+
+int bd_has_legal(int color, int checked) {
+    int pseudo[512];
+    int n = gen_pseudo2(color, 0, pseudo);
+    int kp = king_sq(color);
+    if (kp < 0) return 0;
+    int kx = kp % 9, ky = kp / 9;
+    for (int i = 0; i < n; i++) {
+        int move = pseudo[i];
+        int frm = move / 90, to = move % 90;
+        if (B[to] == 4 || B[to] == 11) continue;
+        if (!checked && frm != kp) {
+            int fx = frm % 9, fy = frm / 9, tx = to % 9, ty = to / 9;
+            int far = (fx != kx && fy != ky &&
+                       !(abs(fx - kx) <= 1 && abs(fy - ky) <= 1));
+            int off = (tx != kx && ty != ky);
+            if (far && off) return 1;
+        }
+        bd_make(move);
+        int nkp = (frm == kp) ? to : kp;
+        int ok = !attacked(B, nkp, color ^ 1);
+        bd_unmake();
+        if (ok) return 1;
+    }
+    return 0;
+}
+
+int bd_attacked(int sq, int by) { return attacked(B, sq, by); }
+
+void bd_fen(int color, char *out) {
+    static const char RP[7] = {'R', 'N', 'B', 'A', 'K', 'C', 'P'};
+    static const char BP[7] = {'r', 'n', 'b', 'a', 'k', 'c', 'p'};
+    char *w = out;
+    for (int y = 0; y < 10; y++) {
+        int empty = 0;
+        for (int x = 0; x < 9; x++) {
+            signed char p = B[y * 9 + x];
+            if (p == EMPTY) { empty++; continue; }
+            if (empty) { *w++ = (char)('0' + empty); empty = 0; }
+            *w++ = (p < 7) ? RP[p] : BP[p - 7];
+        }
+        if (empty) *w++ = (char)('0' + empty);
+        if (y < 9) *w++ = '/';
+    }
+    *w++ = ' ';
+    *w++ = (color == 0) ? 'w' : 'b';
+    *w = 0;
+}
+
 long long bd_perft(int color, int depth) {
     if (depth == 0) return 1;
     int mv[256];
@@ -250,3 +336,12 @@ long long bd_perft(int color, int depth) {
 }
 
 int bd_eval(void) { return eval_board(B); }
+
+/* 全量重算 Zobrist（语义同 Python zobrist(board, color)：
+ * color=1（黑方回合）时起始异或 ZOB_SIDE）。增量对拍用。 */
+unsigned long long bd_zobrist(int color) {
+    unsigned long long h = (color == 1) ? ZOB_SIDE : 0;
+    for (int i = 0; i < 90; i++)
+        if (B[i] != EMPTY) h ^= ZOB[B[i]][i];
+    return h;
+}
