@@ -13,7 +13,8 @@ from collections import defaultdict
 
 def load(d, arm):
     games = {}
-    for f in glob.glob(os.path.join(d, f'*-{arm}-*-game-*.json')):
+    for f in glob.glob(os.path.join(d, '**', f'*-{arm}-*-game-*.json'),
+                       recursive=True):
         g = json.load(open(f))
         games[(g['our_color'], g['game_index'])] = g
     return games
