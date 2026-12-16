@@ -19,7 +19,9 @@ jobs:
           gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
           gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
       - name: telemetry gate
-        run: python3 telemetry36.py | tee telemetry36.log
+        run: |
+          set -o pipefail
+          python3 telemetry36.py | tee telemetry36.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

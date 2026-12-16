@@ -659,6 +659,12 @@ int cs_root(const signed char *board, int color, int depth_cap,
     }
     g_deadline_set = 0;
     if (mate_scan && rs_n > 0) {
+        /* Python 语义：主循环的 TimeoutError 被 best_move 捕获后，
+         * _root_select 在全新状态下运行（deadline 重置为全量预算，
+         * 节点帽仍武装、下个 2048 检查点再触发）。C 侧全局
+         * g_aborted 是粘性标志，必须在此清零，否则复核会被上一
+         * 阶段的中止误杀（第三十六轮 B 门首跑 42 例失败的根源）。 */
+        g_aborted = 0;
         cs_root_select(color, rs_scores, rs_moves, rs_n, h0, big_r, big_b,
                        completed, t_start, time_limit, &bestm, &best);
     }

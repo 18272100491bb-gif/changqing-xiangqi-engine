@@ -25,7 +25,9 @@ jobs:
       - name: build C search
         run: gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
       - name: equivalence A+B+C
-        run: python3 csearch_check.py all | tee csearch_check.log
+        run: |
+          set -o pipefail
+          python3 csearch_check.py all | tee csearch_check.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -43,7 +45,9 @@ jobs:
       - name: build C board
         run: gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
       - name: cross-check X (interfaces, attacked masks, zobrist, fen)
-        run: python3 fuzz36.py X | tee fuzz_x.log
+        run: |
+          set -o pipefail
+          python3 fuzz36.py X | tee fuzz_x.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -61,9 +65,13 @@ jobs:
       - name: build C board
         run: gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
       - name: million-position fuzz W (plain + ASan/UBSan)
-        run: python3 fuzz36.py W | tee fuzz_w.log
+        run: |
+          set -o pipefail
+          python3 fuzz36.py W | tee fuzz_w.log
       - name: perft deepening P (depth4 vs Python, depth5 two paths)
-        run: python3 fuzz36.py P | tee fuzz_p.log
+        run: |
+          set -o pipefail
+          python3 fuzz36.py P | tee fuzz_p.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
