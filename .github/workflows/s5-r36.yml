@@ -43,11 +43,19 @@ jobs:
           - {arm: CS5, color: black, shard: 4}
     steps:
       - uses: actions/checkout@v4
-      - name: restore Pikafish (cached build)
+      - name: Cache Pikafish build + NNUE
+        id: pika-cache
         uses: actions/cache@v4
         with:
-          path: Pikafish/src
+          path: Pikafish
           key: pikafish-build-20261215-v1
+      - name: Build Pikafish
+        if: steps.pika-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
+          cd Pikafish/src && make -j build ARCH=x86-64
+          curl -L -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+          ls -la pikafish pikafish.nnue
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -64,11 +72,12 @@ jobs:
           ARM: ${{ matrix.arm }}
           COLOR: ${{ matrix.color }}
           MANIFEST: match_manifest_r36_s5.json
+        # 运行器分片协议是取模制：GAMES=每色总局数（50）、
+        # SHARD_TOTAL=分片数（5）、SHARD_INDEX=分片序号。
         run: |
-          PER=10
-          START=$((${{ matrix.shard }} * PER))
-          echo "arm=$ARM color=$COLOR games [$START, $((START + PER)))"
-          GAMES=$PER SHARD_INDEX=$START SHARD_TOTAL=50 POOL_SIZE=3 MODE=play \
+          echo "arm=$ARM color=$COLOR total=50 shard ${{ matrix.shard }}/5"
+          GAMES=50 SHARD_INDEX=${{ matrix.shard }} SHARD_TOTAL=5 \
+            POOL_SIZE=3 MODE=play \
             pypy3 run_match_r35.py
       - uses: actions/upload-artifact@v4
         if: always()
