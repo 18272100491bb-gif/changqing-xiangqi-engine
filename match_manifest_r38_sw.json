@@ -1,0 +1,220 @@
+{
+ "match_id": "r38-sw",
+ "file_prefix": "sw38",
+ "criterion": "第三十八轮线1三开关扩样与组合：六臂同场，每臂每色200局；tmfix 已采纳、全臂开启（kwargs 显式 tmfix=True）为本轮基线口径。采纳判据：对 CTL 的 pooled 配对差>=+3 且 95%CI 下界>-2；组合臂（QSNB/LZNB）点估计还须严格大于其两个单件臂。",
+ "opponent": {
+  "temp": 120.0,
+  "multipv": 8,
+  "depth": 10
+ },
+ "seed_base": 20261231,
+ "arms": {
+  "CTL": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "6069ba4b66388b5a50a96ac5fef2fa1b8496d0f1502fa5a19797997f09f34e56",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 6.0,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "tmfix": true,
+    "qsfix": false,
+    "lazyeval": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42640,
+     26949,
+     76688
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "e8a831059d228d8c4e32a7c56a1e532d80ac3d3280ed81ffe564695c37302c64",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "eval_c.c": "ca671458173a13cbdd00ea9ff471d4b81a9d9c2859d3449d05d542f7fec614ef",
+    "eval_tables.h": "01e2f56d51c1072f4d16fe282281830296b3d11e4ee31b87ba3ccad9bc7a1f95",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   }
+  },
+  "QS": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "6069ba4b66388b5a50a96ac5fef2fa1b8496d0f1502fa5a19797997f09f34e56",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 6.0,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42640,
+     26949,
+     76688
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "e8a831059d228d8c4e32a7c56a1e532d80ac3d3280ed81ffe564695c37302c64",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "eval_c.c": "ca671458173a13cbdd00ea9ff471d4b81a9d9c2859d3449d05d542f7fec614ef",
+    "eval_tables.h": "01e2f56d51c1072f4d16fe282281830296b3d11e4ee31b87ba3ccad9bc7a1f95",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   }
+  },
+  "LZ": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "6069ba4b66388b5a50a96ac5fef2fa1b8496d0f1502fa5a19797997f09f34e56",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 6.0,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "tmfix": true,
+    "qsfix": false,
+    "lazyeval": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42640,
+     26949,
+     76688
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "e8a831059d228d8c4e32a7c56a1e532d80ac3d3280ed81ffe564695c37302c64",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "eval_c.c": "ca671458173a13cbdd00ea9ff471d4b81a9d9c2859d3449d05d542f7fec614ef",
+    "eval_tables.h": "01e2f56d51c1072f4d16fe282281830296b3d11e4ee31b87ba3ccad9bc7a1f95",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   }
+  },
+  "NB": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "6069ba4b66388b5a50a96ac5fef2fa1b8496d0f1502fa5a19797997f09f34e56",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "tmfix": true,
+    "qsfix": false,
+    "lazyeval": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42640,
+     26949,
+     76688
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "e8a831059d228d8c4e32a7c56a1e532d80ac3d3280ed81ffe564695c37302c64",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "eval_c.c": "ca671458173a13cbdd00ea9ff471d4b81a9d9c2859d3449d05d542f7fec614ef",
+    "eval_tables.h": "01e2f56d51c1072f4d16fe282281830296b3d11e4ee31b87ba3ccad9bc7a1f95",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   },
+   "max_nodes": 6049792
+  },
+  "QSNB": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "6069ba4b66388b5a50a96ac5fef2fa1b8496d0f1502fa5a19797997f09f34e56",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42640,
+     26949,
+     76688
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "e8a831059d228d8c4e32a7c56a1e532d80ac3d3280ed81ffe564695c37302c64",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "eval_c.c": "ca671458173a13cbdd00ea9ff471d4b81a9d9c2859d3449d05d542f7fec614ef",
+    "eval_tables.h": "01e2f56d51c1072f4d16fe282281830296b3d11e4ee31b87ba3ccad9bc7a1f95",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   },
+   "max_nodes": 6049792
+  },
+  "LZNB": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "6069ba4b66388b5a50a96ac5fef2fa1b8496d0f1502fa5a19797997f09f34e56",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "tmfix": true,
+    "qsfix": false,
+    "lazyeval": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42640,
+     26949,
+     76688
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "e8a831059d228d8c4e32a7c56a1e532d80ac3d3280ed81ffe564695c37302c64",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "eval_c.c": "ca671458173a13cbdd00ea9ff471d4b81a9d9c2859d3449d05d542f7fec614ef",
+    "eval_tables.h": "01e2f56d51c1072f4d16fe282281830296b3d11e4ee31b87ba3ccad9bc7a1f95",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   },
+   "max_nodes": 6049792
+  }
+ }
+}

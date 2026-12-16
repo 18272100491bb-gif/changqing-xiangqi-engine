@@ -1,0 +1,26 @@
+{
+ "ctl_tmfix": {
+  "depth5": {
+   "nodes": 3308358,
+   "qsfix_triggers": 0
+  },
+  "depth6": {
+   "nodes": 8941393,
+   "qsfix_triggers": 0
+  },
+  "depth5_node_delta_pct": 0.0,
+  "depth6_node_delta_pct": 0.0
+ },
+ "qs_tmfix": {
+  "depth5": {
+   "nodes": 2900581,
+   "qsfix_triggers": 187751
+  },
+  "depth6": {
+   "nodes": 7749488,
+   "qsfix_triggers": 457199
+  },
+  "depth5_node_delta_pct": -12.33,
+  "depth6_node_delta_pct": -13.33
+ }
+}
