@@ -86,7 +86,7 @@ class Engine:
 
     def __init__(self, depth=6, time_limit=6.0, use_book=True,
                  tt_mode='flat', mate_scan=True, tmfix=True,
-                 qsfix=False, lazyeval=False):
+                 qsfix=True, lazyeval=True, node_budget=6049792):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -95,10 +95,17 @@ class Engine:
         self.tt_mode = tt_mode
         self.mate_scan = mate_scan
         # 第三十七轮开关；tmfix 第三十八轮经拐子拍板随 C 版立基线正式默认开启
-        # （第三十七轮三判据全过采纳），qsfix/lazyeval 仍默认关
+        # （第三十七轮三判据全过采纳）。
+        # 第三十八轮采纳落实（2,400 局扩样配对，预注册判据）：LZ（lazyeval）
+        # +3.25、QSNB（qsfix + 节点预算组合）+5.00 [CI +1.04, +8.96] 双双过线，
+        # 故 qsfix/lazyeval 默认开启，节点预算 6,049,792 成为默认预算口径：
+        # node_budget 非零且调用方未显式传 max_nodes 时，搜索按节点封顶、
+        # 墙钟不生效（与 QSNB 臂 time_limit=null 口径一致）；要纯时钟口径
+        # 须显式 node_budget=0。QS 单件与 LZNB 已毙，不在默认内。
         self.tmfix = tmfix
         self.qsfix = qsfix
         self.lazyeval = lazyeval
+        self.node_budget = node_budget
         self.nodes = 0
         self.last_stats = {}
         self._lib = _load()
@@ -148,9 +155,19 @@ class Engine:
         out_tt = ctypes.c_long(0)
         scan = [ctypes.c_int(0) for _ in range(7)]
         tl = self.time_limit if self.time_limit else 0.0
+        # 第三十八轮默认预算口径：node_budget 生效且调用方未显式给
+        # max_nodes 时按节点封顶、墙钟不生效（QSNB 臂口径）；显式
+        # max_nodes 的调用（验明正身运行器各臂）逐字旧行为。
+        if max_nodes > 0:
+            cap = max_nodes
+        elif self.node_budget:
+            cap = int(self.node_budget)
+            tl = 0.0
+        else:
+            cap = 0
         ok = lib.cs_root(_encode(board), 0 if color == 'r' else 1,
                          self.depth, tl, 1 if self.mate_scan else 0,
-                         max_nodes, ctypes.byref(out_move),
+                         cap, ctypes.byref(out_move),
                          ctypes.byref(out_score), ctypes.byref(out_nodes),
                          ctypes.byref(out_completed), ctypes.byref(out_tt),
                          *[ctypes.byref(s) for s in scan])
