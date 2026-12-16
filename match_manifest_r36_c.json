@@ -33,7 +33,7 @@
     ]
    },
    "extra_files_sha256": {
-    "csearch.c": "9076bb35e9f2f71502e500ec30b62b08222537c28a4ba9f9c7e65356e934bbaf",
+    "csearch.c": "9ce567af009c7ec5ddcd420d115c70a474731f649a26b309da87aef091f20454",
     "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
     "eval_c.c": "ca671458173a13cbdd00ea9ff471d4b81a9d9c2859d3449d05d542f7fec614ef",
     "eval_tables.h": "01e2f56d51c1072f4d16fe282281830296b3d11e4ee31b87ba3ccad9bc7a1f95",
