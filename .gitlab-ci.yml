@@ -1,0 +1,18 @@
+# GitLab CI smoke check.
+# Pipelines only run when triggered from the web UI ("Run pipeline") —
+# pushes and mirror pulls never start one, so CI minutes are only spent
+# on demand.
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - when: never
+
+smoke:
+  image: python:3.12-slim
+  script:
+    - python3 --version
+    - ls -la
+    - test -f LICENSE
+    - head -n 1 LICENSE | grep -q "MIT License"
+    - echo "smoke OK"
