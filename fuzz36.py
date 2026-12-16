@@ -112,7 +112,7 @@ def part_x():
 def build_fuzz(extra_flags, out_name):
     out = os.path.join(BASE, out_name)
     cmd = ['gcc', '-O2', '-o', out, os.path.join(BASE, 'fuzz36.c'),
-           '-I', BASE] + extra_flags
+           os.path.join(BASE, 'eval_c.c'), '-I', BASE] + extra_flags
     subprocess.run(cmd, check=True)
     return out
 

@@ -14,6 +14,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifndef MAXMV
+#define MAXMV 512
+#endif
 #include "cboard.c"
 
 static uint64_t rs;
