@@ -1,0 +1,765 @@
+{
+ "depth": 5,
+ "positions": 33,
+ "nodes_base": 1984545,
+ "nodes_fix": 1688763,
+ "node_delta_pct": -14.9,
+ "prune_fires_instr": 96079,
+ "positions_changed": 32,
+ "diffs": [
+  {
+   "tag": "blk4#0",
+   "nodes_base": 63312,
+   "nodes_fix": 53025,
+   "val_base": 1481,
+   "val_fix": 1533,
+   "best_base": "e8d7",
+   "best_fix": "a6a5"
+  },
+  {
+   "tag": "blk4#3",
+   "nodes_base": 97684,
+   "nodes_fix": 81143,
+   "val_base": 455,
+   "val_fix": 455,
+   "best_base": "i6i5",
+   "best_fix": "i6i5"
+  },
+  {
+   "tag": "blk4#5",
+   "nodes_base": 53224,
+   "nodes_fix": 49793,
+   "val_base": 100,
+   "val_fix": 100,
+   "best_base": "a9a8",
+   "best_fix": "a9a8"
+  },
+  {
+   "tag": "blk4#7",
+   "nodes_base": 17948,
+   "nodes_fix": 14645,
+   "val_base": 966,
+   "val_fix": 1196,
+   "best_base": "e8f7",
+   "best_fix": "g9e7"
+  },
+  {
+   "tag": "blk4#11",
+   "nodes_base": 43137,
+   "nodes_fix": 34206,
+   "val_base": 222,
+   "val_fix": 219,
+   "best_base": "g5g4",
+   "best_fix": "g5g4"
+  },
+  {
+   "tag": "blk4#12",
+   "nodes_base": 86164,
+   "nodes_fix": 22349,
+   "val_base": 801,
+   "val_fix": 934,
+   "best_base": "b3c3",
+   "best_fix": "d3e3"
+  },
+  {
+   "tag": "blk4#13",
+   "nodes_base": 54898,
+   "nodes_fix": 57354,
+   "val_base": 970,
+   "val_fix": 975,
+   "best_base": "h5g3",
+   "best_fix": "h5g3"
+  },
+  {
+   "tag": "blk4#25",
+   "nodes_base": 39827,
+   "nodes_fix": 37230,
+   "val_base": 1776,
+   "val_fix": 1776,
+   "best_base": "a0a1",
+   "best_fix": "a0a1"
+  },
+  {
+   "tag": "blk4#32",
+   "nodes_base": 37455,
+   "nodes_fix": 34534,
+   "val_base": 588,
+   "val_fix": 588,
+   "best_base": "d5c3",
+   "best_fix": "d5c3"
+  },
+  {
+   "tag": "blk4#33",
+   "nodes_base": 92726,
+   "nodes_fix": 78603,
+   "val_base": 716,
+   "val_fix": 737,
+   "best_base": "b3a3",
+   "best_fix": "b3a3"
+  },
+  {
+   "tag": "blk4#38",
+   "nodes_base": 159917,
+   "nodes_fix": 145168,
+   "val_base": 434,
+   "val_fix": 383,
+   "best_base": "i7h7",
+   "best_fix": "i7h7"
+  },
+  {
+   "tag": "blk4#41",
+   "nodes_base": 44314,
+   "nodes_fix": 43679,
+   "val_base": 495,
+   "val_fix": 495,
+   "best_base": "c3c2",
+   "best_fix": "c3c2"
+  },
+  {
+   "tag": "blk4#43",
+   "nodes_base": 83626,
+   "nodes_fix": 75093,
+   "val_base": 738,
+   "val_fix": 766,
+   "best_base": "a7c6",
+   "best_fix": "a7c6"
+  },
+  {
+   "tag": "s4#4",
+   "nodes_base": 42510,
+   "nodes_fix": 46874,
+   "val_base": 741,
+   "val_fix": 741,
+   "best_base": "c3c4",
+   "best_fix": "c3c4"
+  },
+  {
+   "tag": "s4#7",
+   "nodes_base": 49825,
+   "nodes_fix": 44988,
+   "val_base": 863,
+   "val_fix": 863,
+   "best_base": "c4c5",
+   "best_fix": "c4c5"
+  },
+  {
+   "tag": "s4#12",
+   "nodes_base": 28128,
+   "nodes_fix": 27753,
+   "val_base": 812,
+   "val_fix": 812,
+   "best_base": "d5e5",
+   "best_fix": "d5e5"
+  },
+  {
+   "tag": "s4#13",
+   "nodes_base": 39150,
+   "nodes_fix": 31411,
+   "val_base": 811,
+   "val_fix": 670,
+   "best_base": "b4a2",
+   "best_fix": "b4a2"
+  },
+  {
+   "tag": "s4#14",
+   "nodes_base": 94946,
+   "nodes_fix": 81102,
+   "val_base": 830,
+   "val_fix": 877,
+   "best_base": "e6e4",
+   "best_fix": "e6e4"
+  },
+  {
+   "tag": "s4#22",
+   "nodes_base": 90025,
+   "nodes_fix": 48345,
+   "val_base": 442,
+   "val_fix": 431,
+   "best_base": "g2f4",
+   "best_fix": "g4g5"
+  },
+  {
+   "tag": "s4#23",
+   "nodes_base": 67391,
+   "nodes_fix": 60897,
+   "val_base": 761,
+   "val_fix": 761,
+   "best_base": "c2c6",
+   "best_fix": "c2c6"
+  },
+  {
+   "tag": "s4#25",
+   "nodes_base": 144299,
+   "nodes_fix": 139972,
+   "val_base": 170,
+   "val_fix": 209,
+   "best_base": "c2a1",
+   "best_fix": "h2i2"
+  },
+  {
+   "tag": "s4#30",
+   "nodes_base": 35167,
+   "nodes_fix": 35287,
+   "val_base": 1248,
+   "val_fix": 1282,
+   "best_base": "d0e1",
+   "best_fix": "d0e1"
+  },
+  {
+   "tag": "s4#39",
+   "nodes_base": 14807,
+   "nodes_fix": 13619,
+   "val_base": 873,
+   "val_fix": 873,
+   "best_base": "g9h9",
+   "best_fix": "g9h9"
+  },
+  {
+   "tag": "s4#40",
+   "nodes_base": 14322,
+   "nodes_fix": 9925,
+   "val_base": -658,
+   "val_fix": -658,
+   "best_base": "f2e1",
+   "best_fix": "f2e1"
+  },
+  {
+   "tag": "s4#41",
+   "nodes_base": 17626,
+   "nodes_fix": 17454,
+   "val_base": 771,
+   "val_fix": 771,
+   "best_base": "c0e2",
+   "best_fix": "c0e2"
+  },
+  {
+   "tag": "s4#44",
+   "nodes_base": 92650,
+   "nodes_fix": 73901,
+   "val_base": 728,
+   "val_fix": 728,
+   "best_base": "b6a6",
+   "best_fix": "b6a6"
+  },
+  {
+   "tag": "s4#47",
+   "nodes_base": 87930,
+   "nodes_fix": 69022,
+   "val_base": 548,
+   "val_fix": 600,
+   "best_base": "a1d1",
+   "best_fix": "a1d1"
+  },
+  {
+   "tag": "s4#49",
+   "nodes_base": 50600,
+   "nodes_fix": 46046,
+   "val_base": 489,
+   "val_fix": 525,
+   "best_base": "c4c5",
+   "best_fix": "c4c5"
+  },
+  {
+   "tag": "startpos",
+   "nodes_base": 104483,
+   "nodes_fix": 105647,
+   "val_base": 121,
+   "val_fix": 155,
+   "best_base": "b0a2",
+   "best_fix": "b0c2"
+  },
+  {
+   "tag": "calib-opening",
+   "nodes_base": 47075,
+   "nodes_fix": 40286,
+   "val_base": -602,
+   "val_fix": -602,
+   "best_base": "c1c5",
+   "best_fix": "c1c5"
+  },
+  {
+   "tag": "calib-middlegame",
+   "nodes_base": 79088,
+   "nodes_fix": 59174,
+   "val_base": -606,
+   "val_fix": -606,
+   "best_base": "d6d3",
+   "best_fix": "d6d3"
+  },
+  {
+   "tag": "calib-endgame2",
+   "nodes_base": 10290,
+   "nodes_fix": 10237,
+   "val_base": 2614,
+   "val_fix": 2614,
+   "best_base": "f5f3",
+   "best_fix": "f5f3"
+  }
+ ],
+ "rows_base": [
+  {
+   "tag": "blk4#0",
+   "nodes": 63312,
+   "val": 1481,
+   "best": "e8d7",
+   "seconds": 2.15
+  },
+  {
+   "tag": "blk4#3",
+   "nodes": 97684,
+   "val": 455,
+   "best": "i6i5",
+   "seconds": 3.73
+  },
+  {
+   "tag": "blk4#5",
+   "nodes": 53224,
+   "val": 100,
+   "best": "a9a8",
+   "seconds": 2.15
+  },
+  {
+   "tag": "blk4#7",
+   "nodes": 17948,
+   "val": 966,
+   "best": "e8f7",
+   "seconds": 0.48
+  },
+  {
+   "tag": "blk4#11",
+   "nodes": 43137,
+   "val": 222,
+   "best": "g5g4",
+   "seconds": 1.41
+  },
+  {
+   "tag": "blk4#12",
+   "nodes": 86164,
+   "val": 801,
+   "best": "b3c3",
+   "seconds": 2.92
+  },
+  {
+   "tag": "blk4#13",
+   "nodes": 54898,
+   "val": 970,
+   "best": "h5g3",
+   "seconds": 2.15
+  },
+  {
+   "tag": "blk4#25",
+   "nodes": 39827,
+   "val": 1776,
+   "best": "a0a1",
+   "seconds": 1.49
+  },
+  {
+   "tag": "blk4#32",
+   "nodes": 37455,
+   "val": 588,
+   "best": "d5c3",
+   "seconds": 1.42
+  },
+  {
+   "tag": "blk4#33",
+   "nodes": 92726,
+   "val": 716,
+   "best": "b3a3",
+   "seconds": 3.71
+  },
+  {
+   "tag": "blk4#38",
+   "nodes": 159917,
+   "val": 434,
+   "best": "i7h7",
+   "seconds": 6.93
+  },
+  {
+   "tag": "blk4#41",
+   "nodes": 44314,
+   "val": 495,
+   "best": "c3c2",
+   "seconds": 1.31
+  },
+  {
+   "tag": "blk4#43",
+   "nodes": 83626,
+   "val": 738,
+   "best": "a7c6",
+   "seconds": 3.99
+  },
+  {
+   "tag": "s4#4",
+   "nodes": 42510,
+   "val": 741,
+   "best": "c3c4",
+   "seconds": 2.25
+  },
+  {
+   "tag": "s4#7",
+   "nodes": 49825,
+   "val": 863,
+   "best": "c4c5",
+   "seconds": 2.83
+  },
+  {
+   "tag": "s4#12",
+   "nodes": 28128,
+   "val": 812,
+   "best": "d5e5",
+   "seconds": 1.11
+  },
+  {
+   "tag": "s4#13",
+   "nodes": 39150,
+   "val": 811,
+   "best": "b4a2",
+   "seconds": 2.12
+  },
+  {
+   "tag": "s4#14",
+   "nodes": 94946,
+   "val": 830,
+   "best": "e6e4",
+   "seconds": 4.44
+  },
+  {
+   "tag": "s4#22",
+   "nodes": 90025,
+   "val": 442,
+   "best": "g2f4",
+   "seconds": 3.32
+  },
+  {
+   "tag": "s4#23",
+   "nodes": 67391,
+   "val": 761,
+   "best": "c2c6",
+   "seconds": 2.89
+  },
+  {
+   "tag": "s4#25",
+   "nodes": 144299,
+   "val": 170,
+   "best": "c2a1",
+   "seconds": 6.05
+  },
+  {
+   "tag": "s4#30",
+   "nodes": 35167,
+   "val": 1248,
+   "best": "d0e1",
+   "seconds": 1.38
+  },
+  {
+   "tag": "s4#39",
+   "nodes": 14807,
+   "val": 873,
+   "best": "g9h9",
+   "seconds": 0.41
+  },
+  {
+   "tag": "s4#40",
+   "nodes": 14322,
+   "val": -658,
+   "best": "f2e1",
+   "seconds": 0.27
+  },
+  {
+   "tag": "s4#41",
+   "nodes": 17626,
+   "val": 771,
+   "best": "c0e2",
+   "seconds": 0.53
+  },
+  {
+   "tag": "s4#44",
+   "nodes": 92650,
+   "val": 728,
+   "best": "b6a6",
+   "seconds": 4.03
+  },
+  {
+   "tag": "s4#47",
+   "nodes": 87930,
+   "val": 548,
+   "best": "a1d1",
+   "seconds": 3.73
+  },
+  {
+   "tag": "s4#49",
+   "nodes": 50600,
+   "val": 489,
+   "best": "c4c5",
+   "seconds": 1.72
+  },
+  {
+   "tag": "startpos",
+   "nodes": 104483,
+   "val": 121,
+   "best": "b0a2",
+   "seconds": 4.25
+  },
+  {
+   "tag": "calib-opening",
+   "nodes": 47075,
+   "val": -602,
+   "best": "c1c5",
+   "seconds": 1.78
+  },
+  {
+   "tag": "calib-middlegame",
+   "nodes": 79088,
+   "val": -606,
+   "best": "d6d3",
+   "seconds": 2.87
+  },
+  {
+   "tag": "calib-endgame",
+   "nodes": 1,
+   "val": -100000,
+   "best": null,
+   "seconds": 0.0
+  },
+  {
+   "tag": "calib-endgame2",
+   "nodes": 10290,
+   "val": 2614,
+   "best": "f5f3",
+   "seconds": 0.21
+  }
+ ],
+ "rows_fix": [
+  {
+   "tag": "blk4#0",
+   "nodes": 53025,
+   "val": 1533,
+   "best": "a6a5",
+   "seconds": 1.68
+  },
+  {
+   "tag": "blk4#3",
+   "nodes": 81143,
+   "val": 455,
+   "best": "i6i5",
+   "seconds": 2.81
+  },
+  {
+   "tag": "blk4#5",
+   "nodes": 49793,
+   "val": 100,
+   "best": "a9a8",
+   "seconds": 1.94
+  },
+  {
+   "tag": "blk4#7",
+   "nodes": 14645,
+   "val": 1196,
+   "best": "g9e7",
+   "seconds": 0.41
+  },
+  {
+   "tag": "blk4#11",
+   "nodes": 34206,
+   "val": 219,
+   "best": "g5g4",
+   "seconds": 1.08
+  },
+  {
+   "tag": "blk4#12",
+   "nodes": 22349,
+   "val": 934,
+   "best": "d3e3",
+   "seconds": 0.76
+  },
+  {
+   "tag": "blk4#13",
+   "nodes": 57354,
+   "val": 975,
+   "best": "h5g3",
+   "seconds": 2.16
+  },
+  {
+   "tag": "blk4#25",
+   "nodes": 37230,
+   "val": 1776,
+   "best": "a0a1",
+   "seconds": 1.43
+  },
+  {
+   "tag": "blk4#32",
+   "nodes": 34534,
+   "val": 588,
+   "best": "d5c3",
+   "seconds": 1.25
+  },
+  {
+   "tag": "blk4#33",
+   "nodes": 78603,
+   "val": 737,
+   "best": "b3a3",
+   "seconds": 2.88
+  },
+  {
+   "tag": "blk4#38",
+   "nodes": 145168,
+   "val": 383,
+   "best": "i7h7",
+   "seconds": 5.67
+  },
+  {
+   "tag": "blk4#41",
+   "nodes": 43679,
+   "val": 495,
+   "best": "c3c2",
+   "seconds": 1.28
+  },
+  {
+   "tag": "blk4#43",
+   "nodes": 75093,
+   "val": 766,
+   "best": "a7c6",
+   "seconds": 2.84
+  },
+  {
+   "tag": "s4#4",
+   "nodes": 46874,
+   "val": 741,
+   "best": "c3c4",
+   "seconds": 1.74
+  },
+  {
+   "tag": "s4#7",
+   "nodes": 44988,
+   "val": 863,
+   "best": "c4c5",
+   "seconds": 1.68
+  },
+  {
+   "tag": "s4#12",
+   "nodes": 27753,
+   "val": 812,
+   "best": "d5e5",
+   "seconds": 0.81
+  },
+  {
+   "tag": "s4#13",
+   "nodes": 31411,
+   "val": 670,
+   "best": "b4a2",
+   "seconds": 1.14
+  },
+  {
+   "tag": "s4#14",
+   "nodes": 81102,
+   "val": 877,
+   "best": "e6e4",
+   "seconds": 3.13
+  },
+  {
+   "tag": "s4#22",
+   "nodes": 48345,
+   "val": 431,
+   "best": "g4g5",
+   "seconds": 1.7
+  },
+  {
+   "tag": "s4#23",
+   "nodes": 60897,
+   "val": 761,
+   "best": "c2c6",
+   "seconds": 2.42
+  },
+  {
+   "tag": "s4#25",
+   "nodes": 139972,
+   "val": 209,
+   "best": "h2i2",
+   "seconds": 5.83
+  },
+  {
+   "tag": "s4#30",
+   "nodes": 35287,
+   "val": 1282,
+   "best": "d0e1",
+   "seconds": 1.31
+  },
+  {
+   "tag": "s4#39",
+   "nodes": 13619,
+   "val": 873,
+   "best": "g9h9",
+   "seconds": 0.35
+  },
+  {
+   "tag": "s4#40",
+   "nodes": 9925,
+   "val": -658,
+   "best": "f2e1",
+   "seconds": 0.19
+  },
+  {
+   "tag": "s4#41",
+   "nodes": 17454,
+   "val": 771,
+   "best": "c0e2",
+   "seconds": 0.51
+  },
+  {
+   "tag": "s4#44",
+   "nodes": 73901,
+   "val": 728,
+   "best": "b6a6",
+   "seconds": 3.09
+  },
+  {
+   "tag": "s4#47",
+   "nodes": 69022,
+   "val": 600,
+   "best": "a1d1",
+   "seconds": 2.85
+  },
+  {
+   "tag": "s4#49",
+   "nodes": 46046,
+   "val": 525,
+   "best": "c4c5",
+   "seconds": 1.55
+  },
+  {
+   "tag": "startpos",
+   "nodes": 105647,
+   "val": 155,
+   "best": "b0c2",
+   "seconds": 4.24
+  },
+  {
+   "tag": "calib-opening",
+   "nodes": 40286,
+   "val": -602,
+   "best": "c1c5",
+   "seconds": 1.46
+  },
+  {
+   "tag": "calib-middlegame",
+   "nodes": 59174,
+   "val": -606,
+   "best": "d6d3",
+   "seconds": 2.06
+  },
+  {
+   "tag": "calib-endgame",
+   "nodes": 1,
+   "val": -100000,
+   "best": null,
+   "seconds": 0.0
+  },
+  {
+   "tag": "calib-endgame2",
+   "nodes": 10237,
+   "val": 2614,
+   "best": "f5f3",
+   "seconds": 0.21
+  }
+ ]
+}

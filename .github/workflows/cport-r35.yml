@@ -1,0 +1,25 @@
+name: xiangqi-cport-r35
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PyPy 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: 'pypy-3.10'
+      - name: Run phase-1 equivalence gates + speed
+        run: |
+          gcc --version | head -1
+          python cport1_check.py 2>&1 | tee cport1.log
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cport1-result
+          path: |
+            cport1-result.json
+            cport1.log
