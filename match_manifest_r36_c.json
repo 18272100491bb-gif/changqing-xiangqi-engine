@@ -1,0 +1,92 @@
+{
+ "match_id": "r36-cmatch",
+ "file_prefix": "cmatch36",
+ "criterion": "C6(cengine C 移植, 6s) 对 PY6(v5.16r Python, 6s) 红黑各 200 局；PY24 红黑各 100 局作算力锚点。预注册判读：C6-PY6 得分率差 95%CI 下界 > -2 点 = 移植无强度损失。",
+ "opponent": {
+  "temp": 120.0,
+  "multipv": 8,
+  "depth": 10
+ },
+ "seed_base": 20261219,
+ "arms": {
+  "C6": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "aca13c99a7b4f84e5663c0650ab3566a5735e56a70960ee029da5ca49e968769",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 6.0,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42640,
+     26949,
+     76688
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "9076bb35e9f2f71502e500ec30b62b08222537c28a4ba9f9c7e65356e934bbaf",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "eval_c.c": "ca671458173a13cbdd00ea9ff471d4b81a9d9c2859d3449d05d542f7fec614ef",
+    "eval_tables.h": "01e2f56d51c1072f4d16fe282281830296b3d11e4ee31b87ba3ccad9bc7a1f95",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   }
+  },
+  "PY6": {
+   "engine_module": "engine_v516r",
+   "engine_file_sha256": "96414ce6c8727b31490cf0d8a1dd3e01438f7c995ae610bb9d777b1dfa8b5bd1",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 6.0,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42640,
+     26949,
+     76688
+    ]
+   }
+  },
+  "PY24": {
+   "engine_module": "engine_v516r",
+   "engine_file_sha256": "96414ce6c8727b31490cf0d8a1dd3e01438f7c995ae610bb9d777b1dfa8b5bd1",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 24.0,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42640,
+     26949,
+     76688
+    ]
+   }
+  }
+ }
+}
