@@ -1,0 +1,174 @@
+{
+ "match_id": "anomaly-r36",
+ "arms": {
+  "CAP6": {
+   "red": {
+    "n": 100,
+    "W": 78,
+    "D": 7,
+    "L": 15,
+    "winrate": 0.78,
+    "score": 0.815
+   },
+   "black": {
+    "n": 100,
+    "W": 59,
+    "D": 21,
+    "L": 20,
+    "winrate": 0.59,
+    "score": 0.695
+   },
+   "pooled": {
+    "n": 200,
+    "W": 137,
+    "D": 28,
+    "L": 35,
+    "winrate": 0.685,
+    "score": 0.755
+   },
+   "depth": {
+    "hist": {
+     "4": 13,
+     "5": 626,
+     "6": 8345
+    },
+    "moves": 8984,
+    "book_moves": 102,
+    "mean_depth": 5.927,
+    "max_depth": 6,
+    "mean_seconds": 2.648
+   }
+  },
+  "U6": {
+   "red": {
+    "n": 100,
+    "W": 70,
+    "D": 13,
+    "L": 17,
+    "winrate": 0.7,
+    "score": 0.765
+   },
+   "black": {
+    "n": 100,
+    "W": 56,
+    "D": 17,
+    "L": 27,
+    "winrate": 0.56,
+    "score": 0.645
+   },
+   "pooled": {
+    "n": 200,
+    "W": 126,
+    "D": 30,
+    "L": 44,
+    "winrate": 0.63,
+    "score": 0.705
+   },
+   "depth": {
+    "hist": {
+     "4": 13,
+     "5": 707,
+     "6": 2524,
+     "7": 2779,
+     "8": 1752,
+     "9": 1028,
+     "10": 488,
+     "11": 196,
+     "12": 88,
+     "13": 64,
+     "14": 49,
+     "15": 22,
+     "16": 4,
+     "17": 1
+    },
+    "moves": 9715,
+    "book_moves": 102,
+    "mean_depth": 7.357,
+    "max_depth": 17,
+    "mean_seconds": 5.341
+   }
+  },
+  "U24": {
+   "red": {
+    "n": 100,
+    "W": 88,
+    "D": 7,
+    "L": 5,
+    "winrate": 0.88,
+    "score": 0.915
+   },
+   "black": {
+    "n": 100,
+    "W": 69,
+    "D": 17,
+    "L": 14,
+    "winrate": 0.69,
+    "score": 0.775
+   },
+   "pooled": {
+    "n": 200,
+    "W": 157,
+    "D": 24,
+    "L": 19,
+    "winrate": 0.785,
+    "score": 0.845
+   },
+   "depth": {
+    "hist": {
+     "6": 107,
+     "7": 1373,
+     "8": 2453,
+     "9": 2065,
+     "10": 1238,
+     "11": 620,
+     "12": 294,
+     "13": 123,
+     "14": 53,
+     "15": 28,
+     "16": 15,
+     "17": 16,
+     "18": 13,
+     "19": 8
+    },
+    "moves": 8406,
+    "book_moves": 102,
+    "mean_depth": 8.904,
+    "max_depth": 19,
+    "mean_seconds": 22.052
+   }
+  }
+ },
+ "paired": {
+  "U6-CAP6": {
+   "pairs": 200,
+   "diff_points": -5.0,
+   "ci95": [
+    -12.05,
+    2.05
+   ]
+  },
+  "U24-CAP6": {
+   "pairs": 200,
+   "diff_points": 9.0,
+   "ci95": [
+    2.68,
+    15.32
+   ]
+  },
+  "U24-U6": {
+   "pairs": 200,
+   "diff_points": 14.0,
+   "ci95": [
+    7.74,
+    20.26
+   ]
+  }
+ },
+ "verdict": "TIME-MODE DEFECT (H2)",
+ "criterion": {
+  "metric": "pooled score rate (W + D/2) per arm, percentage points",
+  "defect_rule": "CAP6 - U6 >= +5 points -> time-mode defect (H2): locate in Python first, separate fix, never port the defect into C.",
+  "drift_rule": "CAP6 < U6 < U24 strictly monotone -> cross-round drift (H1); dose conclusion (compute = strength) stands.",
+  "reading": "Pre-registered before any game; do not bend. Any other pattern: report numbers + paired CIs, no verdict."
+ }
+}
