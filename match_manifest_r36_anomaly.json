@@ -1,0 +1,89 @@
+{
+ "match_id": "anomaly-r36",
+ "file_prefix": "anom36",
+ "description": "数字异常排查：同轮三臂 CAP6(限深6/6s 定版) vs U6(解限6s) vs U24(解限24s)，同为 v5.16r、阶段4 对手 T=120，配对开局+种子，每臂每色 100 局。",
+ "opponent": {
+  "temp": 120.0,
+  "multipv": 8,
+  "depth": 10
+ },
+ "seed_base": 20261218,
+ "games_per_arm_color": 100,
+ "criterion": {
+  "metric": "pooled score rate (W + D/2) per arm, percentage points",
+  "defect_rule": "CAP6 - U6 >= +5 points -> time-mode defect (H2): locate in Python first, separate fix, never port the defect into C.",
+  "drift_rule": "CAP6 < U6 < U24 strictly monotone -> cross-round drift (H1); dose conclusion (compute = strength) stands.",
+  "reading": "Pre-registered before any game; do not bend. Any other pattern: report numbers + paired CIs, no verdict."
+ },
+ "arms": {
+  "CAP6": {
+   "engine_module": "engine_v516r",
+   "engine_file_sha256": "96414ce6c8727b31490cf0d8a1dd3e01438f7c995ae610bb9d777b1dfa8b5bd1",
+   "kwargs": {
+    "depth": 6,
+    "time_limit": 6.0,
+    "tt_mode": "flat",
+    "mate_scan": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "2b1ka3/3Ran3/2n1b4/p1CCp1p1p/9/2P1P4/6P1P/4K4/3r2r2/5cB1c w",
+     "2bakab2/9/2n3n1r/p1p1p1p1p/9/2P5r/P2cP2c1/B1NRC3N/2C1A4/4KAB1R b",
+     "C3kabr1/4a4/2n6/p3p3p/2P1C1pn1/3r1c3/P3P3P/N8/4AR2N/R1B1KAB2 b"
+    ],
+    "nodes": [
+     13925,
+     82858,
+     27131
+    ]
+   }
+  },
+  "U6": {
+   "engine_module": "engine_v516r",
+   "engine_file_sha256": "96414ce6c8727b31490cf0d8a1dd3e01438f7c995ae610bb9d777b1dfa8b5bd1",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 6.0,
+    "tt_mode": "flat",
+    "mate_scan": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "2b1ka3/3Ran3/2n1b4/p1CCp1p1p/9/2P1P4/6P1P/4K4/3r2r2/5cB1c w",
+     "2bakab2/9/2n3n1r/p1p1p1p1p/9/2P5r/P2cP2c1/B1NRC3N/2C1A4/4KAB1R b",
+     "C3kabr1/4a4/2n6/p3p3p/2P1C1pn1/3r1c3/P3P3P/N8/4AR2N/R1B1KAB2 b"
+    ],
+    "nodes": [
+     13925,
+     82858,
+     27131
+    ]
+   }
+  },
+  "U24": {
+   "engine_module": "engine_v516r",
+   "engine_file_sha256": "96414ce6c8727b31490cf0d8a1dd3e01438f7c995ae610bb9d777b1dfa8b5bd1",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 24.0,
+    "tt_mode": "flat",
+    "mate_scan": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "2b1ka3/3Ran3/2n1b4/p1CCp1p1p/9/2P1P4/6P1P/4K4/3r2r2/5cB1c w",
+     "2bakab2/9/2n3n1r/p1p1p1p1p/9/2P5r/P2cP2c1/B1NRC3N/2C1A4/4KAB1R b",
+     "C3kabr1/4a4/2n6/p3p3p/2P1C1pn1/3r1c3/P3P3P/N8/4AR2N/R1B1KAB2 b"
+    ],
+    "nodes": [
+     13925,
+     82858,
+     27131
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,90 @@
+name: xiangqi-anomaly-r36
+on:
+  workflow_dispatch:
+    inputs:
+      arm:
+        description: '臂 CAP6|U6|U24|ALL'
+        default: 'ALL'
+      games:
+        description: '每臂每色局数'
+        default: '100'
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PyPy 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: 'pypy-3.10'
+      - name: Attest all arms
+        env:
+          MANIFEST: match_manifest_r36_anomaly.json
+          MODE: attest
+        run: |
+          ARM=CAP6 python run_match_r35.py
+          ARM=U6 python run_match_r35.py
+          ARM=U24 python run_match_r35.py
+  match:
+    needs: preflight
+    if: inputs.arm != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        combo:
+          - { arm: CAP6, color: red }
+          - { arm: CAP6, color: black }
+          - { arm: U6, color: red }
+          - { arm: U6, color: black }
+          - { arm: U24, color: red }
+          - { arm: U24, color: black }
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        if: inputs.arm == 'ALL' || inputs.arm == matrix.combo.arm
+      - name: Setup PyPy 3.10
+        if: inputs.arm == 'ALL' || inputs.arm == matrix.combo.arm
+        uses: actions/setup-python@v5
+        with:
+          python-version: 'pypy-3.10'
+      - name: Cache Pikafish build + NNUE
+        if: inputs.arm == 'ALL' || inputs.arm == matrix.combo.arm
+        id: pika-cache
+        uses: actions/cache@v4
+        with:
+          path: Pikafish
+          key: pikafish-build-20261215-v1
+      - name: Build Pikafish
+        if: (inputs.arm == 'ALL' || inputs.arm == matrix.combo.arm) && steps.pika-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
+          cd Pikafish/src && make -j build ARCH=x86-64
+          curl -L -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+          ls -la pikafish pikafish.nnue
+      - name: Run match shard
+        if: inputs.arm == 'ALL' || inputs.arm == matrix.combo.arm
+        env:
+          MANIFEST: match_manifest_r36_anomaly.json
+          MODE: play
+          ARM: ${{ matrix.combo.arm }}
+          COLOR: ${{ matrix.combo.color }}
+          GAMES: ${{ inputs.games }}
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_TOTAL: '10'
+          POOL_SIZE: '3'
+        run: |
+          python run_match_r35.py 2>&1 | tee anom36-${{ matrix.combo.arm }}-${{ matrix.combo.color }}-shard${{ matrix.shard }}.log
+          ls -la anom36-*.json results-anom36-*.json
+      - name: Upload results
+        if: always() && (inputs.arm == 'ALL' || inputs.arm == matrix.combo.arm)
+        uses: actions/upload-artifact@v4
+        with:
+          name: anom36-${{ matrix.combo.arm }}-${{ matrix.combo.color }}-shard${{ matrix.shard }}
+          path: |
+            anom36-${{ matrix.combo.arm }}-${{ matrix.combo.color }}-game-*.json
+            results-anom36-${{ matrix.combo.arm }}-${{ matrix.combo.color }}*.json
+            anom36-${{ matrix.combo.arm }}-${{ matrix.combo.color }}-shard${{ matrix.shard }}.log

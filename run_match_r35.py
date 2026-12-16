@@ -36,6 +36,10 @@ MODE = os.environ.get('MODE', 'attest')
 with open(os.path.join(BASE, MANIFEST_PATH)) as f:
     MANIFEST = json.load(f)
 
+# 第三十六轮泛化：文件前缀由清单指定（r35 清单无此字段 → 默认 dose35，
+# 旧行为逐字不变）；聚合与产物命名都走前缀，不再写死轮次。
+PREFIX = MANIFEST.get('file_prefix', 'dose35')
+
 if ARM not in MANIFEST['arms']:
     print(f'HARD ERROR: arm {ARM!r} is not registered in manifest '
           f'{MANIFEST_PATH} (registered: {sorted(MANIFEST["arms"])}). '
@@ -65,6 +69,16 @@ def attest(spec):
               flush=True)
         sys.exit(4)
     ev = importlib.import_module(mod_name)
+    # 第三十六轮：C 引擎臂的构建产物（.so/头文件）一并验明正身——
+    # 清单可登记 extra_files_sha256，逐个比对，不符同样拒赛。
+    extra = {}
+    for rel, want in spec.get('extra_files_sha256', {}).items():
+        got = sha256_of(os.path.join(BASE, rel))
+        if got != want:
+            print(f'ATTEST FAIL [{ARM}]: sha256 of {rel} is {got}, '
+                  f'manifest says {want}. Refusing.', flush=True)
+            sys.exit(4)
+        extra[rel] = got
     eng = ev.Engine(**spec['kwargs'])
     readback = {}
     for k in spec['kwargs']:
@@ -89,6 +103,8 @@ def attest(spec):
     report = {'arm': ARM, 'engine_module': mod_name,
               'engine_file_sha256': digest, 'kwargs': spec['kwargs'],
               'fingerprint_nodes': nodes}
+    if extra:
+        report['extra_files_sha256'] = extra
     print(f'ATTESTED [{ARM}] {json.dumps(report, ensure_ascii=False)}',
           flush=True)
     return report
@@ -131,7 +147,7 @@ class Opp:
 
 
 def play_one(idx):
-    fn = os.path.join(BASE, f'dose35-{ARM}-{COLOR}-game-{idx}.json')
+    fn = os.path.join(BASE, f'{PREFIX}-{ARM}-{COLOR}-game-{idx}.json')
     if os.path.exists(fn):
         return json.load(open(fn))
     opening = OPENINGS[idx % len(OPENINGS)]
@@ -202,7 +218,7 @@ def play_one(idx):
          'reason': reason, 'plies': len(moves), 'moves': moves,
          'log': log, 'seconds': round(time.time() - t0, 1)}
     atomic_dump(g, fn)
-    print(f"dose35 {ARM} {COLOR} #{idx} {opening}: {result} {reason} "
+    print(f"{PREFIX} {ARM} {COLOR} #{idx} {opening}: {result} {reason} "
           f"{g['plies']}plies {g['seconds']}s", flush=True)
     return g
 
@@ -217,11 +233,11 @@ if __name__ == '__main__':
     games.sort(key=lambda g: g['game_index'])
     suffix = f'-shard{si}of{st}' if st > 1 else ''
     atomic_dump(games, os.path.join(
-        BASE, f'results-dose35-{ARM}-{COLOR}{suffix}.json'))
+        BASE, f'results-{PREFIX}-{ARM}-{COLOR}{suffix}.json'))
     ow = 'red_win' if COLOR == 'red' else 'black_win'
     w = sum(g['result'] == ow for g in games)
     d = sum(g['result'] == 'draw' for g in games)
     l = len(games) - w - d
-    print(f'DOSE35 {ARM} {COLOR} shard{si}/{st} {len(games)}局 '
+    print(f'{PREFIX.upper()} {ARM} {COLOR} shard{si}/{st} {len(games)}局 '
           f'{w}W {d}D {l}L winrate={w / max(1, len(games)):.1%} '
           f'score={(w + d / 2) / max(1, len(games)):.1%}', flush=True)
