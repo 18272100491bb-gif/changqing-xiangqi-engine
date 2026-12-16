@@ -119,7 +119,9 @@ def part_c():
     games = json.load(open(os.path.join(BASE, 'review-games-s4.json')))[:3]
     n_cmp = 0
     for gi, g in enumerate(games):
-        moves = ast.literal_eval(g['moves'])
+        moves = g['moves']
+        if isinstance(moves, str):
+            moves = ast.literal_eval(moves)
         board, side = py.parse_fen(py.START_FEN)
         seen = {}
         pe = py.Engine(depth=6, time_limit=None, use_book=True,
@@ -140,7 +142,7 @@ def part_c():
                              f'c=({cm},{cv},{cg.last_stats.get("nodes")})')
                 if len(fails) > 10:
                     break
-            mv = py.uci_to_move(uci, side)
+            mv = py.uci_to_move(uci)
             board[mv[1]] = board[mv[0]]
             board[mv[0]] = None
             side = 'b' if side == 'r' else 'r'
