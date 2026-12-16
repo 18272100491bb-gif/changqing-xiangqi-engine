@@ -86,7 +86,7 @@ class Engine:
 
     def __init__(self, depth=6, time_limit=6.0, use_book=True,
                  tt_mode='flat', mate_scan=True, tmfix=True,
-                 qsfix=True, lazyeval=True, node_budget=6049792):
+                 qsfix=True, lazyeval=False, node_budget=6049792):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -102,6 +102,15 @@ class Engine:
         # node_budget 非零且调用方未显式传 max_nodes 时，搜索按节点封顶、
         # 墙钟不生效（与 QSNB 臂 time_limit=null 口径一致）；要纯时钟口径
         # 须显式 node_budget=0。QS 单件与 LZNB 已毙，不在默认内。
+        # 第三十九轮第 0 关裁决后回滚（拐子 2026-12-17 05:35 拍板）：
+        # 四臂 4,800 局打完，UNION 对 CTL 优越性未证实（配对差 −0.29）、
+        # 对 QSNB 非劣未证实（−0.96，CI 下界 −3.25 卡界），QSNB 账面
+        # 第一（84.96%）；拐子决定不补跑、默认定 QSNB，故 lazyeval
+        # 默认关闭，默认口径 = tmfix + qsfix + 节点预算 6,049,792。
+        # 偏离预注册补跑条款的理由：四臂差距在噪声内、主线转拟合。
+        # 注意新默认下定深指纹为 [42533, 25513, 74348]：清单 r39-g0
+        # 所载 [42533, 25513, 57485] 是指纹程序只传默认 kwargs 时的
+        # UNION 口径（四臂同值），不是 QSNB 显式口径，勿混。
         self.tmfix = tmfix
         self.qsfix = qsfix
         self.lazyeval = lazyeval
