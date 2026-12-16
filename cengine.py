@@ -85,7 +85,7 @@ class Engine:
     """接口同 engine_v516r.Engine（定版口径 kwargs）。"""
 
     def __init__(self, depth=6, time_limit=6.0, use_book=True,
-                 tt_mode='flat', mate_scan=True, tmfix=False,
+                 tt_mode='flat', mate_scan=True, tmfix=True,
                  qsfix=False, lazyeval=False):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
@@ -94,7 +94,8 @@ class Engine:
         self.use_book = use_book
         self.tt_mode = tt_mode
         self.mate_scan = mate_scan
-        # 第三十七轮开关（默认关 = 第三十六轮定版语义）
+        # 第三十七轮开关；tmfix 第三十八轮经拐子拍板随 C 版立基线正式默认开启
+        # （第三十七轮三判据全过采纳），qsfix/lazyeval 仍默认关
         self.tmfix = tmfix
         self.qsfix = qsfix
         self.lazyeval = lazyeval
