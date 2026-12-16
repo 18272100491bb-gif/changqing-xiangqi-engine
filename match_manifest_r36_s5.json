@@ -1,0 +1,44 @@
+{
+ "match_id": "r36-stage5",
+ "file_prefix": "s5match36",
+ "criterion": "阶段5挑战（对手 T=70 外推档，阶梯 220/170/120 每阶段 -50）：C 版执红、执黑各 50 局，逐色纯胜率 >70% 才算过阶段；胜/和/负分开报。",
+ "opponent": {
+  "temp": 70.0,
+  "multipv": 8,
+  "depth": 10
+ },
+ "seed_base": 20261220,
+ "arms": {
+  "CS5": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "aca13c99a7b4f84e5663c0650ab3566a5735e56a70960ee029da5ca49e968769",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 6.0,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42640,
+     26949,
+     76688
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "9ce567af009c7ec5ddcd420d115c70a474731f649a26b309da87aef091f20454",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "eval_c.c": "ca671458173a13cbdd00ea9ff471d4b81a9d9c2859d3449d05d542f7fec614ef",
+    "eval_tables.h": "01e2f56d51c1072f4d16fe282281830296b3d11e4ee31b87ba3ccad9bc7a1f95",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   }
+  }
+ }
+}

@@ -1,0 +1,78 @@
+name: xiangqi-s5-r36
+
+# 第三十六轮阶段 5 挑战赛：C 版（cengine，6 秒）对阶段 5 对手
+# （T=70 外推档）执红、执黑各 50 局。判据：逐色纯胜率 >70%。
+# 前置（工作流外把关）：等价门 + 遥测门 + C@6s 验证赛平台成立。
+on:
+  workflow_dispatch:
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build C libs
+        run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
+      - name: attest CS5
+        run: MODE=attest ARM=CS5 MANIFEST=match_manifest_r36_s5.json python3 run_match_r35.py
+
+  shard:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - {arm: CS5, color: red, shard: 0}
+          - {arm: CS5, color: red, shard: 1}
+          - {arm: CS5, color: red, shard: 2}
+          - {arm: CS5, color: red, shard: 3}
+          - {arm: CS5, color: red, shard: 4}
+          - {arm: CS5, color: black, shard: 0}
+          - {arm: CS5, color: black, shard: 1}
+          - {arm: CS5, color: black, shard: 2}
+          - {arm: CS5, color: black, shard: 3}
+          - {arm: CS5, color: black, shard: 4}
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore Pikafish (cached build)
+        uses: actions/cache@v4
+        with:
+          path: Pikafish/src
+          key: pikafish-build-20261215-v1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: setup pypy3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: 'pypy3.10'
+      - name: build C libs
+        run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
+      - name: play shard
+        env:
+          ARM: ${{ matrix.arm }}
+          COLOR: ${{ matrix.color }}
+          MANIFEST: match_manifest_r36_s5.json
+        run: |
+          PER=10
+          START=$((${{ matrix.shard }} * PER))
+          echo "arm=$ARM color=$COLOR games [$START, $((START + PER)))"
+          GAMES=$PER SHARD_INDEX=$START SHARD_TOTAL=50 POOL_SIZE=3 MODE=play \
+            pypy3 run_match_r35.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s5match36-${{ matrix.arm }}-${{ matrix.color }}-${{ matrix.shard }}
+          path: s5match36-*.json
+          if-no-files-found: ignore
