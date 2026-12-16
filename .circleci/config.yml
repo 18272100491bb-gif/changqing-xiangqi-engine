@@ -1,14 +1,34 @@
-# CircleCI 接入（副线算力池）——验机 + 小片试烧
+# CircleCI 接入（副线算力池）——验机试烧 + 固定深度标注线
 #
-# 定位：CircleCI 免费档开源池（公开仓每月最高 400,000 credits）作为
-# GitHub Actions 主线之外的副线。本配置只做一件事：证明这条线能跑通
-# 咱的口径——C 版基准指纹自检 + 一个小分片对局——并实测 credits
-# 燃烧速率。正式比赛仍走 Actions 的验明正身清单，不在这里出数。
+# 定位：CircleCI 免费档开源池作为 GitHub Actions 主线之外的副线。
+# 本配置两件事：①smoke——证明这条线能跑通咱的对局口径（C 版基准
+# 指纹自检 + 一个小分片对局）并实测 credits 燃烧速率；②标注线——
+# 对给定局面分片跑 Pikafish depth16 标注（口径与 7,272 校准集标签
+# 一致），产物标签 JSON 供后续扩大联合重拟合集（三十九轮线 B）。
 #
-# 触发方式：workflow 被 pipeline 参数 run_smoke 门控（默认 false），
-# 普通 push 不会触发、不烧 credits。在 CircleCI 界面用
-# "Trigger Pipeline" 并把 run_smoke 设为 true，或用 API 带
-# {"parameters": {"run_smoke": true}} 触发。
+# 为什么不对局分片放这里（2026-12-16 定版）：免费层单 job 上限
+# 1 小时，且对局烧 credits 太贵——smoke 实测整 job 约 85 credits /
+# 4 局，摊下来约 15 credits/局，一轮 2,400 局量级要约 3.7 万，
+# 30,000 基础池只够约两波对局。正式比赛（含三十九轮第 0 关）
+# 全部走 Actions；这里只做标注这种单线程、细粒度、可断点续跑的活。
+#
+# credits 纪律（写死）：只按 30,000 基础池规划。项目设置里
+# "Free and Open Source" 开关虽开、页面宣称最高 400,000/月，
+# 但 Plan 总览至今只显示 30,000、无独立开源池额度行——400k
+# 未验实前不许透支、不许按它排产。
+#
+# 触发方式：workflow 被 pipeline 参数门控（run_smoke / run_label
+# 默认 false），普通 push 不会触发、不烧 credits。在 CircleCI
+# 界面用 "Trigger Pipeline" 设置参数，或用 API 带 parameters 触发。
+# 标注验签（放行门，产线前必跑）：run_label=true、label_mode=
+# verify——对 label-verify-positions.json 的 60 个局面打标，与仓库内
+# Actions 存档标签 label-ref-cci.json 逐条比对（verify_labels.py），
+# 全等才放行；不过则整线停摆，先查 Pikafish 构建/NNUE 口径。
+# 标注产线：run_label=true、label_mode=produce、label_positions=
+# <局面文件>、label_shard_index/total=<分片>、label_tag=<标签>，
+# 分片约定与对局一致（下标 i%total==index）；单分片局面数控制在
+# 约 400 以内（depth16 单线程，防撞免费层 1 小时 job 上限；
+# 第三十二轮校准标注在 Actions 上即约 364 局面/分片）。
 #
 # 口径说明（为什么 job 里要现生成一份清单）：
 # run_match_r35.py 的 attest 会逐项比对清单登记的引擎文件 sha256。
@@ -35,6 +55,70 @@ parameters:
   run_smoke:
     type: boolean
     default: false
+  run_label:
+    type: boolean
+    default: false
+  label_mode:
+    type: enum
+    enum: ["verify", "produce"]
+    default: verify
+  label_shard_index:
+    type: integer
+    default: 0
+  label_shard_total:
+    type: integer
+    default: 1
+  label_positions:
+    type: string
+    default: "label-verify-positions.json"
+  label_tag:
+    type: string
+    default: "cci"
+
+commands:
+  setup-pikafish:
+    description: "Restore Pikafish from cache, or clone/build/fetch NNUE on miss (same build as Actions cache key)"
+    steps:
+      - restore_cache:
+          keys:
+            - pikafish-build-20261215-v1-{{ .Environment.CIRCLE_SHA1 }}
+            - pikafish-build-20261215-v1-
+      - run:
+          name: Clone Pikafish (cache miss only)
+          command: |
+            if [ ! -x Pikafish/src/pikafish ]; then
+              rm -rf Pikafish
+              set -x
+              git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
+              ls -la Pikafish/src | head -20
+            else
+              echo "Pikafish restored from cache; skipping clone/build/nnue steps"
+            fi
+      - run:
+          name: Build Pikafish binary (cache miss only)
+          command: |
+            if [ ! -x Pikafish/src/pikafish ]; then
+              set -x
+              cd Pikafish/src && make -j2 build ARCH=x86-64
+              ls -la pikafish
+            else
+              echo "binary present; skip"
+            fi
+      - run:
+          name: Fetch NNUE (cache miss only)
+          command: |
+            if [ ! -s Pikafish/src/pikafish.nnue ] || [ $(stat -c%s Pikafish/src/pikafish.nnue) -lt 40000000 ]; then
+              set -x
+              cd Pikafish/src && curl -fL -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+              stat -c%s pikafish.nnue
+            else
+              echo "NNUE present and sane; skip"
+            fi
+            ls -la Pikafish/src/pikafish Pikafish/src/pikafish.nnue
+      - save_cache:
+          key: pikafish-build-20261215-v1-{{ .Environment.CIRCLE_SHA1 }}
+          paths:
+            - Pikafish
 
 jobs:
   verify-and-burn:
@@ -154,9 +238,71 @@ jobs:
           path: /tmp/cci-artifacts
           destination: cci-smoke
 
+  label:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: medium
+    steps:
+      - checkout
+
+      - run:
+          name: Install toolchain (gcc/g++/make/git/curl)
+          command: |
+            for attempt in 1 2 3; do
+              sudo apt-get update && sudo apt-get install -y --fix-missing build-essential git curl && break
+              echo "apt attempt $attempt failed (upstream may be transient); retrying in 15s"
+              sleep 15
+            done
+            gcc --version && make --version | head -1 && git --version
+
+      - setup-pikafish
+
+      - run:
+          name: Label shard (Pikafish depth16, label_calib.py protocol)
+          command: |
+            if [ "<< pipeline.parameters.label_mode >>" = "verify" ]; then
+              CALIB_POS=label-verify-positions.json \
+              LABEL_SHARD_INDEX=0 LABEL_SHARD_TOTAL=1 CALIB_TAG=cci-verify- \
+                python3 label_calib.py 2>&1 | tee label.log
+            else
+              CALIB_POS="<< pipeline.parameters.label_positions >>" \
+              LABEL_SHARD_INDEX=<< pipeline.parameters.label_shard_index >> \
+              LABEL_SHARD_TOTAL=<< pipeline.parameters.label_shard_total >> \
+              CALIB_TAG="<< pipeline.parameters.label_tag >>" \
+                python3 label_calib.py 2>&1 | tee label.log
+            fi
+            ls -la calib-labels-*.json
+
+      - run:
+          name: Verify labels against Actions reference (verify mode only)
+          command: |
+            if [ "<< pipeline.parameters.label_mode >>" = "verify" ]; then
+              python3 verify_labels.py calib-labels-cci-verify-shard0.json \
+                label-ref-cci.json 2>&1 | tee verify.log
+            else
+              echo "produce mode: no reference diff (line must already be cleared by a verify run)"
+            fi
+
+      - run:
+          name: Collect artifacts
+          when: always
+          command: |
+            mkdir -p /tmp/cci-label-artifacts
+            cp calib-labels-*.json label.log verify.log \
+              /tmp/cci-label-artifacts/ 2>/dev/null || true
+            ls -la /tmp/cci-label-artifacts/
+
+      - store_artifacts:
+          path: /tmp/cci-label-artifacts
+          destination: cci-labels
+
 workflows:
   version: 2
   smoke:
     when: << pipeline.parameters.run_smoke >>
     jobs:
       - verify-and-burn
+  label:
+    when: << pipeline.parameters.run_label >>
+    jobs:
+      - label

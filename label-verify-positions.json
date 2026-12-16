@@ -1,0 +1,602 @@
+[
+ {
+  "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+  "side": "r",
+  "ply": 1,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "r1bakab2/8r/1cn4cn/p1p1p1p1p/9/9/P1P1P1P1P/3CC4/4A4/RNBAK1BNR w",
+  "side": "r",
+  "ply": 7,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab2/r8/1cn4cn/p1p1p1p1p/9/2P5P/P3PrP2/3CC4/R3A4/1NBAK1BNR w",
+  "side": "r",
+  "ply": 13,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab2/9/1cn4cn/p1p1p1p1p/9/2P5P/P2rP1r2/N2CC1N2/R3A4/2BAK1BR1 w",
+  "side": "r",
+  "ply": 19,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab2/9/1cn5n/p1p1p1p2/8p/2Pr3c1/P3P1r2/N2CC1NR1/R3A4/2BAK1B2 w",
+  "side": "r",
+  "ply": 25,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab2/9/1cn5n/p3p1p2/2p5p/2c6/P2rP1r2/N2CBCNR1/2R1A4/2BAK4 w",
+  "side": "r",
+  "ply": 31,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab2/9/2n5n/p3p1p2/2p5p/P8/3rP1r2/N2C2cR1/2R1A4/2BAKC3 w",
+  "side": "r",
+  "ply": 37,
+  "total_big": 10,
+  "phase": "opening",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab2/2R1n4/8n/p3p1p2/8p/P8/2NrP1r2/3C2cR1/4A4/2BAKC3 w",
+  "side": "r",
+  "ply": 43,
+  "total_big": 10,
+  "phase": "opening",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "3akab2/4n4/Nr2b3n/p3p1p2/2R5p/P8/4P1r2/3C2cR1/4A4/2BAKC3 w",
+  "side": "r",
+  "ply": 49,
+  "total_big": 10,
+  "phase": "opening",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "3akab2/3R5/2r1b1n1n/p2Cp1p2/8p/P8/4P1r2/6cR1/4A4/2BAKC3 w",
+  "side": "r",
+  "ply": 55,
+  "total_big": 9,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "3akabn1/3R1C3/4b3n/p3p1p2/6r1p/P8/3CP4/6cR1/4A4/2rAK4 w",
+  "side": "r",
+  "ply": 61,
+  "total_big": 9,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "1C2ka1n1/3R5/4b3b/p3pCp2/6rnp/P8/4P4/4c2R1/4A4/2rAK4 w",
+  "side": "r",
+  "ply": 67,
+  "total_big": 9,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "1C2kabn1/3R5/6n1b/p3p1p2/8p/P8/4P4/3R5/4A4/2rAKCr2 w",
+  "side": "r",
+  "ply": 73,
+  "total_big": 8,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "C3kabn1/3R5/6n1b/p3p1p2/8p/P1r6/4P4/3R5/4A4/3AKCr2 w",
+  "side": "r",
+  "ply": 79,
+  "total_big": 8,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "C3kabn1/3R5/6n1b/p3p1p2/8p/P1r6/4P4/2R6/9/3AKA3 w",
+  "side": "r",
+  "ply": 85,
+  "total_big": 6,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "C2R2bn1/4ak3/6n1b/p3p1p2/8p/PR7/4P4/9/9/3AKA3 w",
+  "side": "r",
+  "ply": 91,
+  "total_big": 5,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "C2R2bn1/5k3/5an1b/p3p1p2/8p/P4R3/4P4/9/9/3AKA3 w",
+  "side": "r",
+  "ply": 97,
+  "total_big": 5,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "C3k2n1/3R5/4ban1b/p3p1p2/8p/P8/4P4/5R3/4A4/4KA3 w",
+  "side": "r",
+  "ply": 103,
+  "total_big": 5,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "C4k1n1/3Ra4/4b1n1b/p3p1p2/9/P7p/4P4/8R/4A4/4KA3 w",
+  "side": "r",
+  "ply": 109,
+  "total_big": 5,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "C4k1n1/4a4/4b1n1b/p3p1p2/9/P6p1/3RP4/7R1/4A4/4KA3 w",
+  "side": "r",
+  "ply": 115,
+  "total_big": 5,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "C4k1n1/3R5/4ban1b/p3p1p2/9/P6p1/4P4/5R3/4A4/4KA3 w",
+  "side": "r",
+  "ply": 121,
+  "total_big": 5,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "C2R1k3/4an3/4b1n1b/p3p1p2/9/P6p1/4P4/9/4A4/4KA3 b",
+  "side": "b",
+  "ply": 126,
+  "total_big": 4,
+  "phase": "endgame",
+  "src": "r31",
+  "game": 0,
+  "our_color": "black"
+ },
+ {
+  "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/6P2/P1P1P3P/1C5C1/9/RNBAKABNR b",
+  "side": "b",
+  "ply": 2,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "rcbakab1r/9/2n4cn/p1p1p1p1p/9/2P3P2/P3P3P/3CB2C1/9/RN1AKABNR b",
+  "side": "b",
+  "ply": 8,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "rcbakabr1/9/2n5n/p1p1p1p1p/9/2P3P2/P3c3P/4B3C/3CA4/RN2KABNR b",
+  "side": "b",
+  "ply": 14,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "1cbakab2/9/r1nC4n/p1p1p1p1p/9/P1P3P2/2c4rP/4B3C/4A4/RN2KABNR b",
+  "side": "b",
+  "ply": 20,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "1cbakab2/n8/8n/p1p1p1p1p/3r5/PCP3P2/2c4rP/4B3C/4A4/RN2KABNR b",
+  "side": "b",
+  "ply": 26,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab2/n8/8n/p1p1p1p1C/3r5/P1P3P2/7rc/4B4/1C7/R3KABNR b",
+  "side": "b",
+  "ply": 32,
+  "total_big": 10,
+  "phase": "opening",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab2/n8/8n/p1p1p1p1C/9/P1P3P2/r5r1c/4B4/4C4/1R2KABNR b",
+  "side": "b",
+  "ply": 38,
+  "total_big": 10,
+  "phase": "opening",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "3akab2/n8/4b3n/p1p3p1C/9/P1P1p1P2/r5r1c/4B4/2C1A4/2R1K1BNR b",
+  "side": "b",
+  "ply": 44,
+  "total_big": 10,
+  "phase": "opening",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "3akab2/n8/4b3n/p5p1C/2p6/P1P3P2/r5r1R/4p1N2/2C1A4/2R1K1B2 b",
+  "side": "b",
+  "ply": 50,
+  "total_big": 9,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "3akab2/n8/4b3n/6p1C/p1p6/P1P3P2/6r2/9/2C1K3N/2R3B2 b",
+  "side": "b",
+  "ply": 56,
+  "total_big": 7,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "3akab2/n8/4b3n/6p1C/2p6/p1P3P2/3r5/9/2C1K3N/1R4B2 b",
+  "side": "b",
+  "ply": 62,
+  "total_big": 7,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "3akab2/n8/4b3n/6p1C/2p6/1pP3P2/4r4/4B4/3CK3N/R8 b",
+  "side": "b",
+  "ply": 68,
+  "total_big": 7,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab2/9/2n5n/6p2/2p6/1pP3P2/9/4r4/3C1K3/R5N1C b",
+  "side": "b",
+  "ply": 74,
+  "total_big": 7,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab2/9/2n6/6p2/7n1/1pp3P2/R8/2r6/5K3/2C3N1C b",
+  "side": "b",
+  "ply": 80,
+  "total_big": 7,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab2/9/2n6/6p2/9/1p4P2/R1p6/2r6/4N2n1/2C1K3C b",
+  "side": "b",
+  "ply": 86,
+  "total_big": 7,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab2/9/2n6/6p2/9/1p4P2/R1p6/9/2r1N2n1/2CK4C b",
+  "side": "b",
+  "ply": 92,
+  "total_big": 7,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bak4/4a4/2n1b4/6p2/9/1p4P2/R1pN5/2r6/7n1/2CK1C3 b",
+  "side": "b",
+  "ply": 98,
+  "total_big": 7,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bak4/4a4/2n1b4/6p2/9/1p4P2/R2p2n2/3r5/2C6/2C1K4 b",
+  "side": "b",
+  "ply": 104,
+  "total_big": 6,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bak4/4a4/4b4/6p2/9/1p4P2/3pn1n2/9/R1Cr5/C3K4 b",
+  "side": "b",
+  "ply": 110,
+  "total_big": 6,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bak4/4a4/4b4/6p2/9/1p4P2/3pn4/9/r5n2/1CCK5 b",
+  "side": "b",
+  "ply": 116,
+  "total_big": 5,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bak4/4a4/4b4/6p2/9/1p4P2/3pn4/9/3r2n2/1CCK5 w",
+  "side": "r",
+  "ply": 117,
+  "total_big": 5,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 10,
+  "our_color": "black"
+ },
+ {
+  "fen": "r1bakabnr/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+  "side": "r",
+  "ply": 3,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 20,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakabn1/r2r5/1cn4c1/p1p1p1p1p/9/2P6/P3P1P1P/1CN1C1N2/9/R1BAKAB1R w",
+  "side": "r",
+  "ply": 9,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 20,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakabn1/9/1cn4c1/p1p1p1p1p/9/2P3P2/P2rPr2P/2N1C1N2/4A4/RCBAK1B1R w",
+  "side": "r",
+  "ply": 15,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 20,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab2/9/1cn1c3n/p1p1p1p1p/9/2P3P2/P2rP1r1P/2N1CAN2/R8/1CBAK1BR1 w",
+  "side": "r",
+  "ply": 21,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 20,
+  "our_color": "black"
+ },
+ {
+  "fen": "3akab2/9/1cn1b3n/p1p1p1p1p/9/1CP3P2/P3c1r1P/2NrCAN2/2R1A4/2B1K1BR1 w",
+  "side": "r",
+  "ply": 27,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 20,
+  "our_color": "black"
+ },
+ {
+  "fen": "3akab2/3r5/2n1b3n/p1p1p1p1p/4c4/2P3P1P/Pc4r2/1CN1CA3/2R1A4/2B1KNBR1 w",
+  "side": "r",
+  "ply": 33,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 20,
+  "our_color": "black"
+ },
+ {
+  "fen": "3akab2/1r7/2n1b3n/p1p1p1p1p/4c4/2P3PRP/P2rc4/4CA3/2R1A4/1CB1KNB2 w",
+  "side": "r",
+  "ply": 39,
+  "total_big": 11,
+  "phase": "opening",
+  "src": "r31",
+  "game": 20,
+  "our_color": "black"
+ },
+ {
+  "fen": "3akab2/1r7/2n1b3n/p1p1p1p2/4c3p/2P3PR1/P2rc4/2R1CA3/4A4/2B1KNB2 w",
+  "side": "r",
+  "ply": 45,
+  "total_big": 10,
+  "phase": "opening",
+  "src": "r31",
+  "game": 20,
+  "our_color": "black"
+ },
+ {
+  "fen": "3akab2/3r5/2n1b3n/p1p1p1p2/2P1c3p/6PR1/P3c4/2R1CAN2/4A4/2BrK1B2 w",
+  "side": "r",
+  "ply": 49,
+  "total_big": 10,
+  "phase": "opening",
+  "src": "r31",
+  "game": 20,
+  "our_color": "black"
+ },
+ {
+  "fen": "r1bakabnr/9/1cn4c1/p1p1p1p1p/9/6P2/P1P1P3P/1C4NC1/9/RNBAKAB1R b",
+  "side": "b",
+  "ply": 4,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 30,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab1r/r8/1cn1c1n2/p1p1p1p1p/9/6P2/P1P1P3P/N2C2NC1/9/R1BAKABR1 b",
+  "side": "b",
+  "ply": 10,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 30,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakabr1/r8/2nC2n2/p1p1p1p1p/9/6P2/PcP1c3P/N3B1NC1/4A4/R1B1KA1R1 b",
+  "side": "b",
+  "ply": 16,
+  "total_big": 12,
+  "phase": "opening",
+  "src": "r31",
+  "game": 30,
+  "our_color": "black"
+ },
+ {
+  "fen": "2bakab2/r8/2nC2n2/p1p1p1p1p/9/6P1P/PNP1c4/4B1rC1/4A4/R1B1KA1R1 b",
+  "side": "b",
+  "ply": 22,
+  "total_big": 10,
+  "phase": "opening",
+  "src": "r31",
+  "game": 30,
+  "our_color": "black"
+ },
+ {
+  "fen": "2b1kab2/4a4/2nC2nC1/p1p1p1p1p/9/6P1P/P1P1c2R1/4B1r2/1rN1A4/R1B1KA3 b",
+  "side": "b",
+  "ply": 28,
+  "total_big": 10,
+  "phase": "opening",
+  "src": "r31",
+  "game": 30,
+  "our_color": "black"
+ },
+ {
+  "fen": "2b1kab2/9/2na2nC1/p1p1p1p1p/9/2P3P1P/P6R1/4B1r2/3rA4/R1B1KA3 b",
+  "side": "b",
+  "ply": 34,
+  "total_big": 7,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 30,
+  "our_color": "black"
+ },
+ {
+  "fen": "2b1kab2/4n4/2na1C3/p1p1p3p/6p2/2P5P/P6R1/4r4/3rA4/1RB1KA3 b",
+  "side": "b",
+  "ply": 40,
+  "total_big": 7,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 30,
+  "our_color": "black"
+ },
+ {
+  "fen": "4kab2/4n4/2nab4/p1p1p3p/6p2/2Prr3P/P6R1/B8/4A1C2/1R2KA3 b",
+  "side": "b",
+  "ply": 46,
+  "total_big": 7,
+  "phase": "middlegame",
+  "src": "r31",
+  "game": 30,
+  "our_color": "black"
+ }
+]

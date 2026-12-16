@@ -1,0 +1,155 @@
+{
+ "match_id": "r39-g0",
+ "file_prefix": "g39",
+ "criterion": "第三十九轮第 0 关新默认并集验证赛：四臂同场，每臂每色 600 局（pooled 1,200），全程 GitHub Actions 单池不跨池切分。分层判据——UNION 对 CTL 为优越性检验（配对差 >=+3 且 95%CI 下界 >-2）；UNION 对 QSNB、UNION 对 LZ 为非劣检验（界值 -3，95%CI 下界 >-3 为非劣成立）；任一单件臂对 UNION 显著为负（配对差 95%CI 上界 <0）触发默认回退至该单件。时钟臂显式 node_budget=0，NB 系臂 max_nodes=6,049,792。详见 round39-prereg.md。",
+ "opponent": {
+  "temp": 120.0,
+  "multipv": 8,
+  "depth": 10
+ },
+ "seed_base": 20261239,
+ "arms": {
+  "UNION": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "0a558a5beac7bf6aab27df430f28aaf4da86c6e35fdbeabc317e50501b40ddee",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42533,
+     25513,
+     57485
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "e8a831059d228d8c4e32a7c56a1e532d80ac3d3280ed81ffe564695c37302c64",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "eval_c.c": "ca671458173a13cbdd00ea9ff471d4b81a9d9c2859d3449d05d542f7fec614ef",
+    "eval_tables.h": "01e2f56d51c1072f4d16fe282281830296b3d11e4ee31b87ba3ccad9bc7a1f95",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   },
+   "max_nodes": 6049792
+  },
+  "CTL": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "0a558a5beac7bf6aab27df430f28aaf4da86c6e35fdbeabc317e50501b40ddee",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 6.0,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 0,
+    "tmfix": true,
+    "qsfix": false,
+    "lazyeval": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42533,
+     25513,
+     57485
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "e8a831059d228d8c4e32a7c56a1e532d80ac3d3280ed81ffe564695c37302c64",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "eval_c.c": "ca671458173a13cbdd00ea9ff471d4b81a9d9c2859d3449d05d542f7fec614ef",
+    "eval_tables.h": "01e2f56d51c1072f4d16fe282281830296b3d11e4ee31b87ba3ccad9bc7a1f95",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   }
+  },
+  "QSNB": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "0a558a5beac7bf6aab27df430f28aaf4da86c6e35fdbeabc317e50501b40ddee",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42533,
+     25513,
+     57485
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "e8a831059d228d8c4e32a7c56a1e532d80ac3d3280ed81ffe564695c37302c64",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "eval_c.c": "ca671458173a13cbdd00ea9ff471d4b81a9d9c2859d3449d05d542f7fec614ef",
+    "eval_tables.h": "01e2f56d51c1072f4d16fe282281830296b3d11e4ee31b87ba3ccad9bc7a1f95",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   },
+   "max_nodes": 6049792
+  },
+  "LZ": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "0a558a5beac7bf6aab27df430f28aaf4da86c6e35fdbeabc317e50501b40ddee",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 6.0,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 0,
+    "tmfix": true,
+    "qsfix": false,
+    "lazyeval": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42533,
+     25513,
+     57485
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "e8a831059d228d8c4e32a7c56a1e532d80ac3d3280ed81ffe564695c37302c64",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "eval_c.c": "ca671458173a13cbdd00ea9ff471d4b81a9d9c2859d3449d05d542f7fec614ef",
+    "eval_tables.h": "01e2f56d51c1072f4d16fe282281830296b3d11e4ee31b87ba3ccad9bc7a1f95",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   }
+  }
+ }
+}
