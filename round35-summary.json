@@ -1,0 +1,122 @@
+{
+ "arms": {
+  "A6": {
+   "red": {
+    "n": 100,
+    "W": 65,
+    "D": 11,
+    "L": 24,
+    "winrate": 0.65,
+    "score": 0.705
+   },
+   "black": {
+    "n": 100,
+    "W": 52,
+    "D": 14,
+    "L": 34,
+    "winrate": 0.52,
+    "score": 0.59
+   },
+   "pooled": {
+    "n": 200,
+    "W": 117,
+    "D": 25,
+    "L": 58,
+    "winrate": 0.585,
+    "score": 0.6475
+   },
+   "depth": {
+    "hist": {
+     "4": 16,
+     "5": 762,
+     "6": 2553,
+     "7": 2580,
+     "8": 1300,
+     "9": 789,
+     "10": 413,
+     "11": 158,
+     "12": 145,
+     "13": 54,
+     "14": 30,
+     "15": 13,
+     "16": 14,
+     "17": 4,
+     "28": 2,
+     "29": 1,
+     "30": 1
+    },
+    "moves": 8835,
+    "book_moves": 87,
+    "mean_depth": 7.254,
+    "max_depth": 30,
+    "mean_seconds": 5.298
+   }
+  },
+  "B24": {
+   "red": {
+    "n": 100,
+    "W": 71,
+    "D": 13,
+    "L": 16,
+    "winrate": 0.71,
+    "score": 0.775
+   },
+   "black": {
+    "n": 100,
+    "W": 62,
+    "D": 21,
+    "L": 17,
+    "winrate": 0.62,
+    "score": 0.725
+   },
+   "pooled": {
+    "n": 200,
+    "W": 133,
+    "D": 34,
+    "L": 33,
+    "winrate": 0.665,
+    "score": 0.75
+   },
+   "depth": {
+    "hist": {
+     "6": 151,
+     "7": 1339,
+     "8": 2538,
+     "9": 2067,
+     "10": 1252,
+     "11": 611,
+     "12": 344,
+     "13": 103,
+     "14": 48,
+     "15": 49,
+     "16": 34,
+     "17": 13,
+     "18": 5,
+     "19": 2,
+     "20": 2,
+     "21": 2
+    },
+    "moves": 8560,
+    "book_moves": 87,
+    "mean_depth": 8.911,
+    "max_depth": 21,
+    "mean_seconds": 22.002
+   }
+  }
+ },
+ "paired": {
+  "pairs": 200,
+  "diff_points": 10.25,
+  "ci95": [
+   2.38,
+   18.12
+  ]
+ },
+ "diff_points": 10.25,
+ "criterion": {
+  "metric": "pooled score rate (W + D/2), B24 minus A6, percentage points",
+  "diff_min_points": 5.0,
+  "reading": "diff >= +5 -> C full hot-loop port justified on strength; diff < +5 -> not justified. Pre-registered before any game; do not bend."
+ },
+ "verdict": "C-PORT JUSTIFIED"
+}

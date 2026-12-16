@@ -1,0 +1,251 @@
+{
+ "anchor_startpos": {
+  "1": {
+   "c": 44,
+   "py": 44,
+   "known": 44,
+   "ok": true
+  },
+  "2": {
+   "c": 1920,
+   "py": 1920,
+   "known": 1920,
+   "ok": true
+  },
+  "3": {
+   "c": 79666,
+   "py": 79666,
+   "known": 79666,
+   "ok": true
+  }
+ },
+ "gate1_movegen": {
+  "positions": 7272,
+  "mismatch_sides": 0,
+  "examples": [],
+  "pass": true
+ },
+ "gate2_eval": {
+  "positions": 7272,
+  "mismatches": 0,
+  "examples": [],
+  "pass": true
+ },
+ "gate3_perft": {
+  "positions": 33,
+  "pass": true,
+  "rows": [
+   {
+    "tag": "blk4#0",
+    "perft3_py": 40606,
+    "perft3_c": 40606,
+    "perft4_c": 1153432
+   },
+   {
+    "tag": "blk4#3",
+    "perft3_py": 64389,
+    "perft3_c": 64389,
+    "perft4_c": 3094196
+   },
+   {
+    "tag": "blk4#5",
+    "perft3_py": 66333,
+    "perft3_c": 66333,
+    "perft4_c": 2379130
+   },
+   {
+    "tag": "blk4#7",
+    "perft3_py": 19485,
+    "perft3_c": 19485,
+    "perft4_c": 647034
+   },
+   {
+    "tag": "blk4#11",
+    "perft3_py": 23104,
+    "perft3_c": 23104,
+    "perft4_c": 672725
+   },
+   {
+    "tag": "blk4#12",
+    "perft3_py": 45396,
+    "perft3_c": 45396,
+    "perft4_c": 2079377
+   },
+   {
+    "tag": "blk4#13",
+    "perft3_py": 90570,
+    "perft3_c": 90570,
+    "perft4_c": 3100876
+   },
+   {
+    "tag": "blk4#25",
+    "perft3_py": 71212,
+    "perft3_c": 71212,
+    "perft4_c": 3075643
+   },
+   {
+    "tag": "blk4#32",
+    "perft3_py": 88438,
+    "perft3_c": 88438,
+    "perft4_c": 2988550
+   },
+   {
+    "tag": "blk4#33",
+    "perft3_py": 53680,
+    "perft3_c": 53680,
+    "perft4_c": 2417557
+   },
+   {
+    "tag": "blk4#38",
+    "perft3_py": 69414,
+    "perft3_c": 69414,
+    "perft4_c": 3059862
+   },
+   {
+    "tag": "blk4#41",
+    "perft3_py": 16752,
+    "perft3_c": 16752,
+    "perft4_c": 606741
+   },
+   {
+    "tag": "blk4#43",
+    "perft3_py": 83281,
+    "perft3_c": 83281,
+    "perft4_c": 4143148
+   },
+   {
+    "tag": "s4#4",
+    "perft3_py": 49408,
+    "perft3_c": 49408,
+    "perft4_c": 1966473
+   },
+   {
+    "tag": "s4#7",
+    "perft3_py": 102841,
+    "perft3_c": 102841,
+    "perft4_c": 5318271
+   },
+   {
+    "tag": "s4#12",
+    "perft3_py": 27051,
+    "perft3_c": 27051,
+    "perft4_c": 1005906
+   },
+   {
+    "tag": "s4#13",
+    "perft3_py": 57709,
+    "perft3_c": 57709,
+    "perft4_c": 1753630
+   },
+   {
+    "tag": "s4#14",
+    "perft3_py": 94124,
+    "perft3_c": 94124,
+    "perft4_c": 4485505
+   },
+   {
+    "tag": "s4#22",
+    "perft3_py": 87508,
+    "perft3_c": 87508,
+    "perft4_c": 3358623
+   },
+   {
+    "tag": "s4#23",
+    "perft3_py": 131259,
+    "perft3_c": 131259,
+    "perft4_c": 6676863
+   },
+   {
+    "tag": "s4#25",
+    "perft3_py": 59959,
+    "perft3_c": 59959,
+    "perft4_c": 2084656
+   },
+   {
+    "tag": "s4#30",
+    "perft3_py": 76489,
+    "perft3_c": 76489,
+    "perft4_c": 2762385
+   },
+   {
+    "tag": "s4#39",
+    "perft3_py": 4248,
+    "perft3_c": 4248,
+    "perft4_c": 77737
+   },
+   {
+    "tag": "s4#40",
+    "perft3_py": 2388,
+    "perft3_c": 2388,
+    "perft4_c": 70026
+   },
+   {
+    "tag": "s4#41",
+    "perft3_py": 36169,
+    "perft3_c": 36169,
+    "perft4_c": 1275940
+   },
+   {
+    "tag": "s4#44",
+    "perft3_py": 61072,
+    "perft3_c": 61072,
+    "perft4_c": 1677235
+   },
+   {
+    "tag": "s4#47",
+    "perft3_py": 71062,
+    "perft3_c": 71062,
+    "perft4_c": 3342329
+   },
+   {
+    "tag": "s4#49",
+    "perft3_py": 67718,
+    "perft3_c": 67718,
+    "perft4_c": 2736406
+   },
+   {
+    "tag": "startpos",
+    "perft3_py": 79666,
+    "perft3_c": 79666,
+    "perft4_c": 3290240
+   },
+   {
+    "tag": "calib-opening",
+    "perft3_py": 69877,
+    "perft3_c": 69877,
+    "perft4_c": 2888044
+   },
+   {
+    "tag": "calib-middlegame",
+    "perft3_py": 85673,
+    "perft3_c": 85673,
+    "perft4_c": 3392571
+   },
+   {
+    "tag": "calib-endgame",
+    "perft3_py": 0,
+    "perft3_c": 0,
+    "perft4_c": 0
+   },
+   {
+    "tag": "calib-endgame2",
+    "perft3_py": 6080,
+    "perft3_c": 6080,
+    "perft4_c": 79267
+   }
+  ]
+ },
+ "speed": {
+  "perft3_nodes": 1902961,
+  "py_seconds": 0.69,
+  "c_seconds": 0.076,
+  "py_nps": 2763165,
+  "c_nps": 25180207,
+  "speedup": 9.1
+ },
+ "gate4_make_unmake": {
+  "positions": 33,
+  "pass": true
+ },
+ "all_pass": true
+}

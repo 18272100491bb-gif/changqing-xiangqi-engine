@@ -1,0 +1,95 @@
+{
+ "arms": {
+  "CTL": {
+   "red": {
+    "n": 50,
+    "W": 37,
+    "D": 5,
+    "L": 8,
+    "winrate": 0.74,
+    "score": 0.79
+   },
+   "black": {
+    "n": 50,
+    "W": 28,
+    "D": 13,
+    "L": 9,
+    "winrate": 0.56,
+    "score": 0.69
+   },
+   "pooled": {
+    "n": 100,
+    "W": 65,
+    "D": 18,
+    "L": 17,
+    "winrate": 0.65,
+    "score": 0.74
+   },
+   "depth": {
+    "hist": {
+     "4": 8,
+     "5": 263,
+     "6": 3872
+    },
+    "moves": 4143,
+    "book_moves": 52,
+    "mean_depth": 5.933,
+    "max_depth": 6,
+    "mean_seconds": 2.573
+   }
+  },
+  "FIX": {
+   "red": {
+    "n": 50,
+    "W": 40,
+    "D": 1,
+    "L": 9,
+    "winrate": 0.8,
+    "score": 0.81
+   },
+   "black": {
+    "n": 50,
+    "W": 30,
+    "D": 6,
+    "L": 14,
+    "winrate": 0.6,
+    "score": 0.66
+   },
+   "pooled": {
+    "n": 100,
+    "W": 70,
+    "D": 7,
+    "L": 23,
+    "winrate": 0.7,
+    "score": 0.735
+   },
+   "depth": {
+    "hist": {
+     "4": 1,
+     "5": 205,
+     "6": 4200
+    },
+    "moves": 4406,
+    "book_moves": 52,
+    "mean_depth": 5.953,
+    "max_depth": 6,
+    "mean_seconds": 2.414
+   }
+  }
+ },
+ "paired": {
+  "pairs": 100,
+  "diff_points": -0.5,
+  "ci95": [
+   -9.9,
+   8.9
+  ]
+ },
+ "diff_points": -0.5,
+ "criterion": {
+  "metric": "pooled score rate (W + D/2), FIX minus CTL, percentage points",
+  "diff_min_points": 5.0,
+  "reading": "pooled diff >= +5 AND red diff >= -5 AND black diff >= -5 AND probe bad picks <= control same-round probe -> v5.29 merges as candidate baseline; otherwise killed. Pre-registered."
+ },
+ "verdict": "C-PORT NOT JUSTIFIED"
+}
