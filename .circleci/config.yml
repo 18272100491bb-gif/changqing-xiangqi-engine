@@ -1,0 +1,136 @@
+# CircleCI 接入（副线算力池）——验机 + 小片试烧
+#
+# 定位：CircleCI 免费档开源池（公开仓每月最高 400,000 credits）作为
+# GitHub Actions 主线之外的副线。本配置只做一件事：证明这条线能跑通
+# 咱的口径——C 版基准指纹自检 + 一个小分片对局——并实测 credits
+# 燃烧速率。正式比赛仍走 Actions 的验明正身清单，不在这里出数。
+#
+# 触发方式：workflow 被 pipeline 参数 run_smoke 门控（默认 false），
+# 普通 push 不会触发、不烧 credits。在 CircleCI 界面用
+# "Trigger Pipeline" 并把 run_smoke 设为 true，或用 API 带
+# {"parameters": {"run_smoke": true}} 触发。
+#
+# 口径说明（为什么 job 里要现生成一份清单）：
+# run_match_r35.py 的 attest 会逐项比对清单登记的引擎文件 sha256。
+# 当前 HEAD 的 cengine.py 已因 tmfix 默认值翻转（commit ee22c1a）换了
+# 哈希，与仓库里所有旧清单登记的哈希都对不上，直接用旧清单会被拒赛。
+# 但 C 版行为指纹（清单 3 局面、固定深度 5、节点 42640/26949/76688）
+# 与 .c/.h 附加文件哈希均不受影响（2026-12-16 已逐个核对全等）。
+# 故 job 内以 match_manifest_r37_t95.json（臂 C95：C 基线 @6s 对
+# T=95 对手）为模板，仅把 engine_file_sha256 重登记为当前文件实测
+# 哈希、file_prefix 改为 cci-smoke，生成一次性清单供验机与试烧。
+# 这不改变任何比赛口径：指纹节点仍按登记值逐个比对，不符照样拒赛。
+#
+# 资源规格切换点（当前 medium = 2 vCPU / 4 GB，10 credits/分钟）：
+# 改 large（4 vCPU / 8 GB，20 credits/分钟）时同步改三处——
+#   1) 下方 resource_class: medium → large
+#   2) 试烧步的 POOL_SIZE=2 → 3（与 Actions 分片口径一致）
+#   3) 可按需加大 GAMES（局数）；Pikafish 构建的 make -j 不必改
+# medium 下 POOL_SIZE=2 是按 2 vCPU 定的，不要在 medium 上调大，
+# 否则墙钟口径会被超订污染（慢机拖低读数的前车之鉴）。
+
+version: 2.1
+
+parameters:
+  run_smoke:
+    type: boolean
+    default: false
+
+jobs:
+  verify-and-burn:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: medium
+    steps:
+      - checkout
+
+      - run:
+          name: Install toolchain (gcc/g++/make/git/curl + pypy3 if available)
+          command: |
+            sudo apt-get update
+            sudo apt-get install -y build-essential git curl
+            sudo apt-get install -y pypy3 || echo "pypy3 unavailable; play step will fall back to CPython (fingerprint nodes are interpreter-independent)"
+
+      - restore_cache:
+          keys:
+            - pikafish-build-20261215-v1-{{ .Environment.CIRCLE_SHA1 }}
+            - pikafish-build-20261215-v1-
+
+      - run:
+          name: Build Pikafish + fetch NNUE (only on cache miss)
+          command: |
+            if [ ! -x Pikafish/src/pikafish ]; then
+              rm -rf Pikafish
+              git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
+              cd Pikafish/src && make -j build ARCH=x86-64
+              curl -L -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+            else
+              echo "Pikafish restored from cache"
+            fi
+            ls -la Pikafish/src/pikafish Pikafish/src/pikafish.nnue
+
+      - save_cache:
+          key: pikafish-build-20261215-v1-{{ .Environment.CIRCLE_SHA1 }}
+          paths:
+            - Pikafish
+
+      - run:
+          name: Build C engine libs
+          command: |
+            gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+            gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
+
+      - run:
+          name: Generate one-off CircleCI manifest (re-register current cengine.py sha)
+          command: |
+            python3 - <<'PYEOF'
+            import hashlib, json
+            with open('match_manifest_r37_t95.json') as f:
+                m = json.load(f)
+            h = hashlib.sha256()
+            with open('cengine.py', 'rb') as f:
+                for chunk in iter(lambda: f.read(1 << 20), b''):
+                    h.update(chunk)
+            m['arms']['C95']['engine_file_sha256'] = h.hexdigest()
+            m['file_prefix'] = 'cci-smoke'
+            m['match_id'] = 'circleci-smoke'
+            with open('match_manifest_circleci.json', 'w') as f:
+                json.dump(m, f, ensure_ascii=False, indent=1)
+            print('manifest written; cengine sha =', h.hexdigest())
+            print('fingerprint nodes expected:', m['arms']['C95']['fingerprint']['nodes'])
+            PYEOF
+
+      - run:
+          name: Attest (C-engine fingerprint self-check, expect nodes 42640/26949/76688)
+          command: |
+            MODE=attest ARM=C95 MANIFEST=match_manifest_circleci.json \
+              python3 run_match_r35.py 2>&1 | tee attest.log
+
+      - run:
+          name: Small-shard burn test (4 games, red, vs T=95)
+          command: |
+            PY=$(command -v pypy3 || echo python3)
+            echo "play interpreter: $PY"
+            GAMES=4 SHARD_INDEX=0 SHARD_TOTAL=1 POOL_SIZE=2 \
+              COLOR=red ARM=C95 MODE=play MANIFEST=match_manifest_circleci.json \
+              $PY run_match_r35.py 2>&1 | tee play.log
+
+      - run:
+          name: Collect artifacts
+          when: always
+          command: |
+            mkdir -p /tmp/cci-artifacts
+            cp cci-smoke-*.json results-cci-smoke-*.json attest.log play.log \
+              match_manifest_circleci.json /tmp/cci-artifacts/ 2>/dev/null || true
+            ls -la /tmp/cci-artifacts/
+
+      - store_artifacts:
+          path: /tmp/cci-artifacts
+          destination: cci-smoke
+
+workflows:
+  version: 2
+  smoke:
+    when: << pipeline.parameters.run_smoke >>
+    jobs:
+      - verify-and-burn
