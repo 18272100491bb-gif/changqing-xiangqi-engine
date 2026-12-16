@@ -83,13 +83,13 @@ jobs:
       - run:
           name: Generate one-off CircleCI manifest (re-register current cengine.py sha)
           command: |
-            python3 - <<'PYEOF'
+            python3 - \<<'PYEOF'
             import hashlib, json
             with open('match_manifest_r37_t95.json') as f:
                 m = json.load(f)
             h = hashlib.sha256()
             with open('cengine.py', 'rb') as f:
-                for chunk in iter(lambda: f.read(1 << 20), b''):
+                for chunk in iter(lambda: f.read(1 \<< 20), b''):
                     h.update(chunk)
             m['arms']['C95']['engine_file_sha256'] = h.hexdigest()
             m['file_prefix'] = 'cci-smoke'
