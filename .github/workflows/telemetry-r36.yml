@@ -1,0 +1,29 @@
+name: xiangqi-telemetry-r36
+
+# 第三十六轮线 4 遥测门：C@6s 平均完成深度对 Python@24s 锚点 8.91，
+# 且同节点端到端速度 >= x8。前置：等价门 csearch_check 全过。
+on:
+  workflow_dispatch:
+
+jobs:
+  telemetry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build C libs
+        run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
+      - name: telemetry gate
+        run: python3 telemetry36.py | tee telemetry36.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: telemetry36-result
+          path: |
+            telemetry36.log
+            telemetry36-result.json
