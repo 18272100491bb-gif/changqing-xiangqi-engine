@@ -76,6 +76,31 @@ parameters:
     default: "cci"
 
 commands:
+  install-toolchain:
+    description: "Install gcc/g++/make/git/curl with apt retry x3; pypy3 best-effort. No '| head' anywhere: under CircleCI's bash -eo pipefail, 'make --version | head -1' gets SIGPIPE (exit 141) when head closes the pipe after line 1 — that was the label job's Pipeline 14 failure."
+    steps:
+      - run:
+          name: Install toolchain (gcc/g++/make/git/curl + pypy3 if available)
+          command: |
+            installed=0
+            for attempt in 1 2 3; do
+              if sudo apt-get update && sudo apt-get install -y --fix-missing build-essential git curl; then
+                installed=1
+                break
+              fi
+              echo "apt attempt $attempt failed (upstream may be transient); retrying in 15s"
+              sleep 15
+            done
+            if [ "$installed" -ne 1 ]; then
+              echo "toolchain install failed after 3 attempts"
+              exit 1
+            fi
+            gcc --version
+            make --version
+            git --version
+            curl --version
+            sudo apt-get install -y pypy3 || echo "pypy3 unavailable; steps will fall back to CPython (fingerprint nodes are interpreter-independent)"
+
   setup-pikafish:
     description: "Restore Pikafish from cache, or clone/build/fetch NNUE on miss (same build as Actions cache key)"
     steps:
@@ -128,16 +153,7 @@ jobs:
     steps:
       - checkout
 
-      - run:
-          name: Install toolchain (gcc/g++/make/git/curl + pypy3 if available)
-          command: |
-            for attempt in 1 2 3; do
-              sudo apt-get update && sudo apt-get install -y --fix-missing build-essential git curl && break
-              echo "apt attempt $attempt failed (upstream may be transient); retrying in 15s"
-              sleep 15
-            done
-            gcc --version && make --version | head -1 && git --version
-            sudo apt-get install -y pypy3 || echo "pypy3 unavailable; play step will fall back to CPython (fingerprint nodes are interpreter-independent)"
+      - install-toolchain
 
       - restore_cache:
           keys:
@@ -245,15 +261,7 @@ jobs:
     steps:
       - checkout
 
-      - run:
-          name: Install toolchain (gcc/g++/make/git/curl)
-          command: |
-            for attempt in 1 2 3; do
-              sudo apt-get update && sudo apt-get install -y --fix-missing build-essential git curl && break
-              echo "apt attempt $attempt failed (upstream may be transient); retrying in 15s"
-              sleep 15
-            done
-            gcc --version && make --version | head -1 && git --version
+      - install-toolchain
 
       - setup-pikafish
 
