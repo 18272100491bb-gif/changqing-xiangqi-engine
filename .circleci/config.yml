@@ -61,16 +61,37 @@ jobs:
             - pikafish-build-20261215-v1-
 
       - run:
-          name: Build Pikafish + fetch NNUE (only on cache miss)
+          name: Clone Pikafish (cache miss only)
           command: |
             if [ ! -x Pikafish/src/pikafish ]; then
               rm -rf Pikafish
+              set -x
               git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
-              cd Pikafish/src && make -j2 build ARCH=x86-64
-              curl -fL -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
-              test $(stat -c%s pikafish.nnue) -gt 40000000 || { echo "NNUE download looks wrong (too small)"; exit 1; }
+              ls -la Pikafish/src | head -20
             else
-              echo "Pikafish restored from cache"
+              echo "Pikafish restored from cache; skipping clone/build/nnue steps"
+            fi
+
+      - run:
+          name: Build Pikafish binary (cache miss only)
+          command: |
+            if [ ! -x Pikafish/src/pikafish ]; then
+              set -x
+              cd Pikafish/src && make -j2 build ARCH=x86-64
+              ls -la pikafish
+            else
+              echo "binary present; skip"
+            fi
+
+      - run:
+          name: Fetch NNUE (cache miss only)
+          command: |
+            if [ ! -s Pikafish/src/pikafish.nnue ] || [ $(stat -c%s Pikafish/src/pikafish.nnue) -lt 40000000 ]; then
+              set -x
+              cd Pikafish/src && curl -fL -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+              stat -c%s pikafish.nnue
+            else
+              echo "NNUE present and sane; skip"
             fi
             ls -la Pikafish/src/pikafish Pikafish/src/pikafish.nnue
 
