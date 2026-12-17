@@ -1,0 +1,2807 @@
+{
+ "seed": 20261242,
+ "method": "Random(20261242); cells in order dataset(stage5,ucielo1800) x color(red,black) x opening(h2e2,b2e2,g3g4,c3c4); rng.sample(sorted game_index, k); k=40 stage5, 10 ucielo1800; sampler read only our_color/opening/game_index",
+ "n": 400,
+ "games": [
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 4,
+   "file": "stage5-ci/s5r41-D41-red-4/g41s5-D41-red-game-4.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 8,
+   "file": "stage5-ci/s5r41-D41-red-8/g41s5-D41-red-game-8.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 16,
+   "file": "stage5-ci/s5r41-D41-red-16/g41s5-D41-red-game-16.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 28,
+   "file": "stage5-ci/s5r41-D41-red-8/g41s5-D41-red-game-28.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 32,
+   "file": "stage5-ci/s5r41-D41-red-12/g41s5-D41-red-game-32.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 92,
+   "file": "stage5-ci/s5r41-D41-red-12/g41s5-D41-red-game-92.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 100,
+   "file": "stage5-ci/s5r41-D41-red-0/g41s5-D41-red-game-100.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 112,
+   "file": "stage5-ci/s5r41-D41-red-12/g41s5-D41-red-game-112.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 116,
+   "file": "stage5-ci/s5r41-D41-red-16/g41s5-D41-red-game-116.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 124,
+   "file": "stage5-ci/s5r41-D41-red-4/g41s5-D41-red-game-124.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 152,
+   "file": "stage5-ci/s5r41-D41-red-12/g41s5-D41-red-game-152.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 156,
+   "file": "stage5-ci/s5r41-D41-red-16/g41s5-D41-red-game-156.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 168,
+   "file": "stage5-ci/s5r41-D41-red-8/g41s5-D41-red-game-168.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 172,
+   "file": "stage5-ci/s5r41-D41-red-12/g41s5-D41-red-game-172.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 188,
+   "file": "stage5-ci/s5r41-D41-red-8/g41s5-D41-red-game-188.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 224,
+   "file": "stage5-ci/s5r41-D41-red-4/g41s5-D41-red-game-224.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 228,
+   "file": "stage5-ci/s5r41-D41-red-8/g41s5-D41-red-game-228.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 232,
+   "file": "stage5-ci/s5r41-D41-red-12/g41s5-D41-red-game-232.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 240,
+   "file": "stage5-ci/s5r41-D41-red-0/g41s5-D41-red-game-240.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 244,
+   "file": "stage5-ci/s5r41-D41-red-4/g41s5-D41-red-game-244.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 276,
+   "file": "stage5-ci/s5r41-D41-red-16/g41s5-D41-red-game-276.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 308,
+   "file": "stage5-ci/s5r41-D41-red-8/g41s5-D41-red-game-308.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 324,
+   "file": "stage5-ci/s5r41-D41-red-4/g41s5-D41-red-game-324.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 372,
+   "file": "stage5-ci/s5r41-D41-red-12/g41s5-D41-red-game-372.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 392,
+   "file": "stage5-ci/s5r41-D41-red-12/g41s5-D41-red-game-392.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 404,
+   "file": "stage5-ci/s5r41-D41-red-4/g41s5-D41-red-game-404.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 408,
+   "file": "stage5-ci/s5r41-D41-red-8/g41s5-D41-red-game-408.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 436,
+   "file": "stage5-ci/s5r41-D41-red-16/g41s5-D41-red-game-436.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 444,
+   "file": "stage5-ci/s5r41-D41-red-4/g41s5-D41-red-game-444.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 468,
+   "file": "stage5-ci/s5r41-D41-red-8/g41s5-D41-red-game-468.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 508,
+   "file": "stage5-ci/s5r41-D41-red-8/g41s5-D41-red-game-508.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 524,
+   "file": "stage5-ci/s5r41-D41-red-4/g41s5-D41-red-game-524.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 528,
+   "file": "stage5-ci/s5r41-D41-red-8/g41s5-D41-red-game-528.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 552,
+   "file": "stage5-ci/s5r41-D41-red-12/g41s5-D41-red-game-552.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 564,
+   "file": "stage5-ci/s5r41-D41-red-4/g41s5-D41-red-game-564.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 568,
+   "file": "stage5-ci/s5r41-D41-red-8/g41s5-D41-red-game-568.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 576,
+   "file": "stage5-ci/s5r41-D41-red-16/g41s5-D41-red-game-576.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 580,
+   "file": "stage5-ci/s5r41-D41-red-0/g41s5-D41-red-game-580.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 584,
+   "file": "stage5-ci/s5r41-D41-red-4/g41s5-D41-red-game-584.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 596,
+   "file": "stage5-ci/s5r41-D41-red-16/g41s5-D41-red-game-596.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 1,
+   "file": "stage5-ci/s5r41-D41-red-1/g41s5-D41-red-game-1.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 25,
+   "file": "stage5-ci/s5r41-D41-red-5/g41s5-D41-red-game-25.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 33,
+   "file": "stage5-ci/s5r41-D41-red-13/g41s5-D41-red-game-33.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 73,
+   "file": "stage5-ci/s5r41-D41-red-13/g41s5-D41-red-game-73.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 105,
+   "file": "stage5-ci/s5r41-D41-red-5/g41s5-D41-red-game-105.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 121,
+   "file": "stage5-ci/s5r41-D41-red-1/g41s5-D41-red-game-121.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 125,
+   "file": "stage5-ci/s5r41-D41-red-5/g41s5-D41-red-game-125.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 137,
+   "file": "stage5-ci/s5r41-D41-red-17/g41s5-D41-red-game-137.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 141,
+   "file": "stage5-ci/s5r41-D41-red-1/g41s5-D41-red-game-141.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 145,
+   "file": "stage5-ci/s5r41-D41-red-5/g41s5-D41-red-game-145.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 149,
+   "file": "stage5-ci/s5r41-D41-red-9/g41s5-D41-red-game-149.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 157,
+   "file": "stage5-ci/s5r41-D41-red-17/g41s5-D41-red-game-157.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 165,
+   "file": "stage5-ci/s5r41-D41-red-5/g41s5-D41-red-game-165.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 213,
+   "file": "stage5-ci/s5r41-D41-red-13/g41s5-D41-red-game-213.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 225,
+   "file": "stage5-ci/s5r41-D41-red-5/g41s5-D41-red-game-225.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 237,
+   "file": "stage5-ci/s5r41-D41-red-17/g41s5-D41-red-game-237.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 253,
+   "file": "stage5-ci/s5r41-D41-red-13/g41s5-D41-red-game-253.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 261,
+   "file": "stage5-ci/s5r41-D41-red-1/g41s5-D41-red-game-261.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 265,
+   "file": "stage5-ci/s5r41-D41-red-5/g41s5-D41-red-game-265.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 269,
+   "file": "stage5-ci/s5r41-D41-red-9/g41s5-D41-red-game-269.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 281,
+   "file": "stage5-ci/s5r41-D41-red-1/g41s5-D41-red-game-281.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 289,
+   "file": "stage5-ci/s5r41-D41-red-9/g41s5-D41-red-game-289.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 317,
+   "file": "stage5-ci/s5r41-D41-red-17/g41s5-D41-red-game-317.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 329,
+   "file": "stage5-ci/s5r41-D41-red-9/g41s5-D41-red-game-329.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 341,
+   "file": "stage5-ci/s5r41-D41-red-1/g41s5-D41-red-game-341.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 353,
+   "file": "stage5-ci/s5r41-D41-red-13/g41s5-D41-red-game-353.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 377,
+   "file": "stage5-ci/s5r41-D41-red-17/g41s5-D41-red-game-377.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 397,
+   "file": "stage5-ci/s5r41-D41-red-17/g41s5-D41-red-game-397.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 401,
+   "file": "stage5-ci/s5r41-D41-red-1/g41s5-D41-red-game-401.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 417,
+   "file": "stage5-ci/s5r41-D41-red-17/g41s5-D41-red-game-417.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 425,
+   "file": "stage5-ci/s5r41-D41-red-5/g41s5-D41-red-game-425.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 457,
+   "file": "stage5-ci/s5r41-D41-red-17/g41s5-D41-red-game-457.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 509,
+   "file": "stage5-ci/s5r41-D41-red-9/g41s5-D41-red-game-509.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 513,
+   "file": "stage5-ci/s5r41-D41-red-13/g41s5-D41-red-game-513.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 533,
+   "file": "stage5-ci/s5r41-D41-red-13/g41s5-D41-red-game-533.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 561,
+   "file": "stage5-ci/s5r41-D41-red-1/g41s5-D41-red-game-561.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 569,
+   "file": "stage5-ci/s5r41-D41-red-9/g41s5-D41-red-game-569.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 573,
+   "file": "stage5-ci/s5r41-D41-red-13/g41s5-D41-red-game-573.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 593,
+   "file": "stage5-ci/s5r41-D41-red-13/g41s5-D41-red-game-593.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 597,
+   "file": "stage5-ci/s5r41-D41-red-17/g41s5-D41-red-game-597.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 30,
+   "file": "stage5-ci/s5r41-D41-red-10/g41s5-D41-red-game-30.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 54,
+   "file": "stage5-ci/s5r41-D41-red-14/g41s5-D41-red-game-54.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 58,
+   "file": "stage5-ci/s5r41-D41-red-18/g41s5-D41-red-game-58.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 70,
+   "file": "stage5-ci/s5r41-D41-red-10/g41s5-D41-red-game-70.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 78,
+   "file": "stage5-ci/s5r41-D41-red-18/g41s5-D41-red-game-78.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 90,
+   "file": "stage5-ci/s5r41-D41-red-10/g41s5-D41-red-game-90.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 98,
+   "file": "stage5-ci/s5r41-D41-red-18/g41s5-D41-red-game-98.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 110,
+   "file": "stage5-ci/s5r41-D41-red-10/g41s5-D41-red-game-110.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 126,
+   "file": "stage5-ci/s5r41-D41-red-6/g41s5-D41-red-game-126.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 142,
+   "file": "stage5-ci/s5r41-D41-red-2/g41s5-D41-red-game-142.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 146,
+   "file": "stage5-ci/s5r41-D41-red-6/g41s5-D41-red-game-146.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 150,
+   "file": "stage5-ci/s5r41-D41-red-10/g41s5-D41-red-game-150.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 166,
+   "file": "stage5-ci/s5r41-D41-red-6/g41s5-D41-red-game-166.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 202,
+   "file": "stage5-ci/s5r41-D41-red-2/g41s5-D41-red-game-202.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 226,
+   "file": "stage5-ci/s5r41-D41-red-6/g41s5-D41-red-game-226.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 230,
+   "file": "stage5-ci/s5r41-D41-red-10/g41s5-D41-red-game-230.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 242,
+   "file": "stage5-ci/s5r41-D41-red-2/g41s5-D41-red-game-242.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 286,
+   "file": "stage5-ci/s5r41-D41-red-6/g41s5-D41-red-game-286.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 298,
+   "file": "stage5-ci/s5r41-D41-red-18/g41s5-D41-red-game-298.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 306,
+   "file": "stage5-ci/s5r41-D41-red-6/g41s5-D41-red-game-306.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 310,
+   "file": "stage5-ci/s5r41-D41-red-10/g41s5-D41-red-game-310.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 314,
+   "file": "stage5-ci/s5r41-D41-red-14/g41s5-D41-red-game-314.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 322,
+   "file": "stage5-ci/s5r41-D41-red-2/g41s5-D41-red-game-322.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 334,
+   "file": "stage5-ci/s5r41-D41-red-14/g41s5-D41-red-game-334.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 338,
+   "file": "stage5-ci/s5r41-D41-red-18/g41s5-D41-red-game-338.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 354,
+   "file": "stage5-ci/s5r41-D41-red-14/g41s5-D41-red-game-354.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 366,
+   "file": "stage5-ci/s5r41-D41-red-6/g41s5-D41-red-game-366.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 370,
+   "file": "stage5-ci/s5r41-D41-red-10/g41s5-D41-red-game-370.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 374,
+   "file": "stage5-ci/s5r41-D41-red-14/g41s5-D41-red-game-374.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 390,
+   "file": "stage5-ci/s5r41-D41-red-10/g41s5-D41-red-game-390.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 410,
+   "file": "stage5-ci/s5r41-D41-red-10/g41s5-D41-red-game-410.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 462,
+   "file": "stage5-ci/s5r41-D41-red-2/g41s5-D41-red-game-462.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 474,
+   "file": "stage5-ci/s5r41-D41-red-14/g41s5-D41-red-game-474.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 482,
+   "file": "stage5-ci/s5r41-D41-red-2/g41s5-D41-red-game-482.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 514,
+   "file": "stage5-ci/s5r41-D41-red-14/g41s5-D41-red-game-514.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 518,
+   "file": "stage5-ci/s5r41-D41-red-18/g41s5-D41-red-game-518.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 534,
+   "file": "stage5-ci/s5r41-D41-red-14/g41s5-D41-red-game-534.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 542,
+   "file": "stage5-ci/s5r41-D41-red-2/g41s5-D41-red-game-542.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 550,
+   "file": "stage5-ci/s5r41-D41-red-10/g41s5-D41-red-game-550.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 578,
+   "file": "stage5-ci/s5r41-D41-red-18/g41s5-D41-red-game-578.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 3,
+   "file": "stage5-ci/s5r41-D41-red-3/g41s5-D41-red-game-3.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 11,
+   "file": "stage5-ci/s5r41-D41-red-11/g41s5-D41-red-game-11.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 55,
+   "file": "stage5-ci/s5r41-D41-red-15/g41s5-D41-red-game-55.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 59,
+   "file": "stage5-ci/s5r41-D41-red-19/g41s5-D41-red-game-59.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 63,
+   "file": "stage5-ci/s5r41-D41-red-3/g41s5-D41-red-game-63.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 99,
+   "file": "stage5-ci/s5r41-D41-red-19/g41s5-D41-red-game-99.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 107,
+   "file": "stage5-ci/s5r41-D41-red-7/g41s5-D41-red-game-107.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 115,
+   "file": "stage5-ci/s5r41-D41-red-15/g41s5-D41-red-game-115.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 139,
+   "file": "stage5-ci/s5r41-D41-red-19/g41s5-D41-red-game-139.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 143,
+   "file": "stage5-ci/s5r41-D41-red-3/g41s5-D41-red-game-143.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 151,
+   "file": "stage5-ci/s5r41-D41-red-11/g41s5-D41-red-game-151.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 167,
+   "file": "stage5-ci/s5r41-D41-red-7/g41s5-D41-red-game-167.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 175,
+   "file": "stage5-ci/s5r41-D41-red-15/g41s5-D41-red-game-175.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 191,
+   "file": "stage5-ci/s5r41-D41-red-11/g41s5-D41-red-game-191.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 195,
+   "file": "stage5-ci/s5r41-D41-red-15/g41s5-D41-red-game-195.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 203,
+   "file": "stage5-ci/s5r41-D41-red-3/g41s5-D41-red-game-203.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 207,
+   "file": "stage5-ci/s5r41-D41-red-7/g41s5-D41-red-game-207.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 215,
+   "file": "stage5-ci/s5r41-D41-red-15/g41s5-D41-red-game-215.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 219,
+   "file": "stage5-ci/s5r41-D41-red-19/g41s5-D41-red-game-219.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 267,
+   "file": "stage5-ci/s5r41-D41-red-7/g41s5-D41-red-game-267.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 295,
+   "file": "stage5-ci/s5r41-D41-red-15/g41s5-D41-red-game-295.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 307,
+   "file": "stage5-ci/s5r41-D41-red-7/g41s5-D41-red-game-307.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 343,
+   "file": "stage5-ci/s5r41-D41-red-3/g41s5-D41-red-game-343.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 359,
+   "file": "stage5-ci/s5r41-D41-red-19/g41s5-D41-red-game-359.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 379,
+   "file": "stage5-ci/s5r41-D41-red-19/g41s5-D41-red-game-379.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 395,
+   "file": "stage5-ci/s5r41-D41-red-15/g41s5-D41-red-game-395.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 403,
+   "file": "stage5-ci/s5r41-D41-red-3/g41s5-D41-red-game-403.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 423,
+   "file": "stage5-ci/s5r41-D41-red-3/g41s5-D41-red-game-423.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 431,
+   "file": "stage5-ci/s5r41-D41-red-11/g41s5-D41-red-game-431.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 439,
+   "file": "stage5-ci/s5r41-D41-red-19/g41s5-D41-red-game-439.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 451,
+   "file": "stage5-ci/s5r41-D41-red-11/g41s5-D41-red-game-451.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 471,
+   "file": "stage5-ci/s5r41-D41-red-11/g41s5-D41-red-game-471.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 475,
+   "file": "stage5-ci/s5r41-D41-red-15/g41s5-D41-red-game-475.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 483,
+   "file": "stage5-ci/s5r41-D41-red-3/g41s5-D41-red-game-483.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 495,
+   "file": "stage5-ci/s5r41-D41-red-15/g41s5-D41-red-game-495.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 523,
+   "file": "stage5-ci/s5r41-D41-red-3/g41s5-D41-red-game-523.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 539,
+   "file": "stage5-ci/s5r41-D41-red-19/g41s5-D41-red-game-539.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 551,
+   "file": "stage5-ci/s5r41-D41-red-11/g41s5-D41-red-game-551.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 559,
+   "file": "stage5-ci/s5r41-D41-red-19/g41s5-D41-red-game-559.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 587,
+   "file": "stage5-ci/s5r41-D41-red-7/g41s5-D41-red-game-587.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 20,
+   "file": "stage5-ci/s5r41-D41-black-0/g41s5-D41-black-game-20.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 24,
+   "file": "stage5-ci/s5r41-D41-black-4/g41s5-D41-black-game-24.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 32,
+   "file": "stage5-ci/s5r41-D41-black-12/g41s5-D41-black-game-32.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 64,
+   "file": "stage5-ci/s5r41-D41-black-4/g41s5-D41-black-game-64.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 92,
+   "file": "stage5-ci/s5r41-D41-black-12/g41s5-D41-black-game-92.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 104,
+   "file": "stage5-ci/s5r41-D41-black-4/g41s5-D41-black-game-104.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 112,
+   "file": "stage5-ci/s5r41-D41-black-12/g41s5-D41-black-game-112.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 116,
+   "file": "stage5-ci/s5r41-D41-black-16/g41s5-D41-black-game-116.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 120,
+   "file": "stage5-ci/s5r41-D41-black-0/g41s5-D41-black-game-120.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 128,
+   "file": "stage5-ci/s5r41-D41-black-8/g41s5-D41-black-game-128.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 132,
+   "file": "stage5-ci/s5r41-D41-black-12/g41s5-D41-black-game-132.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 148,
+   "file": "stage5-ci/s5r41-D41-black-8/g41s5-D41-black-game-148.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 152,
+   "file": "stage5-ci/s5r41-D41-black-12/g41s5-D41-black-game-152.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 156,
+   "file": "stage5-ci/s5r41-D41-black-16/g41s5-D41-black-game-156.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 164,
+   "file": "stage5-ci/s5r41-D41-black-4/g41s5-D41-black-game-164.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 172,
+   "file": "stage5-ci/s5r41-D41-black-12/g41s5-D41-black-game-172.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 212,
+   "file": "stage5-ci/s5r41-D41-black-12/g41s5-D41-black-game-212.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 240,
+   "file": "stage5-ci/s5r41-D41-black-0/g41s5-D41-black-game-240.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 248,
+   "file": "stage5-ci/s5r41-D41-black-8/g41s5-D41-black-game-248.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 256,
+   "file": "stage5-ci/s5r41-D41-black-16/g41s5-D41-black-game-256.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 260,
+   "file": "stage5-ci/s5r41-D41-black-0/g41s5-D41-black-game-260.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 268,
+   "file": "stage5-ci/s5r41-D41-black-8/g41s5-D41-black-game-268.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 276,
+   "file": "stage5-ci/s5r41-D41-black-16/g41s5-D41-black-game-276.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 308,
+   "file": "stage5-ci/s5r41-D41-black-8/g41s5-D41-black-game-308.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 336,
+   "file": "stage5-ci/s5r41-D41-black-16/g41s5-D41-black-game-336.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 340,
+   "file": "stage5-ci/s5r41-D41-black-0/g41s5-D41-black-game-340.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 348,
+   "file": "stage5-ci/s5r41-D41-black-8/g41s5-D41-black-game-348.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 376,
+   "file": "stage5-ci/s5r41-D41-black-16/g41s5-D41-black-game-376.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 404,
+   "file": "stage5-ci/s5r41-D41-black-4/g41s5-D41-black-game-404.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 416,
+   "file": "stage5-ci/s5r41-D41-black-16/g41s5-D41-black-game-416.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 432,
+   "file": "stage5-ci/s5r41-D41-black-12/g41s5-D41-black-game-432.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 440,
+   "file": "stage5-ci/s5r41-D41-black-0/g41s5-D41-black-game-440.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 464,
+   "file": "stage5-ci/s5r41-D41-black-4/g41s5-D41-black-game-464.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 488,
+   "file": "stage5-ci/s5r41-D41-black-8/g41s5-D41-black-game-488.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 528,
+   "file": "stage5-ci/s5r41-D41-black-8/g41s5-D41-black-game-528.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 532,
+   "file": "stage5-ci/s5r41-D41-black-12/g41s5-D41-black-game-532.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 536,
+   "file": "stage5-ci/s5r41-D41-black-16/g41s5-D41-black-game-536.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 564,
+   "file": "stage5-ci/s5r41-D41-black-4/g41s5-D41-black-game-564.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 572,
+   "file": "stage5-ci/s5r41-D41-black-12/g41s5-D41-black-game-572.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 576,
+   "file": "stage5-ci/s5r41-D41-black-16/g41s5-D41-black-game-576.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 5,
+   "file": "stage5-ci/s5r41-D41-black-5/g41s5-D41-black-game-5.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 13,
+   "file": "stage5-ci/s5r41-D41-black-13/g41s5-D41-black-game-13.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 17,
+   "file": "stage5-ci/s5r41-D41-black-17/g41s5-D41-black-game-17.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 21,
+   "file": "stage5-ci/s5r41-D41-black-1/g41s5-D41-black-game-21.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 37,
+   "file": "stage5-ci/s5r41-D41-black-17/g41s5-D41-black-game-37.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 41,
+   "file": "stage5-ci/s5r41-D41-black-1/g41s5-D41-black-game-41.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 69,
+   "file": "stage5-ci/s5r41-D41-black-9/g41s5-D41-black-game-69.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 73,
+   "file": "stage5-ci/s5r41-D41-black-13/g41s5-D41-black-game-73.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 89,
+   "file": "stage5-ci/s5r41-D41-black-9/g41s5-D41-black-game-89.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 109,
+   "file": "stage5-ci/s5r41-D41-black-9/g41s5-D41-black-game-109.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 133,
+   "file": "stage5-ci/s5r41-D41-black-13/g41s5-D41-black-game-133.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 137,
+   "file": "stage5-ci/s5r41-D41-black-17/g41s5-D41-black-game-137.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 177,
+   "file": "stage5-ci/s5r41-D41-black-17/g41s5-D41-black-game-177.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 181,
+   "file": "stage5-ci/s5r41-D41-black-1/g41s5-D41-black-game-181.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 189,
+   "file": "stage5-ci/s5r41-D41-black-9/g41s5-D41-black-game-189.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 205,
+   "file": "stage5-ci/s5r41-D41-black-5/g41s5-D41-black-game-205.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 209,
+   "file": "stage5-ci/s5r41-D41-black-9/g41s5-D41-black-game-209.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 241,
+   "file": "stage5-ci/s5r41-D41-black-1/g41s5-D41-black-game-241.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 253,
+   "file": "stage5-ci/s5r41-D41-black-13/g41s5-D41-black-game-253.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 257,
+   "file": "stage5-ci/s5r41-D41-black-17/g41s5-D41-black-game-257.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 273,
+   "file": "stage5-ci/s5r41-D41-black-13/g41s5-D41-black-game-273.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 285,
+   "file": "stage5-ci/s5r41-D41-black-5/g41s5-D41-black-game-285.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 305,
+   "file": "stage5-ci/s5r41-D41-black-5/g41s5-D41-black-game-305.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 345,
+   "file": "stage5-ci/s5r41-D41-black-5/g41s5-D41-black-game-345.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 385,
+   "file": "stage5-ci/s5r41-D41-black-5/g41s5-D41-black-game-385.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 405,
+   "file": "stage5-ci/s5r41-D41-black-5/g41s5-D41-black-game-405.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 413,
+   "file": "stage5-ci/s5r41-D41-black-13/g41s5-D41-black-game-413.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 433,
+   "file": "stage5-ci/s5r41-D41-black-13/g41s5-D41-black-game-433.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 457,
+   "file": "stage5-ci/s5r41-D41-black-17/g41s5-D41-black-game-457.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 469,
+   "file": "stage5-ci/s5r41-D41-black-9/g41s5-D41-black-game-469.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 497,
+   "file": "stage5-ci/s5r41-D41-black-17/g41s5-D41-black-game-497.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 505,
+   "file": "stage5-ci/s5r41-D41-black-5/g41s5-D41-black-game-505.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 517,
+   "file": "stage5-ci/s5r41-D41-black-17/g41s5-D41-black-game-517.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 537,
+   "file": "stage5-ci/s5r41-D41-black-17/g41s5-D41-black-game-537.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 549,
+   "file": "stage5-ci/s5r41-D41-black-9/g41s5-D41-black-game-549.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 553,
+   "file": "stage5-ci/s5r41-D41-black-13/g41s5-D41-black-game-553.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 561,
+   "file": "stage5-ci/s5r41-D41-black-1/g41s5-D41-black-game-561.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 573,
+   "file": "stage5-ci/s5r41-D41-black-13/g41s5-D41-black-game-573.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 589,
+   "file": "stage5-ci/s5r41-D41-black-9/g41s5-D41-black-game-589.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 593,
+   "file": "stage5-ci/s5r41-D41-black-13/g41s5-D41-black-game-593.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 2,
+   "file": "stage5-ci/s5r41-D41-black-2/g41s5-D41-black-game-2.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 38,
+   "file": "stage5-ci/s5r41-D41-black-18/g41s5-D41-black-game-38.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 66,
+   "file": "stage5-ci/s5r41-D41-black-6/g41s5-D41-black-game-66.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 74,
+   "file": "stage5-ci/s5r41-D41-black-14/g41s5-D41-black-game-74.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 86,
+   "file": "stage5-ci/s5r41-D41-black-6/g41s5-D41-black-game-86.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 102,
+   "file": "stage5-ci/s5r41-D41-black-2/g41s5-D41-black-game-102.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 106,
+   "file": "stage5-ci/s5r41-D41-black-6/g41s5-D41-black-game-106.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 110,
+   "file": "stage5-ci/s5r41-D41-black-10/g41s5-D41-black-game-110.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 130,
+   "file": "stage5-ci/s5r41-D41-black-10/g41s5-D41-black-game-130.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 142,
+   "file": "stage5-ci/s5r41-D41-black-2/g41s5-D41-black-game-142.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 150,
+   "file": "stage5-ci/s5r41-D41-black-10/g41s5-D41-black-game-150.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 190,
+   "file": "stage5-ci/s5r41-D41-black-10/g41s5-D41-black-game-190.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 194,
+   "file": "stage5-ci/s5r41-D41-black-14/g41s5-D41-black-game-194.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 234,
+   "file": "stage5-ci/s5r41-D41-black-14/g41s5-D41-black-game-234.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 242,
+   "file": "stage5-ci/s5r41-D41-black-2/g41s5-D41-black-game-242.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 258,
+   "file": "stage5-ci/s5r41-D41-black-18/g41s5-D41-black-game-258.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 262,
+   "file": "stage5-ci/s5r41-D41-black-2/g41s5-D41-black-game-262.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 286,
+   "file": "stage5-ci/s5r41-D41-black-6/g41s5-D41-black-game-286.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 294,
+   "file": "stage5-ci/s5r41-D41-black-14/g41s5-D41-black-game-294.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 302,
+   "file": "stage5-ci/s5r41-D41-black-2/g41s5-D41-black-game-302.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 310,
+   "file": "stage5-ci/s5r41-D41-black-10/g41s5-D41-black-game-310.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 322,
+   "file": "stage5-ci/s5r41-D41-black-2/g41s5-D41-black-game-322.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 334,
+   "file": "stage5-ci/s5r41-D41-black-14/g41s5-D41-black-game-334.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 354,
+   "file": "stage5-ci/s5r41-D41-black-14/g41s5-D41-black-game-354.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 358,
+   "file": "stage5-ci/s5r41-D41-black-18/g41s5-D41-black-game-358.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 390,
+   "file": "stage5-ci/s5r41-D41-black-10/g41s5-D41-black-game-390.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 414,
+   "file": "stage5-ci/s5r41-D41-black-14/g41s5-D41-black-game-414.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 418,
+   "file": "stage5-ci/s5r41-D41-black-18/g41s5-D41-black-game-418.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 426,
+   "file": "stage5-ci/s5r41-D41-black-6/g41s5-D41-black-game-426.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 434,
+   "file": "stage5-ci/s5r41-D41-black-14/g41s5-D41-black-game-434.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 438,
+   "file": "stage5-ci/s5r41-D41-black-18/g41s5-D41-black-game-438.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 478,
+   "file": "stage5-ci/s5r41-D41-black-18/g41s5-D41-black-game-478.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 490,
+   "file": "stage5-ci/s5r41-D41-black-10/g41s5-D41-black-game-490.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 510,
+   "file": "stage5-ci/s5r41-D41-black-10/g41s5-D41-black-game-510.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 514,
+   "file": "stage5-ci/s5r41-D41-black-14/g41s5-D41-black-game-514.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 522,
+   "file": "stage5-ci/s5r41-D41-black-2/g41s5-D41-black-game-522.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 526,
+   "file": "stage5-ci/s5r41-D41-black-6/g41s5-D41-black-game-526.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 530,
+   "file": "stage5-ci/s5r41-D41-black-10/g41s5-D41-black-game-530.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 534,
+   "file": "stage5-ci/s5r41-D41-black-14/g41s5-D41-black-game-534.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 598,
+   "file": "stage5-ci/s5r41-D41-black-18/g41s5-D41-black-game-598.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 19,
+   "file": "stage5-ci/s5r41-D41-black-19/g41s5-D41-black-game-19.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 23,
+   "file": "stage5-ci/s5r41-D41-black-3/g41s5-D41-black-game-23.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 31,
+   "file": "stage5-ci/s5r41-D41-black-11/g41s5-D41-black-game-31.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 43,
+   "file": "stage5-ci/s5r41-D41-black-3/g41s5-D41-black-game-43.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 47,
+   "file": "stage5-ci/s5r41-D41-black-7/g41s5-D41-black-game-47.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 55,
+   "file": "stage5-ci/s5r41-D41-black-15/g41s5-D41-black-game-55.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 63,
+   "file": "stage5-ci/s5r41-D41-black-3/g41s5-D41-black-game-63.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 71,
+   "file": "stage5-ci/s5r41-D41-black-11/g41s5-D41-black-game-71.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 75,
+   "file": "stage5-ci/s5r41-D41-black-15/g41s5-D41-black-game-75.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 95,
+   "file": "stage5-ci/s5r41-D41-black-15/g41s5-D41-black-game-95.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 135,
+   "file": "stage5-ci/s5r41-D41-black-15/g41s5-D41-black-game-135.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 163,
+   "file": "stage5-ci/s5r41-D41-black-3/g41s5-D41-black-game-163.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 175,
+   "file": "stage5-ci/s5r41-D41-black-15/g41s5-D41-black-game-175.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 179,
+   "file": "stage5-ci/s5r41-D41-black-19/g41s5-D41-black-game-179.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 199,
+   "file": "stage5-ci/s5r41-D41-black-19/g41s5-D41-black-game-199.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 203,
+   "file": "stage5-ci/s5r41-D41-black-3/g41s5-D41-black-game-203.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 215,
+   "file": "stage5-ci/s5r41-D41-black-15/g41s5-D41-black-game-215.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 219,
+   "file": "stage5-ci/s5r41-D41-black-19/g41s5-D41-black-game-219.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 227,
+   "file": "stage5-ci/s5r41-D41-black-7/g41s5-D41-black-game-227.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 247,
+   "file": "stage5-ci/s5r41-D41-black-7/g41s5-D41-black-game-247.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 255,
+   "file": "stage5-ci/s5r41-D41-black-15/g41s5-D41-black-game-255.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 271,
+   "file": "stage5-ci/s5r41-D41-black-11/g41s5-D41-black-game-271.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 287,
+   "file": "stage5-ci/s5r41-D41-black-7/g41s5-D41-black-game-287.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 295,
+   "file": "stage5-ci/s5r41-D41-black-15/g41s5-D41-black-game-295.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 307,
+   "file": "stage5-ci/s5r41-D41-black-7/g41s5-D41-black-game-307.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 323,
+   "file": "stage5-ci/s5r41-D41-black-3/g41s5-D41-black-game-323.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 343,
+   "file": "stage5-ci/s5r41-D41-black-3/g41s5-D41-black-game-343.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 359,
+   "file": "stage5-ci/s5r41-D41-black-19/g41s5-D41-black-game-359.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 367,
+   "file": "stage5-ci/s5r41-D41-black-7/g41s5-D41-black-game-367.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 371,
+   "file": "stage5-ci/s5r41-D41-black-11/g41s5-D41-black-game-371.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 395,
+   "file": "stage5-ci/s5r41-D41-black-15/g41s5-D41-black-game-395.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 399,
+   "file": "stage5-ci/s5r41-D41-black-19/g41s5-D41-black-game-399.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 403,
+   "file": "stage5-ci/s5r41-D41-black-3/g41s5-D41-black-game-403.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 411,
+   "file": "stage5-ci/s5r41-D41-black-11/g41s5-D41-black-game-411.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 419,
+   "file": "stage5-ci/s5r41-D41-black-19/g41s5-D41-black-game-419.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 507,
+   "file": "stage5-ci/s5r41-D41-black-7/g41s5-D41-black-game-507.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 511,
+   "file": "stage5-ci/s5r41-D41-black-11/g41s5-D41-black-game-511.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 551,
+   "file": "stage5-ci/s5r41-D41-black-11/g41s5-D41-black-game-551.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 555,
+   "file": "stage5-ci/s5r41-D41-black-15/g41s5-D41-black-game-555.json"
+  },
+  {
+   "dataset": "stage5",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 571,
+   "file": "stage5-ci/s5r41-D41-black-11/g41s5-D41-black-game-571.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 8,
+   "file": "ucielo-c/full-ci/gc41-red-8/gc41-C-red-game-8.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 12,
+   "file": "ucielo-c/full-ci/gc41-red-2/gc41-C-red-game-12.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 16,
+   "file": "ucielo-c/full-ci/gc41-red-6/gc41-C-red-game-16.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 20,
+   "file": "ucielo-c/full-ci/gc41-red-0/gc41-C-red-game-20.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 24,
+   "file": "ucielo-c/full-ci/gc41-red-4/gc41-C-red-game-24.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 28,
+   "file": "ucielo-c/full-ci/gc41-red-8/gc41-C-red-game-28.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 64,
+   "file": "ucielo-c/full-ci/gc41-red-4/gc41-C-red-game-64.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 68,
+   "file": "ucielo-c/full-ci/gc41-red-8/gc41-C-red-game-68.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 72,
+   "file": "ucielo-c/full-ci/gc41-red-2/gc41-C-red-game-72.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "h2e2",
+   "game_index": 96,
+   "file": "ucielo-c/full-ci/gc41-red-6/gc41-C-red-game-96.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 1,
+   "file": "ucielo-c/full-ci/gc41-red-1/gc41-C-red-game-1.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 5,
+   "file": "ucielo-c/full-ci/gc41-red-5/gc41-C-red-game-5.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 25,
+   "file": "ucielo-c/full-ci/gc41-red-5/gc41-C-red-game-25.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 45,
+   "file": "ucielo-c/full-ci/gc41-red-5/gc41-C-red-game-45.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 49,
+   "file": "ucielo-c/full-ci/gc41-red-9/gc41-C-red-game-49.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 57,
+   "file": "ucielo-c/full-ci/gc41-red-7/gc41-C-red-game-57.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 61,
+   "file": "ucielo-c/full-ci/gc41-red-1/gc41-C-red-game-61.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 77,
+   "file": "ucielo-c/full-ci/gc41-red-7/gc41-C-red-game-77.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 89,
+   "file": "ucielo-c/full-ci/gc41-red-9/gc41-C-red-game-89.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "b2e2",
+   "game_index": 97,
+   "file": "ucielo-c/full-ci/gc41-red-7/gc41-C-red-game-97.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 14,
+   "file": "ucielo-c/full-ci/gc41-red-4/gc41-C-red-game-14.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 18,
+   "file": "ucielo-c/full-ci/gc41-red-8/gc41-C-red-game-18.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 26,
+   "file": "ucielo-c/full-ci/gc41-red-6/gc41-C-red-game-26.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 30,
+   "file": "ucielo-c/full-ci/gc41-red-0/gc41-C-red-game-30.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 38,
+   "file": "ucielo-c/full-ci/gc41-red-8/gc41-C-red-game-38.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 50,
+   "file": "ucielo-c/full-ci/gc41-red-0/gc41-C-red-game-50.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 62,
+   "file": "ucielo-c/full-ci/gc41-red-2/gc41-C-red-game-62.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 82,
+   "file": "ucielo-c/full-ci/gc41-red-2/gc41-C-red-game-82.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 94,
+   "file": "ucielo-c/full-ci/gc41-red-4/gc41-C-red-game-94.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "g3g4",
+   "game_index": 98,
+   "file": "ucielo-c/full-ci/gc41-red-8/gc41-C-red-game-98.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 19,
+   "file": "ucielo-c/full-ci/gc41-red-9/gc41-C-red-game-19.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 27,
+   "file": "ucielo-c/full-ci/gc41-red-7/gc41-C-red-game-27.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 31,
+   "file": "ucielo-c/full-ci/gc41-red-1/gc41-C-red-game-31.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 43,
+   "file": "ucielo-c/full-ci/gc41-red-3/gc41-C-red-game-43.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 47,
+   "file": "ucielo-c/full-ci/gc41-red-7/gc41-C-red-game-47.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 59,
+   "file": "ucielo-c/full-ci/gc41-red-9/gc41-C-red-game-59.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 67,
+   "file": "ucielo-c/full-ci/gc41-red-7/gc41-C-red-game-67.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 79,
+   "file": "ucielo-c/full-ci/gc41-red-9/gc41-C-red-game-79.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 95,
+   "file": "ucielo-c/full-ci/gc41-red-5/gc41-C-red-game-95.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "red",
+   "opening": "c3c4",
+   "game_index": 99,
+   "file": "ucielo-c/full-ci/gc41-red-9/gc41-C-red-game-99.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 12,
+   "file": "ucielo-c/full-ci/gc41-black-2/gc41-C-black-game-12.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 20,
+   "file": "ucielo-c/full-ci/gc41-black-0/gc41-C-black-game-20.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 28,
+   "file": "ucielo-c/full-ci/gc41-black-8/gc41-C-black-game-28.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 32,
+   "file": "ucielo-c/full-ci/gc41-black-2/gc41-C-black-game-32.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 44,
+   "file": "ucielo-c/full-ci/gc41-black-4/gc41-C-black-game-44.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 64,
+   "file": "ucielo-c/full-ci/gc41-black-4/gc41-C-black-game-64.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 72,
+   "file": "ucielo-c/full-ci/gc41-black-2/gc41-C-black-game-72.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 76,
+   "file": "ucielo-c/full-ci/gc41-black-6/gc41-C-black-game-76.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 88,
+   "file": "ucielo-c/full-ci/gc41-black-8/gc41-C-black-game-88.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "h2e2",
+   "game_index": 92,
+   "file": "ucielo-c/full-ci/gc41-black-2/gc41-C-black-game-92.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 41,
+   "file": "ucielo-c/full-ci/gc41-black-1/gc41-C-black-game-41.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 45,
+   "file": "ucielo-c/full-ci/gc41-black-5/gc41-C-black-game-45.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 53,
+   "file": "ucielo-c/full-ci/gc41-black-3/gc41-C-black-game-53.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 61,
+   "file": "ucielo-c/full-ci/gc41-black-1/gc41-C-black-game-61.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 65,
+   "file": "ucielo-c/full-ci/gc41-black-5/gc41-C-black-game-65.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 69,
+   "file": "ucielo-c/full-ci/gc41-black-9/gc41-C-black-game-69.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 73,
+   "file": "ucielo-c/full-ci/gc41-black-3/gc41-C-black-game-73.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 77,
+   "file": "ucielo-c/full-ci/gc41-black-7/gc41-C-black-game-77.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 81,
+   "file": "ucielo-c/full-ci/gc41-black-1/gc41-C-black-game-81.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "b2e2",
+   "game_index": 97,
+   "file": "ucielo-c/full-ci/gc41-black-7/gc41-C-black-game-97.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 2,
+   "file": "ucielo-c/full-ci/gc41-black-2/gc41-C-black-game-2.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 18,
+   "file": "ucielo-c/full-ci/gc41-black-8/gc41-C-black-game-18.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 30,
+   "file": "ucielo-c/full-ci/gc41-black-0/gc41-C-black-game-30.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 50,
+   "file": "ucielo-c/full-ci/gc41-black-0/gc41-C-black-game-50.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 58,
+   "file": "ucielo-c/full-ci/gc41-black-8/gc41-C-black-game-58.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 74,
+   "file": "ucielo-c/full-ci/gc41-black-4/gc41-C-black-game-74.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 86,
+   "file": "ucielo-c/full-ci/gc41-black-6/gc41-C-black-game-86.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 90,
+   "file": "ucielo-c/full-ci/gc41-black-0/gc41-C-black-game-90.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 94,
+   "file": "ucielo-c/full-ci/gc41-black-4/gc41-C-black-game-94.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "g3g4",
+   "game_index": 98,
+   "file": "ucielo-c/full-ci/gc41-black-8/gc41-C-black-game-98.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 15,
+   "file": "ucielo-c/full-ci/gc41-black-5/gc41-C-black-game-15.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 23,
+   "file": "ucielo-c/full-ci/gc41-black-3/gc41-C-black-game-23.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 31,
+   "file": "ucielo-c/full-ci/gc41-black-1/gc41-C-black-game-31.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 43,
+   "file": "ucielo-c/full-ci/gc41-black-3/gc41-C-black-game-43.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 47,
+   "file": "ucielo-c/full-ci/gc41-black-7/gc41-C-black-game-47.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 51,
+   "file": "ucielo-c/full-ci/gc41-black-1/gc41-C-black-game-51.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 55,
+   "file": "ucielo-c/full-ci/gc41-black-5/gc41-C-black-game-55.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 71,
+   "file": "ucielo-c/full-ci/gc41-black-1/gc41-C-black-game-71.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 83,
+   "file": "ucielo-c/full-ci/gc41-black-3/gc41-C-black-game-83.json"
+  },
+  {
+   "dataset": "ucielo1800",
+   "our_color": "black",
+   "opening": "c3c4",
+   "game_index": 95,
+   "file": "ucielo-c/full-ci/gc41-black-5/gc41-C-black-game-95.json"
+  }
+ ]
+}
