@@ -1,11 +1,12 @@
+# 第四十一轮小网络固定时间快筛(参谋补充的加测,400局,双方3.85秒/手,晋升门建议以这场为准;判据在 nnue_time_manifest.json)
 # 第四十一轮小网络快筛(CircleCI 版,分支 nnue/r41-smallnet1 专属)
 # 网络版 vs 现行默认,200 条开局配对共 400 局,双方同固定节点
-# 3,024,896/手,判据写死在 nnue_screen_manifest.json(点估计 >=52%
+# 3,024,896/手,判据写死在 nnue_time_manifest.json(点估计 >=52%
 # 且按对 bootstrap 95% CI 下界 >45%,才值得上 1,200 局晋升门)。
-# 原本备的 Actions 工作流 nnue-screen1-r41.yml 没触发:开赛时
+# 原本备的 Actions 工作流 nnue-time1-r41.yml 没触发:开赛时
 # root-fix/op2 两个验证赛占满 20 个并发槽、还有 132 个 job 排队,
 # 按主线指示直接改走 CircleCI(开源积分余量三十多万),不干等。
-# 比赛口径一字不改:同一个 run_nnue_screen.py、同一份清单、同一
+# 比赛口径一字不改:同一个 run_nnue_time.py、同一份清单、同一
 # 本开局书;只是分片从 20 改 40,因为免费层单 job 有时长上限,
 # 每分片 5 对 10 局、4 进程,留足余量。固定节点口径下机器快慢
 # 不影响选着,只影响墙钟,所以换平台不污染成绩;遥测 NPS 照报。
@@ -35,7 +36,7 @@ jobs:
       - run:
           name: Attest both arms + ref vectors
           command: |
-            MODE=attest MANIFEST=nnue_screen_manifest.json python3 run_nnue_screen.py
+            MODE=attest MANIFEST=nnue_time_manifest.json python3 run_nnue_time.py
             python3 check_ref_vectors_ci.py
   shard:
     docker: [{image: cimg/python:3.12}]
@@ -50,17 +51,17 @@ jobs:
           no_output_timeout: 55m
           command: |
             SHARD_INDEX=<< parameters.idx >> SHARD_TOTAL=40 POOL_SIZE=4 \
-              MODE=play MANIFEST=nnue_screen_manifest.json \
-              python3 -u run_nnue_screen.py
+              MODE=play MANIFEST=nnue_time_manifest.json \
+              python3 -u run_nnue_time.py
             mkdir -p screen-out
-            cp gnn1-pair-*.json screen-out/
+            cp gnn1t-pair-*.json screen-out/
             ls screen-out
       - store_artifacts:
           path: screen-out
-          destination: nnue-screen1-<< parameters.idx >>
+          destination: nnue-time1-<< parameters.idx >>
 workflows:
   version: 2
-  nnue-screen1:
+  nnue-time1:
     jobs:
       - preflight:
           filters: {branches: {only: nnue/r41-smallnet1}}

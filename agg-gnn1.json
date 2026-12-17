@@ -1,0 +1,12 @@
+{
+ "manifest_id": "r41-nnue-screen1",
+ "pairs": 200,
+ "games": 400,
+ "problems": [],
+ "point": 0.67125,
+ "ci95": [
+  0.62625,
+  0.715
+ ],
+ "verdict_promote": true
+}

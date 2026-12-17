@@ -1,0 +1,79 @@
+{
+ "match_id": "r41-nnue-time1",
+ "file_prefix": "gnn1t",
+ "criterion": "400 局配对固定时间快筛(同 200 条开局 x 网络执红/执黑各一局,双方同 3.85 秒/手,开局书关)。3.85 秒=默认版固定节点版(3,024,896 节点/手)在 CircleCI 上的实测每步耗时,两场可比。判据沿用固定节点版写死的同一条:网络得分率点估计 >=52% 且按对重抽样的 bootstrap 95% CI 下界 >45%。判读口径赛前写死:晋升门建议以固定时间为准——固定节点过、固定时间不过,结论是「评估更准但速度债没还清,晋升门等增量更新或同时间复测」,不许只挑好看的那场报。胜/和/负分开报,分红黑;遥测报两臂实测 NPS、实际节点/手、秒/手。配对两臂同机同批(同分片同进程)。",
+ "pairs": 200,
+ "node_budget": 0,
+ "openings_file": "nnue_screen_openings.json",
+ "files_sha256": {
+  "csearch.c": "ccdb3f8cb22bebaa5f0df470106ece6dcc1ed0f957adee5a3e4f07d95c6129da",
+  "nnue.c": "45e03a91dd372221476be348374272ce3429d416f6ceeb116b7e0211f4055c0a",
+  "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+  "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+  "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+  "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+  "cengine.py": "b1af331293d52e52d404fbd4ad1b906899eb0d1224870d0d8cdf5acaaf0bdca8",
+  "nnue_screen_openings.json": "54a9f742cfd6b4eb3384df9fe4ea5c7169fa97745a284438132805558822e275",
+  "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7",
+  "engine_v516r.py": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87",
+  "small-net1.bin": "23ebb263067c49a9394f253a99d03f117e5bc9af0fbc646a3273debc8dbfdd21",
+  "run_nnue_time.py": "3d10207c0ec1b946f87faa1b14cd497eed5707f6be9260a516e0dcc015eb89cb"
+ },
+ "arms": {
+  "NN": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 3.85,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 0,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "nnue": true,
+    "nnue_weights": "small-net1.bin"
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     96838,
+     46858,
+     68364
+    ]
+   }
+  },
+  "CTL": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 3.85,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 0,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     85393,
+     37806,
+     108504
+    ]
+   }
+  }
+ },
+ "time_limit": 3.85
+}
