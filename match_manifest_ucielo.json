@@ -1,0 +1,60 @@
+{
+ "match_id": "r40-ucielo2000",
+ "file_prefix": "gu40",
+ "criterion": "第40轮天梯口径标定（主线拍板版）：现行引擎 QSNB 对皮卡鱼官方 UCI_Elo 2000 档（Pikafish-2023-03-05 发布版，UCI_LimitStrength=true/UCI_Elo=2000，movetime 1000ms/步，限强机制内部选着为准），每色 100 局共 200 局，开局书与拟合配对赛同（match_runner.OPENINGS 轮换）。报总得分率 + Wilson 95%CI，换算相对 2000 档等效分差 Δ=400*log10(p/(1-p))。单档标定，不设采纳判据，只测坐标。",
+ "opponent": {
+  "type": "pikafish_uci_elo",
+  "release": "Pikafish-2023-03-05",
+  "release_zip_sha256": "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769",
+  "binary": "pika-elo/pikafish",
+  "binary_sha256": "2d2c73c740b01b8e6d525492712c09015629442a84d6d6392d58beadda22b188",
+  "nnue": "pika-elo/pikafish.nnue",
+  "nnue_sha256": "9bed5ed4f2f356d361c859728c68b1f9103fa982e5d9fe658b38f71dcbcec0a9",
+  "options": {
+   "Threads": 1,
+   "Hash": 128,
+   "UCI_LimitStrength": true,
+   "UCI_Elo": 2000
+  },
+  "movetime_ms": 1000
+ },
+ "seed_base": 20261241,
+ "arms": {
+  "U": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "426a1ebd153b76821a055700e8b54ed80807b87390603bb29f4426d3cdc4d332",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     42533,
+     25513,
+     74348
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "e8a831059d228d8c4e32a7c56a1e532d80ac3d3280ed81ffe564695c37302c64",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "eval_c.c": "ca671458173a13cbdd00ea9ff471d4b81a9d9c2859d3449d05d542f7fec614ef",
+    "eval_tables.h": "01e2f56d51c1072f4d16fe282281830296b3d11e4ee31b87ba3ccad9bc7a1f95",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   },
+   "max_nodes": 6049792
+  }
+ }
+}
