@@ -45,6 +45,8 @@
 #include "zobrist_tables.h"
 #include "eval_tables.h"
 #include "cboard.c"
+#include "nnue.c"   /* 第四十一轮小网络（开关项）；含进来使现有
+                       gcc csearch.c eval_c.c 构建命令一字不改 */
 
 extern int eval_board(const signed char *b);
 
@@ -69,6 +71,26 @@ static int g_iter_n = 0;
 
 void cs_set_flags(int tmfix, int qsfix, int lazyeval) {
     g_tmfix = tmfix; g_qsfix = qsfix; g_lazyeval = lazyeval;
+}
+
+/* 第四十一轮「第一个小网络」开关（默认关 = 现行默认逐位不变，
+ * 指纹冒烟把关）。g_nnue 开时四个评估点全走网络；权重没加载
+ * 就开开关，nnue_eval 直接 abort，不静默回退旧评估。
+ * 注意 g_lazyeval 的 cheap 评估和 TM_LAZY_MARGIN 是按旧评估
+ * 标度调的，网络臂不许同时开 lazyeval（cengine 构造时硬拒）。 */
+static int g_nnue = 0;
+void cs_set_nnue(int on) { g_nnue = on; }
+int cs_get_nnue(void) { return g_nnue; }
+int cs_nnue_load(const char *path) { return nnue_load(path); }
+double cs_nnue_eval_f(const signed char *b, int stm) {
+    return nnue_eval_f(b, stm);
+}
+int cs_nnue_eval(const signed char *b, int stm) { return nnue_eval(b, stm); }
+
+/* 行棋方视角静态分：开关关着就是旧表达式逐字原样。 */
+static int eval_stm(int color) {
+    if (g_nnue) return nnue_eval(B, color) * (color == 0 ? 1 : -1);
+    return eval_board(B) * (color == 0 ? 1 : -1);
 }
 int cs_last_salvaged(void) { return g_salvaged; }
 double cs_last_main_frac(void) { return g_main_end_frac; }
@@ -280,7 +302,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
     if (depth >= 3 && ply > 0 && beta < 90000 && !checked) {
         int big = (color == 0) ? big_r : big_b;
         if (big >= 3) {
-            int static_ = eval_board(B) * (color == 0 ? 1 : -1);
+            int static_ = eval_stm(color);
             if (static_ >= beta) {
                 int val = -cs_search(opp, depth - 3, -beta, -beta + 1,
                                      ply + 1, h ^ ZOB_SIDE, big_r, big_b);
@@ -363,7 +385,7 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked) {
     if (checked) {
         int n = gen_legal(color, 1, 0, mv, pseudo_buf[ply]);
         if (n == 0) return -100000 + ply;
-        if (ply > 24) return eval_board(B) * (color == 0 ? 1 : -1);
+        if (ply > 24) return eval_stm(color);
         order_into(mv, n, color, ply, -1, ord);
         for (int i = 0; i < n; i++) {
             int move = ord[i];
@@ -384,13 +406,13 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked) {
             g_lazy_skip++;
             return beta;
         }
-        stand = eval_board(B) * (color == 0 ? 1 : -1);
+        stand = eval_stm(color);
         int d = stand - cheap;
         if (d < 0) d = -d;
         g_lazy_hist[d < 100 ? 0 : d < 250 ? 1 : d < 400 ? 2 :
                     d < 650 ? 3 : d < 850 ? 4 : 5]++;
     } else {
-        stand = eval_board(B) * (color == 0 ? 1 : -1);
+        stand = eval_stm(color);
     }
     if (stand >= beta) return beta;
     if (stand > alpha) alpha = stand;

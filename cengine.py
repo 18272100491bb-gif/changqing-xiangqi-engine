@@ -40,7 +40,7 @@ def _load():
         return _lib
     so = os.path.join(BASE, '_csearch.so')
     srcs = [os.path.join(BASE, s) for s in
-            ('csearch.c', 'cboard.c', 'eval_c.c', 'eval_tables.h',
+            ('csearch.c', 'cboard.c', 'eval_c.c', 'nnue.c', 'eval_tables.h',
              'zobrist_tables.h')]
     if not os.path.exists(so) or \
             os.path.getmtime(so) < max(os.path.getmtime(s) for s in srcs):
@@ -73,6 +73,15 @@ def _load():
     lib.cs_counters.restype = None
     lib.cs_counters.argtypes = [ctypes.POINTER(ctypes.c_longlong)] * 3 + \
                                [ctypes.POINTER(ctypes.c_longlong)]
+    lib.cs_set_nnue.restype = None
+    lib.cs_set_nnue.argtypes = [ctypes.c_int]
+    lib.cs_get_nnue.restype = ctypes.c_int
+    lib.cs_nnue_load.restype = ctypes.c_int
+    lib.cs_nnue_load.argtypes = [ctypes.c_char_p]
+    lib.cs_nnue_eval_f.restype = ctypes.c_double
+    lib.cs_nnue_eval_f.argtypes = [ctypes.c_char_p, ctypes.c_int]
+    lib.cs_nnue_eval.restype = ctypes.c_int
+    lib.cs_nnue_eval.argtypes = [ctypes.c_char_p, ctypes.c_int]
     _lib = lib
     return lib
 
@@ -86,7 +95,8 @@ class Engine:
 
     def __init__(self, depth=6, time_limit=6.0, use_book=True,
                  tt_mode='flat', mate_scan=True, tmfix=True,
-                 qsfix=True, lazyeval=False, node_budget=6049792):
+                 qsfix=True, lazyeval=False, node_budget=6049792,
+                 nnue=False, nnue_weights=None):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -115,9 +125,28 @@ class Engine:
         self.qsfix = qsfix
         self.lazyeval = lazyeval
         self.node_budget = node_budget
+        # 第四十一轮小网络开关（默认关）。开开关必须给权重路径，
+        # 加载失败当场抛错，不许静默用旧评估顶替；lazyeval 的
+        # cheap 评估与裕度是旧评估标度，禁止与网络同开。
+        self.nnue = nnue
+        self.nnue_weights = nnue_weights
+        if nnue and lazyeval:
+            raise ValueError('nnue + lazyeval forbidden: lazy margin '
+                             'is calibrated to the hand eval scale')
+        if nnue and not nnue_weights:
+            raise ValueError('nnue=True requires nnue_weights path')
         self.nodes = 0
         self.last_stats = {}
         self._lib = _load()
+        if self.nnue:
+            rc = self._lib.cs_nnue_load(self._nnue_path().encode())
+            if rc != 0:
+                raise RuntimeError(f'nnue weights refused (rc={rc}): '
+                                   f'{self.nnue_weights}')
+
+    def _nnue_path(self):
+        p = self.nnue_weights
+        return p if os.path.isabs(p) else os.path.join(BASE, p)
 
     def iter_times(self):
         """最近一次 best_move 各完成迭代的耗时（秒），线 2 测量用。"""
@@ -132,6 +161,15 @@ class Engine:
         lib.cs_set_flags(1 if self.tmfix else 0,
                          1 if self.qsfix else 0,
                          1 if self.lazyeval else 0)
+        # 网络开关是 C 侧全局量：同进程红黑两臂交替走时，每步都
+        # 重新声明本臂的开关（和权重路径，同路径加载是空操作），
+        # 绝不继承上一步对手留下的状态。TT 每步 cs_reset 清空，
+        # 两臂之间也没有置换表污染。
+        if self.nnue:
+            rc = lib.cs_nnue_load(self._nnue_path().encode())
+            if rc != 0:
+                raise RuntimeError(f'nnue weights refused (rc={rc})')
+        lib.cs_set_nnue(1 if self.nnue else 0)
         self.nodes = 0
         moves = _py.legal_moves(board, color)
         if not moves:

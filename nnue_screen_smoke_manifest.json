@@ -1,0 +1,75 @@
+{
+ "match_id": "r41-nnue-screen-smoke-mirror",
+ "file_prefix": "gnnsmoke",
+ "criterion": "400 局配对快筛(200 条开局 x 网络执红/执黑各一局,双方同固定节点 3,024,896/手 = 默认预算的一半,开局书关)。判据先写死:网络得分率点估计 >=52% 且按对重抽样的 bootstrap 95% CI 下界 >45%,算「值得上 1,200 局晋升门」;任一不过就不上,先回去改网络。胜/和/负分开报,分红黑。固定节点口径藏速度账:网络全量重算累加器,同墙钟下节点更少,遥测里的实测 NPS 必须和成绩一起报,晋升门若按固定节点打,结论只能说「同节点更强」,不能说「同时间更强」。",
+ "pairs": 5,
+ "node_budget": 20000,
+ "openings_file": "nnue_screen_openings.json",
+ "files_sha256": {
+  "csearch.c": "ccdb3f8cb22bebaa5f0df470106ece6dcc1ed0f957adee5a3e4f07d95c6129da",
+  "nnue.c": "45e03a91dd372221476be348374272ce3429d416f6ceeb116b7e0211f4055c0a",
+  "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+  "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+  "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+  "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+  "cengine.py": "b1af331293d52e52d404fbd4ad1b906899eb0d1224870d0d8cdf5acaaf0bdca8",
+  "run_nnue_screen.py": "302dd0a130d45d58c7419bb012caa02aa7c70973ba2b7b748e50cf8d3595a08b",
+  "nnue_screen_openings.json": "54a9f742cfd6b4eb3384df9fe4ea5c7169fa97745a284438132805558822e275",
+  "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7",
+  "engine_v516r.py": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87"
+ },
+ "arms": {
+  "NN": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     85393,
+     37806,
+     108504
+    ]
+   }
+  },
+  "CTL": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     85393,
+     37806,
+     108504
+    ]
+   }
+  }
+ }
+}
