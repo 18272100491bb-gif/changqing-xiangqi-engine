@@ -145,6 +145,16 @@ commands:
           paths:
             - Pikafish
 
+  build-cengine:
+    description: "Build the C engine shared libs (_csearch.so/_cboard.so) in repo root"
+    steps:
+      - run:
+          name: Build C engine libs
+          command: |
+            gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+            gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
+            ls -la _csearch.so _cboard.so
+
 jobs:
   verify-and-burn:
     docker:
@@ -304,6 +314,89 @@ jobs:
           path: /tmp/cci-label-artifacts
           destination: cci-labels
 
+  pilot-gen:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: medium
+    parameters:
+      shard:
+        type: integer
+        default: 0
+    steps:
+      - checkout
+      - install-toolchain
+      - build-cengine
+      - run:
+          name: Self-play generation shard (C engine QSNB, 100k nodes/move)
+          command: |
+            GEN_GAMES=1600 GEN_SHARD_TOTAL=20 \
+            GEN_SHARD_INDEX=<< parameters.shard >> \
+            GEN_NODES=100000 \
+              python3 pilot_gen.py 2>&1 | tee gen.log
+            ls label-pilot/games | wc -l
+      - persist_to_workspace:
+          root: .
+          paths:
+            - label-pilot/games
+      - store_artifacts:
+          path: label-pilot/games
+          destination: pilot-games-<< parameters.shard >>
+
+  pilot-extract:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: medium
+    steps:
+      - checkout
+      - attach_workspace:
+          at: .
+      - run:
+          name: Extract positions from self-play games
+          command: |
+            python3 pilot_extract.py 2>&1 | tee extract.log
+            ls -la label-pilot/
+      - persist_to_workspace:
+          root: .
+          paths:
+            - label-pilot/positions-all.json
+            - label-pilot/positions-first10k.json
+            - label-pilot/positions-rest.json
+            - label-pilot/extract-stats.json
+      - store_artifacts:
+          path: label-pilot
+          destination: pilot-positions
+
+  pilot-label10k:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: medium
+    parameters:
+      shard:
+        type: integer
+        default: 0
+    steps:
+      - checkout
+      - install-toolchain
+      - setup-pikafish
+      - attach_workspace:
+          at: .
+      - run:
+          name: Label first-10k shard (Pikafish depth10, fresh-game protocol)
+          command: |
+            CALIB_POS=label-pilot/positions-first10k.json \
+            LABEL_DEPTH=10 LABEL_RECHECK=0 \
+            LABEL_SHARD_INDEX=<< parameters.shard >> \
+            LABEL_SHARD_TOTAL=4 CALIB_TAG=pilot10k- \
+              python3 label_calib.py 2>&1 | tee label10k.log
+            ls -la calib-labels-pilot10k-*.json
+      - persist_to_workspace:
+          root: .
+          paths:
+            - calib-labels-pilot10k-shard<< parameters.shard >>.json
+      - store_artifacts:
+          path: calib-labels-pilot10k-shard<< parameters.shard >>.json
+          destination: pilot-labels10k
+
 workflows:
   version: 2
   smoke:
@@ -314,3 +407,27 @@ workflows:
     when: << pipeline.parameters.run_label >>
     jobs:
       - label
+  pilot-a:
+    jobs:
+      - pilot-gen:
+          matrix:
+            parameters:
+              shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+          filters:
+            branches:
+              only: pilot/r40
+      - pilot-extract:
+          requires:
+            - pilot-gen
+          filters:
+            branches:
+              only: pilot/r40
+      - pilot-label10k:
+          matrix:
+            parameters:
+              shard: [0, 1, 2, 3]
+          requires:
+            - pilot-extract
+          filters:
+            branches:
+              only: pilot/r40
