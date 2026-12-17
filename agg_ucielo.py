@@ -52,7 +52,8 @@ def tally(games):
 def main():
     games, invalid = [], []
     seen_idx = set()
-    for fn in sorted(glob.glob(os.path.join(SRC, 'results-gu40-U-*.json'))):
+    for fn in sorted(glob.glob(os.path.join(SRC, '**', 'results-gu40-U-*.json'),
+                               recursive=True)):
         for g in json.load(open(fn)):
             key = (g['our_color'], g['game_index'])
             ok = (g.get('manifest_id') == MAN['match_id']
@@ -64,8 +65,8 @@ def main():
                   and g.get('opponent', {}).get('options', {}).get(
                       'UCI_LimitStrength') is True)
             if not ok:
-                invalid.append({'file': os.path.basename(fn), **key and
-                                {'color': key[0], 'idx': key[1]}})
+                invalid.append({'file': os.path.basename(fn),
+                                'color': key[0], 'idx': key[1]})
                 continue
             if key in seen_idx:
                 invalid.append({'file': os.path.basename(fn),
