@@ -1,0 +1,44 @@
+name: xiangqi-rook-validation-r41
+# Round 41 D-rook preregistered validation: Pikafish depth-16 scan of all
+# 200 UCI_Elo 1800 calibration games, same per-position new-game protocol
+# as the forensics scan (ucinewgame + Clear Hash + readyok, Threads 1).
+on:
+  push:
+    branches: [validation/r41-rook]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Pikafish build + NNUE
+        id: pika-cache
+        uses: actions/cache@v4
+        with:
+          path: Pikafish
+          key: pikafish-build-20261215-v1
+      - name: Build Pikafish
+        if: steps.pika-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
+          cd Pikafish/src && make -j build ARCH=x86-64
+          curl -L -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: scan shard
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: '10'
+        run: python3 forensics_scan.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rook-validation-r41-${{ matrix.shard }}
+          path: scan-shard${{ matrix.shard }}.json
+          if-no-files-found: error
