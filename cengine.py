@@ -65,6 +65,11 @@ def _load():
     lib.cs_seen_add.argtypes = [ctypes.c_char_p]
     lib.cs_set_flags.restype = None
     lib.cs_set_flags.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_int]
+    lib.cs_set_root_flags.restype = None
+    lib.cs_set_root_flags.argtypes = [ctypes.c_int, ctypes.c_int]
+    lib.cs_last_root_stats.restype = None
+    lib.cs_last_root_stats.argtypes = [ctypes.POINTER(ctypes.c_int),
+                                       ctypes.c_int]
     lib.cs_last_salvaged.restype = ctypes.c_int
     lib.cs_last_main_frac.restype = ctypes.c_double
     lib.cs_iter_times.restype = ctypes.c_int
@@ -86,7 +91,8 @@ class Engine:
 
     def __init__(self, depth=6, time_limit=6.0, use_book=True,
                  tt_mode='flat', mate_scan=True, tmfix=True,
-                 qsfix=True, lazyeval=False, node_budget=6049792):
+                 qsfix=True, lazyeval=False, node_budget=6049792,
+                 rootfix=False, rootreserve=False):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -115,6 +121,14 @@ class Engine:
         self.qsfix = qsfix
         self.lazyeval = lazyeval
         self.node_budget = node_budget
+        # 第四十一轮根层选着缺陷修复，默认全关（开关全关与现行默认
+        # 逐位一致，见 round41/root-fix 等价对拍）。rootfix=最小修
+        # （界值不进最终同分带、复核中止只认精确候选、无精确回 PV）；
+        # rootreserve=份额复核（只在 rootfix 开时生效：节点预算下
+        # 主搜索 82%、复核拿剩下约 18%）。翻默认不在本轮权限内，
+        # 配对赛过线也只报「可转正」，等主线拍板。
+        self.rootfix = rootfix
+        self.rootreserve = rootreserve
         self.nodes = 0
         self.last_stats = {}
         self._lib = _load()
@@ -132,6 +146,8 @@ class Engine:
         lib.cs_set_flags(1 if self.tmfix else 0,
                          1 if self.qsfix else 0,
                          1 if self.lazyeval else 0)
+        lib.cs_set_root_flags(1 if self.rootfix else 0,
+                              1 if self.rootreserve else 0)
         self.nodes = 0
         moves = _py.legal_moves(board, color)
         if not moves:
@@ -208,6 +224,19 @@ class Engine:
                           'root_deepened': scan[4].value,
                           'root_recheck_aborted': scan[5].value,
                           'root_band': scan[6].value})
+            _rs = (ctypes.c_int * 10)()
+            lib.cs_last_root_stats(_rs, 10)
+            stats.update({
+                'root_recheck_attempted': _rs[0],
+                'root_recheck_first_ok': _rs[1],
+                'root_deep_attempted': _rs[2],
+                'root_deep_aborted': _rs[3],
+                'root_eligible': _rs[4],
+                'root_source': _rs[5],
+                'root_pv': _py.move_to_uci((_rs[6] // 90, _rs[6] % 90)),
+                'root_pv_score': _rs[7],
+                'root_nodes_main': _rs[8],
+                'root_nodes_first': _rs[9]})
         self.last_stats = stats
         m = out_move.value
         return (m // 90, m % 90), out_score.value
