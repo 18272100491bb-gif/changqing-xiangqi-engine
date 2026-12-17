@@ -14,7 +14,13 @@ import json, os, subprocess, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 BIN = os.path.join(BASE, 'Pikafish/src/pikafish')
-DEPTH, RECHECK, BIGCP = 16, 20, 1200
+# 第四十轮试点扩展：深度与复核可经环境变量覆盖，默认与三十二/三十九
+# 轮口径逐字一致（DEPTH=16、复核开）。试点用 LABEL_DEPTH=10 +
+# LABEL_RECHECK=0 打浅标签；字段名按深度参数化，默认深度下键名
+# 与旧产物完全相同（best16/cp_red16 等）。
+DEPTH = int(os.environ.get('LABEL_DEPTH', '16'))
+RECHECK, BIGCP = 20, 1200
+DO_RECHECK = os.environ.get('LABEL_RECHECK', '1') != '0'
 FRESH = os.environ.get('LABEL_FRESH_GAME', '1') != '0'
 
 
@@ -98,11 +104,11 @@ def main():
             best, score, dreached = pk.search_fen(p['fen'], DEPTH)
             rec = {'fen': p['fen'], 'side': p['side'], 'phase': p['phase'],
                    'total_big': p['total_big'], 'ply': p['ply'],
-                   'best16': best, 'depth16': dreached,
-                   'type16': score['type'] if score else None,
-                   'value16': score['value'] if score else None,
-                   'cp_red16': to_red(score, p['side']) if score else None}
-            if score and (score['type'] == 'mate' or abs(rec['cp_red16']) >= BIGCP):
+                   f'best{DEPTH}': best, f'depth{DEPTH}': dreached,
+                   f'type{DEPTH}': score['type'] if score else None,
+                   f'value{DEPTH}': score['value'] if score else None,
+                   f'cp_red{DEPTH}': to_red(score, p['side']) if score else None}
+            if DO_RECHECK and score and (score['type'] == 'mate' or abs(rec[f'cp_red{DEPTH}']) >= BIGCP):
                 b20, s20, d20 = pk.search_fen(p['fen'], RECHECK)
                 rec.update({'best20': b20, 'depth20': d20,
                             'type20': s20['type'] if s20 else None,

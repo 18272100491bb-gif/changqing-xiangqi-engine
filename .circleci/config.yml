@@ -145,6 +145,17 @@ commands:
           paths:
             - Pikafish
 
+  build-cengine:
+    description: "Build current-default C engine libs"
+    steps:
+      - run:
+          name: Build C engine libs (new default fit+align)
+          command: |
+            gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+            gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
+            sha256sum csearch.c eval_c.c eval_tables.h cengine.py
+            git rev-parse HEAD
+
 jobs:
   verify-and-burn:
     docker:
@@ -304,6 +315,65 @@ jobs:
           path: /tmp/cci-label-artifacts
           destination: cci-labels
 
+  r41-gen:
+    docker: [{image: cimg/python:3.12}]
+    resource_class: medium
+    parameters:
+      shard: {type: integer, default: 0}
+    steps:
+      - checkout
+      - install-toolchain
+      - build-cengine
+      - run:
+          name: Self-play generation (new default C, 4800 games, 100k nodes/move)
+          command: |
+            GEN_GAMES=4800 GEN_SHARD_TOTAL=24 GEN_SHARD_INDEX=<< parameters.shard >> GEN_NODES=100000 GEN_SEED=202612411 python3 r41_gen.py 2>&1 | tee gen.log
+            test $(ls label-r41/games | wc -l) -eq 200
+      - persist_to_workspace:
+          root: .
+          paths: [label-r41/games]
+      - store_artifacts:
+          path: label-r41/games
+          destination: r41-games-<< parameters.shard >>
+  r41-extract:
+    docker: [{image: cimg/python:3.12}]
+    resource_class: medium
+    steps:
+      - checkout
+      - attach_workspace: {at: .}
+      - run:
+          name: Extract, dedupe within batch and against pilot
+          command: |
+            test $(ls label-r41/games | wc -l) -eq 4800
+            python3 r41_extract.py 2>&1 | tee extract.log
+      - persist_to_workspace:
+          root: .
+          paths: [label-r41/positions-all.json, label-r41/extract-stats.json]
+      - store_artifacts:
+          path: label-r41/positions-all.json
+          destination: r41-positions
+      - store_artifacts:
+          path: label-r41/extract-stats.json
+          destination: r41-positions
+  r41-label:
+    docker: [{image: cimg/python:3.12}]
+    resource_class: medium
+    parameters:
+      shard: {type: integer, default: 0}
+    steps:
+      - checkout
+      - install-toolchain
+      - setup-pikafish
+      - attach_workspace: {at: .}
+      - run:
+          name: Pikafish depth10 clean-protocol labeling
+          command: |
+            CALIB_POS=label-r41/positions-all.json LABEL_DEPTH=10 LABEL_RECHECK=0 LABEL_SHARD_INDEX=<< parameters.shard >> LABEL_SHARD_TOTAL=20 CALIB_TAG=r41expand1- python3 label_calib.py 2>&1 | tee label.log
+            ls -la calib-labels-r41expand1-shard<< parameters.shard >>.json
+      - store_artifacts:
+          path: calib-labels-r41expand1-shard<< parameters.shard >>.json
+          destination: r41-labels
+
 workflows:
   version: 2
   smoke:
@@ -314,3 +384,19 @@ workflows:
     when: << pipeline.parameters.run_label >>
     jobs:
       - label
+  r41-expand1:
+    jobs:
+      - r41-gen:
+          matrix:
+            parameters:
+              shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
+          filters: {branches: {only: labels/r41-expand1}}
+      - r41-extract:
+          requires: [r41-gen]
+          filters: {branches: {only: labels/r41-expand1}}
+      - r41-label:
+          matrix:
+            parameters:
+              shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+          requires: [r41-extract]
+          filters: {branches: {only: labels/r41-expand1}}
