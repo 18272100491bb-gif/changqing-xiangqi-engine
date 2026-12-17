@@ -301,7 +301,8 @@ if __name__ == '__main__':
     n = int(os.environ.get('GAMES', '100'))
     si = int(os.environ.get('SHARD_INDEX', '0'))
     st = int(os.environ.get('SHARD_TOTAL', '1'))
-    idxs = [i for i in range(n) if i % st == si]
+    off=int(os.environ.get('INDEX_OFFSET','0'))
+    idxs = [off+i for i in range(n) if i % st == si]
     with Pool(int(os.environ.get('POOL_SIZE', '3'))) as pool:
         games = pool.map(play_one, idxs)
     games.sort(key=lambda g: g['game_index'])
