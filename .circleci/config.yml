@@ -325,16 +325,16 @@ jobs:
       - install-toolchain
       - build-cengine
       - run:
-          name: Self-play generation (new default C, 4800 games, 100k nodes/move)
+          name: Self-play generation (new default C, 4600 games, 100k nodes/move)
           command: |
-            GEN_GAMES=4800 GEN_SHARD_TOTAL=24 GEN_SHARD_INDEX=<< parameters.shard >> GEN_NODES=100000 GEN_SEED=202612411 python3 r41_gen.py 2>&1 | tee gen.log
+            GEN_GAMES=4600 GEN_SHARD_TOTAL=23 GEN_SHARD_INDEX=<< parameters.shard >> GEN_NODES=100000 GEN_SEED=202620411 python3 r41_gen.py 2>&1 | tee gen.log
             test $(ls label-r41/games | wc -l) -eq 200
       - persist_to_workspace:
           root: .
           paths: [label-r41/games]
       - store_artifacts:
           path: label-r41/games
-          destination: r41-games-<< parameters.shard >>
+          destination: r41x2-games-<< parameters.shard >>
   r41-extract:
     docker: [{image: cimg/python:3.12}]
     resource_class: medium
@@ -342,19 +342,19 @@ jobs:
       - checkout
       - attach_workspace: {at: .}
       - run:
-          name: Extract, dedupe within batch and against pilot
+          name: Extract, dedupe within batch and against pilot+expand1
           command: |
-            test $(ls label-r41/games | wc -l) -eq 4800
+            test $(ls label-r41/games | wc -l) -eq 4600
             python3 r41_extract.py 2>&1 | tee extract.log
       - persist_to_workspace:
           root: .
           paths: [label-r41/positions-all.json, label-r41/extract-stats.json]
       - store_artifacts:
           path: label-r41/positions-all.json
-          destination: r41-positions
+          destination: r41x2-positions-all
       - store_artifacts:
           path: label-r41/extract-stats.json
-          destination: r41-positions
+          destination: r41x2-extract-stats
   r41-label:
     docker: [{image: cimg/python:3.12}]
     resource_class: medium
@@ -368,11 +368,11 @@ jobs:
       - run:
           name: Pikafish depth10 clean-protocol labeling
           command: |
-            CALIB_POS=label-r41/positions-all.json LABEL_DEPTH=10 LABEL_RECHECK=0 LABEL_SHARD_INDEX=<< parameters.shard >> LABEL_SHARD_TOTAL=20 CALIB_TAG=r41expand1- python3 label_calib.py 2>&1 | tee label.log
-            ls -la calib-labels-r41expand1-shard<< parameters.shard >>.json
+            CALIB_POS=label-r41/positions-all.json LABEL_DEPTH=10 LABEL_RECHECK=0 LABEL_SHARD_INDEX=<< parameters.shard >> LABEL_SHARD_TOTAL=20 CALIB_TAG=r41expand2- python3 label_calib.py 2>&1 | tee label.log
+            ls -la calib-labels-r41expand2-shard<< parameters.shard >>.json
       - store_artifacts:
-          path: calib-labels-r41expand1-shard<< parameters.shard >>.json
-          destination: r41-labels
+          path: calib-labels-r41expand2-shard<< parameters.shard >>.json
+          destination: r41x2-labels-<< parameters.shard >>
 
 workflows:
   version: 2
@@ -384,19 +384,19 @@ workflows:
     when: << pipeline.parameters.run_label >>
     jobs:
       - label
-  r41-expand1:
+  r41-expand2:
     jobs:
       - r41-gen:
           matrix:
             parameters:
-              shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
-          filters: {branches: {only: labels/r41-expand1}}
+              shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]
+          filters: {branches: {only: labels/r41-expand2-circle}}
       - r41-extract:
           requires: [r41-gen]
-          filters: {branches: {only: labels/r41-expand1}}
+          filters: {branches: {only: labels/r41-expand2-circle}}
       - r41-label:
           matrix:
             parameters:
               shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
           requires: [r41-extract]
-          filters: {branches: {only: labels/r41-expand1}}
+          filters: {branches: {only: labels/r41-expand2-circle}}

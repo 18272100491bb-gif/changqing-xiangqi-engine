@@ -50,10 +50,10 @@ def main():
     files = sorted(glob.glob(os.path.join(GAMES_DIR, 'game-*.json')),
                    key=lambda f: int(f.split('-')[-1].split('.')[0]))
     stats = {'games': 0, 'raw_positions': 0, 'drop_in_check': 0,
-             'drop_after_capture': 0, 'drop_dup': 0, 'drop_pilot_dup': 0, 'kept': 0,
+             'drop_after_capture': 0, 'drop_dup': 0, 'drop_prior_dup': 0, 'kept': 0,
              'by_phase': {}, 'by_split': {}}
     seen = set()
-    pilot_hashes = set(open(os.path.join(BASE, 'label-r41', 'pilot-fen-hashes.txt')).read().split())
+    pilot_hashes = set(open(os.path.join(BASE, 'label-r41', 'prior-fen-hashes.txt')).read().split())
     out = []
     for fn in files:
         g = json.load(open(fn))
@@ -72,14 +72,14 @@ def main():
             elif fen in seen:
                 stats['drop_dup'] += 1
             elif hashlib.sha256(fen.encode()).hexdigest()[:16] in pilot_hashes:
-                stats['drop_pilot_dup'] += 1
+                stats['drop_prior_dup'] += 1
                 seen.add(fen)
             else:
                 seen.add(fen)
                 rec = {'fen': fen, 'side': turn, 'ply': i + 1,
                        'total_big': total_big(board),
                        'phase': phase_of(i + 1, g['plies']),
-                       'game': g['game_index'], 'src': 'expand1-r41',
+                       'game': g['game_index'], 'src': 'expand2-r41',
                        'split': split}
                 out.append(rec)
                 stats['by_phase'][rec['phase']] = \
