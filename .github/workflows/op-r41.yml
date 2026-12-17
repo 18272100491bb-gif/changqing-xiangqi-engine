@@ -1,0 +1,163 @@
+name: xiangqi-op-r41
+# R41 黑方开局应招补丁配对验证: PAT vs CTL (同二进制开关), T=70, 每色600/臂 共2400
+# 主判据: 配对差>0 且 CI下界>-1.0; 详 match_manifest_r41_op.json
+on:
+  workflow_dispatch:
+  push:
+    branches: [opening/r41-patch]
+    paths: ['.github/workflows/op-r41.yml', 'match_manifest_r41_op.json']
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build C libs
+        run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
+      - name: attest arms
+        run: |
+          MODE=attest ARM=CTL MANIFEST=match_manifest_r41_op.json python3 run_match_r35.py
+          MODE=attest ARM=PAT MANIFEST=match_manifest_r41_op.json python3 run_match_r35.py
+      - name: deep cannon anti-bypass probe (gates match)
+        run: python3 probe_deep_cannon_r41.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: op-r41-deep-cannon-probe
+          path: deep-cannon-probe-r41.json
+          if-no-files-found: ignore
+  shard:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - {arm: CTL, color: red, shard: 0}
+          - {arm: CTL, color: black, shard: 0}
+          - {arm: PAT, color: red, shard: 0}
+          - {arm: PAT, color: black, shard: 0}
+          - {arm: CTL, color: red, shard: 1}
+          - {arm: CTL, color: black, shard: 1}
+          - {arm: PAT, color: red, shard: 1}
+          - {arm: PAT, color: black, shard: 1}
+          - {arm: CTL, color: red, shard: 2}
+          - {arm: CTL, color: black, shard: 2}
+          - {arm: PAT, color: red, shard: 2}
+          - {arm: PAT, color: black, shard: 2}
+          - {arm: CTL, color: red, shard: 3}
+          - {arm: CTL, color: black, shard: 3}
+          - {arm: PAT, color: red, shard: 3}
+          - {arm: PAT, color: black, shard: 3}
+          - {arm: CTL, color: red, shard: 4}
+          - {arm: CTL, color: black, shard: 4}
+          - {arm: PAT, color: red, shard: 4}
+          - {arm: PAT, color: black, shard: 4}
+          - {arm: CTL, color: red, shard: 5}
+          - {arm: CTL, color: black, shard: 5}
+          - {arm: PAT, color: red, shard: 5}
+          - {arm: PAT, color: black, shard: 5}
+          - {arm: CTL, color: red, shard: 6}
+          - {arm: CTL, color: black, shard: 6}
+          - {arm: PAT, color: red, shard: 6}
+          - {arm: PAT, color: black, shard: 6}
+          - {arm: CTL, color: red, shard: 7}
+          - {arm: CTL, color: black, shard: 7}
+          - {arm: PAT, color: red, shard: 7}
+          - {arm: PAT, color: black, shard: 7}
+          - {arm: CTL, color: red, shard: 8}
+          - {arm: CTL, color: black, shard: 8}
+          - {arm: PAT, color: red, shard: 8}
+          - {arm: PAT, color: black, shard: 8}
+          - {arm: CTL, color: red, shard: 9}
+          - {arm: CTL, color: black, shard: 9}
+          - {arm: PAT, color: red, shard: 9}
+          - {arm: PAT, color: black, shard: 9}
+          - {arm: CTL, color: red, shard: 10}
+          - {arm: CTL, color: black, shard: 10}
+          - {arm: PAT, color: red, shard: 10}
+          - {arm: PAT, color: black, shard: 10}
+          - {arm: CTL, color: red, shard: 11}
+          - {arm: CTL, color: black, shard: 11}
+          - {arm: PAT, color: red, shard: 11}
+          - {arm: PAT, color: black, shard: 11}
+          - {arm: CTL, color: red, shard: 12}
+          - {arm: CTL, color: black, shard: 12}
+          - {arm: PAT, color: red, shard: 12}
+          - {arm: PAT, color: black, shard: 12}
+          - {arm: CTL, color: red, shard: 13}
+          - {arm: CTL, color: black, shard: 13}
+          - {arm: PAT, color: red, shard: 13}
+          - {arm: PAT, color: black, shard: 13}
+          - {arm: CTL, color: red, shard: 14}
+          - {arm: CTL, color: black, shard: 14}
+          - {arm: PAT, color: red, shard: 14}
+          - {arm: PAT, color: black, shard: 14}
+          - {arm: CTL, color: red, shard: 15}
+          - {arm: CTL, color: black, shard: 15}
+          - {arm: PAT, color: red, shard: 15}
+          - {arm: PAT, color: black, shard: 15}
+          - {arm: CTL, color: red, shard: 16}
+          - {arm: CTL, color: black, shard: 16}
+          - {arm: PAT, color: red, shard: 16}
+          - {arm: PAT, color: black, shard: 16}
+          - {arm: CTL, color: red, shard: 17}
+          - {arm: CTL, color: black, shard: 17}
+          - {arm: PAT, color: red, shard: 17}
+          - {arm: PAT, color: black, shard: 17}
+          - {arm: CTL, color: red, shard: 18}
+          - {arm: CTL, color: black, shard: 18}
+          - {arm: PAT, color: red, shard: 18}
+          - {arm: PAT, color: black, shard: 18}
+          - {arm: CTL, color: red, shard: 19}
+          - {arm: CTL, color: black, shard: 19}
+          - {arm: PAT, color: red, shard: 19}
+          - {arm: PAT, color: black, shard: 19}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Pikafish build + NNUE
+        id: pika-cache
+        uses: actions/cache@v4
+        with:
+          path: Pikafish
+          key: pikafish-build-20261215-v1
+      - name: Build Pikafish
+        if: steps.pika-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
+          cd Pikafish/src && make -j build ARCH=x86-64
+          curl -L -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: setup pypy3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: 'pypy3.10'
+      - name: build C libs
+        run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
+      - name: play shard
+        env:
+          ARM: ${{ matrix.arm }}
+          COLOR: ${{ matrix.color }}
+        run: |
+          GAMES=600 SHARD_INDEX=${{ matrix.shard }} SHARD_TOTAL=20 \
+            POOL_SIZE=4 MODE=play MANIFEST=match_manifest_r41_op.json \
+            pypy3 run_match_r35.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: opr41-${{ matrix.arm }}-${{ matrix.color }}-${{ matrix.shard }}
+          path: |
+            g41op-*.json
+            results-g41op-*.json
+          if-no-files-found: ignore

@@ -1,0 +1,604 @@
+{
+ "definition": "stage5 black games, first our-turn ply13-61 where a black cannon vertical advance >=3 ranks landing in red half (y>=5) is legal; one per game; deterministic stratified 12/opening = 48 of 595 candidates by game_index",
+ "candidates_total": 595,
+ "positions": [
+  {
+   "game": 0,
+   "opening": "h2e2",
+   "ply": 18,
+   "fen": "2bakabnr/4n2r1/3R5/p1p1p1p1p/4c4/9/P1P3P1P/2NCC4/4A2cR/2B1KABN1 b",
+   "deep_cannon_moves": [
+    "e5e1"
+   ],
+   "played_in_game": "e8c7",
+   "played_deep": false
+  },
+  {
+   "game": 48,
+   "opening": "h2e2",
+   "ply": 14,
+   "fen": "r1bakab2/8r/2n1c1n2/pCp1p1p1p/6c2/2P5P/P3P1P2/2N1C1N1R/9/R1BAKAB2 b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "g5g2"
+   ],
+   "played_in_game": "i8d8",
+   "played_deep": false
+  },
+  {
+   "game": 96,
+   "opening": "h2e2",
+   "ply": 14,
+   "fen": "2bakab1r/3r5/2n1c1nc1/p1p1p3p/6p2/9/P1P1P1P1P/NC2C1N2/5R3/2BAKAB1R b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "h7h4",
+    "h7h3",
+    "h7h2",
+    "h7h1",
+    "h7h0"
+   ],
+   "played_in_game": "g7h5",
+   "played_deep": false
+  },
+  {
+   "game": 148,
+   "opening": "h2e2",
+   "ply": 14,
+   "fen": "rnb1kab1r/4a4/4c4/p1p1n1p1p/9/4P4/P1P3P1P/NC2B4/8R/R2AKABN1 b",
+   "deep_cannon_moves": [
+    "e7e4"
+   ],
+   "played_in_game": "e7e4",
+   "played_deep": true
+  },
+  {
+   "game": 196,
+   "opening": "h2e2",
+   "ply": 14,
+   "fen": "r1b1kab1r/4a4/2n1c2c1/p3n1p1p/2p6/2P1C4/P3P1P1P/2N1C1N2/9/R1BAKAB1R b",
+   "deep_cannon_moves": [
+    "e7e4",
+    "h7h4",
+    "h7h3",
+    "h7h2",
+    "h7h1",
+    "h7h0"
+   ],
+   "played_in_game": "c5c4",
+   "played_deep": false
+  },
+  {
+   "game": 252,
+   "opening": "h2e2",
+   "ply": 14,
+   "fen": "r1b1kab1r/4a4/2n1cc3/p1p1n1p1p/9/P8/2P1P1P1P/N3C4/4A4/1RBAK1BNR b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "f7f4",
+    "f7f3",
+    "f7f2",
+    "f7f1",
+    "f7f0"
+   ],
+   "played_in_game": "i9h9",
+   "played_deep": false
+  },
+  {
+   "game": 300,
+   "opening": "h2e2",
+   "ply": 14,
+   "fen": "1rb1kabr1/4a4/2n1c1nc1/p1p3p1p/4C4/4P4/P1P3P1P/R1N1C4/9/2BAKABNR b",
+   "deep_cannon_moves": [
+    "h7h4",
+    "h7h3",
+    "h7h2",
+    "h7h1"
+   ],
+   "played_in_game": "h7h1",
+   "played_deep": true
+  },
+  {
+   "game": 348,
+   "opening": "h2e2",
+   "ply": 20,
+   "fen": "1nbakabn1/5r3/5r3/p1p1p1p1p/4c4/P5P1P/2P1R4/C3C4/4A2c1/RNB1KABN1 b",
+   "deep_cannon_moves": [
+    "e5e2"
+   ],
+   "played_in_game": "f7f5",
+   "played_deep": false
+  },
+  {
+   "game": 400,
+   "opening": "h2e2",
+   "ply": 14,
+   "fen": "1rb1kab1r/4a4/2n1c1n2/2p3p1p/C6c1/9/P1P1P1P1P/C3B4/3N5/R2AKABNR b",
+   "deep_cannon_moves": [
+    "e7e4",
+    "e7e2",
+    "h5h2",
+    "h5h1"
+   ],
+   "played_in_game": "g6g5",
+   "played_deep": false
+  },
+  {
+   "game": 448,
+   "opening": "h2e2",
+   "ply": 14,
+   "fen": "r1bakabn1/8r/2n1c3c/p2Cp3p/2p3p2/9/P1P1P1P1P/2N1C3R/4A4/1RBAK1BN1 b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "i7i3"
+   ],
+   "played_in_game": "i8d8",
+   "played_deep": false
+  },
+  {
+   "game": 500,
+   "opening": "h2e2",
+   "ply": 14,
+   "fen": "r1bakab1r/9/2n3n2/pCp1p1p1p/6c2/9/P1P1c1P1P/N3C1N1R/4A4/1RB1KAB2 b",
+   "deep_cannon_moves": [
+    "g5g2"
+   ],
+   "played_in_game": "c9e7",
+   "played_deep": false
+  },
+  {
+   "game": 548,
+   "opening": "h2e2",
+   "ply": 14,
+   "fen": "r1bakabn1/5r3/2n1cc3/p3p1p1p/2p6/6P2/P1P1P3P/1CN1C1N2/4A3R/1RBAK1B2 b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "f7f4",
+    "f7f3",
+    "f7f2",
+    "f7f1",
+    "f7f0"
+   ],
+   "played_in_game": "f7f3",
+   "played_deep": true
+  },
+  {
+   "game": 1,
+   "opening": "b2e2",
+   "ply": 14,
+   "fen": "3akabnr/5r3/b1n1c2c1/p1R1p1p1p/9/9/P1P1P1P1P/2N1C1NC1/9/2BAKAB1R b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "h7h4",
+    "h7h3"
+   ],
+   "played_in_game": "h7g7",
+   "played_deep": false
+  },
+  {
+   "game": 49,
+   "opening": "b2e2",
+   "ply": 14,
+   "fen": "r1bakab1r/9/n3c3n/p1p1p1p1p/9/4c2C1/P1P3P1P/4C1N2/1R2A4/1NB1KABR1 b",
+   "deep_cannon_moves": [
+    "e4e1"
+   ],
+   "played_in_game": "a9a8",
+   "played_deep": false
+  },
+  {
+   "game": 101,
+   "opening": "b2e2",
+   "ply": 14,
+   "fen": "2bakabnr/5r3/2n1c4/p1p1p1p1p/2c6/9/P1P1P1P1P/2N3N1C/R3C4/2BAKABR1 b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "c5c2"
+   ],
+   "played_in_game": "h9g7",
+   "played_deep": false
+  },
+  {
+   "game": 153,
+   "opening": "b2e2",
+   "ply": 14,
+   "fen": "r1bakab2/8r/2n1c2c1/p1p1p3p/1R4pn1/2P6/P3P1P1P/2N1C1C2/8R/2BAKABN1 b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "h7h0"
+   ],
+   "played_in_game": "c6c5",
+   "played_deep": false
+  },
+  {
+   "game": 201,
+   "opening": "b2e2",
+   "ply": 14,
+   "fen": "r1b1kabnr/4a4/4c2c1/p1p3p1p/4C4/4n4/P1P3P1P/4C4/1R7/1NBAKABNR b",
+   "deep_cannon_moves": [
+    "h7h4",
+    "h7h3",
+    "h7h2",
+    "h7h1"
+   ],
+   "played_in_game": "h7h5",
+   "played_deep": false
+  },
+  {
+   "game": 249,
+   "opening": "b2e2",
+   "ply": 14,
+   "fen": "2bakabnr/r8/2n1c4/p3p1p1p/9/2p3P1P/P3P2c1/2N1C2C1/4A4/1RBAK1BNR b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "h3h0"
+   ],
+   "played_in_game": "h9g7",
+   "played_deep": false
+  },
+  {
+   "game": 301,
+   "opening": "b2e2",
+   "ply": 14,
+   "fen": "r1bakab2/5r3/2n1c1n2/p1p1p1p1p/7c1/2P3P2/P3P3P/C1N3NC1/4A4/R1B1KAB1R b",
+   "deep_cannon_moves": [
+    "e7e3"
+   ],
+   "played_in_game": "a9b9",
+   "played_deep": false
+  },
+  {
+   "game": 349,
+   "opening": "b2e2",
+   "ply": 14,
+   "fen": "1nbakab1r/5r3/4c1C2/p1p1p1p1p/9/2P6/P3P1P1P/2N1c1N2/9/R1BAKAB1R b",
+   "deep_cannon_moves": [
+    "e7e3"
+   ],
+   "played_in_game": "i9i7",
+   "played_deep": false
+  },
+  {
+   "game": 397,
+   "opening": "b2e2",
+   "ply": 14,
+   "fen": "r1bakab2/3r5/2n1c1nc1/p1p1p3p/6p2/P8/2P1P1P1P/2N1CCN2/4A4/R1BAK1BR1 b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "h7h4",
+    "h7h3",
+    "h7h2",
+    "h7h1"
+   ],
+   "played_in_game": "h7i7",
+   "played_deep": false
+  },
+  {
+   "game": 449,
+   "opening": "b2e2",
+   "ply": 14,
+   "fen": "r1bakab1r/9/2n1c1n2/p1p1p3p/6p2/9/P1P1P1c1P/5C2C/4N2R1/RNBAKAB2 b",
+   "deep_cannon_moves": [
+    "e7e3"
+   ],
+   "played_in_game": "c6c5",
+   "played_deep": false
+  },
+  {
+   "game": 497,
+   "opening": "b2e2",
+   "ply": 14,
+   "fen": "1nbakab2/9/r3c1nc1/p1p1p1p1p/9/6P2/P1P1Pr2P/3C2N1C/4A4/RNB1KABR1 b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "h7h4",
+    "h7h3",
+    "h7h2",
+    "h7h1"
+   ],
+   "played_in_game": "h7h3",
+   "played_deep": true
+  },
+  {
+   "game": 549,
+   "opening": "b2e2",
+   "ply": 14,
+   "fen": "2bakabnr/5r3/2n4c1/p1pRp1p1p/9/4c1C2/P1P3P1P/4C4/4A4/1NB1KABNR b",
+   "deep_cannon_moves": [
+    "h7h4",
+    "h7h3",
+    "h7h2",
+    "h7h1"
+   ],
+   "played_in_game": "h9i7",
+   "played_deep": false
+  },
+  {
+   "game": 2,
+   "opening": "g3g4",
+   "ply": 14,
+   "fen": "r1bakab2/3r5/1cn3n2/p1p1p1p1p/9/2P1P1P2/P5c1P/2N1C1NC1/9/R1BAKABR1 b",
+   "deep_cannon_moves": [
+    "b7b4",
+    "b7b3",
+    "b7b2",
+    "b7b1",
+    "b7b0",
+    "g3g0"
+   ],
+   "played_in_game": "b7b3",
+   "played_deep": true
+  },
+  {
+   "game": 50,
+   "opening": "g3g4",
+   "ply": 14,
+   "fen": "2bakab1r/3r5/2n1c1n2/p1p1p1p1p/9/P5P1P/2P1P2c1/2NCB2C1/4A4/R3KABNR b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "h3h0"
+   ],
+   "played_in_game": "i9i8",
+   "played_deep": false
+  },
+  {
+   "game": 98,
+   "opening": "g3g4",
+   "ply": 14,
+   "fen": "1rbakabnr/n8/4c4/p1p1p1p1p/9/1C4P2/P1P1P1c1P/N3BC3/9/1R1AKABNR b",
+   "deep_cannon_moves": [
+    "e7e3"
+   ],
+   "played_in_game": "i9i8",
+   "played_deep": false
+  },
+  {
+   "game": 150,
+   "opening": "g3g4",
+   "ply": 14,
+   "fen": "2bakab2/r2r5/1cn3n2/p1p3p1p/9/4C1P2/P1P1P2cP/2C2R3/9/RNBAKABN1 b",
+   "deep_cannon_moves": [
+    "b7b4",
+    "b7b3",
+    "b7b2",
+    "b7b1"
+   ],
+   "played_in_game": "d8d6",
+   "played_deep": false
+  },
+  {
+   "game": 198,
+   "opening": "g3g4",
+   "ply": 14,
+   "fen": "1rbakabnr/9/2n1c4/p1p1p1p2/9/2P3P1p/P3P2c1/2C1B1NC1/3N5/R2AKAB1R b",
+   "deep_cannon_moves": [
+    "e7e3"
+   ],
+   "played_in_game": "b9b1",
+   "played_deep": false
+  },
+  {
+   "game": 250,
+   "opening": "g3g4",
+   "ply": 14,
+   "fen": "1nbakab1r/5r3/4c1n2/p1p1p1p2/8p/2P3P2/P3P2cP/C3B1NC1/4A4/RNBAK3R b",
+   "deep_cannon_moves": [
+    "e7e3"
+   ],
+   "played_in_game": "h3g3",
+   "played_deep": false
+  },
+  {
+   "game": 298,
+   "opening": "g3g4",
+   "ply": 14,
+   "fen": "r1bakab2/5r3/n3c1n2/p1p1p1p1p/9/P5P2/2P1P2cP/2C1B1NC1/R3A4/1NBAK3R b",
+   "deep_cannon_moves": [
+    "e7e3"
+   ],
+   "played_in_game": "a9b9",
+   "played_deep": false
+  },
+  {
+   "game": 346,
+   "opening": "g3g4",
+   "ply": 14,
+   "fen": "1nbakab1r/3r5/4c1n2/p1p1p1p1p/9/6P2/P1P1P1c1P/R2CB1NC1/4A4/1N2KABR1 b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "g3g0"
+   ],
+   "played_in_game": "i9i8",
+   "played_deep": false
+  },
+  {
+   "game": 398,
+   "opening": "g3g4",
+   "ply": 14,
+   "fen": "2bakab1r/r8/2n1c1n2/p3p1p1p/2p6/6P1P/P1P1P2c1/1CN1B1NC1/4A4/1R2KAB1R b",
+   "deep_cannon_moves": [
+    "e7e3"
+   ],
+   "played_in_game": "a8d8",
+   "played_deep": false
+  },
+  {
+   "game": 450,
+   "opening": "g3g4",
+   "ply": 28,
+   "fen": "2baka3/4nr3/4b4/p1p1p2Rp/1C5c1/2P3PNP/P3P1c2/2N4C1/3rA4/R1BAK1B2 b",
+   "deep_cannon_moves": [
+    "h5h2"
+   ],
+   "played_in_game": "h5h2",
+   "played_deep": true
+  },
+  {
+   "game": 502,
+   "opening": "g3g4",
+   "ply": 14,
+   "fen": "1rbakab2/8r/2n1c1n2/p1p1p1p1p/9/6P2/P1P1P2cP/N1C1B2C1/R3AN3/2BAK3R b",
+   "deep_cannon_moves": [
+    "e7e3"
+   ],
+   "played_in_game": "i8d8",
+   "played_deep": false
+  },
+  {
+   "game": 550,
+   "opening": "g3g4",
+   "ply": 14,
+   "fen": "2bakabnr/5r3/2n1c4/p1p1p1p1p/7c1/2P3P1P/P3P3R/3CB1NC1/9/RN1AKAB2 b",
+   "deep_cannon_moves": [
+    "e7e3"
+   ],
+   "played_in_game": "h9i7",
+   "played_deep": false
+  },
+  {
+   "game": 3,
+   "opening": "c3c4",
+   "ply": 14,
+   "fen": "2bakabnr/9/2n1c4/p3p1p1p/2pC3c1/2P6/P3P1P1P/4B1N2/1r2A2C1/RN2KAB1R b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "h5h2"
+   ],
+   "played_in_game": "b1b8",
+   "played_deep": false
+  },
+  {
+   "game": 51,
+   "opening": "c3c4",
+   "ply": 14,
+   "fen": "2bakabnr/3r5/2n1c4/p1p1p1p1p/5c3/2P5P/P3P1P2/1CN1B2CN/4A4/1RBAK3R b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "f5f2",
+    "f5f1",
+    "f5f0"
+   ],
+   "played_in_game": "g6g5",
+   "played_deep": false
+  },
+  {
+   "game": 99,
+   "opening": "c3c4",
+   "ply": 14,
+   "fen": "rnbakab2/8r/4c1n2/p1p1p1p1p/6c2/2PN5/P3P1P1P/1C2B1N1C/9/1RBAKA2R b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "g5g2"
+   ],
+   "played_in_game": "i8d8",
+   "played_deep": false
+  },
+  {
+   "game": 151,
+   "opening": "c3c4",
+   "ply": 14,
+   "fen": "r1bakab2/3r5/2n1c1n2/pCp1p1p1p/9/2P3P2/P3P3P/2N1C4/7cR/1RBAKABN1 b",
+   "deep_cannon_moves": [
+    "e7e3"
+   ],
+   "played_in_game": "h1d1",
+   "played_deep": false
+  },
+  {
+   "game": 199,
+   "opening": "c3c4",
+   "ply": 14,
+   "fen": "2bakabnr/5r3/2n1c4/p1p1p1p1p/8C/2P6/P3P1P1P/NC2B4/9/R2AKABNR b",
+   "deep_cannon_moves": [
+    "e7e3"
+   ],
+   "played_in_game": "i6i5",
+   "played_deep": false
+  },
+  {
+   "game": 255,
+   "opening": "c3c4",
+   "ply": 14,
+   "fen": "1rbakab1r/9/2n1c1n2/p1p1p1p1p/8c/2P3P2/P3P3P/1C2B1C1N/4A4/RN2KABR1 b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "i5i2"
+   ],
+   "played_in_game": "b9b5",
+   "played_deep": false
+  },
+  {
+   "game": 303,
+   "opening": "c3c4",
+   "ply": 14,
+   "fen": "2bakabnr/1r7/2n1c2c1/2p1p1p1p/9/p1P6/4P1P1P/N1C1B2C1/5N3/R1BAKA2R b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "h7h4",
+    "h7h3"
+   ],
+   "played_in_game": "b8f8",
+   "played_deep": false
+  },
+  {
+   "game": 351,
+   "opening": "c3c4",
+   "ply": 22,
+   "fen": "2bakabnr/5r3/2n6/p1p1p2cp/6p2/P1PN5/8P/3CB2C1/4A2c1/R1BAK2NR b",
+   "deep_cannon_moves": [
+    "h6h3"
+   ],
+   "played_in_game": "g5g4",
+   "played_deep": false
+  },
+  {
+   "game": 403,
+   "opening": "c3c4",
+   "ply": 14,
+   "fen": "r1bakab2/3r5/2n1c1nc1/p1p1p3p/6p2/P1P6/R3P1P1P/1C1CB4/4A4/1N1AK1BNR b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "h7h4",
+    "h7h3",
+    "h7h2",
+    "h7h1"
+   ],
+   "played_in_game": "h7h1",
+   "played_deep": true
+  },
+  {
+   "game": 451,
+   "opening": "c3c4",
+   "ply": 14,
+   "fen": "r1bakabr1/9/2n1c1n2/pCp1p1p1p/c8/2P3P2/P3P3P/2N2C2N/9/1RBAKAB1R b",
+   "deep_cannon_moves": [
+    "e7e3"
+   ],
+   "played_in_game": "h9h2",
+   "played_deep": false
+  },
+  {
+   "game": 503,
+   "opening": "c3c4",
+   "ply": 14,
+   "fen": "2bakab1r/3r5/2n1c1n1c/p1p1p1p1p/9/2P3P2/P3P3P/B3C1C1N/4A4/RN2KAB1R b",
+   "deep_cannon_moves": [
+    "e7e3",
+    "i7i3"
+   ],
+   "played_in_game": "i7i3",
+   "played_deep": true
+  },
+  {
+   "game": 551,
+   "opening": "c3c4",
+   "ply": 14,
+   "fen": "rnbakab2/7r1/4c1n2/p1p1p1p1p/8c/2P5C/P3P1P1P/2NC2N2/4A4/R1BAK1B1R b",
+   "deep_cannon_moves": [
+    "e7e3"
+   ],
+   "played_in_game": "h8h4",
+   "played_deep": false
+  }
+ ]
+}

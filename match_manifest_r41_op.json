@@ -1,0 +1,87 @@
+{
+ "match_id": "r41-opening-patch",
+ "file_prefix": "g41op",
+ "criterion": "第四十一轮黑方开局应招补丁配对验证（判据先写死）。PAT=新默认+opening_patch（三手精确FEN: g3g4->h7g7, b2e2->b9c7, h2e2->h9g7; c3c4 d16亏12cp未入），CTL=同二进制开关关闭。对手 T=70/MultiPV=8/depth=10；开局书与 seed_base=20261240 同第40/41轮（四开局轮换，g3g4 占1/4是设计使然，收益会被开局构成放大，官方尺收益另算）；每色600局/臂共2400局，同局号同种子配对。主判据：PAT-CTL 配对差（1200对，双色合并）为正且95%CI下界>-1.0个百分点。黑方 g3g4 子集得分率单独报；机制检验另报黑方配对差与四开局分账。红方两臂补丁永不触发，预期逐局一致（确定性对照），分歧即查。指纹三局面均为红方行棋且探针关书，故两臂同指纹 [85393,37806,108504]，臂间区分靠 kwargs 回读+逐局首手/遥测。判据过了也只报可转正，翻默认开关等主线。",
+ "opponent": {
+  "temp": 70.0,
+  "multipv": 8,
+  "depth": 10
+ },
+ "seed_base": 20261240,
+ "arms": {
+  "CTL": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "7cc7ca8c3853d19efd250c84b98d24d6cfaf1efafe9e0e0848fdec111c917241",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "opening_patch": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     85393,
+     37806,
+     108504
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "ce201a001966fe702cc15153a0868cafe06a5697e16d27f1df4dcc316c964590",
+    "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+    "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   },
+   "max_nodes": 6049792
+  },
+  "PAT": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "7cc7ca8c3853d19efd250c84b98d24d6cfaf1efafe9e0e0848fdec111c917241",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "opening_patch": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     85393,
+     37806,
+     108504
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "ce201a001966fe702cc15153a0868cafe06a5697e16d27f1df4dcc316c964590",
+    "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+    "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   },
+   "max_nodes": 6049792
+  }
+ }
+}
