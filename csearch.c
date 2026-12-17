@@ -61,6 +61,23 @@ extern int eval_board(const signed char *b);
 #define TM_COEF 2.5
 #define TM_LAZY_MARGIN 515
 static int g_tmfix = 0, g_qsfix = 0, g_lazyeval = 0;
+/* 第四十一轮根层选着缺陷修复开关（默认全关 = 现行默认逐位不变）。
+ *
+ * 病（诊断 rook-diagnosis-r41 + 触发率审计 root-audit-r41）：根层
+ * 非 PV 着法多半只拿到界值（fail-hard 返回的 alpha 本身），与 PV
+ * 的真分数长得一模一样；节点预算下全窗复核 19,661 次尝试全部
+ * 中止，代码回退假平分，再让杀棋威胁等级在假同分带里说了算，
+ * 644 次选着 != PV 全是把 PV 换成界值。
+ *
+ * g_rootfix     最小修：根层给每手记精确/界值（罚前 val >
+ *               alpha_before 为精确，同审计定义）；复核组仍按原法
+ *               尝试全窗复核（含界值，保住时钟口径原设计），
+ *               第一趟全成功才用精确分挑着，复核中止或没尝试时
+ *               最终同分带只收精确候选，池里没精确候选直接回 PV。
+ * g_rootreserve 份额复核（只在 g_rootfix 开时生效，叠加件）：
+ *               节点预算口径下主搜索只用 82% 节点，剩下留给
+ *               复核，复核时恢复全量帽。纯时钟口径不碰。 */
+static int g_rootfix = 0, g_rootreserve = 0;
 static int g_salvaged = 0;
 static long long g_qsfix_trig = 0;
 static long long g_lazy_skip = 0, g_lazy_tot = 0;
@@ -129,6 +146,10 @@ static int eval_stm(int color) {
         return s * (color == 0 ? 1 : -1);
     }
     return eval_board(B) * (color == 0 ? 1 : -1);
+}
+
+void cs_set_root_flags(int rootfix, int rootreserve) {
+    g_rootfix = rootfix; g_rootreserve = rootreserve;
 }
 int cs_last_salvaged(void) { return g_salvaged; }
 double cs_last_main_frac(void) { return g_main_end_frac; }
@@ -548,19 +569,42 @@ static int cs_root_move_value(int color, int move, int depth, uint64_t h0,
 
 typedef struct {
     int move, score, threat, ord, exact, has_exact;
+    int exact_flag;   /* r41：score 是精确分（根层精确或复核成功） */
 } Cand;
 
 typedef struct {
     int ran, mate_scan_worst, tie_group, rechecked, deepened, aborted, band;
+    /* r41 附加遥测：attempted 复核尝试；first_ok 第一趟全成功；
+     * deep_attempted/deep_aborted 加深趟；eligible 最终有资格进带
+     * 的精确候选数（旧路径记 pool 大小）；source 0=旧路径
+     * 1=原精确分带 2=第一趟复核精确分带 3=加深后精确分带
+     * 4=无精确候选回 PV；pv_move/pv_score 选着层之前的 PV。 */
+    int attempted, first_ok, deep_attempted, deep_aborted;
+    int eligible, source, pv_move, pv_score;
+    long long nodes_main, nodes_first;  /* 选着入口/第一趟后的节点数 */
 } RootStats;
 
 static RootStats g_rs;
 
+/* r41：把附加遥测按固定顺序导出（包装层解包成 last_stats）。 */
+void cs_last_root_stats(int *out, int max) {
+    int v[10] = {g_rs.attempted, g_rs.first_ok, g_rs.deep_attempted,
+                 g_rs.deep_aborted, g_rs.eligible, g_rs.source,
+                 g_rs.pv_move, g_rs.pv_score,
+                 (int)g_rs.nodes_main, (int)g_rs.nodes_first};
+    int n = max < 10 ? max : 10;
+    for (int i = 0; i < n; i++) out[i] = v[i];
+}
+
 static void cs_root_select(int color, const int *rs_scores,
-                           const int *rs_moves, int rs_n, uint64_t h0,
+                           const int *rs_moves, const int *rs_exact,
+                           int rs_n, uint64_t h0,
                            int big_r, int big_b, int completed,
                            double t_start, double time_limit,
+                           int pv_move, int pv_score,
                            int *out_move, int *out_score) {
+    g_rs.nodes_main = g_nodes;
+    g_rs.nodes_first = g_nodes;
     /* cands = sorted(_root_scores, key=-score)[:8]，稳定排序 */
     int idx[MAXMV];
     for (int i = 0; i < rs_n; i++) idx[i] = i;
@@ -580,6 +624,7 @@ static void cs_root_select(int color, const int *rs_scores,
         info[i].ord = i;
         info[i].has_exact = 0;
         info[i].exact = 0;
+        info[i].exact_flag = rs_exact[idx[i]];
         bd_make(info[i].move);
         info[i].threat = cs_mate_threat(color);
         bd_unmake();
@@ -597,7 +642,12 @@ static void cs_root_select(int color, const int *rs_scores,
     for (int i = 0; i < np; i++)
         if (info[pool[i]].score >= top - 13) group[ng++] = pool[i];
     int rechecked = 0, deepened = 0, aborted = 0;
+    int attempted = 0, first_ok = 0;
+    int deep_attempted = 0, deep_aborted = 0, deep_applied = 0;
     if (ng > 1 && completed >= 2) {
+        /* 复核组与尝试条件在两种语义下完全相同（含界值）：时钟
+         * 口径下复核真能把界值变精确，最小修不许把这条门焊死。 */
+        attempted = 1;
         int saved_set = g_deadline_set;
         double saved_dl = g_deadline;
         g_deadline_set = time_limit > 0;
@@ -614,6 +664,8 @@ static void cs_root_select(int color, const int *rs_scores,
                 rechecked++;
             }
         }
+        first_ok = ok;
+        g_rs.nodes_first = g_nodes;
         if (ok) {
             int t2 = info[group[0]].exact;
             for (int gi = 1; gi < ng; gi++)
@@ -622,22 +674,60 @@ static void cs_root_select(int color, const int *rs_scores,
             for (int gi = 0; gi < ng; gi++)
                 if (info[group[gi]].exact >= t2 - 13) tied[nt++] = group[gi];
             if (nt > 1 && nt <= 4) {
-                for (int ti = 0; ti < nt && ok; ti++) {
-                    int v;
-                    if (cs_root_move_value(color, info[tied[ti]].move,
-                                           completed + 1, h0, big_r, big_b,
-                                           &v)) {
-                        ok = 0;
-                    } else {
-                        info[tied[ti]].exact = v;
-                        deepened++;
+                deep_attempted = 1;
+                if (g_rootfix) {
+                    /* 加深是精修不是地基：先算进临时数组，整趟成功
+                     * 才套用。半途中止时若只覆写一半，深一层的分和
+                     * 原深度的分不可比；但第一趟是全窗、同深度、
+                     * 整组齐全的精确分，没理由陪葬——保留它挑着。 */
+                    int dv[8], dok = 1;
+                    for (int ti = 0; ti < nt && dok; ti++) {
+                        if (cs_root_move_value(color, info[tied[ti]].move,
+                                               completed + 1, h0, big_r,
+                                               big_b, &dv[ti]))
+                            dok = 0;
                     }
+                    if (dok) {
+                        for (int ti = 0; ti < nt; ti++)
+                            info[tied[ti]].exact = dv[ti];
+                        deepened = nt;
+                        deep_applied = 1;
+                    } else {
+                        deep_aborted = 1;
+                    }
+                } else {
+                    for (int ti = 0; ti < nt && ok; ti++) {
+                        int v;
+                        if (cs_root_move_value(color, info[tied[ti]].move,
+                                               completed + 1, h0, big_r, big_b,
+                                               &v)) {
+                            ok = 0;
+                            deep_aborted = 1;
+                        } else {
+                            info[tied[ti]].exact = v;
+                            deepened++;
+                        }
+                    }
+                    if (ok && deepened > 0) deep_applied = 1;
                 }
             }
         }
         g_deadline_set = saved_set;
         g_deadline = saved_dl;
-        if (ok) {
+        if (g_rootfix) {
+            if (first_ok) {
+                /* 整组全成功才采纳复核分：半趟的精确分作废，不然
+                 * 先复核到的着法凭顺序占便宜，带子又混进不可比的
+                 * 成分。组外候选维持原标记——界值照样进不了带。 */
+                for (int gi = 0; gi < ng; gi++) {
+                    info[group[gi]].score = info[group[gi]].exact;
+                    info[group[gi]].exact_flag = 1;
+                }
+            } else {
+                aborted = 1;
+                rechecked = deepened = 0;
+            }
+        } else if (ok) {
             for (int gi = 0; gi < ng; gi++)
                 if (info[group[gi]].has_exact)
                     info[group[gi]].score = info[group[gi]].exact;
@@ -646,13 +736,49 @@ static void cs_root_select(int color, const int *rs_scores,
             rechecked = deepened = 0;
         }
     }
-    int best_score = info[pool[0]].score;
-    for (int i = 1; i < np; i++)
-        if (info[pool[i]].score > best_score)
-            best_score = info[pool[i]].score;
+    int eligible[8], ne = 0, source = 0;
+    if (g_rootfix) {
+        /* 最终同分带只收精确候选。威胁 2 否决仍走上面的 pool，
+         * 但界值本来就没资格进带，所以否决实际只能把精确候选
+         * 挡在带外；若它把 PV 挡掉之后池里一手精确都不剩，
+         * 下面直接回 PV——否决不许把 PV 换成一手界值。威胁等级
+         * 只在精确候选的真同分带里当次级键。 */
+        for (int i = 0; i < np; i++)
+            if (info[pool[i]].exact_flag) eligible[ne++] = pool[i];
+        source = deep_applied ? 3 : (first_ok ? 2 : 1);
+    } else {
+        for (int i = 0; i < np; i++) eligible[ne++] = pool[i];
+    }
+    if (g_rootfix && ne == 0) {
+        int pv_threat = -1;
+        for (int i = 0; i < nc; i++)
+            if (info[i].move == pv_move) pv_threat = info[i].threat;
+        g_rs.ran = 1;
+        g_rs.mate_scan_worst = pv_threat;
+        g_rs.tie_group = ng;
+        g_rs.rechecked = rechecked;
+        g_rs.deepened = deepened;
+        g_rs.aborted = aborted;
+        g_rs.band = 0;
+        g_rs.attempted = attempted;
+        g_rs.first_ok = first_ok;
+        g_rs.deep_attempted = deep_attempted;
+        g_rs.deep_aborted = deep_aborted;
+        g_rs.eligible = 0;
+        g_rs.source = 4;
+        g_rs.pv_move = pv_move;
+        g_rs.pv_score = pv_score;
+        *out_move = pv_move;
+        *out_score = pv_score;
+        return;
+    }
+    int best_score = info[eligible[0]].score;
+    for (int i = 1; i < ne; i++)
+        if (info[eligible[i]].score > best_score)
+            best_score = info[eligible[i]].score;
     int band[8], nb = 0;
-    for (int i = 0; i < np; i++)
-        if (info[pool[i]].score >= best_score - 13) band[nb++] = pool[i];
+    for (int i = 0; i < ne; i++)
+        if (info[eligible[i]].score >= best_score - 13) band[nb++] = eligible[i];
     int pick = band[0];
     for (int i = 1; i < nb; i++) {
         Cand *c = &info[band[i]], *p = &info[pick];
@@ -669,6 +795,14 @@ static void cs_root_select(int color, const int *rs_scores,
     g_rs.deepened = deepened;
     g_rs.aborted = aborted;
     g_rs.band = nb;
+    g_rs.attempted = attempted;
+    g_rs.first_ok = first_ok;
+    g_rs.deep_attempted = deep_attempted;
+    g_rs.deep_aborted = deep_aborted;
+    g_rs.eligible = ne;
+    g_rs.source = source;
+    g_rs.pv_move = pv_move;
+    g_rs.pv_score = pv_score;
     *out_move = info[pick].move;
     *out_score = info[pick].score;
 }
@@ -713,6 +847,16 @@ int cs_root(const signed char *board, int color, int depth_cap,
      * 的栈、对手臂留下的状态一律不继承。 */
     if (g_nnue && g_nnue_inc) nn_inc_refresh_root(B);
     g_max_nodes = max_nodes;
+    if (g_rootfix && g_rootreserve && mate_scan && max_nodes > 0) {
+        /* 份额复核：节点预算口径补上时钟口径早有的设计——主搜索
+         * 只用 TM_FRAC=0.82 的节点，剩下约 18% 留给复核。用整数
+         * 算术定死取整：max_nodes*82/100 向零截断
+         * （6,049,792 -> 4,960,829，复核名义份额 1,088,963；
+         * 实际中止点还要落到 2048 节点检查点上）。纯时钟口径
+         * （max_nodes=0）一字不改；mate_scan 关时没人用份额，
+         * 也不留。复核前在下面恢复全量帽。 */
+        g_max_nodes = max_nodes * 82 / 100;
+    }
     g_rs.ran = 0;
     int moves[MAXMV];
     int n = gen_legal(color, bd_in_check(color), 0, moves, pseudo_buf[MAXPLY]);
@@ -746,12 +890,12 @@ int cs_root(const signed char *board, int color, int depth_cap,
     g_salvaged = 0;
     g_iter_n = 0;
     g_main_end_frac = -1.0;
-    int rs_scores[MAXMV], rs_moves[MAXMV], rs_n = 0;
+    int rs_scores[MAXMV], rs_moves[MAXMV], rs_exact[MAXMV], rs_n = 0;
     int opp = color ^ 1;
     for (int d = 1; d <= depth_cap; d++) {
         double iter_t0 = now_s();
         int alpha = -INF, cur_best = -INF, cur_m = ordered[0];
-        int sc_scores[MAXMV], sc_moves[MAXMV], sn = 0;
+        int sc_scores[MAXMV], sc_moves[MAXMV], sc_exact[MAXMV], sn = 0;
         int iter_aborted = 0;
         for (int i = 0; i < n; i++) {
             int move = ordered[i];
@@ -766,7 +910,13 @@ int cs_root(const signed char *board, int color, int depth_cap,
                     if (cap < 7) nbr--; else nbb--;
                 }
             }
+            int alpha_before = alpha;
             int val = -cs_search(opp, d - 1, -INF, -alpha, 1, nh, nbr, nbb);
+            /* r41 界值标记（同审计定义）：罚分前 val > alpha_before
+             * 为精确，首手 alpha_before=-INF 自然精确；seen 罚分是
+             * 搜索返回后才套的，不改变标记。半截迭代同法，标记随
+             * sc_* 一起进 salvaged 的候选表。 */
+            int is_exact = val > alpha_before;
             if (!g_aborted && seen_n > 0 && val > -64) {
                 char fen[100];
                 bd_fen(opp, fen);
@@ -776,6 +926,7 @@ int cs_root(const signed char *board, int color, int depth_cap,
             if (g_aborted) { iter_aborted = 1; break; }
             sc_scores[sn] = val;
             sc_moves[sn] = move;
+            sc_exact[sn] = is_exact;
             sn++;
             if (val > cur_best) { cur_best = val; cur_m = move; }
             if (cur_best > alpha) alpha = cur_best;
@@ -792,6 +943,7 @@ int cs_root(const signed char *board, int color, int depth_cap,
                 for (int i = 0; i < sn; i++) {
                     rs_scores[i] = sc_scores[i];
                     rs_moves[i] = sc_moves[i];
+                    rs_exact[i] = sc_exact[i];
                 }
                 g_salvaged = 1;
             }
@@ -806,6 +958,7 @@ int cs_root(const signed char *board, int color, int depth_cap,
         for (int i = 0; i < sn; i++) {
             rs_scores[i] = sc_scores[i];
             rs_moves[i] = sc_moves[i];
+            rs_exact[i] = sc_exact[i];
         }
         /* ordered 按 -score 稳定重排（同分保持本次搜索顺序） */
         int nidx[MAXMV];
@@ -838,8 +991,10 @@ int cs_root(const signed char *board, int color, int depth_cap,
          * g_aborted 是粘性标志，必须在此清零，否则复核会被上一
          * 阶段的中止误杀（第三十六轮 B 门首跑 42 例失败的根源）。 */
         g_aborted = 0;
-        cs_root_select(color, rs_scores, rs_moves, rs_n, h0, big_r, big_b,
-                       completed, t_start, time_limit, &bestm, &best);
+        g_max_nodes = max_nodes;   /* r41 份额：复核拿回全量帽 */
+        cs_root_select(color, rs_scores, rs_moves, rs_exact, rs_n, h0,
+                       big_r, big_b, completed, t_start, time_limit,
+                       bestm, best, &bestm, &best);
     }
     *out_move = bestm;
     *out_score = best;

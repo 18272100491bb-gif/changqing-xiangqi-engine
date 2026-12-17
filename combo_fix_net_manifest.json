@@ -1,0 +1,86 @@
+{
+ "match_id": "r41-combo-fix-net",
+ "file_prefix": "gcombo",
+ "criterion": "组合验证,唯一问题:网络的收益在修好的选着层上还在不在。1,200局=600对配对同开局(新开局书combo_fix_net_openings.json,全新种子21191241起,四式各150均衡,显式排除快筛200+晋升门600+根层赛实际ply8的1167条FEN;每条开局网络红黑各一局,开局书两臂关),双方3.85秒/手固定时间。NN臂=FIX+small-net1增量版(rootfix=True/rootreserve=False/nnue_incremental=True,权重sha256 23ebb263…fdd21);CTL臂=FIX(现行默认,master 78bbdf0根层转正后语义,指纹[85393,37806,108504])。两臂开关全显式写在kwargs里,不靠默认值。判据与晋升门同口径(开赛前写死,别改):网络得分率点估计 >=53% 且按对bootstrap 95% CI下界 >50%。两条都过才算过。过了也不翻默认,FIX+网络一起提请教练拍板。胜/和/负分开报,分红黑、分四式;遥测报两臂NPS/深度/节点,另报root_source/band分布(审计用,不进判据)。触发条件:晋升门r41-nnue-promotion-inc1过判据才许触发;晋升门不过本赛作废。验身:指纹分不开根层开关也分不开增量/全量,preflight三道——kwargs回读+增量计数器、ref-vectors、preflight_combo_r41.py行为检查(game459/452开关对照+网络饱和区同分带)。",
+ "pairs": 600,
+ "node_budget": 0,
+ "openings_file": "combo_fix_net_openings.json",
+ "files_sha256": {
+  "csearch.c": "7a2ea036e3adbe425eba27e434b917f7a1ad150377b5e2aba9b27e36bda38e22",
+  "nnue.c": "4a2e4274977df86c5c28eabfc7186fd366935f1e968cd55a2bd7d9b27920b35e",
+  "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+  "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+  "cboard.c": "8e4b12530ce9987eb50c612ad5310b36c6524cae06f0d6d5d2deb382d33efde4",
+  "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+  "cengine.py": "10c543f85916dc9ae33e4172e9cabf60fb34337a4f89cc27adb54aa8185d8079",
+  "combo_fix_net_openings.json": "7e993d06f97035e6e1c6d69efd4ab61512ea6acc427a48b6e559c752bf8b1a3f",
+  "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7",
+  "engine_v516r.py": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87",
+  "small-net1.bin": "23ebb263067c49a9394f253a99d03f117e5bc9af0fbc646a3273debc8dbfdd21",
+  "run_combo_fix_net.py": "f2f100adbfa226feb066fccd52b118f89b60c20745df9451ba2842532633df84",
+  "preflight_combo_r41.py": "ac89d65c4e9edb71ec7637f88ab7f786cd44336113df98768cab387883cf6179",
+  "agg_combo_fix_net.py": "4cbdbccbaef7b81c8d6b26a78e1e1b1f33601a3de35e03e6a9c1b6901ede2e3f"
+ },
+ "arms": {
+  "NN": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 3.85,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 0,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_weights": "small-net1.bin",
+    "nnue_incremental": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     96838,
+     46858,
+     68364
+    ]
+   }
+  },
+  "CTL": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 3.85,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 0,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     85393,
+     37806,
+     108504
+    ]
+   }
+  }
+ },
+ "time_limit": 3.85
+}

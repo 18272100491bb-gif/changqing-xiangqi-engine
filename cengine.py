@@ -65,6 +65,11 @@ def _load():
     lib.cs_seen_add.argtypes = [ctypes.c_char_p]
     lib.cs_set_flags.restype = None
     lib.cs_set_flags.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_int]
+    lib.cs_set_root_flags.restype = None
+    lib.cs_set_root_flags.argtypes = [ctypes.c_int, ctypes.c_int]
+    lib.cs_last_root_stats.restype = None
+    lib.cs_last_root_stats.argtypes = [ctypes.POINTER(ctypes.c_int),
+                                       ctypes.c_int]
     lib.cs_last_salvaged.restype = ctypes.c_int
     lib.cs_last_main_frac.restype = ctypes.c_double
     lib.cs_iter_times.restype = ctypes.c_int
@@ -112,7 +117,8 @@ class Engine:
     def __init__(self, depth=6, time_limit=6.0, use_book=True,
                  tt_mode='flat', mate_scan=True, tmfix=True,
                  qsfix=True, lazyeval=False, node_budget=6049792,
-                 nnue=False, nnue_weights=None, nnue_incremental=False):
+                 nnue=False, nnue_weights=None, nnue_incremental=False,
+                 rootfix=True, rootreserve=False):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -158,6 +164,21 @@ class Engine:
         self.nnue_incremental = nnue_incremental
         if nnue_incremental and not nnue:
             raise ValueError('nnue_incremental=True requires nnue=True')
+        # 第四十一轮根层选着缺陷修复，2026-12-18 教练拍板转正：
+        # rootfix 默认开、rootreserve 默认关。3,600 局三臂配对
+        # （Actions 50053327727+续跑 50121866039）FIX−CTRL +13.46
+        # 个得分点，95%CI [+11.65, +15.26]，负局 280→92；份额臂
+        # RES−FIX −1.79，按预注册「份额不值」淘汰。rootfix=最小修
+        # （界值不进最终同分带、复核中止只认精确候选、无精确回 PV、
+        # 加深中止保留第一趟精确分）；rootreserve=份额复核（只在
+        # rootfix 开时生效），开关留着不删。两开关全关与翻前默认
+        # 逐位一致（57 局面等价对拍+CTRL 1,200 局同种子复现）。
+        # 指纹协议关 mate_scan，开关开/关指纹同为
+        # [85393, 37806, 108504]——验身必须带行为检查
+        # （game459/452 旧默认送车、新默认走 PV）。回滚标签
+        # default-pre-rootfix-r41（a776550）。
+        self.rootfix = rootfix
+        self.rootreserve = rootreserve
         self.nodes = 0
         self.last_stats = {}
         self._lib = _load()
@@ -196,6 +217,8 @@ class Engine:
         # 增量钩子同样每步重声明：摘/接钩子都会作废累加器栈，
         # cs_root 再从根刷新，对手臂的栈没有机会漏进来。
         lib.cs_set_nnue_inc(1 if self.nnue_incremental else 0)
+        lib.cs_set_root_flags(1 if self.rootfix else 0,
+                              1 if self.rootreserve else 0)
         self.nodes = 0
         moves = _py.legal_moves(board, color)
         if not moves:
@@ -272,6 +295,19 @@ class Engine:
                           'root_deepened': scan[4].value,
                           'root_recheck_aborted': scan[5].value,
                           'root_band': scan[6].value})
+            _rs = (ctypes.c_int * 10)()
+            lib.cs_last_root_stats(_rs, 10)
+            stats.update({
+                'root_recheck_attempted': _rs[0],
+                'root_recheck_first_ok': _rs[1],
+                'root_deep_attempted': _rs[2],
+                'root_deep_aborted': _rs[3],
+                'root_eligible': _rs[4],
+                'root_source': _rs[5],
+                'root_pv': _py.move_to_uci((_rs[6] // 90, _rs[6] % 90)),
+                'root_pv_score': _rs[7],
+                'root_nodes_main': _rs[8],
+                'root_nodes_first': _rs[9]})
         self.last_stats = stats
         m = out_move.value
         return (m // 90, m % 90), out_score.value
