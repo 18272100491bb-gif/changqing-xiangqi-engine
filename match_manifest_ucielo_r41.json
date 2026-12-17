@@ -1,0 +1,61 @@
+{
+ "match_id": "r41-ucielo1800-C",
+ "file_prefix": "gc41",
+ "criterion": "第41轮官方尺标定：新默认候选 C（拟合+对齐）对皮卡鱼官方 UCI_Elo 1800 档（Pikafish-2023-03-05 发布版，UCI_LimitStrength=true/UCI_Elo=1800，movetime 1000ms/步），每色 100 局共 200 局，开局书与上一把同（match_runner.OPENINGS 轮换）。报分色/总胜和负、总得分率 + Wilson 95%CI，换算相对 1800 档等效分差 Δ=400*log10(p/(1-p))。单档标定，只测坐标。",
+ "opponent": {
+  "type": "pikafish_uci_elo",
+  "release": "Pikafish-2023-03-05",
+  "release_zip_sha256": "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769",
+  "binary": "pika-elo/pikafish",
+  "binary_sha256": "2d2c73c740b01b8e6d525492712c09015629442a84d6d6392d58beadda22b188",
+  "nnue": "pika-elo/pikafish.nnue",
+  "nnue_sha256": "9bed5ed4f2f356d361c859728c68b1f9103fa982e5d9fe658b38f71dcbcec0a9",
+  "options": {
+   "Threads": 1,
+   "Hash": 128,
+   "UCI_LimitStrength": true,
+   "UCI_Elo": 1800
+  },
+  "movetime_ms": 1000
+ },
+ "seed_base": 20261241,
+ "arms": {
+  "C": {
+   "engine_module": "cengine_fitalign",
+   "engine_file_sha256": "8cfe7ae82db079188fec397ce18450c0b9eddce63d5bdc9d4166de5eedadb178",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     85393,
+     37806,
+     108504
+    ]
+   },
+   "extra_files_sha256": {
+    "cengine_fitbase.py": "1c950022f4ecdbe47e61820db596ad9228455c5277733068451f287456425eff",
+    "r40_variants/csearch_fitalign.c": "ce201a001966fe702cc15153a0868cafe06a5697e16d27f1df4dcc316c964590",
+    "r40_variants/eval_c_fit.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+    "r40_variants/eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   },
+   "max_nodes": 6049792
+  }
+ }
+}
