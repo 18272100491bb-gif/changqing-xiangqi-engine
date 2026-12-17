@@ -33,18 +33,15 @@ START_FEN = _py.START_FEN
 
 _lib = None
 
-# 第 41 轮黑方开局应招补丁（开关项，默认关闭，主线拍板才翻）。
-# 依据 round41 loss-forensics + Pikafish d16/d20 核验（opening-probe-r41）：
-# 只收 d16 实走亏 >=15cp 且 d16/d20 正招一致的黑方第一手，精确 FEN 命中，
-# 不覆盖中局——评估的深炮高估没有被库修掉，只是开局第一手不再每局先让。
-#   g3g4: h7h3 亏 80/70cp -> h7g7
-#   b2e2: b7e7 亏 18/24cp -> b9c7
-#   h2e2: b7e7 亏 21/13cp -> h9g7
-# c3c4 未入：d16 只亏 12cp（d20 16cp，贴线，留下一批）。
+# 第 41 轮黑方开局应招补丁·第二轮（开关项，默认关闭，主线拍板才翻）。
+# 第一轮三手补丁（opening-patch-r41.md）主判据没过：只有 g3g4 一手在挣钱，
+# h2e2->h9g7（-8.33 点）与 b2e2->b9c7（-7.67 点）同方向倒贴——皮卡鱼的
+# 安静正招要靠后续局面理解兑现，咱的评估暂时接不住，原应招 b7e7 中炮
+# 账面亏 18-21cp 却给了引擎自己会使的反击结构。故两手砍掉、不再进补丁
+# （c3c4 第一轮就未入）。只剩真坑一手，精确 FEN 命中，不覆盖中局：
+#   g3g4: h7h3 亏 80/70cp (d16/d20) -> h7g7
 BLACK_OPENING_PATCH = {
     'rnbakabnr/9/1c5c1/p1p1p1p1p/9/6P2/P1P1P3P/1C5C1/9/RNBAKABNR b': 'h7g7',
-    'rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/4C2C1/9/RNBAKABNR b': 'b9c7',
-    'rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR b': 'h9g7',
 }
 
 
@@ -169,7 +166,7 @@ class Engine:
                         'completed_depth': 0, 'book': True, 'nodes': 0,
                         'seconds': round(time.time() - t_start, 3)}
                     return bm, _py.evaluate(board)
-        # 黑方开局应招补丁（精确 FEN，仅三手；开关 opening_patch）
+        # 黑方开局应招补丁（精确 FEN，仅 g3g4 一手；开关 opening_patch）
         if self.opening_patch and color == 'b':
             pu = BLACK_OPENING_PATCH.get(_py.to_fen(board, color))
             if pu is not None:
