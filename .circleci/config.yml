@@ -41,5 +41,5 @@ workflows:
       - train:
           matrix:
             parameters:
-              cfg: [A, B, C, D]
+              cfg: [E, F, G, H, I, J]
           filters: {branches: {only: net/r41-small-net1}}

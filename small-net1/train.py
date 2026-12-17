@@ -23,6 +23,13 @@ CONFIGS = {
     'B': dict(lr=1.5e-3, wd=1e-4, seed=7),
     'C': dict(lr=1e-3,   wd=1e-3, seed=20261217),
     'D': dict(lr=2.5e-3, wd=3e-5, seed=20261217),
+    # 第二轮(见 PREREG 修订记录):A-D 的 val 最优全在 6-9 epoch,排程长十倍
+    'E': dict(lr=1.5e-3, wd=1e-4, seed=20261217, epochs=20),
+    'F': dict(lr=1e-3,   wd=1e-3, seed=20261217, epochs=20),
+    'G': dict(lr=2.5e-3, wd=3e-5, seed=20261217, epochs=14),
+    'H': dict(lr=1.5e-3, wd=0.05, seed=20261217, epochs=30),
+    'I': dict(lr=1.5e-3, wd=0.2,  seed=20261217, epochs=30),
+    'J': dict(lr=8e-4,   wd=0.05, seed=20261217, epochs=40),
 }
 
 class Net(nn.Module):
@@ -159,11 +166,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--config', default='A'); ap.add_argument('--out', default='out-A')
     ap.add_argument('--data', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'train-val.npz'))
-    ap.add_argument('--epochs', type=int, default=160); ap.add_argument('--batch', type=int, default=8192)
+    ap.add_argument('--epochs', type=int, default=0); ap.add_argument('--batch', type=int, default=8192)
     ap.add_argument('--subset', type=int, default=0); ap.add_argument('--threads', type=int, default=0)
     a = ap.parse_args()
     if a.threads: torch.set_num_threads(a.threads)
     cfg = CONFIGS[a.config]
+    if not a.epochs: a.epochs = cfg.get('epochs', 160)
     torch.manual_seed(cfg['seed']); np.random.seed(cfg['seed'] % 2**31)
     tr = load(a.data, 0); va = load(a.data, 1)
     if a.subset:
