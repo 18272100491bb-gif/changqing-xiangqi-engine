@@ -10,6 +10,10 @@ workflow:
 
 smoke:
   image: python:3.12-slim
+  rules:
+    - if: '$PROBE'
+      when: never
+    - when: on_success
   script:
     - python3 --version
     - ls -la
@@ -24,7 +28,10 @@ smoke:
 # 冒烟可改 5。开赛前运行器双向验明正身，不合拒赛。
 calib-ucielo:
   image: python:3.12
-  when: manual
+  rules:
+    - if: '$PROBE'
+      when: never
+    - when: manual
   parallel:
     matrix:
       - COLOR: [red, black]
@@ -54,3 +61,90 @@ calib-ucielo:
     paths:
       - gu40-*.json
       - results-gu40-*.json
+
+# GitLab burst-pool probe (branch probe/gitlab-burst only).
+# Web trigger only (workflow rule above); pushes and mirror pulls run nothing.
+# Run pipeline with PROBE=cpu (50 small jobs, queue/concurrency/billing),
+# or separately PROBE=gpu (one T4 job). Read Usage Quotas before/after each.
+probe-cpu:
+  stage: test
+  image: python:3.12-slim
+  tags: [saas-linux-small-amd64]
+  parallel: 50
+  rules:
+    - if: '$PROBE == "cpu"'
+  timeout: 10m
+  script:
+    - |
+      python3 - <<'PY'
+      import os,json,time,platform,datetime
+      start=time.time()
+      def ts(x):
+          try: return datetime.datetime.fromisoformat(x.replace('Z','+00:00')).timestamp()
+          except Exception: return None
+      # 120s overlap window: long enough to see queueing waves, cheap enough (~50x2min)
+      time.sleep(120)
+      end=time.time()
+      mem=open('/proc/meminfo').readline().strip()
+      d=dict(index=int(os.environ['CI_NODE_INDEX']),total=int(os.environ['CI_NODE_TOTAL']),
+        pipeline_created=os.environ.get('CI_PIPELINE_CREATED_AT'),
+        job_started=os.environ.get('CI_JOB_STARTED_AT'),
+        script_start=start,script_end=end,
+        queue_plus_setup_s=(start-ts(os.environ['CI_PIPELINE_CREATED_AT'])) if os.environ.get('CI_PIPELINE_CREATED_AT') else None,
+        nproc=os.cpu_count(),meminfo=mem,host=platform.node(),
+        runner=os.environ.get('CI_RUNNER_DESCRIPTION'),job_id=os.environ.get('CI_JOB_ID'))
+      open(f"probe-{d['index']:02d}.json",'w').write(json.dumps(d,indent=2))
+      print(d)
+      PY
+  artifacts:
+    paths: ["probe-*.json"]
+    expire_in: 7 days
+
+probe-cpu-aggregate:
+  stage: deploy
+  image: python:3.12-slim
+  tags: [saas-linux-small-amd64]
+  needs: [probe-cpu]
+  rules:
+    - if: '$PROBE == "cpu"'
+  timeout: 10m
+  script:
+    - |
+      python3 - <<'PY'
+      import json,glob,statistics
+      rows=[json.load(open(f)) for f in sorted(glob.glob('probe-*.json'))]
+      events=[]
+      for r in rows: events += [(r['script_start'],1),(r['script_end'],-1)]
+      cur=mx=0
+      for t,d in sorted(events,key=lambda x:(x[0],-x[1])): cur+=d; mx=max(mx,cur)
+      q=[r['queue_plus_setup_s'] for r in rows if r['queue_plus_setup_s'] is not None]
+      out=dict(jobs=len(rows),max_concurrent_observed=mx,
+        queue_plus_setup_s=dict(min=min(q),median=statistics.median(q),p90=sorted(q)[int(.9*len(q))-1],max=max(q)),
+        nproc_values=sorted({r['nproc'] for r in rows}),
+        distinct_hosts=len({r['host'] for r in rows}),
+        total_script_minutes=sum(r['script_end']-r['script_start'] for r in rows)/60,
+        wall_s=max(r['script_end'] for r in rows)-min(r['script_start'] for r in rows),
+        note='Compare Usage Quotas compute minutes before/after; script minutes exclude image pull/setup billing details')
+      open('probe-cpu-summary.json','w').write(json.dumps(out,indent=2,ensure_ascii=False))
+      print(json.dumps(out,indent=2,ensure_ascii=False))
+      PY
+  artifacts:
+    paths: ["probe-cpu-summary.json","probe-*.json"]
+    expire_in: 30 days
+
+probe-gpu:
+  stage: test
+  image: nvidia/cuda:12.4.1-base-ubuntu22.04
+  tags: [saas-linux-medium-amd64-gpu-standard]
+  rules:
+    - if: '$PROBE == "gpu"'
+  timeout: 15m
+  script:
+    - date -u +%FT%TZ; echo "pipeline=$CI_PIPELINE_CREATED_AT job=$CI_JOB_STARTED_AT runner=$CI_RUNNER_DESCRIPTION"
+    - nproc || true; free -h || true; nvidia-smi
+    - nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv > probe-gpu.txt
+    - sleep 60
+    - date -u +%FT%TZ
+  artifacts:
+    paths: ["probe-gpu.txt"]
+    expire_in: 30 days
