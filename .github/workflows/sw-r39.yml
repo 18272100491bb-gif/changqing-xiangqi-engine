@@ -233,7 +233,7 @@ jobs:
           COLOR: ${{ matrix.color }}
         run: |
           GAMES=600 SHARD_INDEX=${{ matrix.shard }} SHARD_TOTAL=20 \
-            POOL_SIZE=3 MODE=play MANIFEST=match_manifest_r39_g0.json \
+            POOL_SIZE=4 MODE=play MANIFEST=match_manifest_r39_g0.json \
             pypy3 run_match_r35.py
       - uses: actions/upload-artifact@v4
         if: always()

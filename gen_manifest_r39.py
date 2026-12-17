@@ -12,6 +12,9 @@ cengine 当前默认 node_budget=6,049,792 非零——时钟口径臂（CTL/LZ�
 同值（运行器逐手传 max_nodes，与 r38 NB 系臂同口径）。
 全臂 kwargs 逐项显式（tmfix/qsfix/lazyeval/node_budget/time_limit），
 不靠默认值回读蒙混。
+指纹逐臂用各自 kwargs 生成（第四十轮修复，见 fingerprint() 注释）；
+本文件若再运行会覆盖存档清单，数值与第 39 轮实派清单不同属预期
+（存档清单的四臂指纹是旧法的 UNION 默认口径，见主报告第 39 轮段）。
 """
 import hashlib, importlib, json, os, sys
 
@@ -39,12 +42,19 @@ def sha256_of(path):
     return h.hexdigest()
 
 
-def fingerprint(mod):
+def fingerprint(mod, kwargs):
+    # 第四十轮修复：指纹必须用臂自己的 kwargs 构建探针引擎，只覆写
+    # 固定协议四项（depth/time_limit/mate_scan/use_book），语义开关
+    # 取臂登记值——与 run_match_r35.py 的 attest 探针同法。第 39 轮
+    # 旧法只传协议字段、开关全走引擎当前默认，四臂指纹同为当时的
+    # 默认（UNION）口径 [42533, 25513, 57485]，区分不了臂。
+    probe_kwargs = dict(kwargs)
+    probe_kwargs.update(depth=FP_DEPTH, time_limit=None,
+                        mate_scan=False, use_book=False)
     nodes = []
     for fen in POSITIONS:
         board, turn = mod.parse_fen(fen)
-        e = mod.Engine(depth=FP_DEPTH, time_limit=None, tt_mode='flat',
-                       mate_scan=False, use_book=False)
+        e = mod.Engine(**probe_kwargs)
         e.best_move(board, turn)
         nodes.append(e.last_stats['nodes'])
     return {'depth': FP_DEPTH, 'positions': POSITIONS, 'nodes': nodes}
@@ -56,7 +66,7 @@ def carm(kwargs, max_nodes=None):
             'engine_file_sha256': sha256_of(
                 os.path.join(BASE, 'cengine.py')),
             'kwargs': kwargs,
-            'fingerprint': fingerprint(mod),
+            'fingerprint': fingerprint(mod, kwargs),
             'extra_files_sha256': {
                 rel: sha256_of(os.path.join(BASE, rel)) for rel in C_EXTRA}}
     if max_nodes:

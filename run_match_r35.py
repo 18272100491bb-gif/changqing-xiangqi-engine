@@ -13,6 +13,10 @@
 (c) 行为指纹：每臂在清单的 3 个固定基准局面以固定协议（depth=5、
     time_limit=None、mate_scan=False、use_book=False、新实例）跑
     best_move，节点数须与清单存档值逐个一致，不一致拒赛（exit 5）。
+    探针引擎必须用臂自己登记的 kwargs 构建、只覆写上述协议四项，
+    语义开关（tmfix/qsfix/lazyeval/node_budget/tt_mode 等）一律取
+    臂登记值（第四十轮修复：第 39 轮旧法只传协议字段、开关全走
+    引擎当前默认，四臂共用一个默认指纹、区分不了臂，已废）。
     Zobrist 为固定种子（Random(20261215)），节点数跨进程确定。
 (d) 裁决只认实测遥测：每局落盘 arm_report（模块/sha256/kwargs 回显）
     与逐手遥测（我方每手的 completed_depth/seconds/nodes/book，取自
@@ -91,9 +95,15 @@ def attest(spec):
     nodes = []
     for fen in fp['positions']:
         board, turn = ev.parse_fen(fen)
-        e = ev.Engine(depth=fp['depth'], time_limit=None,
-                      tt_mode=spec['kwargs'].get('tt_mode', 'flat'),
-                      mate_scan=False, use_book=False)
+        # 第四十轮修复：探针用臂自己的 kwargs 构建，只覆写固定协议
+        # 四项（depth/time_limit/mate_scan/use_book）；语义开关取臂
+        # 登记值，与 gen_manifest 的指纹生成同法（两边必须同法，
+        # 否则 attest 必然误拒/误放）。旧法只传协议字段，开关全走
+        # 引擎当前默认——第 39 轮四臂因此共用 UNION 默认指纹。
+        probe_kwargs = dict(spec['kwargs'])
+        probe_kwargs.update(depth=fp['depth'], time_limit=None,
+                            mate_scan=False, use_book=False)
+        e = ev.Engine(**probe_kwargs)
         e.best_move(board, turn)
         nodes.append(e.last_stats['nodes'])
     if nodes != fp['nodes']:
