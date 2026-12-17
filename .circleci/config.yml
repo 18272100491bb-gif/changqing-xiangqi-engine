@@ -20,7 +20,9 @@ commands:
   setup-pikafish:
     steps:
       - restore_cache:
-          keys: [pikafish-build-20261215-v1-{{ .Environment.CIRCLE_SHA1 }}, pikafish-build-20261215-v1-]
+          keys:
+            - pikafish-build-20261215-v1-{{ .Environment.CIRCLE_SHA1 }}
+            - pikafish-build-20261215-v1-
       - run:
           name: Build Pikafish + NNUE (cache miss only)
           command: |
