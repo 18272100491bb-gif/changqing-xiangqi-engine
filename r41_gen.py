@@ -25,7 +25,7 @@ import cengine
 from match_runner import OPENINGS
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-OUTDIR = os.path.join(BASE, 'label-r41', 'games')
+OUTDIR = os.path.join(BASE, os.environ.get('GEN_OUTDIR', 'label-r41/games'))  # 第二批 CI 按分片隔离输出目录
 GAMES = int(os.environ.get('GEN_GAMES', '2000'))
 NODES = int(os.environ.get('GEN_NODES', '100000'))
 OPEN_PLIES = int(os.environ.get('GEN_OPEN_PLIES', '10'))

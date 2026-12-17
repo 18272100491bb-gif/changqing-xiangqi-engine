@@ -54,3 +54,113 @@ calib-ucielo:
     paths:
       - gu40-*.json
       - results-gu40-*.json
+
+# ── 第41轮标签扩量第二批（分支 labels/r41-expand2-gitlab 专属）────
+# 第一批（CircleCI）管线的 GitLab 移植，口径逐项相同：新默认 C 引擎
+# 自对弈每步 10 万节点 → 抽取去重（本批内 + 试点 + 第一批，哈希集
+# 在 label-r41/）→ 皮卡鱼深度 10 干净协议标注 → 按局切 train/holdout。
+# 三段逻辑全在 ci_expand2.sh，本文件只管分片、依赖和产物命名。
+#
+# 产物命名纪律（第一批的教训，配置层堵死）：每个 job 的产物名和目录
+# 都带分片号，不存在两个 job 写同一个 destination 的可能。
+#
+# 分片规模按 GitLab 托管 small runner（2 vCPU / 8 GB，与 CircleCI
+# medium 同级）和项目默认 60 分钟 job 上限定的：第一批生成 200 局/片
+# 实测约 34 分钟、标注 15,466 局面/片约 24 分钟，本批改 150 局/片
+# （32 片）和约 1.2 万局面/片（24 片），慢机也有余量。
+#
+# 冒烟：在 Run pipeline 表单里把 GAMES 改成 20，其余不动；全量
+# GAMES=4800。分片总数与 ci_expand2.sh 写死的 GEN_SHARDS/LABEL_SHARDS
+# 对齐，改一处必须改另一处。
+
+stages:
+  - test
+  - expand2-gen
+  - expand2-extract
+  - expand2-label
+
+variables:
+  GAMES:
+    value: "4800"
+    description: "第二批自对弈总局数。冒烟填 20，全量填 4800。"
+
+.expand2-only:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "labels/r41-expand2-gitlab"'
+  image: python:3.12
+  retry:
+    max: 1
+    when:
+      - runner_system_failure
+      - stuck_or_timeout_failure
+
+# 皮卡鱼只构建一次，24 个标注 job 共用同一份产物——不让每片各
+# clone 一遍 latest，免得管线跑到一半上游更新、各片教师不一致。
+expand2-pikafish:
+  extends: .expand2-only
+  stage: expand2-gen
+  timeout: 30m
+  script:
+    - bash ci_expand2.sh pikafish
+  artifacts:
+    name: "expand2-pikafish-$CI_PIPELINE_ID"
+    paths:
+      - Pikafish/src/pikafish
+      - Pikafish/src/pikafish.nnue
+      - expand2-pikafish-sha256.txt
+    expire_in: 30 days
+
+expand2-gen:
+  extends: .expand2-only
+  stage: expand2-gen
+  timeout: 55m
+  parallel:
+    matrix:
+      - SHARD: ["0", "1", "2", "3", "4", "5", "6", "7",
+                "8", "9", "10", "11", "12", "13", "14", "15",
+                "16", "17", "18", "19", "20", "21", "22", "23",
+                "24", "25", "26", "27", "28", "29", "30", "31"]
+  script:
+    - bash ci_expand2.sh gen
+  artifacts:
+    name: "expand2-gen-shard$SHARD-$CI_PIPELINE_ID"
+    paths:
+      - expand2-out/gen-shard$SHARD/
+    expire_in: 30 days
+
+expand2-extract:
+  extends: .expand2-only
+  stage: expand2-extract
+  timeout: 30m
+  needs:
+    - expand2-gen
+  script:
+    - bash ci_expand2.sh extract
+  artifacts:
+    name: "expand2-extract-$CI_PIPELINE_ID"
+    paths:
+      - expand2-out/extract/positions-all.json
+      - expand2-out/extract/extract-stats.json
+      - expand2-out/extract/extract.log
+    expire_in: 30 days
+
+expand2-label:
+  extends: .expand2-only
+  stage: expand2-label
+  timeout: 55m
+  needs:
+    - expand2-extract
+    - expand2-pikafish
+  parallel:
+    matrix:
+      - SHARD: ["0", "1", "2", "3", "4", "5", "6", "7",
+                "8", "9", "10", "11", "12", "13", "14", "15",
+                "16", "17", "18", "19", "20", "21", "22", "23"]
+  script:
+    - chmod +x Pikafish/src/pikafish
+    - bash ci_expand2.sh label
+  artifacts:
+    name: "expand2-label-shard$SHARD-$CI_PIPELINE_ID"
+    paths:
+      - expand2-out/label-shard$SHARD/
+    expire_in: 30 days
