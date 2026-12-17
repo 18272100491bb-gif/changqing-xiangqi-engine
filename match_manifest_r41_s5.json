@@ -1,0 +1,41 @@
+{
+ "match_id": "r41-stage5",
+ "file_prefix": "g41s5",
+ "criterion": "第四十一轮阶段门：新默认（拟合+对齐，C 臂语义翻为仓库默认 cengine，commit f4d3b4e）冲击阶段 5。对手=阶段 5 温度模拟 Pikafish（T=70/MultiPV=8/depth=10，老口径，温度尺偏乐观）；每色 600 局共 1,200 局；开局书与 seed_base 复用第 40 轮拟合配对赛钉死种子书（OPENINGS 轮换 + 配对种子公式，seed_base=20261240；温度进红方种子公式，故对手选着流与第 40 轮不同，开局轮换相同）。判据（先写死）：红方纯胜率 >70% 算阶段 5 过关；不过关如实报距离，不许事后改判据。胜/和/负分开报，分红黑，得分率与纯胜率都给。node_budget/max_nodes 显式登记 6,049,792；指纹取第 40 轮 C 臂登记值 [85393, 37806, 108504]，开赛验身不对就停。",
+ "opponent": {"temp": 70.0, "multipv": 8, "depth": 10},
+ "seed_base": 20261240,
+ "arms": {
+  "D41": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "426a1ebd153b76821a055700e8b54ed80807b87390603bb29f4426d3cdc4d332",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [85393, 37806, 108504]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "ce201a001966fe702cc15153a0868cafe06a5697e16d27f1df4dcc316c964590",
+    "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+    "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   },
+   "max_nodes": 6049792
+  }
+ }
+}
