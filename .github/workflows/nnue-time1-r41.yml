@@ -1,0 +1,90 @@
+# 固定时间快筛 Actions 版(400局,3.85秒/手)。CircleCI pipeline 81 排在 band 260 个 job 后面,按资源协调机制搬池子到 Actions;比赛口径/清单/判据一字不改,20 分片每片 10 对。
+name: xiangqi-nnue-time1-r41
+
+# 第四十一轮小网络快筛:网络版 vs 现行默认,200 条开局配对共 400 局,
+# 双方同固定节点 3,024,896/手。判据写死在 nnue_time_manifest.json:
+# 网络得分率点估计 >=52% 且按对 bootstrap 95% CI 下界 >45%,才值得
+# 上 1,200 局晋升门。
+#
+# 触发故意卡死:只有把 nnue_time_trigger.txt 提交到本分支才跑。
+# 写这份配置时 Actions 上还有两个验证赛在排队(root-fix / op2,
+# 20 个并发槽全满、150 多个 job 排着),快筛不许硬抢——主线确认
+# 权重和 holdout、并且验证赛清得差不多之后,再提交触发文件。
+# 权重和清单本身的提交不会触发任何东西。
+on:
+  workflow_dispatch:
+  push:
+    branches: [nnue/r41-smallnet1]
+    paths: ['nnue_time_trigger.txt']
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build C libs
+        run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+      - name: attest both arms (hashes + fingerprints, CTL must be current default)
+        run: |
+          MODE=attest MANIFEST=nnue_time_manifest.json python3 run_nnue_time.py
+      - name: ref vectors vs C
+        run: |
+          python3 check_ref_vectors_ci.py
+
+  shard:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - {shard: 0}
+          - {shard: 1}
+          - {shard: 2}
+          - {shard: 3}
+          - {shard: 4}
+          - {shard: 5}
+          - {shard: 6}
+          - {shard: 7}
+          - {shard: 8}
+          - {shard: 9}
+          - {shard: 10}
+          - {shard: 11}
+          - {shard: 12}
+          - {shard: 13}
+          - {shard: 14}
+          - {shard: 15}
+          - {shard: 16}
+          - {shard: 17}
+          - {shard: 18}
+          - {shard: 19}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: setup pypy3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: 'pypy3.10'
+      - name: build C libs
+        run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+      - name: play shard
+        run: |
+          SHARD_INDEX=${{ matrix.shard }} SHARD_TOTAL=20 POOL_SIZE=4 \
+            MODE=play MANIFEST=nnue_time_manifest.json \
+            python3 run_nnue_time.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nnue-time1-${{ matrix.shard }}
+          path: gnn1t-pair-*.json
+          if-no-files-found: ignore
