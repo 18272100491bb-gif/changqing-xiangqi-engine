@@ -1,0 +1,79 @@
+{
+ "match_id": "r41-ladder-combo-gitlab-1800",
+ "file_prefix": "glg18",
+ "criterion": "组合版(根层修法+小网络增量)对皮卡鱼UCI_Elo1800，GitLab天梯300局红黑各150（本场共600局双档各300，教练定数），与同场另一档拼成同池双档。口径同Actions场r41-ladder-combo-1800:我方固定节点6049792/手(主机不影响我方棋力,只影响时长;网络速度债不在此口径体现),对手Pikafish-2023-03-05 Threads1 Hash128 LimitStrength movetime1000ms墙钟,四首着轮换,裁决同旧。主机变量:GitLab saas-linux-small 2vCPU vs Actions ubuntu-latest,对手1秒墙钟搜索量随CPU变;同池1800档与Actions1800档之差测主机偏移,同池2000-1800测刻度,两池读数不无脑合并。每片host.json记CPU型号/nproc/皮卡鱼bench。",
+ "baseline_for_comparison": {
+  "match_id": "r41-ladder-rootfix-1800-100",
+  "n": 100,
+  "w": 18,
+  "d": 28,
+  "l": 54,
+  "score_rate": 0.32,
+  "red_score_rate": 0.41,
+  "black_score_rate": 0.23,
+  "equivalent_rating": 1669,
+  "seed_base": 202612181
+ },
+ "opponent": {
+  "type": "pikafish_uci_elo",
+  "release": "Pikafish-2023-03-05",
+  "release_zip_sha256": "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769",
+  "binary": "pika-elo/pikafish",
+  "binary_sha256": "2d2c73c740b01b8e6d525492712c09015629442a84d6d6392d58beadda22b188",
+  "nnue": "pika-elo/pikafish.nnue",
+  "nnue_sha256": "9bed5ed4f2f356d361c859728c68b1f9103fa982e5d9fe658b38f71dcbcec0a9",
+  "options": {
+   "Threads": 1,
+   "Hash": 128,
+   "UCI_LimitStrength": true,
+   "UCI_Elo": 1800
+  },
+  "movetime_ms": 1000
+ },
+ "seed_base": 202612183,
+ "arms": {
+  "COMBO": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "10c543f85916dc9ae33e4172e9cabf60fb34337a4f89cc27adb54aa8185d8079",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_weights": "small-net1.bin",
+    "nnue_incremental": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     96838,
+     46858,
+     68364
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "7a2ea036e3adbe425eba27e434b917f7a1ad150377b5e2aba9b27e36bda38e22",
+    "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+    "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+    "cboard.c": "8e4b12530ce9987eb50c612ad5310b36c6524cae06f0d6d5d2deb382d33efde4",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+    "nnue.c": "4a2e4274977df86c5c28eabfc7186fd366935f1e968cd55a2bd7d9b27920b35e",
+    "small-net1.bin": "23ebb263067c49a9394f253a99d03f117e5bc9af0fbc646a3273debc8dbfdd21"
+   },
+   "max_nodes": 6049792
+  }
+ }
+}
