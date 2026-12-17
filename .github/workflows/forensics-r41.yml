@@ -1,0 +1,32 @@
+name: xiangqi-forensics-r41
+on:
+  push:
+    branches: [forensics/r41-scan]
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Pikafish build + NNUE
+        id: pika-cache
+        uses: actions/cache@v4
+        with:
+          path: Pikafish
+          key: pikafish-build-20261215-v1
+      - name: Build Pikafish
+        if: steps.pika-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
+          cd Pikafish/src && make -j build ARCH=x86-64
+          curl -L -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+      - run: SHARD=${{ matrix.shard }} SHARDS=20 python3 forensics_scan.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forensics-r41-${{ matrix.shard }}
+          path: scan-shard${{ matrix.shard }}.json
