@@ -82,6 +82,9 @@ def _load():
     lib.cs_nnue_eval_f.argtypes = [ctypes.c_char_p, ctypes.c_int]
     lib.cs_nnue_eval.restype = ctypes.c_int
     lib.cs_nnue_eval.argtypes = [ctypes.c_char_p, ctypes.c_int]
+    lib.cs_set_nnue_inc.restype = None
+    lib.cs_set_nnue_inc.argtypes = [ctypes.c_int]
+    lib.cs_get_nnue_inc.restype = ctypes.c_int
     _lib = lib
     return lib
 
@@ -90,13 +93,26 @@ def _encode(board):
     return bytes(_CODE[p] if p is not None else 255 for p in board)
 
 
+def nnue_inc_counters():
+    """增量累加器计数（累计）。增量版和全量版的行为指纹本来就该
+    一样，指纹分不出两臂；验明正身要靠 kwargs 回读加这个计数——
+    增量臂搜完 makes/evals 必须非零。"""
+    lib = _load()
+    lib.cs_nnue_inc_counters.restype = None
+    lib.cs_nnue_inc_counters.argtypes = [ctypes.POINTER(ctypes.c_longlong)] * 3
+    m, e, l = (ctypes.c_longlong(0) for _ in range(3))
+    lib.cs_nnue_inc_counters(ctypes.byref(m), ctypes.byref(e), ctypes.byref(l))
+    return {'makes_tracked': m.value, 'inc_evals': e.value,
+            'acc_levels_computed': l.value}
+
+
 class Engine:
     """接口同 engine_v516r.Engine（定版口径 kwargs）。"""
 
     def __init__(self, depth=6, time_limit=6.0, use_book=True,
                  tt_mode='flat', mate_scan=True, tmfix=True,
                  qsfix=True, lazyeval=False, node_budget=6049792,
-                 nnue=False, nnue_weights=None):
+                 nnue=False, nnue_weights=None, nnue_incremental=False):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -135,6 +151,13 @@ class Engine:
                              'is calibrated to the hand eval scale')
         if nnue and not nnue_weights:
             raise ValueError('nnue=True requires nnue_weights path')
+        # 增量累加器（默认关）：同权重、同前向，只是累加器沿搜索
+        # 路径加减至多两个子而不是每次全量重算。float 顺序不同，
+        # 分数不是逐位相同（量级见 round41/net-incremental-r41.md），
+        # 所以它必须是显式开关，不能偷偷替换全量路径。
+        self.nnue_incremental = nnue_incremental
+        if nnue_incremental and not nnue:
+            raise ValueError('nnue_incremental=True requires nnue=True')
         self.nodes = 0
         self.last_stats = {}
         self._lib = _load()
@@ -170,6 +193,9 @@ class Engine:
             if rc != 0:
                 raise RuntimeError(f'nnue weights refused (rc={rc})')
         lib.cs_set_nnue(1 if self.nnue else 0)
+        # 增量钩子同样每步重声明：摘/接钩子都会作废累加器栈，
+        # cs_root 再从根刷新，对手臂的栈没有机会漏进来。
+        lib.cs_set_nnue_inc(1 if self.nnue_incremental else 0)
         self.nodes = 0
         moves = _py.legal_moves(board, color)
         if not moves:

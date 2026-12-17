@@ -13,8 +13,9 @@
  *   32 -> 32 -> 1，各隐藏层 ClippedReLU 截 [0,1]。
  * - 网络原始输出是行棋方视角，乘文件头 out_scale（1120）得咱分，
  *   本文件对外一律翻成红方视角。出口钳 ±20000（NET_SPEC §3 建议）。
- * - float 不量化。第一版每次评估全量重算两个累加器，增量更新
- *   （NET_SPEC §4）留下轮——这是已知速度债，速度实测把账摆明面。
+ * - float 不量化。全量重算是第一版路径，保留作对照；本文件后半
+ *   是增量累加器（NET_SPEC §4，懒惰栈，开关默认关），设计与安全
+ *   论证写在那一节开头，对拍/速度账在 round41/net-incremental-r41.md。
  */
 #include <stdint.h>
 #include <stdio.h>
@@ -120,11 +121,25 @@ int nnue_load(const char *path) {
 
 int nnue_is_loaded(void) { return g_nn_loaded; }
 
-/* 黑视角格号：只翻 y（NET_SPEC §2）。 */
+/* 黑视角格号：只翻 y（NET_SPEC §2）。
+ * nn_feat[视角][子码 0..13][格] = 特征号，增量更新查表用；公式与
+ * 全量路径逐字同一套（rel 对调 + 黑视角翻 y），对拍时两条路互为
+ * 见证，查表抄错一位对拍立刻红。 */
 static int nn_sq_black[90];
+static short nn_feat[2][14][90];
 static int nn_sq_ready = 0;
 static void nn_sq_init(void) {
     for (int i = 0; i < 90; i++) nn_sq_black[i] = (9 - i / 9) * 9 + i % 9;
+    for (int p = 0; p < 14; p++) {
+        int type = p % 7, red_piece = p < 7;
+        for (int i = 0; i < 90; i++) {
+            nn_feat[0][p][i] =
+                (short)((((red_piece ? 0 : 1) * 7) + type) * 90 + i);
+            nn_feat[1][p][i] =
+                (short)((((red_piece ? 1 : 0) * 7) + type) * 90 +
+                        nn_sq_black[i]);
+        }
+    }
     nn_sq_ready = 1;
 }
 
@@ -149,17 +164,20 @@ static float nn_crelu(float v) {
     return v < 0.0f ? 0.0f : (v > 1.0f ? 1.0f : v);
 }
 
-/* 网络分（红方视角，咱分，未取整）。stm = 行棋方，0 红 1 黑。
- * 没加载权重时调用是程序错误：直接 abort，不许静默回退旧评估——
+/* 没加载权重时调用是程序错误：直接 abort，不许静默回退旧评估——
  * 开关开着却在用旧评估打比赛，正是验明正身那套要治的病。 */
-double nnue_eval_f(const signed char *b, int stm) {
+static void nn_require_weights(const char *what) {
     if (!g_nn_loaded) {
-        fprintf(stderr, "NNUE: eval called with no weights loaded\n");
+        fprintf(stderr, "NNUE: %s called with no weights loaded\n", what);
         abort();
     }
     if (!nn_sq_ready) nn_sq_init();
+}
+
+/* 全量重算双视角累加器（第一版路径逐字保留：偏置起步、按格号
+ * 升序加子。增量版跟它的唯一差别只许是 float 加减顺序）。 */
+static void nn_acc_full(const signed char *b, float acc[2][NN_ACC]) {
     const int *sqb = nn_sq_black;
-    float acc[2][NN_ACC];  /* [0]=红视角 [1]=黑视角 */
     memcpy(acc[0], g_ft_b, sizeof(acc[0]));
     memcpy(acc[1], g_ft_b, sizeof(acc[1]));
     for (int i = 0; i < 90; i++) {
@@ -176,6 +194,13 @@ double nnue_eval_f(const signed char *b, int stm) {
         for (int j = 0; j < NN_ACC; j++) acc[0][j] += wr[j];
         for (int j = 0; j < NN_ACC; j++) acc[1][j] += wb[j];
     }
+}
+
+/* 累加器 -> 网络分（红方视角咱分，未取整）。全量和增量共用这一
+ * 份前向，所以两条路对拍出来的差只可能来自累加器本身，不会被
+ * 前向里抄错一处搅浑。stm 只影响拼接顺序和出口符号，特征里没有
+ * 行棋方——空着（棋盘不动、只换行棋方）因此天然正确，不用特判。 */
+static double nn_forward(const float acc[2][NN_ACC], int stm) {
     int first = stm;  /* 行棋方在前 */
     float x[2 * NN_ACC];
     for (int j = 0; j < NN_ACC; j++)
@@ -196,12 +221,193 @@ double nnue_eval_f(const signed char *b, int stm) {
     return score;
 }
 
-int nnue_eval(const signed char *b, int stm) {
-    double s = nnue_eval_f(b, stm);
+static int nn_round(double s) {
     /* 夹住别撞上搜索的绝杀分（-100000+ply）和 INF：训练再离谱
      * 也不能让静态分冒充绝杀。±20000 咱分远超正常局面（车=900）。 */
     if (s > 20000.0) s = 20000.0;
     if (s < -20000.0) s = -20000.0;
     /* 手写四舍五入（.5 远离零）：构建命令没带 -lm，别给链接添依赖 */
     return (int)(s >= 0.0 ? s + 0.5 : s - 0.5);
+}
+
+/* 网络分（红方视角，咱分，未取整），全量路径。stm = 0 红 1 黑。 */
+double nnue_eval_f(const signed char *b, int stm) {
+    nn_require_weights("eval");
+    float acc[2][NN_ACC];  /* [0]=红视角 [1]=黑视角 */
+    nn_acc_full(b, acc);
+    return nn_forward(acc, stm);
+}
+
+int nnue_eval(const signed char *b, int stm) {
+    return nn_round(nnue_eval_f(b, stm));
+}
+
+/* ===================================================================
+ * 增量累加器（第四十一轮还速度债，开关默认关，csearch 的
+ * g_nnue_inc 管着；全量路径保留可对照）
+ *
+ * 做法是懒惰栈，不是落子就拷贝。落子钩子只记一笔账（这步动了
+ * 哪个子、吃了哪个子），累加器本身拖到真有人要评估时才算：从
+ * 最近一个算好的祖先层往下，一层层拷贝父层再加减这步的至多
+ * 两个子。为什么必须懒：搜索里大量的 bd_make 根本走不到评估
+ * ——合法性过滤每个候选着都落子试探一次，置换表命中的节点
+ * 直接返回，qsfix 剪掉的吃子也不评估。急切拷贝等于给这些试探
+ * 每人发一份 1KB 拷贝加 512 次浮点加减，增量省的钱能被试探
+ * 吃光。懒惰版试探的代价是记三个整数，撤销后下一次落子直接
+ * 覆写同一格。
+ *
+ * 安全论证，四条：
+ * 1) 栈按 undo_sp（棋盘撤销栈深度）索引，不按搜索 ply。空着
+ *    ply+1 但棋盘没动，undo_sp 不变，累加器本就该不变（特征里
+ *    没有行棋方）；合法性试探、将军扫描、根复核则在 ply 不变
+ *    时动棋盘。按 ply 索引这两类全会错位，按 undo_sp 索引它们
+ *    压根不用特判。
+ * 2) 棋盘只有 bd_set/bd_make/bd_unmake 三个改动点（cboard.c
+ *    里 grep 过，B[] 的写全在这三处）。钩子挂在 bd_make 上，
+ *    所以不存在"某条走子路径忘了更新"——搜索、qsearch、根
+ *    迭代、根复核、cs_mate_threat、gen_legal/bd_has_legal 的
+ *    试探走的都是同一个 bd_make。bd_set 让整栈作废，根局面由
+ *    cs_root 显式全量刷新，作废状态下评估直接 abort，不静默
+ *    拿旧棋盘的累加器凑数。
+ * 3) 撤销不做浮点减法。unmake 只是退一格，兄弟着法把那层整
+ *    层覆写，所以浮点误差只沿当前路径的深度累积（实战搜索
+ *    路径至多几十步），跟搜过多少节点无关——搜一亿节点回来
+ *    根层还是刷新时那个逐位不变的值。这也是为什么不需要定期
+ *    刷新：误差的自变量是路径长，不是运行时间。
+ * 4) 每层只从父层推导，账本（move/piece/cap）落子时由钩子当
+ *    场记下，不回头从棋盘反推。撤销再落别的着，钩子先覆写账
+ *    本并把该层标成未算，旧累加器没有被读到的机会。
+ *
+ * 误差如实说：float 加减不满足结合律，增量（父层 - 旧位 + 新位
+ * - 被吃子）和全量（偏置起步按格升序）顺序不同，结果不是逐位
+ * 相同，取整后偶尔能差 1 咱分。量级和选着影响见对拍报告，验
+ * 证模式（nn_inc_verify）留在代码里，晋升门 preflight 可以在
+ * 真搜索里逐次评估对拍。
+ * =================================================================== */
+
+#define NN_INC_LEVELS 1025   /* undo_sp 上限 1024（cboard 的撤销数组） */
+static float g_inc_acc[NN_INC_LEVELS][2][NN_ACC];
+static unsigned char g_inc_ok[NN_INC_LEVELS];
+static struct { int move; signed char piece, cap; } g_inc_dirty[NN_INC_LEVELS];
+static int g_inc_valid = 0;
+static long long g_inc_makes = 0, g_inc_evals = 0, g_inc_levels = 0;
+
+/* 验证模式计数（默认关；开着时每次增量评估都全量重算一遍对拍） */
+static int g_inc_verify = 0;
+static long long g_vf_evals = 0, g_vf_int_diff = 0;
+static long long g_vf_gt01 = 0, g_vf_gt1 = 0;  /* |差|>0.01 / >0.1 咱分 */
+static double g_vf_max = 0.0, g_vf_sum = 0.0;
+static int g_vf_max_int = 0;
+
+void nn_inc_invalidate(void) { g_inc_valid = 0; }
+
+/* bd_make 的钩子：只记账，不算累加器。level = 落子后的 undo_sp。 */
+void nn_inc_on_make(int level, int move, int piece, int cap) {
+    g_inc_makes++;
+    if (level < 1 || level >= NN_INC_LEVELS) {
+        fprintf(stderr, "NNUE inc: level %d out of range\n", level);
+        abort();
+    }
+    g_inc_dirty[level].move = move;
+    g_inc_dirty[level].piece = (signed char)piece;
+    g_inc_dirty[level].cap = (signed char)cap;
+    g_inc_ok[level] = 0;
+}
+
+/* 根局面全量刷新（cs_root 在 bd_set 之后调用；测试回放同理）。
+ * 深层 ok 标志不用清：每层被读之前必先经过本局面的 bd_make，
+ * 钩子会把该层标成未算。 */
+void nn_inc_refresh_root(const signed char *b) {
+    nn_require_weights("inc refresh");
+    nn_acc_full(b, g_inc_acc[0]);
+    g_inc_ok[0] = 1;
+    g_inc_valid = 1;
+}
+
+/* 把 level 层算出来：找到最近的已算祖先，逐层拷贝+加减至多两子。 */
+static void nn_inc_ensure(int level) {
+    if (g_inc_ok[level]) return;
+    int a = level - 1;
+    while (!g_inc_ok[a]) a--;   /* 根层刷新后恒已算，不会走过 0 */
+    for (int L = a + 1; L <= level; L++) {
+        int move = g_inc_dirty[L].move;
+        int frm = move / 90, to = move % 90;
+        int piece = g_inc_dirty[L].piece, cap = g_inc_dirty[L].cap;
+        for (int v = 0; v < 2; v++) {
+            const float *par = g_inc_acc[L - 1][v];
+            float *acc = g_inc_acc[L][v];
+            const float *wf = g_ft_w + (size_t)nn_feat[v][piece][frm] * NN_ACC;
+            const float *wt = g_ft_w + (size_t)nn_feat[v][piece][to] * NN_ACC;
+            if (cap >= 0) {
+                const float *wc =
+                    g_ft_w + (size_t)nn_feat[v][cap][to] * NN_ACC;
+                for (int j = 0; j < NN_ACC; j++)
+                    acc[j] = par[j] - wf[j] + wt[j] - wc[j];
+            } else {
+                for (int j = 0; j < NN_ACC; j++)
+                    acc[j] = par[j] - wf[j] + wt[j];
+            }
+        }
+        g_inc_ok[L] = 1;
+        g_inc_levels++;
+    }
+}
+
+/* 增量网络分（红方视角咱分，未取整）。b/level 是当前棋盘和它的
+ * undo_sp——b 平时不读，只在验证模式下拿去全量对拍。 */
+double nn_inc_eval_f(const signed char *b, int level, int stm) {
+    if (!g_inc_valid) {
+        fprintf(stderr, "NNUE inc: eval before root refresh "
+                        "(bd_set without nn_inc_refresh_root?)\n");
+        abort();
+    }
+    if (level < 0 || level >= NN_INC_LEVELS) {
+        fprintf(stderr, "NNUE inc: level %d out of range\n", level);
+        abort();
+    }
+    nn_require_weights("inc eval");
+    g_inc_evals++;
+    nn_inc_ensure(level);
+    double s = nn_forward(g_inc_acc[level], stm);
+    if (g_inc_verify) {
+        float acc[2][NN_ACC];
+        nn_acc_full(b, acc);
+        double f = nn_forward(acc, stm);
+        double d = s - f;
+        if (d < 0) d = -d;
+        g_vf_evals++;
+        g_vf_sum += d;
+        if (d > g_vf_max) g_vf_max = d;
+        if (d > 0.01) g_vf_gt01++;
+        if (d > 0.1) g_vf_gt1++;
+        int di = nn_round(s) - nn_round(f);
+        if (di < 0) di = -di;
+        if (di) g_vf_int_diff++;
+        if (di > g_vf_max_int) g_vf_max_int = di;
+    }
+    return s;
+}
+
+int nn_inc_eval(const signed char *b, int level, int stm) {
+    return nn_round(nn_inc_eval_f(b, level, stm));
+}
+
+void nn_inc_set_verify(int on) { g_inc_verify = on; }
+
+void nn_inc_counters(long long *makes, long long *evals, long long *levels) {
+    *makes = g_inc_makes; *evals = g_inc_evals; *levels = g_inc_levels;
+}
+
+void nn_inc_reset_counters(void) {
+    g_inc_makes = g_inc_evals = g_inc_levels = 0;
+    g_vf_evals = g_vf_int_diff = g_vf_gt01 = g_vf_gt1 = 0;
+    g_vf_max = g_vf_sum = 0.0;
+    g_vf_max_int = 0;
+}
+
+/* out: evals, int_diff, gt0.01, gt0.1, max_int（整数）；dbl: max, sum */
+void nn_inc_verify_stats(long long *out, double *dbl) {
+    out[0] = g_vf_evals; out[1] = g_vf_int_diff;
+    out[2] = g_vf_gt01; out[3] = g_vf_gt1; out[4] = g_vf_max_int;
+    dbl[0] = g_vf_max; dbl[1] = g_vf_sum;
 }

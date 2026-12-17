@@ -87,9 +87,47 @@ double cs_nnue_eval_f(const signed char *b, int stm) {
 }
 int cs_nnue_eval(const signed char *b, int stm) { return nnue_eval(b, stm); }
 
+/* 第四十一轮增量累加器开关（默认关；只在 g_nnue 开着时有意义，
+ * cengine 构造时拒绝"增量开、网络关"）。开关动作就是接/摘
+ * cboard 的落子钩子，并让累加器栈作废——换过开关状态之后，栈里
+ * 的东西不许再信，必须等 cs_root 刷新根。设计与安全论证在
+ * nnue.c 增量节开头。 */
+static int g_nnue_inc = 0;
+void cs_set_nnue_inc(int on) {
+    g_nnue_inc = on;
+    bd_on_make = on ? nn_inc_on_make : 0;
+    bd_on_set = on ? nn_inc_invalidate : 0;
+    nn_inc_invalidate();
+}
+int cs_get_nnue_inc(void) { return g_nnue_inc; }
+void cs_nnue_inc_set_verify(int on) { nn_inc_set_verify(on); }
+void cs_nnue_inc_reset_counters(void) { nn_inc_reset_counters(); }
+void cs_nnue_inc_counters(long long *m, long long *e, long long *l) {
+    nn_inc_counters(m, e, l);
+}
+void cs_nnue_inc_verify_stats(long long *out, double *dbl) {
+    nn_inc_verify_stats(out, dbl);
+}
+/* 对拍/回放接口：刷新当前棋盘为根（须在 undo_sp==0 时）、按当前
+ * undo_sp 增量评估、读当前层数。bd_set/bd_make/bd_unmake 本就是
+ * 对外符号，测试直接用它们走棋，走的正是搜索那条路。 */
+void cs_nnue_inc_refresh(void) {
+    if (undo_sp != 0) {
+        fprintf(stderr, "NNUE inc: refresh at level %d, want 0\n", undo_sp);
+        abort();
+    }
+    nn_inc_refresh_root(B);
+}
+double cs_nnue_inc_eval_f(int stm) { return nn_inc_eval_f(B, undo_sp, stm); }
+int cs_nnue_inc_level(void) { return undo_sp; }
+
 /* 行棋方视角静态分：开关关着就是旧表达式逐字原样。 */
 static int eval_stm(int color) {
-    if (g_nnue) return nnue_eval(B, color) * (color == 0 ? 1 : -1);
+    if (g_nnue) {
+        int s = g_nnue_inc ? nn_inc_eval(B, undo_sp, color)
+                           : nnue_eval(B, color);
+        return s * (color == 0 ? 1 : -1);
+    }
     return eval_board(B) * (color == 0 ? 1 : -1);
 }
 int cs_last_salvaged(void) { return g_salvaged; }
@@ -670,6 +708,10 @@ int cs_root(const signed char *board, int color, int depth_cap,
             int *out_scan_worst, int *out_tie, int *out_rechecked,
             int *out_deepened, int *out_recheck_aborted, int *out_band) {
     bd_set(board);
+    /* 增量版每步搜索都从根全量刷新一次（一次全量累加，相对几百万
+     * 节点不值一提）：浮点误差因此只沿本步搜索路径累积，局内上一步
+     * 的栈、对手臂留下的状态一律不继承。 */
+    if (g_nnue && g_nnue_inc) nn_inc_refresh_root(B);
     g_max_nodes = max_nodes;
     g_rs.ran = 0;
     int moves[MAXMV];
