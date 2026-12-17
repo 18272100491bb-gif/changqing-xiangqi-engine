@@ -1,0 +1,75 @@
+{
+ "match_id": "r41-ladder-rootfix-1800-100",
+ "file_prefix": "gl41",
+ "criterion": "第41轮天梯快信号（教练拍板）：单根层进步后的影响。我方=翻完的现行默认（master 78bbdf0，rootfix 开、rootreserve 关、网络不开，余同旧默认 Texel refit + k=1.288 对齐），对手/开局书/节点与时间控制/对手构建/裁决与上次标定 r41-ucielo1800-C（200 局，得分率 23.25%，≈1593，红 29.0%/黑 17.5%）逐项同口径，唯一变量=rootfix。100 局红黑各 50，match_runner.OPENINGS 四首着 idx%4 轮换（每色 13/13/12/12，50 不被 4 整除所致）。seed_base 换新 202612181（上次 20261241）；注意运行器里的 seed 只落盘、不被任何一方消费——我方节点预算确定性，新局来自皮卡鱼限强内部随机（上次 200 局着法表无一重复）加 rootfix 改着。100 局是快信号不是正式标定：95%CI 总宽约 16–19 个得分点 / Elo 总宽约 140–160 分，读方向不读坐标，不许拿它把新坐标定死。",
+ "baseline_for_comparison": {
+  "match_id": "r41-ucielo1800-C",
+  "n": 200,
+  "w": 35,
+  "d": 23,
+  "l": 142,
+  "score_rate": 0.2325,
+  "red_score_rate": 0.29,
+  "black_score_rate": 0.175,
+  "equivalent_rating": 1592.5,
+  "seed_base": 20261241,
+  "record": "workspace round41/ucielo-calib-c-r41.md，Actions run 49986928625"
+ },
+ "opponent": {
+  "type": "pikafish_uci_elo",
+  "release": "Pikafish-2023-03-05",
+  "release_zip_sha256": "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769",
+  "binary": "pika-elo/pikafish",
+  "binary_sha256": "2d2c73c740b01b8e6d525492712c09015629442a84d6d6392d58beadda22b188",
+  "nnue": "pika-elo/pikafish.nnue",
+  "nnue_sha256": "9bed5ed4f2f356d361c859728c68b1f9103fa982e5d9fe658b38f71dcbcec0a9",
+  "options": {
+   "Threads": 1,
+   "Hash": 128,
+   "UCI_LimitStrength": true,
+   "UCI_Elo": 1800
+  },
+  "movetime_ms": 1000
+ },
+ "seed_base": 202612181,
+ "arms": {
+  "ROOTFIX": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "15daf4a048fa8cc82e86053de88872b46f821cae1b3261ac9cd27d602fcf7e6e",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     85393,
+     37806,
+     108504
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "7522dfdb64fdffa2e517ac4f969ec40e6a2b3b88f5e907cd4b0acefbaaa061a2",
+    "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+    "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+    "cboard.c": "f6f53bb840944e2b2dac853bea5084779cf75086320ca6ff1c9a30afff01e9f9",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb"
+   },
+   "max_nodes": 6049792
+  }
+ }
+}
