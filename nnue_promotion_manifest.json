@@ -1,0 +1,80 @@
+{
+ "match_id": "r41-nnue-promotion-inc1",
+ "file_prefix": "gnnprom",
+ "criterion": "1,200局=600对配对同开局(新开局书nnue_promotion_openings.json,全新种子20391241起,四式各150均衡,并显式排除快筛200条FEN;每条开局网络红黑各一局,开局书两臂关),双方3.85秒/手固定时间。网络臂=small-net1增量版(nnue_incremental=True,分支基底fcfa1ce,权重sha256 23ebb263…fdd21);对照臂=现行默认,指纹[85393,37806,108504]。晋升判据(主线开赛前写死,别改):网络得分率点估计 >=53% 且按对bootstrap 95% CI下界 >50%。两条都过才算过门。过了也不翻默认,等教练点头。胜/和/负分开报,分红黑、分四式;遥测报两臂NPS/深度/节点。行为指纹分不出增量/全量:preflight查cengine.nnue_inc_counters()非零(NN)/零增量(CTL),每对打完再查对级增量并落盘。",
+ "pairs": 600,
+ "node_budget": 0,
+ "openings_file": "nnue_promotion_openings.json",
+ "files_sha256": {
+  "csearch.c": "72976c5a57b50f394c4ef98d075e7c0c35fd82737f956b943d4e44a9b6e3fe75",
+  "nnue.c": "4a2e4274977df86c5c28eabfc7186fd366935f1e968cd55a2bd7d9b27920b35e",
+  "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+  "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+  "cboard.c": "8e4b12530ce9987eb50c612ad5310b36c6524cae06f0d6d5d2deb382d33efde4",
+  "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+  "cengine.py": "438c1238fe9ff35f3d69143bfba289c55c24794388374646617234dc0fb9896d",
+  "nnue_promotion_openings.json": "80e6823a49760241e40147110218ef6448c1065e6ccfc6e0f1e374e71e0fd6e2",
+  "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7",
+  "engine_v516r.py": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87",
+  "small-net1.bin": "23ebb263067c49a9394f253a99d03f117e5bc9af0fbc646a3273debc8dbfdd21",
+  "run_nnue_promotion.py": "bbe923f9ce0c07acd37bc637055f6394a1dc43879fc22f261175454780327832"
+ },
+ "arms": {
+  "NN": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 3.85,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 0,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "nnue": true,
+    "nnue_weights": "small-net1.bin",
+    "nnue_incremental": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     96838,
+     46858,
+     68364
+    ]
+   }
+  },
+  "CTL": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": 3.85,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 0,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     85393,
+     37806,
+     108504
+    ]
+   }
+  }
+ },
+ "time_limit": 3.85
+}
