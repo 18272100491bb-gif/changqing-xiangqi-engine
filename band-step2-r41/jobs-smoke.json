@@ -1,0 +1,49 @@
+{
+ "run_id": "r41-band2-smoke",
+ "smoke": true,
+ "seed_base": 202612418000,
+ "seed_formula": "seed_base + candidate_index*1000 + game_index（臂无关）",
+ "games_per_arm": 4,
+ "shards": 4,
+ "branch": "band/r41-step2-paired",
+ "opponent": {
+  "temp": 70.0,
+  "multipv": 8,
+  "depth": 10
+ },
+ "candidates": [
+  {
+   "candidate_id": "c04",
+   "candidate_index": 4,
+   "fen": "rnbakabn1/5r3/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/4CC3/4A4/RNBAK1BNR b",
+   "path": [
+    "h2f2",
+    "i9i8",
+    "b2e2",
+    "i8f8",
+    "f0e1"
+   ],
+   "ply": 6,
+   "engine_color": "b",
+   "played": "b7b1",
+   "best_d30": "h7e7",
+   "placebo_move": "d9e8",
+   "arms": [
+    "PAT",
+    "CTL",
+    "PLA"
+   ],
+   "games": 4,
+   "deltaE": 0.137,
+   "kind": "tactical",
+   "loss_d30_cp": 184,
+   "depth_curve_cp": {
+    "8": 98,
+    "12": 105,
+    "16": 126,
+    "24": 181,
+    "30": 184
+   }
+  }
+ ]
+}
