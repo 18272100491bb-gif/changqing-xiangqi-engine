@@ -2,6 +2,9 @@ name: xiangqi-opening-probe-r41
 # R41 黑方开局应招核验: 四开局第一手 Pikafish d16/d20 (Threads1, 新对局协议)
 on:
   workflow_dispatch:
+  push:
+    branches: [opening/r41-patch]
+    paths: ['probe_opening_r41.py', '.github/workflows/opening-probe-r41.yml']
 jobs:
   probe:
     runs-on: ubuntu-latest
