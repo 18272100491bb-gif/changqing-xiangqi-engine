@@ -159,5 +159,4 @@ workflows:
           color: black
           tag: "smoke-replay"
           indices: "0,40,1,41,2,42,3,43"
-          requires: [op2-preflight]
           filters: {branches: {only: opening/r41-patch2-circle}}
