@@ -83,7 +83,7 @@ class PFish:
         if searchmoves:
             cmd += ' searchmoves ' + ' '.join(searchmoves)
         self.send(cmd)
-        lines, best = {}, None
+        lines, best, seen_d = {}, None, -1
         while True:
             l = self.p.stdout.readline()
             if not l:
@@ -92,7 +92,11 @@ class PFish:
                 a = l.split()
                 try:
                     d = int(a[a.index('depth') + 1])
-                    if d != depth:
+                    if d > depth:
+                        continue
+                    if d > seen_d:
+                        seen_d, lines = d, {}
+                    elif d < seen_d:
                         continue
                     k = int(a[a.index('multipv') + 1]) if 'multipv' in a else 1
                     i = a.index('score'); kind, v = a[i + 1], int(a[i + 2])
@@ -195,11 +199,11 @@ def do_node(task):
                 'pf_pv': lines[0]['pv'],
                 'fen_after': fen_after,
                 'pf_after_cp_opp': after_cp_opp,
-                'loss_cp': before_cp - (-after_cp_opp),
+                'loss_cp': before_cp - (-after_cp_opp) if after_cp_opp is not None else -10000,
                 'seconds': round(time.time() - t0, 2)})
     children = []
     nxt = task['next_opp_num']
-    if nxt:
+    if nxt and alines:
         seen2 = task['seen'] + [fen, fen_after]
         for mv, meta in expand_opponent(pf, fen_after, color, nxt):
             children.append({
