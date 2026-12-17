@@ -397,6 +397,60 @@ jobs:
           path: calib-labels-pilot10k-shard<< parameters.shard >>.json
           destination: pilot-labels10k
 
+  pilot-label-rest:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: medium
+    parameters:
+      shard:
+        type: integer
+        default: 0
+    steps:
+      - checkout
+      - install-toolchain
+      - setup-pikafish
+      - run:
+          name: Label rest shard (Pikafish depth10, fresh-game protocol)
+          command: |
+            CALIB_POS=label-pilot/positions-rest.json \
+            LABEL_DEPTH=10 LABEL_RECHECK=0 \
+            LABEL_SHARD_INDEX=<< parameters.shard >> \
+            LABEL_SHARD_TOTAL=12 CALIB_TAG=pilotrest- \
+              python3 label_calib.py 2>&1 | tee labelrest.log
+            ls -la calib-labels-pilotrest-*.json
+      - persist_to_workspace:
+          root: .
+          paths:
+            - calib-labels-pilotrest-shard<< parameters.shard >>.json
+      - store_artifacts:
+          path: calib-labels-pilotrest-shard<< parameters.shard >>.json
+          destination: pilot-labels-rest
+
+  pilot-recheck:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: medium
+    steps:
+      - checkout
+      - install-toolchain
+      - setup-pikafish
+      - attach_workspace:
+          at: .
+      - run:
+          name: Merge labels, sample 200, recheck at depth16
+          command: |
+            python3 pilot_recheck_prep.py 2>&1 | tee recheck-prep.log
+            CALIB_POS=label-pilot/recheck-positions.json \
+            LABEL_SHARD_INDEX=0 LABEL_SHARD_TOTAL=1 CALIB_TAG=pilotrecheck- \
+              python3 label_calib.py 2>&1 | tee recheck.log
+            ls -la calib-labels-pilotrecheck-*.json label-pilot/labels-all-depth10.json
+      - store_artifacts:
+          path: calib-labels-pilotrecheck-shard0.json
+          destination: pilot-recheck16
+      - store_artifacts:
+          path: label-pilot/labels-all-depth10.json
+          destination: pilot-labels-all-depth10
+
 workflows:
   version: 2
   smoke:
@@ -407,6 +461,21 @@ workflows:
     when: << pipeline.parameters.run_label >>
     jobs:
       - label
+  pilot-b:
+    jobs:
+      - pilot-label-rest:
+          matrix:
+            parameters:
+              shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+          filters:
+            branches:
+              only: pilot/r40-full
+      - pilot-recheck:
+          requires:
+            - pilot-label-rest
+          filters:
+            branches:
+              only: pilot/r40-full
   pilot-a:
     jobs:
       - pilot-gen:
