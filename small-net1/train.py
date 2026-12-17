@@ -73,7 +73,7 @@ def load(path, split):
                 side=torch.tensor(side),
                 target=torch.tensor(target, dtype=torch.float32),
                 label_red=label_red, flag=d['flag'][m], phase=d['phase'][m],
-                src=d['src'][m], result_red=res)
+                src=d['src'][m], result_red=res, game=d['game'][m])
 
 @torch.no_grad()
 def predict_red(net, ds, bs=16384):
@@ -168,14 +168,26 @@ def main():
     ap.add_argument('--data', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'train-val.npz'))
     ap.add_argument('--epochs', type=int, default=0); ap.add_argument('--batch', type=int, default=8192)
     ap.add_argument('--subset', type=int, default=0); ap.add_argument('--threads', type=int, default=0)
+    ap.add_argument('--seed', type=int, default=0)          # 覆盖配置种子(学习曲线用)
+    ap.add_argument('--tier', default='')                   # lc-subsets.json 里的档名,空=全量
+    ap.add_argument('--tier-file', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'learning-curve', 'lc-subsets.json'))
     a = ap.parse_args()
     if a.threads: torch.set_num_threads(a.threads)
-    cfg = CONFIGS[a.config]
+    cfg = dict(CONFIGS[a.config])
+    if a.seed: cfg['seed'] = a.seed
     if not a.epochs: a.epochs = cfg.get('epochs', 160)
     torch.manual_seed(cfg['seed']); np.random.seed(cfg['seed'] % 2**31)
     tr = load(a.data, 0); va = load(a.data, 1)
     if a.subset:
         for k in tr: tr[k] = tr[k][:a.subset]
+    if a.tier:
+        spec = json.load(open(a.tier_file))['games'][a.tier]
+        keep = np.zeros(len(tr['side']), bool)
+        for s_, gs in spec.items():
+            keep |= (tr['src'] == int(s_)) & np.isin(tr['game'], gs)
+        j = np.where(keep)[0]
+        for k in tr: tr[k] = tr[k][j] if isinstance(tr[k], np.ndarray) else tr[k][torch.tensor(j)]
+        print('tier', a.tier, 'rows', len(j), flush=True)
     n = len(tr['side']); print(f"config {a.config} {cfg} train {n} val {len(va['side'])} threads {torch.get_num_threads()}", flush=True)
     net = Net()
     decay = [p for nm, p in net.named_parameters() if p.ndim > 1]
@@ -211,7 +223,7 @@ def main():
             print(hist[-1], flush=True)
     net.load_state_dict(best[1])
     final = val_metrics(net, va)
-    meta = dict(config=a.config, cfg=cfg, epochs=a.epochs, batch=a.batch, train_n=n,
+    meta = dict(config=a.config, cfg=cfg, tier=a.tier or 'full', epochs=a.epochs, batch=a.batch, train_n=n,
                 val_n=len(va['side']), best_epoch=best[2], best_val=final,
                 last=hist[-1], history=hist, wall_secs=round(time.time() - t0, 1),
                 torch=torch.__version__, threads=torch.get_num_threads())
