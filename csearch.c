@@ -295,7 +295,10 @@ static void order_into(const int *moves, int n, int color, int ply,
 }
 
 /* ---------------- 置换表 ---------------- */
+static int g_tt_on = 1;
+void cs_set_tt(int on) { g_tt_on = on; }
 static int tt_probe(uint64_t h, int *ed, int *ev, int *eflag, int *emove) {
+    if (!g_tt_on) return 0;
     uint64_t idx = h & (TT_SIZE - 1);
     if (tt_occ[idx] && tt_keys[idx] == h) {
         *ed = tt_depths[idx];
@@ -308,6 +311,7 @@ static int tt_probe(uint64_t h, int *ed, int *ev, int *eflag, int *emove) {
 }
 
 static void tt_store(uint64_t h, int depth, int val, int flag, int bestm) {
+    if (!g_tt_on) return;
     uint64_t idx = h & (TT_SIZE - 1);
     if (!tt_occ[idx]) {
         tt_occ[idx] = 1;
@@ -540,6 +544,44 @@ static int seen_has(const char *fen) {
     return 0;
 }
 
+
+/* r42 预算探针影子轨迹（默认关，关着时搜索语义逐位不变）。
+ * 只记录不判断：每层迭代的起止节点、每手根着法完成时的
+ * 节点/分数（含 seen 罚分）/精确标记、外加根部每手合法着的
+ * 杀棋威胁等级。任何停表策略都能从这条轨迹离线重构。 */
+static int g_trace = 0;
+#define TR_MAXITER 80
+#define TR_MAXMV 512
+static int tr_niter, tr_nlegal;
+static int tr_depth[TR_MAXITER], tr_done[TR_MAXITER], tr_sn[TR_MAXITER];
+static long long tr_start[TR_MAXITER], tr_end[TR_MAXITER];
+static int tr_move[TR_MAXITER][TR_MAXMV], tr_val[TR_MAXITER][TR_MAXMV],
+           tr_exact[TR_MAXITER][TR_MAXMV];
+static long long tr_nodes[TR_MAXITER][TR_MAXMV];
+static int tr_legal[TR_MAXMV], tr_threat[TR_MAXMV];
+void cs_set_trace(int on) { g_trace = on; }
+static char tr_buf[4 << 20];
+const char *cs_trace_json(void) {
+    int o = 0;
+    o += snprintf(tr_buf + o, sizeof(tr_buf) - o, "{\"legal\":[");
+    for (int i = 0; i < tr_nlegal; i++)
+        o += snprintf(tr_buf + o, sizeof(tr_buf) - o, "%s[%d,%d]",
+                      i ? "," : "", tr_legal[i], tr_threat[i]);
+    o += snprintf(tr_buf + o, sizeof(tr_buf) - o, "],\"iters\":[");
+    for (int d = 0; d < tr_niter; d++) {
+        o += snprintf(tr_buf + o, sizeof(tr_buf) - o,
+            "%s{\"d\":%d,\"start\":%lld,\"end\":%lld,\"done\":%d,\"moves\":[",
+            d ? "," : "", tr_depth[d], tr_start[d], tr_end[d], tr_done[d]);
+        for (int i = 0; i < tr_sn[d]; i++)
+            o += snprintf(tr_buf + o, sizeof(tr_buf) - o, "%s[%d,%d,%d,%lld]",
+                          i ? "," : "", tr_move[d][i], tr_val[d][i],
+                          tr_exact[d][i], tr_nodes[d][i]);
+        o += snprintf(tr_buf + o, sizeof(tr_buf) - o, "]}");
+    }
+    o += snprintf(tr_buf + o, sizeof(tr_buf) - o, "]}");
+    return tr_buf;
+}
+
 /* 返回 1 表示中途中止（Python 的 TimeoutError 路径）。 */
 static int cs_root_move_value(int color, int move, int depth, uint64_t h0,
                               int big_r, int big_b, int *out_val) {
@@ -565,6 +607,27 @@ static int cs_root_move_value(int color, int move, int depth, uint64_t h0,
     if (g_aborted) return 1;
     *out_val = val;
     return 0;
+}
+
+
+static int cs_root_move_value_win(int color, int move, int depth, uint64_t h0,
+                              int big_r, int big_b, int alpha, int beta, int *out_val) {
+    int opp = color ^ 1;
+    int frm = move / 90, to = move % 90;
+    signed char piece = B[frm], cap = B[to];
+    bd_make(move);
+    uint64_t nh = h0 ^ ZOB_SIDE ^ ZOB[piece][frm] ^ ZOB[piece][to];
+    int nbr = big_r, nbb = big_b;
+    if (cap != EMPTY) { nh ^= ZOB[cap][to];
+        if (ISBIGT(TYPEOF(cap))) { if (cap < 7) nbr--; else nbb--; } }
+    int val = -cs_search(opp, depth - 1, -beta, -alpha, 1, nh, nbr, nbb);
+    if (!g_aborted && seen_n > 0 && val > -64) {
+        char fen[100]; bd_fen(opp, fen);
+        if (seen_has(fen)) val -= 515;
+    }
+    bd_unmake();
+    if (g_aborted) return 1;
+    *out_val = val; return 0;
 }
 
 typedef struct {
@@ -807,6 +870,156 @@ static void cs_root_select(int color, const int *rs_scores,
     *out_score = info[pick].score;
 }
 
+
+/* r42 条件预留复核（默认关=基线逐位不变）。
+ * 每层开跑帽压到 B-R，第一手(PV)搜完帽放回 B（半截有真信息不饿它）；
+ * 第一手到 B-R 没搜完=这层大概率白烧，中止后 R 全给复核。
+ * 复核 PV 先行当漂移标尺，再表序备选，全窗同深度热 TT，撞帽那手作废
+ * 前面算数。前八全完还有余量试加深一层（只记遥测，主选着不采纳加深，
+ * 离线判加深有没有钱）。换着要赢 PV 复核分 g_rc_margin 咱分。 */
+static int g_rc_permille = 0, g_rc_margin = 40, g_rc_mode = 0;
+static char rc_buf[65536];
+static int rc_ran = 0;
+void cs_set_rc(int permille, int margin, int mode) { g_rc_permille = permille; g_rc_margin = margin; g_rc_mode = mode; }
+const char *cs_rc_json(void) { return rc_ran ? rc_buf : "null"; }
+static void cs_recheck(int color, const int *rs_scores, const int *rs_moves,
+                       const int *rs_exact, int rs_n, uint64_t h0,
+                       int big_r, int big_b, int completed,
+                       int pv_move, int pv_score, const char *why,
+                       long long nodes_main,
+                       int *out_move, int *out_score) {
+    int idx[MAXMV];
+    for (int i = 0; i < rs_n; i++) idx[i] = i;
+    for (int i = 1; i < rs_n; i++) {
+        int k = idx[i], j = i - 1;
+        while (j >= 0 && rs_scores[idx[j]] < rs_scores[k]) { idx[j+1]=idx[j]; j--; }
+        idx[j+1] = k;
+    }
+    int nc = rs_n < 8 ? rs_n : 8;
+    int cand[8], old[8], was_exact[8], threat[8], exact[8], has[8], deep[8], hasdeep[8];
+    long long cnode[8], dnode[8];
+    int m = 0;
+    /* PV 排第一，其余按表序（前八名里剔 PV） */
+    cand[m]=pv_move; old[m]=pv_score; was_exact[m]=1; m++;
+    for (int i = 0; i < nc && m < 8; i++) {
+        if (rs_moves[idx[i]] == pv_move) continue;
+        cand[m]=rs_moves[idx[i]]; old[m]=rs_scores[idx[i]]; was_exact[m]=rs_exact[idx[i]]; m++;
+    }
+    nc = m;
+    for (int i = 0; i < nc; i++) {
+        bd_make(cand[i]); threat[i]=cs_mate_threat(color); bd_unmake();
+        has[i]=0; hasdeep[i]=0; exact[i]=0; deep[i]=0; cnode[i]=0; dnode[i]=0;
+    }
+    int all = 1;
+    for (int i = 0; i < nc; i++) {
+        int v;
+        if (cs_root_move_value(color, cand[i], completed, h0, big_r, big_b, &v)) { all=0; break; }
+        exact[i]=v; has[i]=1; cnode[i]=g_nodes;
+    }
+    long long nodes_rc = g_nodes;
+    if (all) {
+        /* 加深顺序: PV, 备选按复核分降序 */
+        int ord[8]; ord[0]=0; int no=1;
+        for (int i = 1; i < nc; i++) ord[no++]=i;
+        for (int i = 2; i < no; i++) { int k=ord[i],j=i-1;
+            while (j>=1 && exact[ord[j]] < exact[k]) { ord[j+1]=ord[j]; j--; } ord[j+1]=k; }
+        for (int t = 0; t < no; t++) {
+            int i=ord[t], v;
+            if (cs_root_move_value(color, cand[i], completed+1, h0, big_r, big_b, &v)) break;
+            deep[i]=v; hasdeep[i]=1; dnode[i]=g_nodes;
+        }
+    }
+    int pick = 0;
+    if (has[0]) {
+        int bestalt = -1;
+        for (int i = 1; i < nc; i++)
+            if (has[i] && threat[i] < 2 && (bestalt < 0 || exact[i] > exact[bestalt])) bestalt = i;
+        if (bestalt > 0 && exact[bestalt] > exact[0] + g_rc_margin) pick = bestalt;
+    }
+    *out_move = cand[pick];
+    *out_score = has[pick] ? exact[pick] : old[pick];
+    int o = 0;
+    o += snprintf(rc_buf+o, sizeof(rc_buf)-o,
+      "{\"why\":\"%s\",\"depth\":%d,\"nodes_main\":%lld,\"nodes_rc\":%lld,\"nodes_end\":%lld,\"pick\":%d,\"cands\":[",
+      why, completed, nodes_main, nodes_rc, g_nodes, pick);
+    for (int i = 0; i < nc; i++)
+        o += snprintf(rc_buf+o, sizeof(rc_buf)-o,
+          "%s{\"move\":%d,\"old\":%d,\"was_exact\":%d,\"threat\":%d,\"has\":%d,\"exact\":%d,\"nodes\":%lld,\"hasdeep\":%d,\"deep\":%d,\"dnodes\":%lld}",
+          i?",":"", cand[i], old[i], was_exact[i], threat[i], has[i], exact[i], cnode[i], hasdeep[i], deep[i], dnode[i]);
+    o += snprintf(rc_buf+o, sizeof(rc_buf)-o, "]}");
+    rc_ran = 1;
+    g_rs.ran = 1; g_rs.mate_scan_worst = threat[pick]; g_rs.tie_group = nc;
+    g_rs.rechecked = 0; for (int i=0;i<nc;i++) g_rs.rechecked += has[i];
+    g_rs.deepened = 0; for (int i=0;i<nc;i++) g_rs.deepened += hasdeep[i];
+    g_rs.aborted = !all; g_rs.band = 1; g_rs.attempted = 1; g_rs.first_ok = all;
+    g_rs.eligible = g_rs.rechecked; g_rs.source = 5;
+    g_rs.pv_move = pv_move; g_rs.pv_score = pv_score;
+    g_rs.nodes_main = nodes_main; g_rs.nodes_first = nodes_rc;
+}
+
+
+/* r42 渴望窗定向下一层（g_rc_mode=1）：白烧预留不买同深度全窗复核，
+ * 买下一层。PV 用渴望窗（旧分-400, 旧分+250），备选空窗验、更好才确认。 */
+static void cs_aspiration(int color, const int *rs_scores, const int *rs_moves,
+                       const int *rs_exact, int rs_n, uint64_t h0,
+                       int big_r, int big_b, int completed,
+                       int pv_move, int pv_score, const char *why,
+                       long long nodes_main, int *out_move, int *out_score) {
+    (void)rs_exact;
+    int idx[MAXMV];
+    for (int i = 0; i < rs_n; i++) idx[i] = i;
+    for (int i = 1; i < rs_n; i++) { int k=idx[i],j=i-1;
+        while (j>=0 && rs_scores[idx[j]] < rs_scores[k]) { idx[j+1]=idx[j]; j--; } idx[j+1]=k; }
+    int cand[13], old[13], threat[13], has[13], val_[13], kind[13];
+    long long cnode[13];
+    int nc = 0; cand[nc]=pv_move; old[nc]=pv_score; nc++;
+    for (int i = 0; i < rs_n && nc < 13; i++) {
+        if (rs_moves[idx[i]] == pv_move) continue;
+        cand[nc]=rs_moves[idx[i]]; old[nc]=rs_scores[idx[i]]; nc++;
+    }
+    for (int i = 0; i < nc; i++) { bd_make(cand[i]); threat[i]=cs_mate_threat(color); bd_unmake();
+        has[i]=0; val_[i]=0; kind[i]=0; cnode[i]=0; }
+    int d = completed + 1, pvnew, pick = 0, best;
+    long long nodes_pv = g_nodes;
+    if (cs_root_move_value_win(color, pv_move, d, h0, big_r, big_b,
+                               pv_score-400, pv_score+250, &pvnew)) {
+        /* 渴望窗也搜不完：原样保留 */
+        *out_move = pv_move; *out_score = pv_score;
+        snprintf(rc_buf, sizeof(rc_buf),
+          "{\"why\":\"%s\",\"mode\":\"asp\",\"depth\":%d,\"nodes_main\":%lld,\"pv_done\":0,\"pick\":0,\"cands\":[]}",
+          why, d, nodes_main);
+        rc_ran = 1; g_rs.ran=1; g_rs.source=6; g_rs.pv_move=pv_move; g_rs.pv_score=pv_score;
+        g_rs.nodes_main=nodes_main; return;
+    }
+    has[0]=1; val_[0]=pvnew; kind[0]=(pvnew<=pv_score-400)?1:(pvnew>=pv_score+250)?2:0; cnode[0]=g_nodes;
+    nodes_pv = g_nodes; best = pvnew;
+    for (int i = 1; i < nc; i++) {
+        int v;
+        if (cs_root_move_value_win(color, cand[i], d, h0, big_r, big_b, best, best+1, &v)) break;
+        has[i]=1; val_[i]=v; kind[i]=3; cnode[i]=g_nodes;
+        if (v > best && threat[i] < 2) {
+            int v2;
+            if (!cs_root_move_value_win(color, cand[i], d, h0, big_r, big_b, best, INF, &v2)) {
+                val_[i]=v2; kind[i]=4; cnode[i]=g_nodes;
+                if (v2 > best) { best = v2; pick = i; }
+            } else break;
+        }
+    }
+    *out_move = cand[pick]; *out_score = best;
+    int o=0;
+    o += snprintf(rc_buf+o, sizeof(rc_buf)-o,
+      "{\"why\":\"%s\",\"mode\":\"asp\",\"depth\":%d,\"nodes_main\":%lld,\"nodes_pv\":%lld,\"nodes_end\":%lld,\"pv_done\":1,\"pv_new\":%d,\"pick\":%d,\"cands\":[",
+      why, d, nodes_main, nodes_pv, g_nodes, pvnew, pick);
+    for (int i = 0; i < nc; i++)
+        o += snprintf(rc_buf+o, sizeof(rc_buf)-o,
+          "%s{\"move\":%d,\"old\":%d,\"threat\":%d,\"has\":%d,\"exact\":%d,\"kind\":%d,\"nodes\":%lld}",
+          i?",":"", cand[i], old[i], threat[i], has[i], val_[i], kind[i], cnode[i]);
+    o += snprintf(rc_buf+o, sizeof(rc_buf)-o, "]}");
+    rc_ran=1; g_rs.ran=1; g_rs.source=6; g_rs.mate_scan_worst=threat[pick];
+    g_rs.rechecked=0; for(int i=0;i<nc;i++) g_rs.rechecked+=has[i];
+    g_rs.pv_move=pv_move; g_rs.pv_score=pv_score; g_rs.nodes_main=nodes_main;
+}
+
 /* ---------------- 对外接口 ---------------- */
 void cs_seen_clear(void) { seen_n = 0; }
 
@@ -858,8 +1071,21 @@ int cs_root(const signed char *board, int color, int depth_cap,
         g_max_nodes = max_nodes * 82 / 100;
     }
     g_rs.ran = 0;
+    rc_ran = 0;
+    long long rc_reserve = (g_rc_permille > 0 && max_nodes > 0 && mate_scan)
+        ? max_nodes * g_rc_permille / 1000 : 0;
+    const char *rc_why = 0;
     int moves[MAXMV];
     int n = gen_legal(color, bd_in_check(color), 0, moves, pseudo_buf[MAXPLY]);
+    if (g_trace) {
+        tr_niter = 0; tr_nlegal = n < TR_MAXMV ? n : TR_MAXMV;
+        for (int i = 0; i < tr_nlegal; i++) {
+            tr_legal[i] = moves[i];
+            bd_make(moves[i]);
+            tr_threat[i] = cs_mate_threat(color);
+            bd_unmake();
+        }
+    }
     if (n == 0) {
         *out_move = -1;
         *out_score = -100000;
@@ -893,7 +1119,17 @@ int cs_root(const signed char *board, int color, int depth_cap,
     int rs_scores[MAXMV], rs_moves[MAXMV], rs_exact[MAXMV], rs_n = 0;
     int opp = color ^ 1;
     for (int d = 1; d <= depth_cap; d++) {
+        if (rc_reserve && completed >= 2 && g_nodes >= max_nodes - rc_reserve) {
+            rc_why = "no_start"; break;
+        }
+        if (rc_reserve) g_max_nodes = max_nodes - rc_reserve;
         double iter_t0 = now_s();
+        int tr_i = -1;
+        if (g_trace && tr_niter < TR_MAXITER) {
+            tr_i = tr_niter++;
+            tr_depth[tr_i] = d; tr_start[tr_i] = g_nodes;
+            tr_end[tr_i] = g_nodes; tr_done[tr_i] = 0; tr_sn[tr_i] = 0;
+        }
         int alpha = -INF, cur_best = -INF, cur_m = ordered[0];
         int sc_scores[MAXMV], sc_moves[MAXMV], sc_exact[MAXMV], sn = 0;
         int iter_aborted = 0;
@@ -927,14 +1163,22 @@ int cs_root(const signed char *board, int color, int depth_cap,
             sc_scores[sn] = val;
             sc_moves[sn] = move;
             sc_exact[sn] = is_exact;
+            if (tr_i >= 0 && sn < TR_MAXMV) {
+                tr_move[tr_i][sn] = move; tr_val[tr_i][sn] = val;
+                tr_exact[tr_i][sn] = is_exact; tr_nodes[tr_i][sn] = g_nodes;
+                tr_sn[tr_i] = sn + 1;
+            }
             sn++;
+            if (rc_reserve && sn == 1) g_max_nodes = max_nodes;
             if (val > cur_best) { cur_best = val; cur_m = move; }
             if (cur_best > alpha) alpha = cur_best;
         }
+        if (tr_i >= 0) { tr_end[tr_i] = g_nodes; tr_done[tr_i] = !iter_aborted; }
         if (iter_aborted) {
             /* 第三十七轮线 2①（tmfix）：半截迭代已完整搜完 ≥1 个
              * 根着法（首个即上一迭代 PV 着法）时采纳其根分数与
              * 最佳着法，不再整组丢弃；completed 记该迭代深度。 */
+            if (rc_reserve && sn == 0 && completed >= 2) rc_why = "clean_abort";
             if (g_tmfix && sn >= 1) {
                 bestm = cur_m;
                 best = cur_best;
@@ -992,9 +1236,20 @@ int cs_root(const signed char *board, int color, int depth_cap,
          * 阶段的中止误杀（第三十六轮 B 门首跑 42 例失败的根源）。 */
         g_aborted = 0;
         g_max_nodes = max_nodes;   /* r41 份额：复核拿回全量帽 */
-        cs_root_select(color, rs_scores, rs_moves, rs_exact, rs_n, h0,
-                       big_r, big_b, completed, t_start, time_limit,
-                       bestm, best, &bestm, &best);
+        if (rc_why) {
+            if (g_rc_mode == 1)
+                cs_aspiration(color, rs_scores, rs_moves, rs_exact, rs_n, h0,
+                           big_r, big_b, completed, bestm, best, rc_why,
+                           g_nodes, &bestm, &best);
+            else
+                cs_recheck(color, rs_scores, rs_moves, rs_exact, rs_n, h0,
+                           big_r, big_b, completed, bestm, best, rc_why,
+                           g_nodes, &bestm, &best);
+        } else {
+            cs_root_select(color, rs_scores, rs_moves, rs_exact, rs_n, h0,
+                           big_r, big_b, completed, t_start, time_limit,
+                           bestm, best, &bestm, &best);
+        }
     }
     *out_move = bestm;
     *out_score = best;
