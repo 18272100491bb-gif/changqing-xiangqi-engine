@@ -1,0 +1,9 @@
+{
+ "id": "r43-ladder-ext-blackbook",
+ "split": {
+  "circleci": 30,
+  "gitlab": 50
+ },
+ "by": "r43天梯线",
+ "issued_at": "2026-12-18T19:27:56+00:00"
+}
