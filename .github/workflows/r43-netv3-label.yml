@@ -1,0 +1,42 @@
+name: r43-netv3-label
+on:
+  push:
+    branches: [net/r43-netv3]
+    paths: ['netv3/TRIGGER-label']
+  workflow_dispatch:
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dispatch_guard.py r43-netv3-label
+  label:
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Pikafish
+        id: pika-cache
+        uses: actions/cache@v4
+        with:
+          path: Pikafish
+          key: pikafish-build-20261215-v1
+      - name: Build Pikafish
+        if: steps.pika-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
+          cd Pikafish/src && make -j build ARCH=x86-64
+          curl -L -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+      - env:
+          PIKAFISH_BIN: ${{ github.workspace }}/Pikafish/src/pikafish
+        run: python3 -u netv3/ci_label.py ${{ matrix.shard }} 20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: netv3-labels-${{ matrix.shard }}
+          path: netv3/labels-shard${{ matrix.shard }}.json
