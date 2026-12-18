@@ -1,0 +1,31 @@
+name: r43-netv3-train2
+on:
+  push:
+    branches: [net/r43-netv3]
+    paths: ['netv3/TRIGGER-train2']
+  workflow_dispatch:
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dispatch_guard.py r43-netv3-train2
+  train:
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q --index-url https://download.pytorch.org/whl/cpu torch numpy
+      - run: cd netv3 && python3 -u run_train2.py ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: netv3-train2-${{ matrix.shard }}
+          path: |
+            netv3/runs
+            netv3/v2-baseline.json
