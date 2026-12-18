@@ -99,6 +99,7 @@ static int g_nnue = 0;
 void cs_set_nnue(int on) { g_nnue = on; }
 int cs_get_nnue(void) { return g_nnue; }
 int cs_nnue_load(const char *path) { return nnue_load(path); }
+int cs_nnue_version(void) { return nnue_version(); }
 double cs_nnue_eval_f(const signed char *b, int stm) {
     return nnue_eval_f(b, stm);
 }

@@ -13,6 +13,15 @@
  *   32 -> 32 -> 1，各隐藏层 ClippedReLU 截 [0,1]。
  * - 网络原始输出是行棋方视角，乘文件头 out_scale（1120）得咱分，
  *   本文件对外一律翻成红方视角。出口钳 ±20000（NET_SPEC §3 建议）。
+ * - r42 网络 v2（CQNN2，开关 nnue_v2 默认关）：只换特征下标，
+ *   idx = ((rel*7)+type)*50 + y_c*5 + min(x,8-x)，700 特征，黑视角
+ *   仍只翻 y（y_c=9-y，x 原样再折）。逐子折叠所以镜像分差构造性恒 0，
+ *   累加器/稠密层/增量栈跟 v1 一字不差——增量仍是至多两子加减，
+ *   不存在朝向翻转要整层重算这回事。版本由文件头 magic+version 定，
+ *   维度必须跟该版本逐项对上，cengine 再拿开关跟文件头对一次账，
+ *   不许「开关说 v2、文件是 v1」这种错配静默跑。两版特征表都常驻，
+ *   按当前加载的版本选表，同进程两臂交替换权重不会串表；换权重
+ *   一律作废增量栈，旧权重算的累加器没有被读到的机会。
  * - float 不量化。全量重算是第一版路径，保留作对照；本文件后半
  *   是增量累加器（NET_SPEC §4，懒惰栈，开关默认关），设计与安全
  *   论证写在那一节开头，对拍/速度账在 round41/net-incremental-r41.md。
@@ -23,7 +32,8 @@
 #include <string.h>
 #include <math.h>
 
-#define NN_FEAT 1260
+#define NN_FEAT_V1 1260
+#define NN_FEAT_V2 700
 #define NN_ACC 128
 #define NN_L1 32
 #define NN_L2 32
@@ -32,7 +42,9 @@
  * 逐字段读，不靠 struct 对齐。 */
 static float g_nn_scale = 0.0f;
 
-static float *g_ft_w = NULL;   /* [NN_FEAT][NN_ACC]，特征主序（稀疏累加） */
+static float *g_ft_w = NULL;   /* [g_nn_feat][NN_ACC]，特征主序（稀疏累加） */
+static int g_nn_version = 0;   /* 1=CQNN1 全展开，2=CQNN2 折叠 */
+static int g_nn_feat = 0;
 static float *g_ft_b = NULL;   /* [NN_ACC] */
 static float *g_l1_w = NULL;   /* [NN_L1][2*NN_ACC]，输出主序 */
 static float *g_l1_b = NULL;
@@ -46,6 +58,7 @@ static char g_nn_path[512] = "";
 /* 返回 0 成功；负数 = 拒绝加载（原因打 stderr），调用方必须当硬错误。
  * 同路径重复加载直接返回 0：比赛进程里红黑两臂交替走，每步调
  * best_move 都会声明自己要的权重路径，不能每步真读一遍盘。 */
+void nn_inc_invalidate(void);  /* 增量节在文件后半 */
 int nnue_load(const char *path) {
     if (g_nn_loaded && strcmp(g_nn_path, path) == 0) return 0;
     FILE *f = fopen(path, "rb");
@@ -59,18 +72,23 @@ int nnue_load(const char *path) {
         fprintf(stderr, "NNUE: short header in %s\n", path);
         fclose(f); return -2;
     }
-    if (memcmp(magic, "CQNN1\0\0\0", 8) != 0 || iv[0] != 1) {
-        fprintf(stderr, "NNUE: bad magic/version in %s (want CQNN1 v1)\n",
-                path);
+    int ver, feat;
+    if (memcmp(magic, "CQNN1\0\0\0", 8) == 0 && iv[0] == 1) {
+        ver = 1; feat = NN_FEAT_V1;
+    } else if (memcmp(magic, "CQNN2\0\0\0", 8) == 0 && iv[0] == 2) {
+        ver = 2; feat = NN_FEAT_V2;
+    } else {
+        fprintf(stderr, "NNUE: bad magic/version in %s "
+                        "(want CQNN1 v1 or CQNN2 v2)\n", path);
         fclose(f); return -3;
     }
-    if (iv[1] != NN_FEAT || iv[2] != NN_ACC || iv[3] != NN_L1 ||
+    if (iv[1] != feat || iv[2] != NN_ACC || iv[3] != NN_L1 ||
         iv[4] != NN_L2) {
         fprintf(stderr,
-                "NNUE: dims %d/%d/%d/%d != compiled %d/%d/%d/%d in %s. "
+                "NNUE: dims %d/%d/%d/%d != v%d compiled %d/%d/%d/%d in %s. "
                 "Refusing (recompile with new dims, do not guess).\n",
-                iv[1], iv[2], iv[3], iv[4],
-                NN_FEAT, NN_ACC, NN_L1, NN_L2, path);
+                iv[1], iv[2], iv[3], iv[4], ver,
+                feat, NN_ACC, NN_L1, NN_L2, path);
         fclose(f); return -4;
     }
     if (!(scale > 0.0f) || !isfinite(scale)) {
@@ -78,7 +96,7 @@ int nnue_load(const char *path) {
         fclose(f); return -5;
     }
     size_t counts[7] = {
-        (size_t)NN_FEAT * NN_ACC, NN_ACC,
+        (size_t)feat * NN_ACC, NN_ACC,
         (size_t)NN_L1 * 2 * NN_ACC, NN_L1,
         (size_t)NN_L2 * NN_L1, NN_L2, NN_L2};
     float **dst[7] = {&g_ft_w, &g_ft_b, &g_l1_w, &g_l1_b,
@@ -113,6 +131,9 @@ int nnue_load(const char *path) {
             }
     if (!isfinite(g_out_b)) { g_nn_loaded = 0; return -8; }
     g_nn_scale = scale;
+    g_nn_version = ver;
+    g_nn_feat = feat;
+    nn_inc_invalidate();  /* 换了权重，旧累加器栈整栈作废 */
     strncpy(g_nn_path, path, sizeof(g_nn_path) - 1);
     g_nn_path[sizeof(g_nn_path) - 1] = 0;
     g_nn_loaded = 1;
@@ -120,24 +141,36 @@ int nnue_load(const char *path) {
 }
 
 int nnue_is_loaded(void) { return g_nn_loaded; }
+int nnue_version(void) { return g_nn_loaded ? g_nn_version : 0; }
 
 /* 黑视角格号：只翻 y（NET_SPEC §2）。
  * nn_feat[视角][子码 0..13][格] = 特征号，增量更新查表用；公式与
  * 全量路径逐字同一套（rel 对调 + 黑视角翻 y），对拍时两条路互为
  * 见证，查表抄错一位对拍立刻红。 */
 static int nn_sq_black[90];
-static short nn_feat[2][14][90];
+/* nn_feat[版本-1][视角][子码][格]：v1 全展开 90 格/子种，v2 折叠
+ * 50 格/子种（y_c*5+min(x,8-x)）。全量和增量都只查这张表，
+ * 公式只有这一份，两条路没机会各抄一份抄岔。 */
+static short nn_feat[2][2][14][90];
 static int nn_sq_ready = 0;
 static void nn_sq_init(void) {
     for (int i = 0; i < 90; i++) nn_sq_black[i] = (9 - i / 9) * 9 + i % 9;
     for (int p = 0; p < 14; p++) {
         int type = p % 7, red_piece = p < 7;
         for (int i = 0; i < 90; i++) {
-            nn_feat[0][p][i] =
+            int y = i / 9, x = i % 9;
+            int fx = x < 8 - x ? x : 8 - x;
+            nn_feat[0][0][p][i] =
                 (short)((((red_piece ? 0 : 1) * 7) + type) * 90 + i);
-            nn_feat[1][p][i] =
+            nn_feat[0][1][p][i] =
                 (short)((((red_piece ? 1 : 0) * 7) + type) * 90 +
                         nn_sq_black[i]);
+            nn_feat[1][0][p][i] =
+                (short)((((red_piece ? 0 : 1) * 7) + type) * 50 +
+                        y * 5 + fx);
+            nn_feat[1][1][p][i] =
+                (short)((((red_piece ? 1 : 0) * 7) + type) * 50 +
+                        (9 - y) * 5 + fx);
         }
     }
     nn_sq_ready = 1;
@@ -177,18 +210,15 @@ static void nn_require_weights(const char *what) {
 /* 全量重算双视角累加器（第一版路径逐字保留：偏置起步、按格号
  * 升序加子。增量版跟它的唯一差别只许是 float 加减顺序）。 */
 static void nn_acc_full(const signed char *b, float acc[2][NN_ACC]) {
-    const int *sqb = nn_sq_black;
     memcpy(acc[0], g_ft_b, sizeof(acc[0]));
     memcpy(acc[1], g_ft_b, sizeof(acc[1]));
     for (int i = 0; i < 90; i++) {
         int p = b[i];
         if (p < 0) continue;
-        int type = p % 7;
-        int red_piece = p < 7;
-        /* 红视角：红子 rel=0，黑子 rel=1，格号原样；
-         * 黑视角：rel 对调，格号经 flip 变换。 */
-        int fr = (((red_piece ? 0 : 1) * 7) + type) * 90 + i;
-        int fb = (((red_piece ? 1 : 0) * 7) + type) * 90 + sqb[i];
+        /* 红视角：红子 rel=0，黑子 rel=1；黑视角 rel 对调、只翻 y。
+         * 下标全走 nn_feat（v1/v2 按加载版本选），跟增量版同一张表。 */
+        int fr = nn_feat[g_nn_version - 1][0][p][i];
+        int fb = nn_feat[g_nn_version - 1][1][p][i];
         const float *wr = g_ft_w + (size_t)fr * NN_ACC;
         const float *wb = g_ft_w + (size_t)fb * NN_ACC;
         for (int j = 0; j < NN_ACC; j++) acc[0][j] += wr[j];
@@ -336,11 +366,11 @@ static void nn_inc_ensure(int level) {
         for (int v = 0; v < 2; v++) {
             const float *par = g_inc_acc[L - 1][v];
             float *acc = g_inc_acc[L][v];
-            const float *wf = g_ft_w + (size_t)nn_feat[v][piece][frm] * NN_ACC;
-            const float *wt = g_ft_w + (size_t)nn_feat[v][piece][to] * NN_ACC;
+            const float *wf = g_ft_w + (size_t)nn_feat[g_nn_version - 1][v][piece][frm] * NN_ACC;
+            const float *wt = g_ft_w + (size_t)nn_feat[g_nn_version - 1][v][piece][to] * NN_ACC;
             if (cap >= 0) {
                 const float *wc =
-                    g_ft_w + (size_t)nn_feat[v][cap][to] * NN_ACC;
+                    g_ft_w + (size_t)nn_feat[g_nn_version - 1][v][cap][to] * NN_ACC;
                 for (int j = 0; j < NN_ACC; j++)
                     acc[j] = par[j] - wf[j] + wt[j] - wc[j];
             } else {

@@ -1,0 +1,96 @@
+{
+ "match_id": "r42-netv2-gate",
+ "file_prefix": "gnetv2",
+ "criterion": "网络 v2 晋升门(预注册,开赛前定死,PREREG-v2.md+修订二/三): v2(折叠+分叉fw4,small-net2.bin d4750f13…754ad7) vs v1 天梯版(small-net1.bin),1200对=2400局,同开局红黑互换,四式各300对全新种子23191241起,排除旧书+根层赛ply8,书两臂关。两臂除了网络一字不差(rootfix开/增量开/node_bank和rep_split关,银行结果不混进这场),attest 硬查差集。每手固定2016597节点(天梯B/3;原稿固定时间3.85秒是为了收网络速度债,这场两臂都是网络且v2实测快约1%,固定节点更保守也免主机差;v1门3.85秒实际约149万节点/手,本赛思考量更厚)。样本赛前从1200提到2400局(预期51-54%贴线,贴线加赛是挑结果),判据阈值一个字没放宽: v2得分率点估计>=53% 且对级bootstrap 95% CI下界>50%,两条都过才算过门。过了也不翻默认,等教练点头。胜/和/负分开,分红黑分四式,遥测报NPS/深度。前置:选着层快筛没撞停赛线(全样本配对差CI上界<0才停)才许触发;等节点银行确认赛跑完、主线发令。",
+ "pairs": 1200,
+ "node_budget": 2016597,
+ "time_limit": null,
+ "openings_file": "r42_netv2_gate_openings.json",
+ "files_sha256": {
+  "csearch.c": "cbb734b362a7e45f2252b78dfd00992a461e9e19df89318c6ae23585bc1d88ad",
+  "nnue.c": "85a7e071b80e99fc4fc231c6e8df420c6f3198feca40650f20727f0dfc572d59",
+  "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+  "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+  "cboard.c": "8e4b12530ce9987eb50c612ad5310b36c6524cae06f0d6d5d2deb382d33efde4",
+  "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+  "cengine.py": "a1c3d104720453ec9ab3799a440480194b4486afcf4b32a9789e8bc88334b3ea",
+  "r42_netv2_gate_openings.json": "71cbce60063560c61f56eac1350013202d6f60e1756cad381ef7e3f9884433e0",
+  "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7",
+  "engine_v516r.py": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87",
+  "small-net1.bin": "23ebb263067c49a9394f253a99d03f117e5bc9af0fbc646a3273debc8dbfdd21",
+  "small-net2.bin": "d4750f13bc4e321b4018318ca749589049b5636ce6b07326b4fe6cfe7d754ad7",
+  "ref-vectors-v2.json": "8c577cbb456dfe76ebd2d72804f0ac1413fe787d730b3c983190e1fb666b6397",
+  "run_r42_netv2_gate.py": "d7b6a0de27e6feda01bda880510f9abef8ccd0fac5990915c7a7cfe3399a9d95",
+  "dispatch_guard.py": "482e034426b694fcc1f8549c33ec335c9873b9926ae7ecf5198a3aa3dab3f577"
+ },
+ "arms": {
+  "NN": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 2016597,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_incremental": true,
+    "node_bank": false,
+    "rep_split": false,
+    "nnue_weights": "small-net2.bin",
+    "nnue_v2": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     73599,
+     34211,
+     62724
+    ]
+   }
+  },
+  "CTL": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 2016597,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_incremental": true,
+    "node_bank": false,
+    "rep_split": false,
+    "nnue_weights": "small-net1.bin",
+    "nnue_v2": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     96838,
+     46858,
+     68364
+    ]
+   }
+  }
+ }
+}

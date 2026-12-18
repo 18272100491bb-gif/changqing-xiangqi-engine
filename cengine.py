@@ -94,6 +94,7 @@ def _load():
     lib.cs_nnue_eval_f.argtypes = [ctypes.c_char_p, ctypes.c_int]
     lib.cs_nnue_eval.restype = ctypes.c_int
     lib.cs_nnue_eval.argtypes = [ctypes.c_char_p, ctypes.c_int]
+    lib.cs_nnue_version.restype = ctypes.c_int
     lib.cs_set_nnue_inc.restype = None
     lib.cs_set_nnue_inc.argtypes = [ctypes.c_int]
     lib.cs_get_nnue_inc.restype = ctypes.c_int
@@ -124,7 +125,7 @@ class Engine:
     def __init__(self, depth=6, time_limit=6.0, use_book=True,
                  tt_mode='flat', mate_scan=True, tmfix=True,
                  qsfix=True, lazyeval=False, node_budget=6049792,
-                 nnue=False, nnue_weights=None, nnue_incremental=False,
+                 nnue=False, nnue_weights=None, nnue_incremental=False, nnue_v2=False,
                  rootfix=True, rootreserve=False, node_bank=False, rep_split=False):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
@@ -171,6 +172,14 @@ class Engine:
         self.nnue_incremental = nnue_incremental
         if nnue_incremental and not nnue:
             raise ValueError('nnue_incremental=True requires nnue=True')
+        # r42 网络 v2（折叠特征，默认关）。版本真身在权重文件头里，
+        # 这个开关是调用方的声明：加载后拿文件头版本跟声明对账，
+        # 对不上当场抛错。关着（默认）只收 CQNN1，v1 行为逐位不变；
+        # 开着只收 CQNN2。没有这个开关的话，清单里写错权重文件名
+        # 会静默跑成另一版网络，指纹能抓大半，但抓错要抓在源头。
+        self.nnue_v2 = nnue_v2
+        if nnue_v2 and not nnue:
+            raise ValueError('nnue_v2=True requires nnue=True')
         # 第四十一轮根层选着缺陷修复，2026-12-18 教练拍板转正：
         # rootfix 默认开、rootreserve 默认关。3,600 局三臂配对
         # （Actions 50053327727+续跑 50121866039）FIX−CTRL +13.46
@@ -194,10 +203,19 @@ class Engine:
         self.last_stats = {}
         self._lib = _load()
         if self.nnue:
-            rc = self._lib.cs_nnue_load(self._nnue_path().encode())
-            if rc != 0:
-                raise RuntimeError(f'nnue weights refused (rc={rc}): '
-                                   f'{self.nnue_weights}')
+            self._nnue_load_checked()
+
+    def _nnue_load_checked(self):
+        rc = self._lib.cs_nnue_load(self._nnue_path().encode())
+        if rc != 0:
+            raise RuntimeError(f'nnue weights refused (rc={rc}): '
+                               f'{self.nnue_weights}')
+        want = 2 if self.nnue_v2 else 1
+        got = self._lib.cs_nnue_version()
+        if got != want:
+            raise RuntimeError(
+                f'nnue version mismatch: nnue_v2={self.nnue_v2} wants '
+                f'CQNN{want}, {self.nnue_weights} is CQNN{got}. Refusing.')
 
     def _nnue_path(self):
         p = self.nnue_weights
@@ -221,9 +239,7 @@ class Engine:
         # 绝不继承上一步对手留下的状态。TT 每步 cs_reset 清空，
         # 两臂之间也没有置换表污染。
         if self.nnue:
-            rc = lib.cs_nnue_load(self._nnue_path().encode())
-            if rc != 0:
-                raise RuntimeError(f'nnue weights refused (rc={rc})')
+            self._nnue_load_checked()
         lib.cs_set_nnue(1 if self.nnue else 0)
         # 增量钩子同样每步重声明：摘/接钩子都会作废累加器栈，
         # cs_root 再从根刷新，对手臂的栈没有机会漏进来。
