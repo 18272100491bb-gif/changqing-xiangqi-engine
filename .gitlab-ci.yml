@@ -1,86 +1,66 @@
-# 第41轮天梯 GitLab 场：组合版(根层修法+小网络增量) 对皮卡鱼 UCI_Elo
-# 1800/2000 双档各300局(红黑各150)，共600局，50片每片12局。教练指示
-# 两池全跑天梯、每边600；Actions 场跑1800定坐标，本场同池双档：
-# 1800档与Actions对照测主机偏移，2000档测刻度上端，两池不无脑合并。
-# 口径同 Actions 场：我方固定节点6049792/手，对手官方2023-03-05
-# Threads1 Hash128 LimitStrength movetime1000ms，四首着轮换，裁决同旧。
-# 只允许网页手动触发且必须带变量 LADDER=combo-gitlab-r41；
-# push/镜像拉取什么都不跑。触发前主线已跑比赛闩 claim（本文件不替代闩）。
-
+# r41 分类计算 GitLab 份:排队评估58片+遥测110片(见 pool-partition.json)。
+# 镜像 push 触发,只认本分支。皮卡鱼钉 f1b2208+网络哈希,回放对账在预检里。
 workflow:
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "web" && $LADDER == "combo-gitlab-r41"'
+    - if: '$CI_COMMIT_BRANCH == "audit/r41-loss-classify-gitlab"'
     - when: never
-
-stages: [preflight, play, aggregate]
-
+stages: [preflight, work]
 default:
   image: python:3.12
   tags: [saas-linux-small-amd64]
   interruptible: false
-  retry:
-    max: 1
-    when: [runner_system_failure]
-
 .setup: &setup |
-    nproc; grep -m1 "model name" /proc/cpuinfo || true; free -m | head -2
-    if ! command -v gcc >/dev/null; then
-      apt-get update -qq && apt-get install -y -qq gcc curl
-    fi
-    gcc --version | head -1
-    gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
-    gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
-    curl -sL -o pika.zip https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2023-03-05/Pikafish.2023-03-05.zip
-    echo "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769  pika.zip" | sha256sum -c -
-    mkdir -p pika-elo
-    python3 -c "
-    import zipfile
-    z = zipfile.ZipFile('pika.zip')
-    z.extract('Linux/pikafish', 'pika-elo-tmp')
-    z.extract('pikafish.nnue', 'pika-elo-tmp')
-    "
-    mv pika-elo-tmp/Linux/pikafish pika-elo/pikafish
-    mv pika-elo-tmp/pikafish.nnue pika-elo/pikafish.nnue
-    chmod +x pika-elo/pikafish
-    sha256sum pika-elo/pikafish pika-elo/pikafish.nnue
-
+    nproc; grep -m1 "model name" /proc/cpuinfo || true
+    if ! command -v gcc >/dev/null || ! command -v g++ >/dev/null; then apt-get update -qq && apt-get install -y -qq build-essential curl git; fi
+    cd classify_r41 && tar xzf games.tar.gz && ls games/*/*.json | wc -l && cd ..
+.pika: &pika |
+    git init -q Pikafish && cd Pikafish && git remote add origin https://github.com/official-pikafish/Pikafish.git
+    git fetch -q --depth 1 origin f1b2208ba7fb92f72d5e36f40e17ccf1187fbde0 && git checkout -q FETCH_HEAD
+    cd src && make -j2 build ARCH=x86-64 2>&1 | tail -2
+    curl -fLs -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/download/master-net/pikafish.nnue
+    echo "071aefc0730e124876a97609a4a75624d62fa5d3155858c9646a1a8272e9e458  pikafish.nnue" | sha256sum -c -
+    cd ../..
+.instr: &instr |
+    echo "7a2ea036e3adbe425eba27e434b917f7a1ad150377b5e2aba9b27e36bda38e22  csearch.c" | sha256sum -c -
+    echo "23ebb263067c49a9394f253a99d03f117e5bc9af0fbc646a3273debc8dbfdd21  small-net1.bin" | sha256sum -c -
+    python3 -c "import sys; sys.path.insert(0,'classify_r41'); from replay_root import build_instr; print(build_instr('.'))"
 preflight:
   stage: preflight
-  timeout: 20m
+  timeout: 30m
   script:
     - *setup
-    - python3 host_info_r41.py host-preflight.json
-    - MODE=attest MANIFEST=match_manifest_ladder_gitlab_1800_r41.json python3 run_ladder_r41.py
-    - MODE=attest MANIFEST=match_manifest_ladder_gitlab_2000_r41.json python3 run_ladder_r41.py
-    - python3 preflight_combo_r41.py
-  artifacts:
-    when: always
-    paths: ["host-preflight.json"]
-    expire_in: 30 days
-
-shard:
-  stage: play
+    - *pika
+    - PIKAFISH_BIN=$PWD/Pikafish/src/pikafish python3 classify_r41/verify_pika.py
+    - *instr
+    - python3 -u classify_r41/replay_telemetry.py --preflight --repo .
+eval:
+  stage: work
   needs: [preflight]
-  timeout: 3h
+  timeout: 1h
   parallel:
     matrix:
-      - SHARD: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49]
+      - SHARD: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 25, 26, 27, 28, 29, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43, 45, 46, 50, 51, 52, 53, 54, 55, 56, 58, 59, 60, 61, 63, 64, 65, 66, 67, 68, 69]
   script:
     - *setup
-    - python3 -u run_gitlab_ladder_shard.py
+    - *pika
+    - PIKAFISH_BIN=$PWD/Pikafish/src/pikafish python3 -u classify_r41/analyze_root_recheck.py --workers 2 --batch 4 --shard $SHARD/70
   artifacts:
     when: always
-    paths: ["ladder-out-$SHARD/"]
+    paths: ["classify_r41/results-shard${SHARD}of70/"]
     expire_in: 30 days
-
-aggregate:
-  stage: aggregate
-  needs: [shard]
-  timeout: 20m
+telemetry:
+  stage: work
+  needs: [preflight]
+  timeout: 2h
+  parallel:
+    matrix:
+      - SHARD: [0, 1, 2, 3, 5, 6, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 56, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 70, 73, 74, 75, 76, 77, 78, 80, 81, 82, 83, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 98, 99, 100, 101, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 120, 123, 124, 126, 127, 129, 130, 131, 132, 133, 135, 137]
   script:
-    - ls -d ladder-out-* | wc -l
-    - python3 agg_gitlab_ladder_r41.py .
+    - *setup
+    - *instr
+    - python3 -u classify_r41/replay_telemetry.py --repo . --workers 2 --shard $SHARD/220 --out telemetry-$SHARD.jsonl
+    - wc -l telemetry-$SHARD.jsonl
   artifacts:
     when: always
-    paths: ["ladder-gitlab-summary.json"]
+    paths: ["telemetry-$SHARD.jsonl"]
     expire_in: 30 days

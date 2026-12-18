@@ -125,6 +125,9 @@ def _work(item):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--shard', default=None, help='i/n')
+    ap.add_argument('--shard-list', default=None, help='逗号分隔片号,配合 --shard-total/--outdir,多池搬运时一任务打包多片')
+    ap.add_argument('--shard-total', type=int, default=220)
+    ap.add_argument('--outdir', default=None)
     ap.add_argument('--workers', type=int, default=2)
     ap.add_argument('--out', default='telemetry.jsonl')
     ap.add_argument('--elo', type=int, default=1800)
@@ -154,24 +157,34 @@ def main():
                 sys.exit('PREFLIGHT FAIL: 云上回放跟比赛记录对不上,停')
         print('PREFLIGHT OK: 回放跟比赛记录全等')
         return
-    if a.shard:
+    shard_of = {}
+    if a.shard_list:
+        ids = [int(x) for x in a.shard_list.split(',')]
+        for i in ids:
+            for it in items[i::a.shard_total]: shard_of[it[0]['key']] = i
+        items = [it for it in items if it[0]['key'] in shard_of]
+        os.makedirs(a.outdir, exist_ok=True)
+    elif a.shard:
         i, n = map(int, a.shard.split('/')); items = items[i::n]
     done = set()
-    if os.path.exists(a.out):
+    if not a.shard_list and os.path.exists(a.out):
         for l in open(a.out):
             try: done.add(json.loads(l)['key'])
             except Exception: pass
     todo = [it for it in items if it[0]['key'] not in done]
     print(f'遥测回放 {len(items)} 局(已完 {len(items)-len(todo)}),{a.workers} 进程', flush=True)
     t0 = time.time(); mism = 0; moves = 0
-    with open(a.out, 'a') as fh, Pool(a.workers, initializer=_init,
-                                       initargs=(a.repo,)) as p:
+    fh = None if a.shard_list else open(a.out, 'a')
+    with Pool(a.workers, initializer=_init, initargs=(a.repo,)) as p:
         for n, (key, rows) in enumerate(p.imap_unordered(_work, todo), 1):
+            out_fh = (open(os.path.join(a.outdir, f"telemetry-{shard_of[key]}.jsonl"), 'a')
+                      if a.shard_list else fh)
             for r in rows:
-                fh.write(json.dumps(r, ensure_ascii=False) + '\n')
+                out_fh.write(json.dumps(r, ensure_ascii=False) + '\n')
                 moves += 1
                 mism += not r['root_telemetry']['replay_matches_played']
-            fh.flush()
+            out_fh.flush()
+            if a.shard_list: out_fh.close()
             print(f"{n}/{len(todo)} {key} moves={moves} mismatch={mism} "
                   f"elapsed={round(time.time()-t0)}s", flush=True)
     print(f'DONE games={len(todo)} moves={moves} replay_mismatch={mism} '
