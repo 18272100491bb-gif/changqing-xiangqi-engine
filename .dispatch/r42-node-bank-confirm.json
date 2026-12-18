@@ -1,0 +1,9 @@
+{
+ "id": "r42-node-bank-confirm",
+ "split": {
+  "circleci": 100,
+  "actions": 100
+ },
+ "by": "主线发令/预算确认赛线",
+ "issued_at": "2026-12-18T06:16:23+00:00"
+}
