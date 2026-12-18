@@ -1,0 +1,9 @@
+{
+ "id": "r44-redbook-expand2",
+ "split": {
+  "circleci": 30,
+  "gitlab": 50
+ },
+ "by": "redbook-line",
+ "issued_at": "2026-12-18T23:19:20+00:00"
+}
