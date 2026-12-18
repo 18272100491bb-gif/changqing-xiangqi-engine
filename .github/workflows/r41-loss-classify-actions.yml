@@ -1,0 +1,49 @@
+name: r41-loss-classify-actions
+# r41 分类计算 Actions 份:排队遥测64片,20个任务打包(见 pool-partition.json)。
+on:
+  push:
+    branches: [audit/r41-loss-classify-actions]
+jobs:
+  telemetry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {idx: 0, shards: "138,163,189,214"}
+          - {idx: 1, shards: "140,164,190,216"}
+          - {idx: 2, shards: "141,165,191,218"}
+          - {idx: 3, shards: "142,166,192,219"}
+          - {idx: 4, shards: "143,167,193"}
+          - {idx: 5, shards: "145,169,194"}
+          - {idx: 6, shards: "146,171,195"}
+          - {idx: 7, shards: "147,172,196"}
+          - {idx: 8, shards: "149,173,197"}
+          - {idx: 9, shards: "150,174,199"}
+          - {idx: 10, shards: "151,175,200"}
+          - {idx: 11, shards: "153,176,201"}
+          - {idx: 12, shards: "155,177,202"}
+          - {idx: 13, shards: "156,179,203"}
+          - {idx: 14, shards: "157,180,206"}
+          - {idx: 15, shards: "158,182,207"}
+          - {idx: 16, shards: "159,183,209"}
+          - {idx: 17, shards: "160,184,210"}
+          - {idx: 18, shards: "161,186,211"}
+          - {idx: 19, shards: "162,188,212"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup + preflight
+        run: |
+          nproc; grep -m1 "model name" /proc/cpuinfo || true
+          cd classify_r41 && tar xzf games.tar.gz && ls games/*/*.json | wc -l && cd ..
+          echo "7a2ea036e3adbe425eba27e434b917f7a1ad150377b5e2aba9b27e36bda38e22  csearch.c" | sha256sum -c -
+          echo "23ebb263067c49a9394f253a99d03f117e5bc9af0fbc646a3273debc8dbfdd21  small-net1.bin" | sha256sum -c -
+          python3 -c "import sys; sys.path.insert(0,'classify_r41'); from replay_root import build_instr; print(build_instr('.'))"
+          python3 -u classify_r41/replay_telemetry.py --preflight --repo .
+      - name: Telemetry shards ${{ matrix.shards }}
+        run: python3 -u classify_r41/replay_telemetry.py --repo . --workers 4 --shard-list "${{ matrix.shards }}" --shard-total 220 --outdir telemetry-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: telemetry-actions-${{ matrix.idx }}
+          path: telemetry-out/
