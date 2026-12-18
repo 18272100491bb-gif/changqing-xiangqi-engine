@@ -14,7 +14,7 @@ engine_v516r——语义与 C 侧已经等价门对拍，运行器用它们做�
 （csearch.c 内部 #include cboard.c）。构建哈希由清单
 extra_files_sha256 验明正身（见 gen_manifest_r36_c.py）。
 """
-import ctypes, os, subprocess, time
+import ctypes, json, os, subprocess, time
 
 import engine_v516r as _py
 
@@ -118,7 +118,8 @@ class Engine:
                  tt_mode='flat', mate_scan=True, tmfix=True,
                  qsfix=True, lazyeval=False, node_budget=6049792,
                  nnue=False, nnue_weights=None, nnue_incremental=False,
-                 rootfix=True, rootreserve=False):
+                 rootfix=True, rootreserve=False,
+                 black_book=False, black_book_path=None):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -179,6 +180,21 @@ class Engine:
         # default-pre-rootfix-r41（a776550）。
         self.rootfix = rootfix
         self.rootreserve = rootreserve
+        # 第四十二轮黑方深库开关（默认关，基线不变）。库是 FEN->UCI 的
+        # JSON（blackbook_r42/black-book.json，建树与出口筛选见该目录报告）；
+        # 开开关必须给路径，加载失败当场抛错，不许静默裸奔顶替。黑方
+        # 原先书着零手，所以关着跟旧版逐位一致、开着只动黑方查库那一步。
+        self.black_book = black_book
+        self.black_book_path = black_book_path
+        self._black_book = {}
+        if black_book:
+            if not black_book_path:
+                raise ValueError('black_book=True requires black_book_path')
+            p = black_book_path if os.path.isabs(black_book_path) else os.path.join(BASE, black_book_path)
+            with open(p) as f:
+                self._black_book = json.load(f)['moves']
+            if not self._black_book:
+                raise RuntimeError(f'black book empty: {p}')
         self.nodes = 0
         self.last_stats = {}
         self._lib = _load()
@@ -240,6 +256,24 @@ class Engine:
                         'completed_depth': 0, 'book': True, 'nodes': 0,
                         'seconds': round(time.time() - t_start, 3)}
                     return bm, _py.evaluate(board)
+        # 黑方深库（开关默认关；判据同红书：合法 + 不走进重复）
+        if self.black_book and color == 'b':
+            uci = self._black_book.get(_py.to_fen(board, color))
+            if uci is not None:
+                bm = _py.uci_to_move(uci)
+                if bm in moves:
+                    cap = board[bm[1]]
+                    board[bm[1]] = board[bm[0]]
+                    board[bm[0]] = None
+                    repeat = bool(seen) and _py.to_fen(board, 'r') in seen
+                    board[bm[0]] = board[bm[1]]
+                    board[bm[1]] = cap
+                    if not repeat:
+                        self.last_stats = {
+                            'completed_depth': 0, 'book': True,
+                            'black_book': True, 'nodes': 0,
+                            'seconds': round(time.time() - t_start, 3)}
+                        return bm, _py.evaluate(board)
         lib.cs_seen_clear()
         if seen:
             for fen in seen:
