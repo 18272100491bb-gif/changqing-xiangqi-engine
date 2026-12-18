@@ -2,7 +2,7 @@ version: 2.1
 jobs:
   shard:
     docker: [{image: cimg/python:3.12}]
-    resource_class: medium
+    resource_class: large
     parameters: {idx: {type: string, default: "0"}}
     steps:
       - checkout
@@ -10,14 +10,14 @@ jobs:
           name: guard+build+attest
           command: |
             command -v gcc >/dev/null || (sudo apt-get update && sudo apt-get install -y build-essential)
-            python3 dispatch_guard.py r42-node-bank-confirm
+            python3 dispatch_guard.py r42-node-bank-confirm-retry2
             gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
             MODE=attest python3 run_r42_bank_confirm.py
       - run:
           name: play
-          no_output_timeout: 55m
+          no_output_timeout: 58m
           command: |
-            MODE=play PAIRS=1200 SHARD_INDEX=<< parameters.idx >> SHARD_TOTAL=200 POOL_SIZE=2 python3 -u run_r42_bank_confirm.py
+            MODE=play PAIRS=1200 SHARD_INDEX=<< parameters.idx >> SHARD_TOTAL=200 POOL_SIZE=4 python3 -u run_r42_bank_confirm.py
       - run:
           name: collect
           when: always
@@ -27,8 +27,8 @@ jobs:
           path: out-<< parameters.idx >>
 workflows:
   version: 2
-  bank-confirm:
+  bank-retry2:
     jobs:
       - shard:
-          matrix: {parameters: {idx: ["0","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48","49","50","51","52","53","54","55","56","57","58","59","60","61","62","63","64","65","66","67","68","69","70","71","72","73","74","75","76","77","78","79","80","81","82","83","84","85","86","87","88","89","90","91","92","93","94","95","96","97","98","99"]}}
-          filters: {branches: {only: budget/r42-bank-confirm}}
+          matrix: {parameters: {idx: ["9","19","21","29","31","44","47","48","52","53","61","62","63","65","66","77","80","83","88","92","93"]}}
+          filters: {branches: {only: budget/r42-bank-confirm-retry2}}
