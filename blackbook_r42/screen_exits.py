@@ -99,9 +99,13 @@ def screen(entry):
            'shell': bool(entry.get('shell')), 'prob': entry['prob'],
            'book_move': entry['book_move'], 'engine_move_build': entry.get('engine_move'),
            'cp_black': entry['cp_black'], 'moves': entry['moves']}
-    if entry['book_move'] == entry.get('engine_move') and not A.force_all:
-        out.update({'verdict': 'keep_same_move', 'seconds': 0}); return out
-    eng_move = engine_black(entry['fen']) if A.force_all else entry.get('engine_move')
+    # 引擎首选按筛选预算现算（接手时改的，前任版拿建库 90 万节点那手充
+    # B 线、还据此判同着免筛——150 万下引擎可能已改主意，免筛会漏掉
+    # 真分歧。prereg 写的是回放缩预算 150 万，这么改才对得上。）
+    eng_move = engine_black(entry['fen'])
+    if entry['book_move'] == eng_move and not A.force_all:
+        out.update({'engine_move': eng_move, 'verdict': 'keep_same_move',
+                    'seconds': round(time.time() - t0, 1)}); return out
     out['engine_move'] = eng_move
     if not eng_move:
         out['verdict'] = 'keep_no_engine_move'; return out

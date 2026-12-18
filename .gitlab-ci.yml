@@ -1,87 +1,38 @@
-# 第41轮组合验证（1200局固定时间，FIX+网络 vs FIX）——GitLab 爆发池版
-# 触发条件（写死，2026-12-18 设计）：晋升门 r41-nnue-promotion-inc1 过判据
-# （点估计>=53% 且按对 bootstrap 95% CI 下界>50%）才许触发；晋升门不过本赛作废。
-# 判据锁在 combo_fix_net_manifest.json，与晋升门同口径：点估计>=53% 且 CI 下界>50%。
-# 只允许网页手动触发且必须带变量 COMBO=fix-net-r41；push/镜像拉取什么都不跑。
-# 触发前主线必须先跑比赛闩 claim r41-combo-fix-net（本文件不替代闩）。
-#
-# 分片：50 片 small（2核）x 每片12对，POOL_SIZE=2（一核一进程，不许改 4）。
-# 每对两局同机同进程先后打。preflight 比晋升门多一道 preflight_combo_r41.py
-# 行为验身（game459/452 开关对照 + 饱和区同分带），不过不开赛。
-
+# r42 黑方深库出口筛选：7148 终端，16 片。dispatch id r42-blackbook-screen（门分的 GitLab）。
 workflow:
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "web" && $COMBO == "fix-net-r41"'
+    - if: '$CI_COMMIT_BRANCH == "book/r42-blackbook-screen"'
     - when: never
-
-stages: [preflight, play, aggregate]
-
+stages: [.pre, run]
 default:
   image: python:3.12
   tags: [saas-linux-small-amd64]
   interruptible: false
-  retry:
-    max: 1
-    when: [runner_system_failure]
-
-.build: &build |
-    nproc; grep -m1 "model name" /proc/cpuinfo || true; free -m | head -2
-    if ! command -v gcc >/dev/null; then
-      apt-get update -qq && apt-get install -y -qq gcc
-    fi
-    gcc --version | head -1
-    gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
-    ls -la _csearch.so
-
-preflight:
-  stage: preflight
-  timeout: 30m
-  script:
-    - *build
-    - MODE=attest MANIFEST=combo_fix_net_manifest.json python3 run_combo_fix_net.py
-    - python3 check_ref_vectors_ci.py
-    - python3 preflight_combo_r41.py
-
-shard:
-  stage: play
-  needs: [preflight]
+guard:
+  stage: .pre
+  script: python3 dispatch_guard.py r42-blackbook-screen
+screen:
+  stage: run
+  needs: [guard]
   timeout: 3h
   parallel:
     matrix:
-      - SHARD: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49]
+      - SHARD: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
   script:
-    - *build
     - |
-      # 产物目录先清干净，绝不用裸通配卷仓库旧文件（探针聚合 job 就红在这）
-      rm -f gcombo-pair-*.json
-      SHARD_INDEX=$SHARD SHARD_TOTAL=50 POOL_SIZE=2 \
-        MODE=play MANIFEST=combo_fix_net_manifest.json \
-        python3 -u run_combo_fix_net.py
-      mkdir -p "combo-out-$SHARD"
-      python3 - <<'PY'
-      import os, shutil, sys
-      shard = int(os.environ['SHARD'])
-      want = [i for i in range(600) if i % 50 == shard]
-      for i in want:
-          fn = f'gcombo-pair-{i}.json'
-          if not os.path.exists(fn):
-              print(f'MISSING {fn}'); sys.exit(1)
-          shutil.copy(fn, f'combo-out-{shard}/')
-      print(f'shard {shard}: {len(want)} pair files staged')
-      PY
+      nproc
+      if ! command -v gcc >/dev/null; then apt-get update -qq && apt-get install -y -qq gcc curl git; fi
+      gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+      git init -q Pikafish && cd Pikafish
+      git remote add origin https://github.com/official-pikafish/Pikafish.git
+      git fetch -q --depth 1 origin f1b2208ba7fb92f72d5e36f40e17ccf1187fbde0
+      git checkout -q FETCH_HEAD
+      cd src && make -j2 build ARCH=x86-64 2>&1 | tail -3
+      curl -fL -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/download/master-net/pikafish.nnue
+      echo "071aefc0730e124876a97609a4a75624d62fa5d3155858c9646a1a8272e9e458  pikafish.nnue" | sha256sum -c -
+      cd ../..
+      python3 -u blackbook_r42/screen_exits.py --entries blackbook_r42/terminal-entries.json --shard $SHARD/16 --out screen-$SHARD.jsonl --workers 2 --repo . --pika Pikafish/src/pikafish
   artifacts:
     when: always
-    paths: ["combo-out-$SHARD/"]
-    expire_in: 30 days
-
-aggregate:
-  stage: aggregate
-  needs: [shard]
-  timeout: 20m
-  script:
-    - ls -d combo-out-* | wc -l
-    - python3 agg_combo_fix_net.py combo_fix_net_manifest.json .
-  artifacts:
-    when: always
-    paths: ["agg-gcombo.json"]
+    paths: ["screen-$SHARD.jsonl"]
     expire_in: 30 days
