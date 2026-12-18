@@ -15,17 +15,17 @@ lib.cs_diag_move_value.argtypes = [ctypes.c_char_p, ctypes.c_int, ctypes.c_int, 
 
 ROWS = json.load(open(os.path.join(REPO,'qcheck-positions.json')))
 
-def setup(k, hang=1):
+def setup(k, hang=1, t=0):
     # 逐字照 best_move 的开关声明（r42 天梯 kwargs：tmfix/qsfix/nnue v2/rootfix）
     lib.cs_reset(); lib.cs_set_flags(1, 1, 0)
     eng._nnue_load_checked()
     lib.cs_set_nnue(1); lib.cs_set_nnue_inc(1); lib.cs_set_root_flags(1, 0)
-    lib.cs_set_rep(0); lib.cs_set_qcheck(k, hang)
+    lib.cs_set_rep(0); lib.cs_set_qcheck(k, hang); lib.cs_set_qthreat(t)
 
 eng = ev.Engine(nnue=True, nnue_v2=True, black_book=False, use_book=False)
 
-def value(board, color, uci, depth, k, hang=1):
-    setup(k, hang)
+def value(board, color, uci, depth, k, hang=1, t=0):
+    setup(k, hang, t)
     mm = ev.uci_to_move(uci); out = ctypes.c_int(); nodes = ctypes.c_longlong()
     t0 = time.time()
     ab = lib.cs_diag_move_value(_encode(board), 0 if color == 'r' else 1,
@@ -51,8 +51,9 @@ if __name__ == '__main__':
         for ks_ in ks:
             # K 或 Knh（关悬空滤）
             hang = 0 if ks_.endswith('nh') else 1
-            k = int(ks_.replace('nh', ''))
-            r['v'][ks_] = {role: value(list(board), color, x[mv], depth, k, hang)
+            base = ks_.replace('nh', '')
+            k, t = (int(base.split('t')[0]), int(base.split('t')[1])) if 't' in base else (int(base), 0)
+            r['v'][ks_] = {role: value(list(board), color, x[mv], depth, k, hang, t)
                            for role, mv in (('played', 'played'), ('best16', 'best16'))}
         json.dump(r, open(f, 'w'), ensure_ascii=False)
         print(i, x['game'], {k: (v['played']['score'], v['best16']['score'],

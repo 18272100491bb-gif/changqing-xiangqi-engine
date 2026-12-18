@@ -343,8 +343,54 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
  * alpha 自然剪掉没用的将军。 */
 static int g_qcheck = 0, g_qcheck_hang = 1;
 void cs_set_qcheck(int k, int hang) { g_qcheck = k; g_qcheck_hang = hang; }
+/* 教练 2026-12-19 04:48 纠正：「不单单是将军了是连环攻势」。将军
+ * 链中间夹着非将军的杀着——占位、闷宫、双车错、绝杀威胁，只
+ * 展开将军只看得见几环。g_qthreat = 一条静态路径上最多展开几个
+ * 杀招威胁手（安静手，走完对方若停一手就被一步杀）。配套一条：
+ * 轮到走的一方正被杀招威胁时不许 stand pat，全部应招展开（跟
+ * 被将军同待遇），不然威胁手进来了、防守方靠站着不动混过去，
+ * 链还是断的。威胁手检测贵，先粗滤：车马炮兵、落点在对方将帅
+ * 的十字带内（同路±2 或同线±2）、不悬空，再实测一步杀存在。
+ * 强引擎不这么干（Pikafish qsearch 只有吃子+应将，网络给攻势
+ * 定价）；咱网络定不了，这是拿搜索补评估，代价离线量了算。 */
+static int g_qthreat = 0;
+void cs_set_qthreat(int t) { g_qthreat = t; }
+static int thr_a[MAXPLY + 8][MAXMV], thr_b[MAXPLY + 8][MAXMV];
+static int thr_ps[MAXPLY + 8][MAXMV], thr_ps2[MAXPLY + 8][MAXMV];
+/* 攻势压力粗滤：color 至少两个车马炮兵压在对方将帅十字带里，
+ * 才值得实测一步杀。没有这道，has_mate1 在每个叶面节点都跑，
+ * 探针两局面定深9两分钟没跑完。 */
+static int attack_pressure(int color) {
+    int kp = king_sq(color ^ 1);
+    if (kp < 0) return 0;
+    int kx = kp % 9, ky = kp / 9, c = 0;
+    for (int i = 0; i < 90; i++) {
+        signed char q = B[i];
+        if (q == EMPTY || !OWN(q, color)) continue;
+        int t = TYPEOF(q);
+        if (t != 0 && t != 1 && t != 5 && t != 6) continue;
+        if (abs(i % 9 - kx) <= 2 || abs(i / 9 - ky) <= 2)
+            if (++c >= 2) return 1;
+    }
+    return 0;
+}
+static int has_mate1(int color, int ply) {
+    if (!attack_pressure(color)) return 0;
+    int opp = color ^ 1;
+    int n = gen_legal(color, bd_in_check(color), 0, thr_a[ply], thr_ps[ply]);
+    for (int i = 0; i < n; i++) {
+        int t = TYPEOF(B[thr_a[ply][i] / 90]);
+        if (t != 0 && t != 1 && t != 5 && t != 6) continue;
+        bd_make(thr_a[ply][i]);
+        int mate = bd_in_check(opp) &&
+                   gen_legal(opp, 1, 0, thr_b[ply], thr_ps2[ply]) == 0;
+        bd_unmake();
+        if (mate) return 1;
+    }
+    return 0;
+}
 static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
-                      int qchecks_left);
+                      int qchecks_left, int threats_left, int qd);
 
 static int cs_search(int color, int depth, int alpha, int beta, int ply,
                      uint64_t h, int big_r, int big_b) {
@@ -360,7 +406,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
             depth = 1;
         } else {
             if (!bd_has_legal(color, checked)) return -100000 + ply;
-            return cs_qsearch(color, alpha, beta, ply, checked, g_qcheck);
+            return cs_qsearch(color, alpha, beta, ply, checked, g_qcheck, g_qthreat, 0);
         }
     }
     int alpha0 = alpha;
@@ -451,7 +497,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
 }
 
 static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
-                      int qchecks_left) {
+                      int qchecks_left, int threats_left, int qd) {
     g_nodes++;
     if ((g_nodes & 2047) == 0 && abort_check()) {
         g_aborted = 1;
@@ -469,11 +515,29 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
         for (int i = 0; i < n; i++) {
             int move = ord[i];
             bd_make(move);
-            int val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1, qchecks_left);
+            int val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1, qchecks_left, threats_left, qd + 1);
             bd_unmake();
             if (g_aborted) return 0;
             if (val >= beta) return beta;
             if (val > alpha) alpha = val;
+        }
+        return alpha;
+    }
+    if (g_qthreat > 0 && qd <= 4 && ply <= 24 && has_mate1(opp, ply)) {
+        /* 被杀招威胁：不许 stand pat，全部应招（同被将军） */
+        int n = gen_legal(color, 0, 0, mv, pseudo_buf[ply]);
+        if (n == 0) return -100000 + ply;
+        order_into(mv, n, color, ply, -1, ord);
+        int best = -INF;
+        for (int i = 0; i < n; i++) {
+            bd_make(ord[i]);
+            int val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1,
+                                  qchecks_left, threats_left, qd + 1);
+            bd_unmake();
+            if (g_aborted) return 0;
+            if (val > best) best = val;
+            if (best >= beta) return beta;
+            if (best > alpha) alpha = best;
         }
         return alpha;
     }
@@ -515,7 +579,7 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
                 bd_unmake();
                 continue;
             }
-            val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1, qchecks_left);
+            val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1, qchecks_left, threats_left, qd + 1);
             bd_unmake();
         } else {
             /* 死剪枝原样保留（bug 兼容）：落子前测，第三合取恒假，
@@ -524,7 +588,7 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
                 attacked(B, to, opp) && !attacked(B, to, color))
                 continue;
             bd_make(move);
-            val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1, qchecks_left);
+            val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1, qchecks_left, threats_left, qd + 1);
             bd_unmake();
         }
         if (g_aborted) return 0;
@@ -552,11 +616,43 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
         for (int i = 0; i < nc; i++) {
             bd_make(ord[i]);
             int val = -cs_qsearch(opp, -beta, -alpha, ply + 1, 1,
-                                  qchecks_left - 1);
+                                  qchecks_left - 1, threats_left, qd + 1);
             bd_unmake();
             if (g_aborted) return 0;
             if (val >= beta) return beta;
             if (val > alpha) alpha = val;
+        }
+    }
+    if (threats_left > 0 && qd <= 2 && ply <= 24) {
+        int kp = king_sq(opp);
+        if (kp >= 0) {
+            int kx = kp % 9, ky = kp / 9;
+            int n2 = gen_legal(color, 0, 0, mv, pseudo_buf[ply]);
+            int nc = 0;
+            for (int i = 0; i < n2; i++) {
+                int move = mv[i], frm = move / 90, to = move % 90;
+                if (B[to] != EMPTY) continue;
+                int t = TYPEOF(B[frm]);
+                if (t != 0 && t != 1 && t != 5 && t != 6) continue;
+                if (abs(to % 9 - kx) > 2 && abs(to / 9 - ky) > 2) continue;
+                bd_make(move);
+                int ok = !bd_in_check(opp) &&
+                         !(g_qcheck_hang && attacked(B, to, opp) &&
+                           !attacked(B, to, color)) &&
+                         has_mate1(color, ply);
+                bd_unmake();
+                if (ok) mv[nc++] = move;
+            }
+            order_into(mv, nc, color, ply, -1, ord);
+            for (int i = 0; i < nc; i++) {
+                bd_make(ord[i]);
+                int val = -cs_qsearch(opp, -beta, -alpha, ply + 1, 0,
+                                      qchecks_left, threats_left - 1, qd + 1);
+                bd_unmake();
+                if (g_aborted) return 0;
+                if (val >= beta) return beta;
+                if (val > alpha) alpha = val;
+            }
         }
     }
     return alpha;
