@@ -1,0 +1,1802 @@
+[
+ {
+  "name": "expand1-g3g4-0",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-0/expand-g3g4-0.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-0",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-1/expand-c3c4-0.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-0",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-2/expand-b2e2-0.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-0",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-3/expand-h2e2-0.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-1",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-4/expand-g3g4-1.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-1",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-5/expand-c3c4-1.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-1",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-6/expand-b2e2-1.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-1",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-7/expand-h2e2-1.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-2",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-8/expand-g3g4-2.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-2",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-9/expand-c3c4-2.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-2",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-10/expand-b2e2-2.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-2",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-11/expand-h2e2-2.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-3",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-12/expand-g3g4-3.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-3",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-13/expand-c3c4-3.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-3",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-14/expand-b2e2-3.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-3",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-15/expand-h2e2-3.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-4",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-16/expand-g3g4-4.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-4",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-17/expand-c3c4-4.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-4",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-18/expand-b2e2-4.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-4",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-19/expand-h2e2-4.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-5",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-20/expand-g3g4-5.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-5",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-21/expand-c3c4-5.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-5",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-22/expand-b2e2-5.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-5",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-23/expand-h2e2-5.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-6",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-24/expand-g3g4-6.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-6",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-25/expand-c3c4-6.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-6",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-26/expand-b2e2-6.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-6",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-27/expand-h2e2-6.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-7",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-28/expand-g3g4-7.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-7",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-29/expand-c3c4-7.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-7",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-30/expand-b2e2-7.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-7",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-31/expand-h2e2-7.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-8",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-32/expand-g3g4-8.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-8",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-33/expand-c3c4-8.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-8",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-34/expand-b2e2-8.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-8",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-35/expand-h2e2-8.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-9",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-36/expand-g3g4-9.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-9",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-37/expand-c3c4-9.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-9",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-38/expand-b2e2-9.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-9",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-39/expand-h2e2-9.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-10",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-40/expand-g3g4-10.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-10",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-41/expand-c3c4-10.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-10",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-42/expand-b2e2-10.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-10",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-43/expand-h2e2-10.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-11",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-44/expand-g3g4-11.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-11",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-45/expand-c3c4-11.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-11",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-46/expand-b2e2-11.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-11",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-47/expand-h2e2-11.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-12",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-48/expand-g3g4-12.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-12",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-49/expand-c3c4-12.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-12",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-50/expand-b2e2-12.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-12",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-51/expand-h2e2-12.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-13",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-52/expand-g3g4-13.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-13",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-53/expand-c3c4-13.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-13",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-54/expand-b2e2-13.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-13",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-55/expand-h2e2-13.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-14",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-56/expand-g3g4-14.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-14",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-57/expand-c3c4-14.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-14",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-58/expand-b2e2-14.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-14",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-59/expand-h2e2-14.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-15",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-60/expand-g3g4-15.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-15",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-61/expand-c3c4-15.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-b2e2-15",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-62/expand-b2e2-15.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-h2e2-15",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-63/expand-h2e2-15.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-16",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-64/expand-g3g4-16.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-16",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-65/expand-c3c4-16.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-17",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-66/expand-g3g4-17.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-17",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-67/expand-c3c4-17.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-18",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-68/expand-g3g4-18.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-18",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-69/expand-c3c4-18.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-g3g4-19",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-70/expand-g3g4-19.json"
+   ]
+  ]
+ },
+ {
+  "name": "expand1-c3c4-19",
+  "elo": true,
+  "cmds": [
+   [
+    "expand",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "100",
+    "--iters",
+    "5",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-71/expand-c3c4-19.json"
+   ]
+  ]
+ }
+]

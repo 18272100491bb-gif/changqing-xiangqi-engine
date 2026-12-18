@@ -129,7 +129,8 @@ class Engine:
                  qsfix=True, lazyeval=False, node_budget=6049792,
                  nnue=True, nnue_weights='small-net2.bin', nnue_incremental=True, nnue_v2=True,
                  rootfix=True, rootreserve=False, node_bank=True, rep_split=False, bank_ext_fix=True,
-                 black_book=True, black_book_path='black-book-v2.json'):
+                 black_book=True, black_book_path='black-book-v2.json',
+                 red_book=False, red_book_path='red-book-v1.json'):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -227,6 +228,24 @@ class Engine:
                 self._black_book = json.load(f)['moves']
             if not self._black_book:
                 raise RuntimeError(f'black book empty: {p}')
+        # r44 红方深库(默认关,翻默认是教练的事)。新库优先于硬编码 BOOK、
+        # 没命中再落回 BOOK,不完全替代:新库的条目就是从 BOOK 的洞口往外
+        # 扩的(模拟先走 BOOK、走出书的局面才入新库),单独拿出来路是断的;
+        # 而且这样验证的开关最干净——red_book 开/关之外两臂逐项相同,
+        # 量到的差就是新库本身的。BOOK 那 135 条没重筛(阶段切片实测红库着
+        # 平均亏 2.2cp、0 坏手),动它等于同时改两个变量。
+        # 判据同黑库:合法 + 不走进重复,书着不进节点银行(查库在记账前返回)。
+        self.red_book = red_book
+        self.red_book_path = red_book_path
+        self._red_book = {}
+        if red_book:
+            if not red_book_path:
+                raise ValueError('red_book=True requires red_book_path')
+            p = red_book_path if os.path.isabs(red_book_path) else os.path.join(BASE, red_book_path)
+            with open(p) as f:
+                self._red_book = json.load(f)['moves']
+            if not self._red_book:
+                raise RuntimeError(f'red book empty: {p}')
         self.nodes = 0
         self.last_stats = {}
         self._lib = _load()
@@ -280,6 +299,25 @@ class Engine:
             self.last_stats = {'completed_depth': 0, 'book': False,
                                'nodes': 0, 'seconds': 0.0}
             return None, -100000
+        # 红方深库(r44,默认关;优先于硬编码 BOOK,没命中/不合法/走进重复
+        # 都落回下面的 BOOK,BOOK 再没命中才搜索。判据同黑库)
+        if self.red_book and color == 'r':
+            uci = self._red_book.get(_py.to_fen(board, color))
+            if uci is not None:
+                bm = _py.uci_to_move(uci)
+                if bm in moves:
+                    cap = board[bm[1]]
+                    board[bm[1]] = board[bm[0]]
+                    board[bm[0]] = None
+                    repeat = bool(seen) and _py.to_fen(board, 'b') in seen
+                    board[bm[0]] = board[bm[1]]
+                    board[bm[1]] = cap
+                    if not repeat:
+                        self.last_stats = {
+                            'completed_depth': 0, 'book': True,
+                            'red_book': True, 'nodes': 0,
+                            'seconds': round(time.time() - t_start, 3)}
+                        return bm, _py.evaluate(board)
         # 开局库（仅红方；与 Python best_move 同位置、同判据）
         if self.use_book and color == 'r':
             bm = _py.BOOK.get(_py.to_fen(board, color))
