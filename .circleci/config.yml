@@ -1,0 +1,25 @@
+version: 2.1
+jobs:
+  shard:
+    docker: [{image: cimg/python:3.12}]
+    resource_class: large
+    parameters: {idx: {type: string, default: "0"}}
+    steps:
+      - checkout
+      - run:
+          name: screen
+          no_output_timeout: 38m
+          command: |
+            python3 dispatch_guard.py r44-qcheck-screen2
+            gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+            MODE=play PAIR_IDS=<< parameters.idx >> POOL_SIZE=4 python3 -u run_qcheck_screen.py
+            mkdir -p out && mv gqc44-pair-*.json out/
+      - store_artifacts:
+          path: out
+workflows:
+  version: 2
+  screen:
+    jobs:
+      - shard:
+          matrix: {parameters: {idx: ["60,61,62", "63,64,65", "66,67", "68,69", "70,71", "72,73", "74,75", "76,77", "78,79", "80,81", "82,83", "84,85", "86,87", "88,89", "90,91", "92,93", "94,95", "96,97", "98,99", "100,101", "102,103", "104,105", "106,107", "108,109", "110,111", "112,113", "114,115", "116,117", "118,119"]}}
+          filters: {branches: {only: search/r44-qscreen}}
