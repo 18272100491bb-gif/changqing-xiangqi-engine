@@ -1,0 +1,10 @@
+{
+ "id": "r42-netv2-gate",
+ "split": {
+  "gitlab": 100,
+  "circleci": 60,
+  "actions": 40
+ },
+ "by": "主线发令/晋升门线",
+ "issued_at": "2026-12-18T11:19:31+00:00"
+}

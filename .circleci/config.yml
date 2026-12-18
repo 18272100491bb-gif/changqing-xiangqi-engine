@@ -2,29 +2,33 @@ version: 2.1
 jobs:
   shard:
     docker: [{image: cimg/python:3.12}]
-    resource_class: medium
+    resource_class: large  # medium在银行确认赛55/100死在60分钟job上限,本赛单片同量,必须large
     parameters: {idx: {type: string, default: "100"}}
     steps:
       - checkout
       - run:
           name: guard+build+attest
           command: |
+            python3 dispatch_guard.py r42-netv2-gate
             command -v gcc >/dev/null || (sudo apt-get update && sudo apt-get install -y build-essential)
-            python3 dispatch_guard.py r42-node-bank-confirm
             gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
-            MODE=attest python3 run_r42_bank_confirm.py
+            MODE=attest python3 run_r42_netv2_gate.py
       - run:
           name: play
-          no_output_timeout: 55m
+          no_output_timeout: 58m
           command: |
-            MODE=play PAIRS=1200 SHARD_INDEX=<< parameters.idx >> SHARD_TOTAL=200 POOL_SIZE=2 python3 -u run_r42_bank_confirm.py
-            mkdir -p out-<< parameters.idx >> && mv gbank42-pair-*.json out-<< parameters.idx >>/
+            MODE=play PAIRS=1200 SHARD_INDEX=<< parameters.idx >> SHARD_TOTAL=200 POOL_SIZE=4 python3 -u run_r42_netv2_gate.py
+      - run:
+          name: collect
+          when: always
+          command: |
+            mkdir -p out-<< parameters.idx >> && (mv gnetv2-pair-*.json out-<< parameters.idx >>/ || true)
       - store_artifacts:
           path: out-<< parameters.idx >>
 workflows:
   version: 2
-  bank-confirm:
+  netv2-gate:
     jobs:
       - shard:
-          matrix: {parameters: {idx: ["100","101","102","103","104","105","106","107","108","109","110","111","112","113","114","115","116","117","118","119","120","121","122","123","124","125","126","127","128","129","130","131","132","133","134","135","136","137","138","139","140","141","142","143","144","145","146","147","148","149","150","151","152","153","154","155","156","157","158","159","160","161","162","163","164","165","166","167","168","169","170","171","172","173","174","175","176","177","178","179"]}}
-          filters: {branches: {only: budget/r42-bank-confirm}}
+          matrix: {parameters: {idx: ["100","101","102","103","104","105","106","107","108","109","110","111","112","113","114","115","116","117","118","119","120","121","122","123","124","125","126","127","128","129","130","131","132","133","134","135","136","137","138","139","140","141","142","143","144","145","146","147","148","149","150","151","152","153","154","155","156","157","158","159"]}}
+          filters: {branches: {only: net/r42-netv2-c}}
