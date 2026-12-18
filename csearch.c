@@ -330,7 +330,21 @@ static void tt_store(uint64_t h, int depth, int val, int flag, int bestm) {
 /* ---------------- 搜索 ---------------- */
 static int cs_search(int color, int depth, int alpha, int beta, int ply,
                      uint64_t h, int big_r, int big_b);
-static int cs_qsearch(int color, int alpha, int beta, int ply, int checked);
+/* r44 静态搜索安静将军开关（默认 0 = 现行默认逐位不变）。
+ * g_qcheck = 一条静态搜索路径上最多展开几个安静将军手（吃子将军
+ * 本来就展开，不计数）。现代 Pikafish/Stockfish 的 qsearch 只展开
+ * 吃子和应将（实读 Pikafish/src/search.cpp qsearch："captures, or
+ * evasions only"）——那是因为它们的网络能在叶面给攻势定价；咱的
+ * 小网络定不了（r43 实测：延长一层贪吃着只掉中位 67 咱分，反制
+ * 大头是将军攻势，叶面只看吃子把吃来的子原样还回根层）。所以
+ * 抄的是老 Stockfish 那代的限量思路而不是现在的省法：将军手限
+ * 量进静态搜索，悬空将军（落点被攻且无支援，约等于 SEE<0 的粗
+ * 滤，g_qcheck_hang=1）可滤掉。将军排在吃子之后，吃子抬高的
+ * alpha 自然剪掉没用的将军。 */
+static int g_qcheck = 0, g_qcheck_hang = 1;
+void cs_set_qcheck(int k, int hang) { g_qcheck = k; g_qcheck_hang = hang; }
+static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
+                      int qchecks_left);
 
 static int cs_search(int color, int depth, int alpha, int beta, int ply,
                      uint64_t h, int big_r, int big_b) {
@@ -346,7 +360,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
             depth = 1;
         } else {
             if (!bd_has_legal(color, checked)) return -100000 + ply;
-            return cs_qsearch(color, alpha, beta, ply, checked);
+            return cs_qsearch(color, alpha, beta, ply, checked, g_qcheck);
         }
     }
     int alpha0 = alpha;
@@ -436,7 +450,8 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
     return best;
 }
 
-static int cs_qsearch(int color, int alpha, int beta, int ply, int checked) {
+static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
+                      int qchecks_left) {
     g_nodes++;
     if ((g_nodes & 2047) == 0 && abort_check()) {
         g_aborted = 1;
@@ -454,7 +469,7 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked) {
         for (int i = 0; i < n; i++) {
             int move = ord[i];
             bd_make(move);
-            int val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1);
+            int val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1, qchecks_left);
             bd_unmake();
             if (g_aborted) return 0;
             if (val >= beta) return beta;
@@ -500,7 +515,7 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked) {
                 bd_unmake();
                 continue;
             }
-            val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1);
+            val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1, qchecks_left);
             bd_unmake();
         } else {
             /* 死剪枝原样保留（bug 兼容）：落子前测，第三合取恒假，
@@ -509,12 +524,40 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked) {
                 attacked(B, to, opp) && !attacked(B, to, color))
                 continue;
             bd_make(move);
-            val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1);
+            val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1, qchecks_left);
             bd_unmake();
         }
         if (g_aborted) return 0;
         if (val >= beta) return beta;
         if (val > alpha) alpha = val;
+    }
+    if (qchecks_left > 0 && ply <= 24) {
+        /* 安静将军手：全合法着里挑非吃子且将军的（复用本层缓冲，
+         * 吃子已搜完）。将军判定用 bd_in_check，与主搜索同一口径
+         * （不含仕象攻击）。 */
+        int n2 = gen_legal(color, 0, 0, mv, pseudo_buf[ply]);
+        int nc = 0;
+        for (int i = 0; i < n2; i++) {
+            int move = mv[i];
+            if (B[move % 90] != EMPTY) continue;
+            bd_make(move);
+            int chk = bd_in_check(opp);
+            int hang = chk && g_qcheck_hang &&
+                       attacked(B, move % 90, opp) &&
+                       !attacked(B, move % 90, color);
+            bd_unmake();
+            if (chk && !hang) mv[nc++] = move;
+        }
+        order_into(mv, nc, color, ply, -1, ord);
+        for (int i = 0; i < nc; i++) {
+            bd_make(ord[i]);
+            int val = -cs_qsearch(opp, -beta, -alpha, ply + 1, 1,
+                                  qchecks_left - 1);
+            bd_unmake();
+            if (g_aborted) return 0;
+            if (val >= beta) return beta;
+            if (val > alpha) alpha = val;
+        }
     }
     return alpha;
 }

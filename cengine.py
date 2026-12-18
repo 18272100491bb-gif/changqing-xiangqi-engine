@@ -129,7 +129,7 @@ class Engine:
                  qsfix=True, lazyeval=False, node_budget=6049792,
                  nnue=True, nnue_weights='small-net2.bin', nnue_incremental=True, nnue_v2=True,
                  rootfix=True, rootreserve=False, node_bank=True, rep_split=False, bank_ext_fix=True,
-                 black_book=True, black_book_path='black-book-v2.json'):
+                 black_book=True, black_book_path='black-book-v2.json', qcheck=0, qcheck_hang=1):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -213,6 +213,8 @@ class Engine:
         # (余额<-0.5B)就不再延。探针:触发 13% 手,序列模拟总花销 0.9998B/手。
         self.bank_ext_fix = bank_ext_fix
         self.rep_split = rep_split
+        self.qcheck = qcheck
+        self.qcheck_hang = qcheck_hang
         self._bank = 0
         # 黑方深库(默认开,黑库v2 9715 条,执黑 1809.8->1884.1)。开开关必须给路径,加载失败当场抛错。书着不进
         # 节点银行:查库在银行记账之前返回,红书同法,名义预算按搜索手守恒。
@@ -335,6 +337,7 @@ class Engine:
         else:
             cap = 0
         lib.cs_set_rep(1 if self.rep_split else 0)
+        lib.cs_set_qcheck(int(self.qcheck), int(self.qcheck_hang))
         _bank_allowance = 0
         if self.node_bank and cap > 0:
             _bank_allowance = cap
