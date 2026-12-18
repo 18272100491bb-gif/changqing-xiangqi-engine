@@ -72,6 +72,8 @@ def _load():
     lib.cs_set_bank_ext.restype = None
     lib.cs_set_bank_ext.argtypes = [ctypes.c_longlong]
     lib.cs_last_extended.restype = ctypes.c_int
+    lib.cs_set_bank_ext_cfg.restype = None
+    lib.cs_set_bank_ext_cfg.argtypes = [ctypes.c_int, ctypes.c_int]
     lib.cs_set_rep.restype = None
     lib.cs_set_rep.argtypes = [ctypes.c_int]
     lib.cs_last_root_stats.restype = None
@@ -126,8 +128,8 @@ class Engine:
                  tt_mode='flat', mate_scan=True, tmfix=True,
                  qsfix=True, lazyeval=False, node_budget=6049792,
                  nnue=True, nnue_weights='small-net2.bin', nnue_incremental=True, nnue_v2=True,
-                 rootfix=True, rootreserve=False, node_bank=True, rep_split=False,
-                 black_book=False, black_book_path=None):
+                 rootfix=True, rootreserve=False, node_bank=True, rep_split=False, bank_ext_fix=True,
+                 black_book=True, black_book_path='black-book-v2.json'):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -197,16 +199,22 @@ class Engine:
         self.rootfix = rootfix
         self.rootreserve = rootreserve
         # r42: 节点银行(软停白烧+掉分延长, 跨步守恒) 默认开 / 重复分向默认关。
-        # 2026-12-18 教练拍板翻默认: 根层修复+网络v2(增量累加器)+节点银行,
-        # 就是天梯 640 局 1863.7 [1840.4,1887.6] 打的那个组合(COMBO42 kwargs
-        # 逐项一致, 源码/权重哈希对清单 match_manifest_ladder_r42.json)。
-        # 黑方库没进这场(出口要在 v2+银行上重筛), rep_split 门槛没校准,
-        # 两开关留着默认关。回滚标签 default-pre-r42(93bfc04)。
+        # 2026-12-19 教练拍板翻默认: 根层修复+网络v2+银行+借钱式难棋延长
+        # +黑库v2, 就是天梯 320 局 1907.5 [1873.2,1944.0] 打的 COMBO43
+        # (kwargs 逐项一致, 源码/权重/黑库哈希对 match_manifest_ladder_r43.json)。
+        # 教练明说就按天梯测的版本原样翻, 短局借额保护这次不加——下场
+        # 天梯前的待办(2 局短和棋单局节点比超 1.02, 借的钱没手数还)。
+        # 回滚标签 default-pre-r43(1ce4ccb)。
         self.node_bank = node_bank
+        # r43 难棋延长修法(默认开)。r42 银行的延长是死路径:每手至少花
+        # 帽的 82%,余额数学上攒不过 0.2195B,而延长要余额>0.3B 才有帽差。
+        # 修法不动普通手的帽,难棋(PV 新层掉>=100)帽抬到 base+0.6B 并持续
+        # 到本手结束,透支的账后续手按一半摊还(帽=B+余额/2),欠太多
+        # (余额<-0.5B)就不再延。探针:触发 13% 手,序列模拟总花销 0.9998B/手。
+        self.bank_ext_fix = bank_ext_fix
         self.rep_split = rep_split
         self._bank = 0
-        # r42 黑方深库开关(默认关,从 book/r42-blackbook-confirm 原样移植,
-        # 天梯留开关位)。开开关必须给路径,加载失败当场抛错。书着不进
+        # 黑方深库(默认开,黑库v2 9715 条,执黑 1809.8->1884.1)。开开关必须给路径,加载失败当场抛错。书着不进
         # 节点银行:查库在银行记账之前返回,红书同法,名义预算按搜索手守恒。
         self.black_book = black_book
         self.black_book_path = black_book_path
@@ -331,8 +339,15 @@ class Engine:
         if self.node_bank and cap > 0:
             _bank_allowance = cap
             self._bank += cap
-            base_cap = min(self._bank, int(cap * 1.30))
-            ext_cap = min(self._bank, int(cap * 2.20))
+            _bal = self._bank - cap
+            if self.bank_ext_fix:
+                base_cap = min(self._bank, int(cap * 1.30)) if _bal >= 0 else int(cap + 0.5 * _bal)
+                ext_cap = base_cap + int(cap * 0.60) if _bal > -0.5 * cap else base_cap
+                lib.cs_set_bank_ext_cfg(100, 1)
+            else:
+                base_cap = min(self._bank, int(cap * 1.30))
+                ext_cap = min(self._bank, int(cap * 2.20))
+                lib.cs_set_bank_ext_cfg(150, 0)
             lib.cs_set_rc(180, 40, 2); lib.cs_set_bank_ext(ext_cap)
             cap = base_cap
         else:
