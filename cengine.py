@@ -14,7 +14,7 @@ engine_v516r——语义与 C 侧已经等价门对拍，运行器用它们做�
 （csearch.c 内部 #include cboard.c）。构建哈希由清单
 extra_files_sha256 验明正身（见 gen_manifest_r36_c.py）。
 """
-import ctypes, os, subprocess, time
+import ctypes, json, os, subprocess, time
 
 import engine_v516r as _py
 
@@ -40,7 +40,7 @@ def _load():
         return _lib
     so = os.path.join(BASE, '_csearch.so')
     srcs = [os.path.join(BASE, s) for s in
-            ('csearch.c', 'cboard.c', 'eval_c.c', 'eval_tables.h',
+            ('csearch.c', 'cboard.c', 'eval_c.c', 'nnue.c', 'eval_tables.h',
              'zobrist_tables.h')]
     if not os.path.exists(so) or \
             os.path.getmtime(so) < max(os.path.getmtime(s) for s in srcs):
@@ -67,6 +67,13 @@ def _load():
     lib.cs_set_flags.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_int]
     lib.cs_set_root_flags.restype = None
     lib.cs_set_root_flags.argtypes = [ctypes.c_int, ctypes.c_int]
+    lib.cs_set_rc.restype = None
+    lib.cs_set_rc.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_int]
+    lib.cs_set_bank_ext.restype = None
+    lib.cs_set_bank_ext.argtypes = [ctypes.c_longlong]
+    lib.cs_last_extended.restype = ctypes.c_int
+    lib.cs_set_rep.restype = None
+    lib.cs_set_rep.argtypes = [ctypes.c_int]
     lib.cs_last_root_stats.restype = None
     lib.cs_last_root_stats.argtypes = [ctypes.POINTER(ctypes.c_int),
                                        ctypes.c_int]
@@ -78,6 +85,19 @@ def _load():
     lib.cs_counters.restype = None
     lib.cs_counters.argtypes = [ctypes.POINTER(ctypes.c_longlong)] * 3 + \
                                [ctypes.POINTER(ctypes.c_longlong)]
+    lib.cs_set_nnue.restype = None
+    lib.cs_set_nnue.argtypes = [ctypes.c_int]
+    lib.cs_get_nnue.restype = ctypes.c_int
+    lib.cs_nnue_load.restype = ctypes.c_int
+    lib.cs_nnue_load.argtypes = [ctypes.c_char_p]
+    lib.cs_nnue_eval_f.restype = ctypes.c_double
+    lib.cs_nnue_eval_f.argtypes = [ctypes.c_char_p, ctypes.c_int]
+    lib.cs_nnue_eval.restype = ctypes.c_int
+    lib.cs_nnue_eval.argtypes = [ctypes.c_char_p, ctypes.c_int]
+    lib.cs_nnue_version.restype = ctypes.c_int
+    lib.cs_set_nnue_inc.restype = None
+    lib.cs_set_nnue_inc.argtypes = [ctypes.c_int]
+    lib.cs_get_nnue_inc.restype = ctypes.c_int
     _lib = lib
     return lib
 
@@ -86,13 +106,28 @@ def _encode(board):
     return bytes(_CODE[p] if p is not None else 255 for p in board)
 
 
+def nnue_inc_counters():
+    """增量累加器计数（累计）。增量版和全量版的行为指纹本来就该
+    一样，指纹分不出两臂；验明正身要靠 kwargs 回读加这个计数——
+    增量臂搜完 makes/evals 必须非零。"""
+    lib = _load()
+    lib.cs_nnue_inc_counters.restype = None
+    lib.cs_nnue_inc_counters.argtypes = [ctypes.POINTER(ctypes.c_longlong)] * 3
+    m, e, l = (ctypes.c_longlong(0) for _ in range(3))
+    lib.cs_nnue_inc_counters(ctypes.byref(m), ctypes.byref(e), ctypes.byref(l))
+    return {'makes_tracked': m.value, 'inc_evals': e.value,
+            'acc_levels_computed': l.value}
+
+
 class Engine:
     """接口同 engine_v516r.Engine（定版口径 kwargs）。"""
 
     def __init__(self, depth=6, time_limit=6.0, use_book=True,
                  tt_mode='flat', mate_scan=True, tmfix=True,
                  qsfix=True, lazyeval=False, node_budget=6049792,
-                 rootfix=True, rootreserve=False):
+                 nnue=True, nnue_weights='small-net2.bin', nnue_incremental=True, nnue_v2=True,
+                 rootfix=True, rootreserve=False, node_bank=True, rep_split=False,
+                 black_book=False, black_book_path=None):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -121,6 +156,31 @@ class Engine:
         self.qsfix = qsfix
         self.lazyeval = lazyeval
         self.node_budget = node_budget
+        # 第四十一轮小网络开关（默认关）。开开关必须给权重路径，
+        # 加载失败当场抛错，不许静默用旧评估顶替；lazyeval 的
+        # cheap 评估与裕度是旧评估标度，禁止与网络同开。
+        self.nnue = nnue
+        self.nnue_weights = nnue_weights
+        if nnue and lazyeval:
+            raise ValueError('nnue + lazyeval forbidden: lazy margin '
+                             'is calibrated to the hand eval scale')
+        if nnue and not nnue_weights:
+            raise ValueError('nnue=True requires nnue_weights path')
+        # 增量累加器（默认关）：同权重、同前向，只是累加器沿搜索
+        # 路径加减至多两个子而不是每次全量重算。float 顺序不同，
+        # 分数不是逐位相同（量级见 round41/net-incremental-r41.md），
+        # 所以它必须是显式开关，不能偷偷替换全量路径。
+        self.nnue_incremental = nnue_incremental
+        if nnue_incremental and not nnue:
+            raise ValueError('nnue_incremental=True requires nnue=True')
+        # r42 网络 v2（折叠特征，默认关）。版本真身在权重文件头里，
+        # 这个开关是调用方的声明：加载后拿文件头版本跟声明对账，
+        # 对不上当场抛错。关着（默认）只收 CQNN1，v1 行为逐位不变；
+        # 开着只收 CQNN2。没有这个开关的话，清单里写错权重文件名
+        # 会静默跑成另一版网络，指纹能抓大半，但抓错要抓在源头。
+        self.nnue_v2 = nnue_v2
+        if nnue_v2 and not nnue:
+            raise ValueError('nnue_v2=True requires nnue=True')
         # 第四十一轮根层选着缺陷修复，2026-12-18 教练拍板转正：
         # rootfix 默认开、rootreserve 默认关。3,600 局三臂配对
         # （Actions 50053327727+续跑 50121866039）FIX−CTRL +13.46
@@ -136,9 +196,50 @@ class Engine:
         # default-pre-rootfix-r41（a776550）。
         self.rootfix = rootfix
         self.rootreserve = rootreserve
+        # r42: 节点银行(软停白烧+掉分延长, 跨步守恒) 默认开 / 重复分向默认关。
+        # 2026-12-18 教练拍板翻默认: 根层修复+网络v2(增量累加器)+节点银行,
+        # 就是天梯 640 局 1863.7 [1840.4,1887.6] 打的那个组合(COMBO42 kwargs
+        # 逐项一致, 源码/权重哈希对清单 match_manifest_ladder_r42.json)。
+        # 黑方库没进这场(出口要在 v2+银行上重筛), rep_split 门槛没校准,
+        # 两开关留着默认关。回滚标签 default-pre-r42(93bfc04)。
+        self.node_bank = node_bank
+        self.rep_split = rep_split
+        self._bank = 0
+        # r42 黑方深库开关(默认关,从 book/r42-blackbook-confirm 原样移植,
+        # 天梯留开关位)。开开关必须给路径,加载失败当场抛错。书着不进
+        # 节点银行:查库在银行记账之前返回,红书同法,名义预算按搜索手守恒。
+        self.black_book = black_book
+        self.black_book_path = black_book_path
+        self._black_book = {}
+        if black_book:
+            if not black_book_path:
+                raise ValueError('black_book=True requires black_book_path')
+            p = black_book_path if os.path.isabs(black_book_path) else os.path.join(BASE, black_book_path)
+            with open(p) as f:
+                self._black_book = json.load(f)['moves']
+            if not self._black_book:
+                raise RuntimeError(f'black book empty: {p}')
         self.nodes = 0
         self.last_stats = {}
         self._lib = _load()
+        if self.nnue:
+            self._nnue_load_checked()
+
+    def _nnue_load_checked(self):
+        rc = self._lib.cs_nnue_load(self._nnue_path().encode())
+        if rc != 0:
+            raise RuntimeError(f'nnue weights refused (rc={rc}): '
+                               f'{self.nnue_weights}')
+        want = 2 if self.nnue_v2 else 1
+        got = self._lib.cs_nnue_version()
+        if got != want:
+            raise RuntimeError(
+                f'nnue version mismatch: nnue_v2={self.nnue_v2} wants '
+                f'CQNN{want}, {self.nnue_weights} is CQNN{got}. Refusing.')
+
+    def _nnue_path(self):
+        p = self.nnue_weights
+        return p if os.path.isabs(p) else os.path.join(BASE, p)
 
     def iter_times(self):
         """最近一次 best_move 各完成迭代的耗时（秒），线 2 测量用。"""
@@ -153,6 +254,16 @@ class Engine:
         lib.cs_set_flags(1 if self.tmfix else 0,
                          1 if self.qsfix else 0,
                          1 if self.lazyeval else 0)
+        # 网络开关是 C 侧全局量：同进程红黑两臂交替走时，每步都
+        # 重新声明本臂的开关（和权重路径，同路径加载是空操作），
+        # 绝不继承上一步对手留下的状态。TT 每步 cs_reset 清空，
+        # 两臂之间也没有置换表污染。
+        if self.nnue:
+            self._nnue_load_checked()
+        lib.cs_set_nnue(1 if self.nnue else 0)
+        # 增量钩子同样每步重声明：摘/接钩子都会作废累加器栈，
+        # cs_root 再从根刷新，对手臂的栈没有机会漏进来。
+        lib.cs_set_nnue_inc(1 if self.nnue_incremental else 0)
         lib.cs_set_root_flags(1 if self.rootfix else 0,
                               1 if self.rootreserve else 0)
         self.nodes = 0
@@ -176,6 +287,24 @@ class Engine:
                         'completed_depth': 0, 'book': True, 'nodes': 0,
                         'seconds': round(time.time() - t_start, 3)}
                     return bm, _py.evaluate(board)
+        # 黑方深库(开关默认关;判据同红书:合法 + 不走进重复)
+        if self.black_book and color == 'b':
+            uci = self._black_book.get(_py.to_fen(board, color))
+            if uci is not None:
+                bm = _py.uci_to_move(uci)
+                if bm in moves:
+                    cap = board[bm[1]]
+                    board[bm[1]] = board[bm[0]]
+                    board[bm[0]] = None
+                    repeat = bool(seen) and _py.to_fen(board, 'r') in seen
+                    board[bm[0]] = board[bm[1]]
+                    board[bm[1]] = cap
+                    if not repeat:
+                        self.last_stats = {
+                            'completed_depth': 0, 'book': True,
+                            'black_book': True, 'nodes': 0,
+                            'seconds': round(time.time() - t_start, 3)}
+                        return bm, _py.evaluate(board)
         lib.cs_seen_clear()
         if seen:
             for fen in seen:
@@ -197,6 +326,17 @@ class Engine:
             tl = 0.0
         else:
             cap = 0
+        lib.cs_set_rep(1 if self.rep_split else 0)
+        _bank_allowance = 0
+        if self.node_bank and cap > 0:
+            _bank_allowance = cap
+            self._bank += cap
+            base_cap = min(self._bank, int(cap * 1.30))
+            ext_cap = min(self._bank, int(cap * 2.20))
+            lib.cs_set_rc(180, 40, 2); lib.cs_set_bank_ext(ext_cap)
+            cap = base_cap
+        else:
+            lib.cs_set_rc(0, 40, 0); lib.cs_set_bank_ext(0)
         ok = lib.cs_root(_encode(board), 0 if color == 'r' else 1,
                          self.depth, tl, 1 if self.mate_scan else 0,
                          cap, ctypes.byref(out_move),
@@ -244,6 +384,11 @@ class Engine:
                 'root_pv_score': _rs[7],
                 'root_nodes_main': _rs[8],
                 'root_nodes_first': _rs[9]})
+        if _bank_allowance:
+            self._bank -= out_nodes.value
+            stats['bank_after'] = self._bank
+            stats['bank_extended'] = lib.cs_last_extended()
+            stats['bank_base_cap'] = cap
         self.last_stats = stats
         m = out_move.value
         return (m // 90, m % 90), out_score.value

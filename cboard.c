@@ -22,6 +22,16 @@ static signed char undo_cap[1024];
 static int undo_move[1024];
 static int undo_sp = 0;
 
+/* 第四十一轮网络增量累加器的挂钩（默认 NULL = 旧行为逐位不变，
+ * 本文件单独编译也不依赖 nnue.c）。棋盘只有 bd_set / bd_make /
+ * bd_unmake 三个改动点，钩子就挂在前两个上，这样搜索、空着、
+ * 根复核、将军扫描、合法性试探走的全是同一条路，不存在哪条
+ * 路径忘了更新累加器。bd_unmake 不需要钩子：累加器栈按 undo_sp
+ * 索引，撤销只是退一格，被放弃的那层下次落子时整层覆写。
+ * bd_on_make(level, move, piece, cap)：level 是落子后的 undo_sp。 */
+static void (*bd_on_make)(int, int, int, int) = 0;
+static void (*bd_on_set)(void) = 0;
+
 #define EMPTY (-1)
 #define ISRED(p) ((p) >= 0 && (p) < 7)
 #define ISBLACK(p) ((p) >= 7)
@@ -31,6 +41,7 @@ static int undo_sp = 0;
 void bd_set(const signed char *board) {
     memcpy(B, board, 90);
     undo_sp = 0;
+    if (bd_on_set) bd_on_set();  /* 旧累加器栈作废，等显式刷新根 */
 }
 
 void bd_get(signed char *out) { memcpy(out, B, 90); }
@@ -212,6 +223,7 @@ void bd_make(int move) {
     undo_cap[undo_sp] = B[to];
     undo_move[undo_sp] = move;
     undo_sp++;
+    if (bd_on_make) bd_on_make(undo_sp, move, B[frm], undo_cap[undo_sp - 1]);
     B[to] = B[frm];
     B[frm] = EMPTY;
 }
