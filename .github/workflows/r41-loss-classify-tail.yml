@@ -1,0 +1,27 @@
+name: r41-loss-classify-tail
+on:
+  push:
+    branches: [audit/r41-loss-classify-tail]
+jobs:
+  telemetry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [138, 163, 189, 214]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup + preflight
+        run: |
+          nproc
+          cd classify_r41 && tar xzf games.tar.gz && cd ..
+          echo "7a2ea036e3adbe425eba27e434b917f7a1ad150377b5e2aba9b27e36bda38e22  csearch.c" | sha256sum -c -
+          echo "23ebb263067c49a9394f253a99d03f117e5bc9af0fbc646a3273debc8dbfdd21  small-net1.bin" | sha256sum -c -
+          python3 -c "import sys; sys.path.insert(0,'classify_r41'); from replay_root import build_instr; print(build_instr('.'))"
+          python3 -u classify_r41/replay_telemetry.py --preflight --repo .
+      - run: python3 -u classify_r41/replay_telemetry.py --repo . --workers 4 --shard ${{ matrix.shard }}/220 --out telemetry-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: telemetry-tail-${{ matrix.shard }}
+          path: telemetry-${{ matrix.shard }}.jsonl
