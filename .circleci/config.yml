@@ -3,13 +3,13 @@ jobs:
   shard:
     docker: [{image: cimg/python:3.12}]
     resource_class: large
-    parameters: {idx: {type: string, default: "17"}}
+    parameters: {idx: {type: string, default: "5"}}
     steps:
       - checkout
       - run:
           name: guard+build+attest
           command: |
-            python3 dispatch_guard.py r43-ext-screen
+            python3 dispatch_guard.py r43-ext-screen-rescue
             command -v gcc >/dev/null || (sudo apt-get update && sudo apt-get install -y build-essential)
             gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
             MODE=attest python3 run_r43_ext_screen.py
@@ -17,14 +17,14 @@ jobs:
           name: play
           no_output_timeout: 58m
           command: |
-            MODE=play PAIRS=120 SHARD_INDEX=<< parameters.idx >> SHARD_TOTAL=21 POOL_SIZE=4 python3 -u run_r43_ext_screen.py
+            MODE=play PAIRS=120 PAIR_IDS=<< parameters.idx >> POOL_SIZE=1 python3 -u run_r43_ext_screen.py
             mkdir -p out-<< parameters.idx >> && mv gext43-pair-*.json out-<< parameters.idx >>/
       - store_artifacts:
           path: out-<< parameters.idx >>
 workflows:
   version: 2
-  ext-screen:
+  ext-rescue:
     jobs:
       - shard:
-          matrix: {parameters: {idx: ["17","18","19","20"]}}
+          matrix: {parameters: {idx: ["5","7","9","26","28","30","47","49","51","68","70","72","89","91","93","110","112","114"]}}
           filters: {branches: {only: budget/r43-ext-probe}}

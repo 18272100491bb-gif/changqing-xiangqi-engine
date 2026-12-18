@@ -215,7 +215,7 @@ if __name__ == '__main__':
     n = int(os.environ.get('PAIRS', str(MANIFEST['pairs'])))
     si = int(os.environ.get('SHARD_INDEX', '0'))
     st = int(os.environ.get('SHARD_TOTAL', '1'))
-    idxs = [i for i in range(n) if i % st == si]
+    idxs = [int(x) for x in os.environ['PAIR_IDS'].split(',')] if os.environ.get('PAIR_IDS') else [i for i in range(n) if i % st == si]
     with Pool(int(os.environ.get('POOL_SIZE', '4'))) as pool:
         pairs = pool.map(play_pair, idxs)
     games = [g for pr in pairs for g in pr]
