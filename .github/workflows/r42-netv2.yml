@@ -20,4 +20,4 @@ jobs:
           MODE=play PAIRS=1200 SHARD_INDEX=${{ matrix.idx }} SHARD_TOTAL=200 POOL_SIZE=4 python3 -u run_r42_netv2_gate.py
       - if: always()
         uses: actions/upload-artifact@v4
-        with: {name: netv2-${{ matrix.idx }}, path: "gnetv2-pair-*.json"}
+        with: {name: 'netv2-${{ matrix.idx }}', path: "gnetv2-pair-*.json"}
