@@ -9,7 +9,7 @@ jobs:
       - run:
           name: guard+fetch+build+attest
           command: |
-            python3 dispatch_guard.py r42-ladder-bank-netv2
+            python3 dispatch_guard.py r42-ladder-circle-rescue
             command -v gcc >/dev/null || (sudo apt-get update && sudo apt-get install -y build-essential)
             curl -sL -o pika.zip https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2023-03-05/Pikafish.2023-03-05.zip
             echo "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769  pika.zip" | sha256sum -c -
@@ -32,5 +32,5 @@ workflows:
   ladder42:
     jobs:
       - shard:
-          matrix: {parameters: {idx: ["2","3","8","9","14","15","18","19","24","25","30","31","34","35","40","41","46","47","50","51","56","57","62","63","68","69","72","73","78","79","84","85","88","89","94","95","100","101","104","105","110","111","116","117","122","123","126","127","132","133","138","139","142","143","148","149","154","155","164","165","170","171","176","177","180","181","186","187","192","193","196","197"]}}
-          filters: {branches: {only: ladder/r42-bank-netv2}}
+          matrix: {parameters: {idx: ["0","1","4","16","17","20","26","27","28","29","33","42","61","67","77","82","92","93","98","99","115","120","121"]}}
+          filters: {branches: {only: ladder/r42-bank-netv2-rescue}}
