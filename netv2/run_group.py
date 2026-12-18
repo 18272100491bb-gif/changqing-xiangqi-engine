@@ -25,6 +25,9 @@ GROUPS = {
  'f2': [('fold160',s,fw,8,3e-5,2.5e-3) for fw in (4,12) for s in SEEDS],
  'f3': [('fold160',s,1,8,3e-5,2.5e-3) for s in SEEDS]+[('foldkr96',s,4,8,3e-5,2.5e-3) for s in SEEDS],
  'f4': [('raw',s,4,14,3e-5,2.5e-3) for s in SEEDS]+[('foldkr96',s,12,8,3e-5,2.5e-3) for s in SEEDS],
+ 'h1': [('fold',s,fw,8,3e-5,2.5e-3) for fw in (0,1) for s in SEEDS],
+ 'h2': [('fold',s,fw,8,3e-5,2.5e-3) for fw in (4,12) for s in SEEDS],
+ 'h3': [('foldkr96',s,1,8,3e-5,2.5e-3) for s in SEEDS]+[('alignkr96',s,4,8,3e-5,2.5e-3) for s in SEEDS],
 }
 g = sys.argv[1]
 for arm, seed, fw, ep, wd, lr in GROUPS[g]:
