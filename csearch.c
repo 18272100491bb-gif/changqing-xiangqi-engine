@@ -1324,3 +1324,9 @@ int cs_diag_move_value(const signed char *board, int color, int move,
     int v=0; int ab=cs_root_move_value(color,move,depth,h0,big_r,big_b,&v);
     *out_val=v; *out_nodes=g_nodes; g_max_nodes=0; return ab;
 }
+int cs_diag_move_value_warm(const signed char *board, int color, int move,int depth,long long max_nodes,int *out_val,long long *out_nodes){
+ bd_set(board); if(g_nnue&&g_nnue_inc)nn_inc_refresh_root(B);
+ long long start=g_nodes; g_max_nodes=max_nodes?start+max_nodes:0;g_deadline_set=0;g_aborted=0;
+ uint64_t h0=bd_zobrist(color);int big_r=0,big_b=0;
+ for(int i=0;i<90;i++){signed char q=B[i];if(q!=EMPTY&&ISBIGT(TYPEOF(q))){if(q<7)big_r++;else big_b++;}}
+ int v=0;int ab=cs_root_move_value(color,move,depth,h0,big_r,big_b,&v);*out_val=v;*out_nodes=g_nodes-start;g_max_nodes=0;g_aborted=0;return ab;}
