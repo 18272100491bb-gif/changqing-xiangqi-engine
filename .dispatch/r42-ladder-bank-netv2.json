@@ -1,0 +1,10 @@
+{
+ "id": "r42-ladder-bank-netv2",
+ "split": {
+  "actions": 48,
+  "circleci": 72,
+  "gitlab": 80
+ },
+ "by": "r42-ladder",
+ "issued_at": "2026-12-18T13:22:52+00:00"
+}
