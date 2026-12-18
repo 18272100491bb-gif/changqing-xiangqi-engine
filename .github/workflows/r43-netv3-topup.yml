@@ -1,0 +1,27 @@
+name: r43-netv3-topup
+on:
+  push:
+    branches: [net/r43-netv3]
+    paths: ['netv3/TRIGGER-topup']
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dispatch_guard.py r43-netv3-topup
+  shard:
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          MANIFEST=r43_netv3_topup_manifest.json MODE=play PAIRS=48 SHARD_INDEX=${{ matrix.idx }} SHARD_TOTAL=12 POOL_SIZE=4 python3 -u run_r43_netv3_screen.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'netv3-topup-${{ matrix.idx }}', path: "gnv3t-pair-*.json"}
