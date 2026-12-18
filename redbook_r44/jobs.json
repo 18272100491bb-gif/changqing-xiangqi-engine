@@ -1,2161 +1,541 @@
 [
  {
-  "name": "expand2-g3g4-0",
+  "name": "blackexit-g3g4-0",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "g3g4",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-0/expand2-g3g4-0.json"
+    "out-0/blackexit-g3g4-0.json"
    ]
   ]
  },
  {
-  "name": "expand2-c3c4-0",
+  "name": "blackexit-c3c4-0",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "c3c4",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-1/expand2-c3c4-0.json"
+    "out-1/blackexit-c3c4-0.json"
    ]
   ]
  },
  {
-  "name": "expand2-b2e2-0",
+  "name": "blackexit-b2e2-0",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "b2e2",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-2/expand2-b2e2-0.json"
+    "out-2/blackexit-b2e2-0.json"
    ]
   ]
  },
  {
-  "name": "expand2-h2e2-0",
+  "name": "blackexit-h2e2-0",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "h2e2",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-3/expand2-h2e2-0.json"
+    "out-3/blackexit-h2e2-0.json"
    ]
   ]
  },
  {
-  "name": "expand2-g3g4-1",
+  "name": "blackexit-g3g4-1",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "g3g4",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-4/expand2-g3g4-1.json"
+    "out-4/blackexit-g3g4-1.json"
    ]
   ]
  },
  {
-  "name": "expand2-c3c4-1",
+  "name": "blackexit-c3c4-1",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "c3c4",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-5/expand2-c3c4-1.json"
+    "out-5/blackexit-c3c4-1.json"
    ]
   ]
  },
  {
-  "name": "expand2-b2e2-1",
+  "name": "blackexit-b2e2-1",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "b2e2",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-6/expand2-b2e2-1.json"
+    "out-6/blackexit-b2e2-1.json"
    ]
   ]
  },
  {
-  "name": "expand2-h2e2-1",
+  "name": "blackexit-h2e2-1",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "h2e2",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-7/expand2-h2e2-1.json"
+    "out-7/blackexit-h2e2-1.json"
    ]
   ]
  },
  {
-  "name": "expand2-g3g4-2",
+  "name": "blackexit-g3g4-2",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "g3g4",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-8/expand2-g3g4-2.json"
+    "out-8/blackexit-g3g4-2.json"
    ]
   ]
  },
  {
-  "name": "expand2-c3c4-2",
+  "name": "blackexit-c3c4-2",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "c3c4",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-9/expand2-c3c4-2.json"
+    "out-9/blackexit-c3c4-2.json"
    ]
   ]
  },
  {
-  "name": "expand2-b2e2-2",
+  "name": "blackexit-b2e2-2",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "b2e2",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-10/expand2-b2e2-2.json"
+    "out-10/blackexit-b2e2-2.json"
    ]
   ]
  },
  {
-  "name": "expand2-h2e2-2",
+  "name": "blackexit-h2e2-2",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "h2e2",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-11/expand2-h2e2-2.json"
+    "out-11/blackexit-h2e2-2.json"
    ]
   ]
  },
  {
-  "name": "expand2-g3g4-3",
+  "name": "blackexit-g3g4-3",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "g3g4",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-12/expand2-g3g4-3.json"
+    "out-12/blackexit-g3g4-3.json"
    ]
   ]
  },
  {
-  "name": "expand2-c3c4-3",
+  "name": "blackexit-c3c4-3",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "c3c4",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-13/expand2-c3c4-3.json"
+    "out-13/blackexit-c3c4-3.json"
    ]
   ]
  },
  {
-  "name": "expand2-b2e2-3",
+  "name": "blackexit-b2e2-3",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "b2e2",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-14/expand2-b2e2-3.json"
+    "out-14/blackexit-b2e2-3.json"
    ]
   ]
  },
  {
-  "name": "expand2-h2e2-3",
+  "name": "blackexit-h2e2-3",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "h2e2",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-15/expand2-h2e2-3.json"
+    "out-15/blackexit-h2e2-3.json"
    ]
   ]
  },
  {
-  "name": "expand2-g3g4-4",
+  "name": "blackexit-g3g4-4",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "g3g4",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-16/expand2-g3g4-4.json"
+    "out-16/blackexit-g3g4-4.json"
    ]
   ]
  },
  {
-  "name": "expand2-c3c4-4",
+  "name": "blackexit-c3c4-4",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "c3c4",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-17/expand2-c3c4-4.json"
+    "out-17/blackexit-c3c4-4.json"
    ]
   ]
  },
  {
-  "name": "expand2-b2e2-4",
+  "name": "blackexit-b2e2-4",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "b2e2",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-18/expand2-b2e2-4.json"
+    "out-18/blackexit-b2e2-4.json"
    ]
   ]
  },
  {
-  "name": "expand2-h2e2-4",
+  "name": "blackexit-h2e2-4",
   "elo": true,
   "cmds": [
    [
-    "expand",
+    "exitdiag",
     "--side",
-    "r",
+    "b",
     "--opening",
     "h2e2",
     "--book",
-    "redbook_r44/base1.json",
+    "black-book-v2.json",
     "--sims",
-    "100",
-    "--iters",
-    "3",
+    "70",
     "--max-ply",
     "20",
+    "--engine-nodes",
+    "6049792",
     "--workers",
     "2",
     "--repo",
     ".",
     "--out",
-    "out-19/expand2-h2e2-4.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-5",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-20/expand2-g3g4-5.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-5",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-21/expand2-c3c4-5.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-b2e2-5",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "b2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-22/expand2-b2e2-5.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-h2e2-5",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "h2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-23/expand2-h2e2-5.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-6",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-24/expand2-g3g4-6.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-6",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-25/expand2-c3c4-6.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-b2e2-6",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "b2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-26/expand2-b2e2-6.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-h2e2-6",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "h2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-27/expand2-h2e2-6.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-7",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-28/expand2-g3g4-7.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-7",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-29/expand2-c3c4-7.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-b2e2-7",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "b2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-30/expand2-b2e2-7.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-h2e2-7",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "h2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-31/expand2-h2e2-7.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-8",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-32/expand2-g3g4-8.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-8",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-33/expand2-c3c4-8.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-b2e2-8",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "b2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-34/expand2-b2e2-8.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-h2e2-8",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "h2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-35/expand2-h2e2-8.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-9",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-36/expand2-g3g4-9.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-9",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-37/expand2-c3c4-9.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-b2e2-9",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "b2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-38/expand2-b2e2-9.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-h2e2-9",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "h2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-39/expand2-h2e2-9.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-10",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-40/expand2-g3g4-10.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-10",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-41/expand2-c3c4-10.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-b2e2-10",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "b2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-42/expand2-b2e2-10.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-h2e2-10",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "h2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-43/expand2-h2e2-10.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-11",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-44/expand2-g3g4-11.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-11",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-45/expand2-c3c4-11.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-b2e2-11",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "b2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-46/expand2-b2e2-11.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-h2e2-11",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "h2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-47/expand2-h2e2-11.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-12",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-48/expand2-g3g4-12.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-12",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-49/expand2-c3c4-12.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-b2e2-12",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "b2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-50/expand2-b2e2-12.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-h2e2-12",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "h2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-51/expand2-h2e2-12.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-13",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-52/expand2-g3g4-13.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-13",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-53/expand2-c3c4-13.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-b2e2-13",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "b2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-54/expand2-b2e2-13.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-h2e2-13",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "h2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-55/expand2-h2e2-13.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-14",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-56/expand2-g3g4-14.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-14",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-57/expand2-c3c4-14.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-b2e2-14",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "b2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-58/expand2-b2e2-14.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-h2e2-14",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "h2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-59/expand2-h2e2-14.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-15",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-60/expand2-g3g4-15.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-15",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-61/expand2-c3c4-15.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-b2e2-15",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "b2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-62/expand2-b2e2-15.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-h2e2-15",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "h2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-63/expand2-h2e2-15.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-16",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-64/expand2-g3g4-16.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-16",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-65/expand2-c3c4-16.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-b2e2-16",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "b2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-66/expand2-b2e2-16.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-h2e2-16",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "h2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-67/expand2-h2e2-16.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-17",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-68/expand2-g3g4-17.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-17",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-69/expand2-c3c4-17.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-b2e2-17",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "b2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-70/expand2-b2e2-17.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-h2e2-17",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "h2e2",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-71/expand2-h2e2-17.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-18",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-72/expand2-g3g4-18.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-18",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-73/expand2-c3c4-18.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-19",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-74/expand2-g3g4-19.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-19",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-75/expand2-c3c4-19.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-20",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-76/expand2-g3g4-20.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-20",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-77/expand2-c3c4-20.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-g3g4-21",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "g3g4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-78/expand2-g3g4-21.json"
-   ]
-  ]
- },
- {
-  "name": "expand2-c3c4-21",
-  "elo": true,
-  "cmds": [
-   [
-    "expand",
-    "--side",
-    "r",
-    "--opening",
-    "c3c4",
-    "--book",
-    "redbook_r44/base1.json",
-    "--sims",
-    "100",
-    "--iters",
-    "3",
-    "--max-ply",
-    "20",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-79/expand2-c3c4-21.json"
+    "out-19/blackexit-h2e2-4.json"
    ]
   ]
  }
