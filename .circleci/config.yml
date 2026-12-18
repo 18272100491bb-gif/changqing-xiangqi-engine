@@ -1,0 +1,29 @@
+version: 2.1
+parameters:
+  run_wave:
+    type: string
+    default: "no"
+jobs:
+  guard:
+    docker: [{image: cimg/python:3.12}]
+    steps: [checkout, {run: python3 dispatch_guard.py r44-redbook-expand2}]
+  shard:
+    docker: [{image: cimg/python:3.12}]
+    resource_class: medium
+    parameters: {shard: {type: integer}}
+    steps:
+      - checkout
+      - run:
+          name: shard
+          no_output_timeout: 55m
+          command: python3 -u redbook_r44/run_job.py << parameters.shard >>
+      - store_artifacts: {path: out-<< parameters.shard >>}
+workflows:
+  main:
+    when: {equal: ["yes", << pipeline.parameters.run_wave >>]}
+    jobs:
+      - guard: {filters: {branches: {only: book/r44-redbook}}}
+      - shard:
+          requires: [guard]
+          matrix: {parameters: {shard: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79]}}
+          filters: {branches: {only: book/r44-redbook}}
