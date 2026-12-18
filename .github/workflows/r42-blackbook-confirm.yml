@@ -1,7 +1,7 @@
 name: r42-blackbook-confirm
 on:
   push:
-    branches: [book/r42-blackbook-confirm]
+    branches: [book/r42-blackbook-tail]
 jobs:
   guard:
     runs-on: ubuntu-latest
@@ -15,8 +15,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arm: [BOOK, CTL]
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        include:
+          - {arm: BOOK, shard: 0, idxs: "690,750,810,870,930,990,1050,1110,1170"}
+          - {arm: BOOK, shard: 1, idxs: "691,751,811,871,931,991,1051,1111,1171"}
+          - {arm: BOOK, shard: 2, idxs: "692,752,812,872,932,992,1052,1112,1172"}
+          - {arm: BOOK, shard: 3, idxs: "693,753,813,873,933,993,1053,1113,1173"}
+          - {arm: BOOK, shard: 4, idxs: "694,754,814,874,934,994,1054,1114,1174"}
+          - {arm: BOOK, shard: 5, idxs: "695,755,815,875,935,995,1055,1115,1175"}
+          - {arm: BOOK, shard: 6, idxs: "696,756,816,876,936,996,1056,1116,1176"}
+          - {arm: BOOK, shard: 7, idxs: "697,757,817,877,937,997,1057,1117,1177"}
+          - {arm: CTL, shard: 0, idxs: "690,750,810,870,930,990,1050,1110,1170"}
+          - {arm: CTL, shard: 1, idxs: "691,751,811,871,931,991,1051,1111,1171"}
+          - {arm: CTL, shard: 2, idxs: "692,752,812,872,932,992,1052,1112,1172"}
+          - {arm: CTL, shard: 3, idxs: "693,753,813,873,933,993,1053,1113,1173"}
+          - {arm: CTL, shard: 4, idxs: "694,754,814,874,934,994,1054,1114,1174"}
+          - {arm: CTL, shard: 5, idxs: "695,755,815,875,935,995,1055,1115,1175"}
+          - {arm: CTL, shard: 6, idxs: "696,756,816,876,936,996,1056,1116,1176"}
+          - {arm: CTL, shard: 7, idxs: "697,757,817,877,937,997,1057,1117,1177"}
     steps:
       - uses: actions/checkout@v4
       - name: Build + attest
@@ -33,7 +48,7 @@ jobs:
           MODE=attest ARM=${{ matrix.arm }} COLOR=black MANIFEST=match_manifest_blackbook_r42.json python3 run_blackbook_r42.py
       - run: |
           mkdir -p out
-          MODE=play ARM=${{ matrix.arm }} COLOR=black MANIFEST=match_manifest_blackbook_r42.json GAMES=1200 SHARD_INDEX=${{ matrix.shard }} SHARD_TOTAL=60 POOL_SIZE=4 OUT_DIR=$PWD/out python3 -u run_blackbook_r42.py
+          MODE=play ARM=${{ matrix.arm }} COLOR=black MANIFEST=match_manifest_blackbook_r42.json GAMES=1200 IDXS=${{ matrix.idxs }} SHARD_INDEX=${{ matrix.shard }} SHARD_TOTAL=60 POOL_SIZE=4 OUT_DIR=$PWD/out python3 -u run_blackbook_r42.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
