@@ -1,0 +1,8 @@
+{
+ "id": "r42-node-bank-confirm-gitlab-tail",
+ "split": {
+  "gitlab": 50
+ },
+ "by": "主线发令/预算确认赛线",
+ "issued_at": "2026-12-18T06:50:49+00:00"
+}
