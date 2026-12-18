@@ -22,4 +22,6 @@ jobs:
           gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
           python3 -u run_r43_ext_probe.py --shard ${{ matrix.idx }}/28 --workers 4 --out probe-${{ matrix.idx }}.jsonl.gz
       - uses: actions/upload-artifact@v4
-        with: {name: ext-probe-${{ matrix.idx }}, path: "probe-${{ matrix.idx }}.jsonl.gz"}
+        with:
+          name: ext-probe-${{ matrix.idx }}
+          path: probe-${{ matrix.idx }}.jsonl.gz
