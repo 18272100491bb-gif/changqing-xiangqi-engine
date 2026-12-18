@@ -1,0 +1,9 @@
+{
+ "id": "r42-ladder-tail",
+ "split": {
+  "actions": 16,
+  "circleci": 24
+ },
+ "by": "r42-ladder",
+ "issued_at": "2026-12-18T13:26:53+00:00"
+}
