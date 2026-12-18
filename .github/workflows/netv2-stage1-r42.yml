@@ -1,0 +1,60 @@
+name: netv2-stage1-r42
+on:
+  workflow_dispatch:
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dispatch_guard.py r42-netv2-stage1
+  label:
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Pikafish build + NNUE
+        id: pika-cache
+        uses: actions/cache@v4
+        with:
+          path: Pikafish
+          key: pikafish-build-20261215-v1
+      - name: Build Pikafish
+        if: steps.pika-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/official-pikafish/Pikafish.git
+          cd Pikafish/src && make -j build ARCH=x86-64
+          curl -L -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/latest/download/pikafish.nnue
+      - name: Label fork shard
+        env:
+          PIKAFISH_BIN: ${{ github.workspace }}/Pikafish/src/pikafish
+        run: |
+          ls -la Pikafish/src/pikafish*
+          cd netv2 && python3 -u ci_label_shard.py ${{ matrix.shard }} 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fork-labels-${{ matrix.shard }}
+          path: netv2/fork-labels-shard${{ matrix.shard }}.json
+  train:
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [g1,g2,g3,g4,g5]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install torch CPU
+        run: pip install -q --index-url https://download.pytorch.org/whl/cpu torch numpy
+      - name: Train group
+        run: cd netv2 && python3 -u run_group.py ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: train-${{ matrix.group }}
+          path: netv2/runs
