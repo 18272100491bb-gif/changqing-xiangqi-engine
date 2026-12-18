@@ -329,7 +329,7 @@ static void tt_store(uint64_t h, int depth, int val, int flag, int bestm) {
 
 /* ---------------- 搜索 ---------------- */
 static int cs_search(int color, int depth, int alpha, int beta, int ply,
-                     uint64_t h, int big_r, int big_b);
+                     uint64_t h, int big_r, int big_b, int ext_left);
 /* r44 静态搜索安静将军开关（默认 0 = 现行默认逐位不变）。
  * g_qcheck = 一条静态搜索路径上最多展开几个安静将军手（吃子将军
  * 本来就展开，不计数）。现代 Pikafish/Stockfish 的 qsearch 只展开
@@ -354,6 +354,15 @@ void cs_set_qcheck(int k, int hang) { g_qcheck = k; g_qcheck_hang = hang; }
  * 强引擎不这么干（Pikafish qsearch 只有吃子+应将，网络给攻势
  * 定价）；咱网络定不了，这是拿搜索补评估，代价离线量了算。 */
 static int g_qthreat = 0;
+/* 参谋 2026-12-19 的界：将军只在静态前几层（g_qcheck_qdmax）、
+ * 应招少的将军才展开（g_qcheck_evmax，九宫小，象棋特有的好界）；
+ * 安静杀着不进静态搜索（没天然上限），另做叶面空着威胁探针：
+ * g_threat_ext 时主搜索 depth0 发现对方停一手就能一步杀，就跟
+ * 被将军同待遇延长一层。长将算不了胜：将军链有 K 上限，绝杀分
+ * 只在真无应招时给。 */
+static int g_qcheck_qdmax = -1, g_qcheck_evmax = 0, g_threat_ext = 0;
+void cs_set_qcheck_bounds(int qdmax, int evmax) { g_qcheck_qdmax = qdmax; g_qcheck_evmax = evmax; }
+void cs_set_threat_ext(int on) { g_threat_ext = on; }
 void cs_set_qthreat(int t) { g_qthreat = t; }
 static int thr_a[MAXPLY + 8][MAXMV], thr_b[MAXPLY + 8][MAXMV];
 static int thr_ps[MAXPLY + 8][MAXMV], thr_ps2[MAXPLY + 8][MAXMV];
@@ -393,7 +402,7 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
                       int qchecks_left, int threats_left, int qd);
 
 static int cs_search(int color, int depth, int alpha, int beta, int ply,
-                     uint64_t h, int big_r, int big_b) {
+                     uint64_t h, int big_r, int big_b, int ext_left) {
     g_nodes++;
     if ((g_nodes & 2047) == 0 && abort_check()) {
         g_aborted = 1;
@@ -404,6 +413,8 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
     if (depth == 0 && ply > 0) {
         if (checked && ply < 64) {
             depth = 1;
+        } else if (ext_left > 0 && ply < 64 && has_mate1(opp, ply)) {
+            depth = 1; ext_left--;  /* 空着威胁：停一手被一步杀，延长（路径预算，探针实测不设预算会连环炸） */
         } else {
             if (!bd_has_legal(color, checked)) return -100000 + ply;
             return cs_qsearch(color, alpha, beta, ply, checked, g_qcheck, g_qthreat, 0);
@@ -429,7 +440,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
             int static_ = eval_stm(color);
             if (static_ >= beta) {
                 int val = -cs_search(opp, depth - 3, -beta, -beta + 1,
-                                     ply + 1, h ^ ZOB_SIDE, big_r, big_b);
+                                     ply + 1, h ^ ZOB_SIDE, big_r, big_b, ext_left);
                 if (g_aborted) return 0;
                 if (val >= beta) return beta;
             }
@@ -457,17 +468,17 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
         int val;
         if (i == 0) {
             val = -cs_search(opp, depth - 1, -beta, -alpha, ply + 1,
-                             nh, nbr, nbb);
+                             nh, nbr, nbb, ext_left);
         } else {
             if (i >= 6 && depth >= 3 && cap == EMPTY && ply > 0)
                 val = -cs_search(opp, depth - 2, -alpha - 1, -alpha,
-                                 ply + 1, nh, nbr, nbb);
+                                 ply + 1, nh, nbr, nbb, ext_left);
             else
                 val = -cs_search(opp, depth - 1, -alpha - 1, -alpha,
-                                 ply + 1, nh, nbr, nbb);
+                                 ply + 1, nh, nbr, nbb, ext_left);
             if (!g_aborted && alpha < val && val < beta)
                 val = -cs_search(opp, depth - 1, -beta, -alpha,
-                                 ply + 1, nh, nbr, nbb);
+                                 ply + 1, nh, nbr, nbb, ext_left);
         }
         bd_unmake();
         if (g_aborted) return 0;
@@ -595,7 +606,7 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
         if (val >= beta) return beta;
         if (val > alpha) alpha = val;
     }
-    if (qchecks_left > 0 && ply <= 24) {
+    if (qchecks_left > 0 && ply <= 24 && (g_qcheck_qdmax < 0 || qd <= g_qcheck_qdmax)) {
         /* 安静将军手：全合法着里挑非吃子且将军的（复用本层缓冲，
          * 吃子已搜完）。将军判定用 bd_in_check，与主搜索同一口径
          * （不含仕象攻击）。 */
@@ -609,6 +620,9 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
             int hang = chk && g_qcheck_hang &&
                        attacked(B, move % 90, opp) &&
                        !attacked(B, move % 90, color);
+            if (chk && !hang && g_qcheck_evmax > 0 &&
+                gen_legal(opp, 1, 0, thr_b[ply], thr_ps2[ply]) > g_qcheck_evmax)
+                hang = 1;  /* 应招多的将军不展开 */
             bd_unmake();
             if (chk && !hang) mv[nc++] = move;
         }
@@ -751,7 +765,7 @@ static int cs_root_move_value(int color, int move, int depth, uint64_t h0,
             if (cap < 7) nbr--; else nbb--;
         }
     }
-    int val = -cs_search(opp, depth - 1, -INF, INF, 1, nh, nbr, nbb);
+    int val = -cs_search(opp, depth - 1, -INF, INF, 1, nh, nbr, nbb, g_threat_ext);
     if (!g_aborted && seen_n > 0) {
         char fen[100];
         bd_fen(opp, fen);
@@ -774,7 +788,7 @@ static int cs_root_move_value_win(int color, int move, int depth, uint64_t h0,
     int nbr = big_r, nbb = big_b;
     if (cap != EMPTY) { nh ^= ZOB[cap][to];
         if (ISBIGT(TYPEOF(cap))) { if (cap < 7) nbr--; else nbb--; } }
-    int val = -cs_search(opp, depth - 1, -beta, -alpha, 1, nh, nbr, nbb);
+    int val = -cs_search(opp, depth - 1, -beta, -alpha, 1, nh, nbr, nbb, g_threat_ext);
     if (!g_aborted && seen_n > 0) {
         char fen[100]; bd_fen(opp, fen);
         if (seen_has(fen)) val -= cs_rep_penalty(val);
@@ -1310,7 +1324,7 @@ int cs_root(const signed char *board, int color, int depth_cap,
                 }
             }
             int alpha_before = alpha;
-            int val = -cs_search(opp, d - 1, -INF, -alpha, 1, nh, nbr, nbb);
+            int val = -cs_search(opp, d - 1, -INF, -alpha, 1, nh, nbr, nbb, g_threat_ext);
             /* r41 界值标记（同审计定义）：罚分前 val > alpha_before
              * 为精确，首手 alpha_before=-INF 自然精确；seen 罚分是
              * 搜索返回后才套的，不改变标记。半截迭代同法，标记随

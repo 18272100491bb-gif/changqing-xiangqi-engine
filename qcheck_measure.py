@@ -13,7 +13,7 @@ lib.cs_diag_move_value.argtypes = [ctypes.c_char_p, ctypes.c_int, ctypes.c_int, 
                                    ctypes.c_longlong, ctypes.POINTER(ctypes.c_int),
                                    ctypes.POINTER(ctypes.c_longlong)]
 
-ROWS = json.load(open(os.path.join(REPO,'qcheck-positions.json')))
+ROWS = json.load(open(os.path.join(REPO,os.environ.get('POS','qcheck-positions.json'))))
 
 def setup(k, hang=1, t=0):
     # 逐字照 best_move 的开关声明（r42 天梯 kwargs：tmfix/qsfix/nnue v2/rootfix）
@@ -21,7 +21,9 @@ def setup(k, hang=1, t=0):
     eng._nnue_load_checked()
     lib.cs_set_nnue(1); lib.cs_set_nnue_inc(1); lib.cs_set_root_flags(1, 0)
     lib.cs_set_rep(0); lib.cs_set_qcheck(k, hang); lib.cs_set_qthreat(t)
+    lib.cs_set_qcheck_bounds(QDMAX, EVMAX); lib.cs_set_threat_ext(EXT)
 
+QDMAX,EVMAX,EXT=-1,0,0
 eng = ev.Engine(nnue=True, nnue_v2=True, black_book=False, use_book=False)
 
 def value(board, color, uci, depth, k, hang=1, t=0):
@@ -37,7 +39,7 @@ def value(board, color, uci, depth, k, hang=1, t=0):
 if __name__ == '__main__':
     depth = int(sys.argv[1]); ks = sys.argv[2].split(',')
     idxs = [int(x) for x in sys.argv[3:]] or list(range(len(ROWS)))
-    outdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qcheck-out')
+    outdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get('OUT','qcheck-out'))
     os.makedirs(outdir, exist_ok=True)
     for i in idxs:
         x = ROWS[i]
@@ -52,7 +54,11 @@ if __name__ == '__main__':
             # K 或 Knh（关悬空滤）
             hang = 0 if ks_.endswith('nh') else 1
             base = ks_.replace('nh', '')
-            k, t = (int(base.split('t')[0]), int(base.split('t')[1])) if 't' in base else (int(base), 0)
+            QDMAX,EVMAX,EXT=-1,0,0
+            if base in ('a','ax'): k,t=2,0; QDMAX,EVMAX=2,3; EXT=2 if base=='ax' else 0
+            elif base=='x': k,t=0,0; EXT=2
+            elif base=='1x': k,t=1,0; EXT=2
+            else: k, t = (int(base.split('t')[0]), int(base.split('t')[1])) if 't' in base else (int(base), 0)
             r['v'][ks_] = {role: value(list(board), color, x[mv], depth, k, hang, t)
                            for role, mv in (('played', 'played'), ('best16', 'best16'))}
         json.dump(r, open(f, 'w'), ensure_ascii=False)
