@@ -1,0 +1,111 @@
+{
+ "match_id": "r44-qcheck-screen",
+ "file_prefix": "gqc44",
+ "criterion": "叶面安静将军K1筛选(跑前定死,CRITERION.md): qcheck=1 vs 现行默认(qcheck=0),两臂同为根层修+网络v2+银行+借钱延长,120对红黑互换=240局,每手2016597节点,书关。>=52%方向过搭天梯;<=49%砍;中间贴线才谈加样本。离线:贪吃翻转23->40,差距中位148->65,对照好招没被打坏,节点x1.1。杀招进静态(x2.5节点)与威胁延长(x1.4/时间x2.3)已被离线判据毙,不进筛选。",
+ "pairs": 120,
+ "node_budget": 2016597,
+ "time_limit": null,
+ "openings_file": "r42_bank_openings.json",
+ "files_sha256": {
+  "csearch.c": "71e54f8fe980a99c62ba63abce31ae8c40bd2dad29bb52f571ef53fb8a003808",
+  "nnue.c": "85a7e071b80e99fc4fc231c6e8df420c6f3198feca40650f20727f0dfc572d59",
+  "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+  "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+  "cboard.c": "8e4b12530ce9987eb50c612ad5310b36c6524cae06f0d6d5d2deb382d33efde4",
+  "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+  "cengine.py": "83c776408a902543ba40cf3c169efc3ec985119869e737c825535942b4656696",
+  "r42_bank_openings.json": "2546a2d733d1ea01336ef0d060931b7c720cccd7fbbc25ba1245600289ef4219",
+  "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7",
+  "engine_v516r.py": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87",
+  "small-net2.bin": "d4750f13bc4e321b4018318ca749589049b5636ce6b07326b4fe6cfe7d754ad7",
+  "run_qcheck_screen.py": "364a3e03f103bd8b857b6ce13b2d82614641f253a07b3e431d3828f1f05081d8"
+ },
+ "arms": {
+  "NN": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 2016597,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_weights": "small-net2.bin",
+    "nnue_incremental": true,
+    "nnue_v2": true,
+    "rep_split": false,
+    "node_bank": true,
+    "bank_ext_fix": true,
+    "black_book": false,
+    "black_book_path": null,
+    "qcheck": 1,
+    "qcheck_hang": 1,
+    "qthreat": 0,
+    "qcheck_qdmax": -1,
+    "qcheck_evmax": 0,
+    "threat_ext": 0
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     76623,
+     34209,
+     63115
+    ]
+   }
+  },
+  "CTL": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 2016597,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_weights": "small-net2.bin",
+    "nnue_incremental": true,
+    "nnue_v2": true,
+    "rep_split": false,
+    "node_bank": true,
+    "bank_ext_fix": true,
+    "black_book": false,
+    "black_book_path": null,
+    "qcheck": 0,
+    "qcheck_hang": 1,
+    "qthreat": 0,
+    "qcheck_qdmax": -1,
+    "qcheck_evmax": 0,
+    "threat_ext": 0
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     73599,
+     34211,
+     62724
+    ]
+   }
+  }
+ }
+}
