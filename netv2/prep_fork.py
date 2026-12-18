@@ -22,7 +22,7 @@ from common import *
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 R41 = os.path.expanduser('~/workspace/pikafish-training/round41')
-PF = os.path.expanduser('~/workspace/pikafish-training/Pikafish/src/pikafish')
+PF = os.environ.get('PIKAFISH_BIN') or os.path.expanduser('~/workspace/pikafish-training/Pikafish/src/pikafish')  # worker 重 import 也得认 env
 
 def is_val_game(g):
     h = int(hashlib.sha256(f"netv2-fork-val|{g}".encode()).hexdigest()[:8], 16)

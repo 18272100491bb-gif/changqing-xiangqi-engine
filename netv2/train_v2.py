@@ -31,6 +31,14 @@ ARMS = {
     'canon':     dict(feat=('canon_r','canon_b'),       nfeat=1260, acc=128, kr=0,  augment=False),
     'canonkr':   dict(feat=('canon_r','canon_b'),       nfeat=1260, acc=128, kr=32, augment=False),
     'canonkr96': dict(feat=('canon_r','canon_b'),       nfeat=1260, acc=96,  kr=32, augment=False),
+    'align':     dict(feat=('align_r','align_b'), nfeat=1260, acc=128, kr=0,  augment=False),
+    'alignkr':   dict(feat=('align_r','align_b'), nfeat=1260, acc=128, kr=32, augment=False, krfeat=('kr2_r','kr2_b')),
+    'alignkr96': dict(feat=('align_r','align_b'), nfeat=1260, acc=96,  kr=32, augment=False, krfeat=('kr2_r','kr2_b')),
+    # foldkr 是主候选:底表折叠(逐子,增量免费)+ 32维王相对带同翼/异翼关系回来;
+    # 朝向翻转只作废 32 维小累加器,速度债接近零。96+32 跟 v1 稠密层同宽。
+    'foldkr':    dict(feat=('fold_r','fold_b'),   nfeat=700,  acc=128, kr=32, augment=False, krfeat=('kr2_r','kr2_b')),
+    'foldkr96':  dict(feat=('fold_r','fold_b'),   nfeat=700,  acc=96,  kr=32, augment=False, krfeat=('kr2_r','kr2_b')),
+    'fold160':   dict(feat=('fold_r','fold_b'),   nfeat=700,  acc=160, kr=0,  augment=False),
 }
 
 class Net(nn.Module):
