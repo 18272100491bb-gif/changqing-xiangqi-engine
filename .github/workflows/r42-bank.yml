@@ -1,0 +1,21 @@
+name: r42-bank-confirm
+on:
+  push: {branches: [budget/r42-bank-confirm-actions]}
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {run: python3 dispatch_guard.py r42-node-bank-confirm}]
+  shard:
+    needs: guard
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {idx: [180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          MODE=attest python3 run_r42_bank_confirm.py
+          MODE=play PAIRS=1200 SHARD_INDEX=${{ matrix.idx }} SHARD_TOTAL=200 POOL_SIZE=4 python3 -u run_r42_bank_confirm.py
+      - uses: actions/upload-artifact@v4
+        with: {name: bank-${{ matrix.idx }}, path: "gbank42-pair-*.json"}

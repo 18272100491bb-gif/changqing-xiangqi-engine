@@ -1,8 +1,0 @@
-{
- "id": "r42-budget-probe",
- "split": {
-  "circleci": 50
- },
- "by": "r42-budget-subagent",
- "issued_at": "2026-12-18T05:33:43+00:00"
-}

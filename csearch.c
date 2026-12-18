@@ -545,6 +545,20 @@ static int seen_has(const char *fen) {
 }
 
 
+/* r42 重复分向（默认关）：旧法 val>-64 一律扣515，不管赢输。
+ * 新法按自评分分向：<=200咱分不罚（劣势/均势重复是救命的，粗暴防
+ * 重复上界-65 Elo），200到800线性涨到900（领先才真避）。门槛按根
+ * 搜索分乐观校准：中盘根分比皮卡鱼*2.8中位高约276，+100cp领先约
+ * 等于咱分+556，800已是清楚领先。 */
+static int g_rep_mode = 0;
+void cs_set_rep(int on) { g_rep_mode = on; }
+int cs_rep_penalty(int val) {
+    if (!g_rep_mode) return val > -64 ? 515 : 0;
+    if (val <= 200) return 0;
+    int pen = (val - 200) * 3 / 2;
+    return pen > 900 ? 900 : pen;
+}
+
 /* r42 预算探针影子轨迹（默认关，关着时搜索语义逐位不变）。
  * 只记录不判断：每层迭代的起止节点、每手根着法完成时的
  * 节点/分数（含 seen 罚分）/精确标记、外加根部每手合法着的
@@ -598,10 +612,10 @@ static int cs_root_move_value(int color, int move, int depth, uint64_t h0,
         }
     }
     int val = -cs_search(opp, depth - 1, -INF, INF, 1, nh, nbr, nbb);
-    if (!g_aborted && seen_n > 0 && val > -64) {
+    if (!g_aborted && seen_n > 0) {
         char fen[100];
         bd_fen(opp, fen);
-        if (seen_has(fen)) val -= 515;
+        if (seen_has(fen)) val -= cs_rep_penalty(val);
     }
     bd_unmake();
     if (g_aborted) return 1;
@@ -621,9 +635,9 @@ static int cs_root_move_value_win(int color, int move, int depth, uint64_t h0,
     if (cap != EMPTY) { nh ^= ZOB[cap][to];
         if (ISBIGT(TYPEOF(cap))) { if (cap < 7) nbr--; else nbb--; } }
     int val = -cs_search(opp, depth - 1, -beta, -alpha, 1, nh, nbr, nbb);
-    if (!g_aborted && seen_n > 0 && val > -64) {
+    if (!g_aborted && seen_n > 0) {
         char fen[100]; bd_fen(opp, fen);
-        if (seen_has(fen)) val -= 515;
+        if (seen_has(fen)) val -= cs_rep_penalty(val);
     }
     bd_unmake();
     if (g_aborted) return 1;
@@ -878,6 +892,9 @@ static void cs_root_select(int color, const int *rs_scores,
  * 前面算数。前八全完还有余量试加深一层（只记遥测，主选着不采纳加深，
  * 离线判加深有没有钱）。换着要赢 PV 复核分 g_rc_margin 咱分。 */
 static int g_rc_permille = 0, g_rc_margin = 40, g_rc_mode = 0;
+static long long g_bank_ext_cap = 0; static int g_bank_extended = 0;
+void cs_set_bank_ext(long long ext_cap) { g_bank_ext_cap = ext_cap; }
+int cs_last_extended(void) { return g_bank_extended; }
 static char rc_buf[65536];
 static int rc_ran = 0;
 void cs_set_rc(int permille, int margin, int mode) { g_rc_permille = permille; g_rc_margin = margin; g_rc_mode = mode; }
@@ -1071,7 +1088,7 @@ int cs_root(const signed char *board, int color, int depth_cap,
         g_max_nodes = max_nodes * 82 / 100;
     }
     g_rs.ran = 0;
-    rc_ran = 0;
+    rc_ran = 0; g_bank_extended = 0;
     long long rc_reserve = (g_rc_permille > 0 && max_nodes > 0 && mate_scan)
         ? max_nodes * g_rc_permille / 1000 : 0;
     const char *rc_why = 0;
@@ -1122,6 +1139,7 @@ int cs_root(const signed char *board, int color, int depth_cap,
         if (rc_reserve && completed >= 2 && g_nodes >= max_nodes - rc_reserve) {
             rc_why = "no_start"; break;
         }
+        int iter_prev_best = best; long long iter_start_nodes = g_nodes;
         if (rc_reserve) g_max_nodes = max_nodes - rc_reserve;
         double iter_t0 = now_s();
         int tr_i = -1;
@@ -1153,10 +1171,10 @@ int cs_root(const signed char *board, int color, int depth_cap,
              * 搜索返回后才套的，不改变标记。半截迭代同法，标记随
              * sc_* 一起进 salvaged 的候选表。 */
             int is_exact = val > alpha_before;
-            if (!g_aborted && seen_n > 0 && val > -64) {
+            if (!g_aborted && seen_n > 0) {
                 char fen[100];
                 bd_fen(opp, fen);
-                if (seen_has(fen)) val -= 515;
+                if (seen_has(fen)) val -= cs_rep_penalty(val);
             }
             bd_unmake();
             if (g_aborted) { iter_aborted = 1; break; }
@@ -1169,7 +1187,15 @@ int cs_root(const signed char *board, int color, int depth_cap,
                 tr_sn[tr_i] = sn + 1;
             }
             sn++;
-            if (rc_reserve && sn == 1) g_max_nodes = max_nodes;
+            if (rc_reserve && sn == 1) {
+                g_max_nodes = max_nodes;
+                if (g_rc_mode == 2 && g_bank_ext_cap > max_nodes && completed >= 3
+                    && iter_start_nodes >= max_nodes / 12 && iter_prev_best > -700) {
+                    int cb = iter_prev_best > 4000 ? 4000 : iter_prev_best < -4000 ? -4000 : iter_prev_best;
+                    int cv = val > 4000 ? 4000 : val < -4000 ? -4000 : val;
+                    if (cb - cv >= 150) { g_max_nodes = g_bank_ext_cap; g_bank_extended = 1; }
+                }
+            }
             if (val > cur_best) { cur_best = val; cur_m = move; }
             if (cur_best > alpha) alpha = cur_best;
         }
@@ -1204,6 +1230,9 @@ int cs_root(const signed char *board, int color, int depth_cap,
             rs_moves[i] = sc_moves[i];
             rs_exact[i] = sc_exact[i];
         }
+        if (g_rc_mode == 2 && g_bank_extended && g_nodes >= max_nodes * 65 / 100) {
+            rc_why = "ext_done"; break;
+        }
         /* ordered 按 -score 稳定重排（同分保持本次搜索顺序） */
         int nidx[MAXMV];
         for (int i = 0; i < sn; i++) nidx[i] = i;
@@ -1236,7 +1265,12 @@ int cs_root(const signed char *board, int color, int depth_cap,
          * 阶段的中止误杀（第三十六轮 B 门首跑 42 例失败的根源）。 */
         g_aborted = 0;
         g_max_nodes = max_nodes;   /* r41 份额：复核拿回全量帽 */
-        if (rc_why) {
+        if (g_rc_mode == 2) {
+            g_max_nodes = g_nodes;  /* 省下的进银行，不许复核趟烧掉 */
+            cs_root_select(color, rs_scores, rs_moves, rs_exact, rs_n, h0,
+                           big_r, big_b, completed, t_start, time_limit,
+                           bestm, best, &bestm, &best);
+        } else if (rc_why) {
             if (g_rc_mode == 1)
                 cs_aspiration(color, rs_scores, rs_moves, rs_exact, rs_n, h0,
                            big_r, big_b, completed, bestm, best, rc_why,
@@ -1270,4 +1304,17 @@ int cs_root(const signed char *board, int color, int depth_cap,
         *out_recheck_aborted = *out_band = 0;
     }
     return 1;
+}
+
+/* r42 TT 对照诊断入口：冷启动全窗定深一手，TT 开关由 cs_set_tt 控制 */
+int cs_diag_move_value(const signed char *board, int color, int move,
+                       int depth, long long max_nodes, int *out_val,
+                       long long *out_nodes) {
+    cs_reset(); bd_set(board);
+    if (g_nnue && g_nnue_inc) nn_inc_refresh_root(B);
+    g_max_nodes = max_nodes; g_deadline_set = 0; g_aborted = 0;
+    uint64_t h0 = bd_zobrist(color); int big_r=0,big_b=0;
+    for (int i=0;i<90;i++){signed char q=B[i]; if(q!=EMPTY&&ISBIGT(TYPEOF(q))){if(q<7)big_r++;else big_b++;}}
+    int v=0; int ab=cs_root_move_value(color,move,depth,h0,big_r,big_b,&v);
+    *out_val=v; *out_nodes=g_nodes; g_max_nodes=0; return ab;
 }

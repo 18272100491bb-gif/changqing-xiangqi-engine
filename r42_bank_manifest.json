@@ -1,0 +1,91 @@
+{
+ "match_id": "r42-node-bank-confirm",
+ "file_prefix": "gbank42",
+ "criterion": "节点银行确认赛(预注册,开赛前定死): BANK vs CTL 同开局配对红黑互换,1200对=2400局,每手名义2016597节点(天梯B/3),BANK跨步守恒(总节点<=名义+2048级检查点误差,赛后审计每局总节点比),CTL固定。判据:BANK得分率点估计>=51.5% 且按对bootstrap 95% CI下界>50% 才算过;点估计<50.5%砍;中间灰区不翻默认。胜/和/负分开报,分红黑。重复分向两臂都关(归因干净)。探针依据:同手内复核/渴望窗实测零收益,软停省9.6%节点零亏分,触发手白送2B赚+5/+20cp——银行是把这两块拼起来,本赛验的是拼法本身。",
+ "pairs": 1200,
+ "node_budget": 2016597,
+ "time_limit": null,
+ "openings_file": "r42_bank_openings.json",
+ "files_sha256": {
+  "csearch.c": "5bb1567f7740e2f61222c208ec369ce5cecaa94890c39fc8a178d4925eddb567",
+  "nnue.c": "4a2e4274977df86c5c28eabfc7186fd366935f1e968cd55a2bd7d9b27920b35e",
+  "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+  "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+  "cboard.c": "8e4b12530ce9987eb50c612ad5310b36c6524cae06f0d6d5d2deb382d33efde4",
+  "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+  "cengine.py": "87432336b7222dbe4da8f3fa97f9800d18008647ad710bd4e63a3db0c6807f6a",
+  "r42_bank_openings.json": "2546a2d733d1ea01336ef0d060931b7c720cccd7fbbc25ba1245600289ef4219",
+  "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7",
+  "engine_v516r.py": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87",
+  "small-net1.bin": "23ebb263067c49a9394f253a99d03f117e5bc9af0fbc646a3273debc8dbfdd21",
+  "run_r42_bank_confirm.py": "fac1fadd63fc4531a0a62b2ad14864cffe8169b97cc2e99e934befd8cf605a46"
+ },
+ "arms": {
+  "NN": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 2016597,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_weights": "small-net1.bin",
+    "nnue_incremental": true,
+    "rep_split": false,
+    "node_bank": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     96838,
+     46858,
+     68364
+    ]
+   }
+  },
+  "CTL": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 2016597,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_weights": "small-net1.bin",
+    "nnue_incremental": true,
+    "rep_split": false,
+    "node_bank": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     96838,
+     46858,
+     68364
+    ]
+   }
+  }
+ }
+}

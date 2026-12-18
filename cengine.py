@@ -67,6 +67,13 @@ def _load():
     lib.cs_set_flags.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_int]
     lib.cs_set_root_flags.restype = None
     lib.cs_set_root_flags.argtypes = [ctypes.c_int, ctypes.c_int]
+    lib.cs_set_rc.restype = None
+    lib.cs_set_rc.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_int]
+    lib.cs_set_bank_ext.restype = None
+    lib.cs_set_bank_ext.argtypes = [ctypes.c_longlong]
+    lib.cs_last_extended.restype = ctypes.c_int
+    lib.cs_set_rep.restype = None
+    lib.cs_set_rep.argtypes = [ctypes.c_int]
     lib.cs_last_root_stats.restype = None
     lib.cs_last_root_stats.argtypes = [ctypes.POINTER(ctypes.c_int),
                                        ctypes.c_int]
@@ -118,7 +125,7 @@ class Engine:
                  tt_mode='flat', mate_scan=True, tmfix=True,
                  qsfix=True, lazyeval=False, node_budget=6049792,
                  nnue=False, nnue_weights=None, nnue_incremental=False,
-                 rootfix=True, rootreserve=False):
+                 rootfix=True, rootreserve=False, node_bank=False, rep_split=False):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -179,6 +186,10 @@ class Engine:
         # default-pre-rootfix-r41（a776550）。
         self.rootfix = rootfix
         self.rootreserve = rootreserve
+        # r42: 节点银行(软停白烧+掉分延长, 跨步守恒) / 重复分向, 默认全关
+        self.node_bank = node_bank
+        self.rep_split = rep_split
+        self._bank = 0
         self.nodes = 0
         self.last_stats = {}
         self._lib = _load()
@@ -261,6 +272,17 @@ class Engine:
             tl = 0.0
         else:
             cap = 0
+        lib.cs_set_rep(1 if self.rep_split else 0)
+        _bank_allowance = 0
+        if self.node_bank and cap > 0:
+            _bank_allowance = cap
+            self._bank += cap
+            base_cap = min(self._bank, int(cap * 1.30))
+            ext_cap = min(self._bank, int(cap * 2.20))
+            lib.cs_set_rc(180, 40, 2); lib.cs_set_bank_ext(ext_cap)
+            cap = base_cap
+        else:
+            lib.cs_set_rc(0, 40, 0); lib.cs_set_bank_ext(0)
         ok = lib.cs_root(_encode(board), 0 if color == 'r' else 1,
                          self.depth, tl, 1 if self.mate_scan else 0,
                          cap, ctypes.byref(out_move),
@@ -308,6 +330,11 @@ class Engine:
                 'root_pv_score': _rs[7],
                 'root_nodes_main': _rs[8],
                 'root_nodes_first': _rs[9]})
+        if _bank_allowance:
+            self._bank -= out_nodes.value
+            stats['bank_after'] = self._bank
+            stats['bank_extended'] = lib.cs_last_extended()
+            stats['bank_base_cap'] = cap
         self.last_stats = stats
         m = out_move.value
         return (m // 90, m % 90), out_score.value
