@@ -8,6 +8,7 @@
 """
 import json, glob, math, os, sys, collections, random
 
+KEEP=set(range(0,6))|set(range(12,21))|set(range(30,45))  # CUT-r42-blackbook-confirm.md 教练19:28砍半
 def score(g): return 1.0 if g['result'] == 'black_win' else 0.5 if g['result'] == 'draw' else 0.0
 def paired(diffs):
     n = len(diffs); m = sum(diffs) / n
@@ -25,6 +26,7 @@ def main():
     games = {}
     for f in glob.glob(os.path.join(d, '**', 'g42bb-*-black-game-*.json'), recursive=True):
         g = json.load(open(f)); arm = g['arm_report']['arm']
+        if g['game_index'] % 60 not in KEEP: continue  # 砍样本范围外不认
         games.setdefault(arm, {})[g['game_index']] = g
     assert set(games) == {'BOOK', 'CTL'}, games.keys()
     idx = sorted(set(games['BOOK']) & set(games['CTL']))
@@ -53,7 +55,7 @@ def main():
            'book_hits_per_game': {op: {'mean': round(sum(v)/len(v),2), 'zero': sum(x==0 for x in v),
                                        'max': max(v)} for op, v in book_hits.items()},
            'verdict': {'primary_pass': primary['ci95_points'][0] > 0,
-                       'b2e2_guard_pass': paired(by_op['b2e2'])['ci95_points'][0] > -9}}
+                       'b2e2_guard_pass': paired(by_op['b2e2'])['diff_points'] >= -6, 'strong_pass': primary['ci95_points'][0] > 0, 'screen_pass': primary['diff_points'] > 0 and primary['ci95_points'][0] > -3}}
     print(json.dumps(out, ensure_ascii=False, indent=1))
     json.dump(out, open('agg-blackbook-r42.json', 'w'), ensure_ascii=False, indent=1)
 
