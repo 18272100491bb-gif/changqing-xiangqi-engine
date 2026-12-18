@@ -1,0 +1,59 @@
+{
+ "model": "v3-bw2.5-s20261217",
+ "refs": [
+  {
+   "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+   "score_red": 27.033702433109283,
+   "mirror_fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+   "mirror_score_red": 27.033702433109283
+  },
+  {
+   "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/4C2C1/9/RNBAKABNR b",
+   "score_red": 97.22227692604065,
+   "mirror_fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR b",
+   "mirror_score_red": 97.22227692604065
+  },
+  {
+   "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR b",
+   "score_red": 97.22227692604065,
+   "mirror_fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/4C2C1/9/RNBAKABNR b",
+   "mirror_score_red": 97.22227692604065
+  },
+  {
+   "fen": "3ak1b2/4a4/2n1b1n2/r1p1p2rp/pR7/2P1R1P2/P3c3c/NC2C3N/4A4/2BAK1B2 b",
+   "score_red": -441.41327381134033,
+   "mirror_fen": "2b1ka3/4a4/2n1b1n2/pr2p1p1r/7Rp/2P1R1P2/c3c3P/N3C2CN/4A4/2B1KAB2 b",
+   "mirror_score_red": -441.41327381134033
+  },
+  {
+   "fen": "2b1kab2/4a1C2/2n6/p3PP2p/2p3p2/c2nr4/2P5P/4C4/N3A4/2BAK1BR1 b",
+   "score_red": -365.3882360458374,
+   "mirror_fen": "2bak1b2/2C1a4/6n2/p2PP3p/2p3p2/4rn2c/P5P2/4C4/4A3N/1RB1KAB2 b",
+   "mirror_score_red": -365.3882360458374
+  },
+  {
+   "fen": "rn1ak1b2/1R2a2C1/4b1n1c/p1p1p3p/9/6r2/P3P3P/2N1C3N/4A4/c3KABR1 b",
+   "score_red": -163.66292476654053,
+   "mirror_fen": "2b1ka1nr/1C2a2R1/c1n1b4/p3p1p1p/9/2r6/P3P3P/N3C1N2/4A4/1RBAK3c b",
+   "mirror_score_red": -163.66292476654053
+  },
+  {
+   "fen": "4kab2/4a4/4b4/N1P1p3P/p8/6B2/Pr7/2nC3n1/2CNA4/2RA1K1c1 w",
+   "score_red": -41.27981245517731,
+   "mirror_fen": "2bak4/4a4/4b4/P3p1P1N/8p/2B6/7rP/1n3Cn2/4ANC2/1c1K1AR2 w",
+   "mirror_score_red": -41.27981245517731
+  },
+  {
+   "fen": "5k3/2N1a4/3ab4/9/3Nn1b2/5C2c/4P4/B1c2n3/4KC3/5Ap2 b",
+   "score_red": -155.7898473739624,
+   "mirror_fen": "3k5/4a1N2/4ba3/9/2b1nN3/c2C5/4P4/3n2c1B/3CK4/2pA5 b",
+   "mirror_score_red": -155.7898473739624
+  },
+  {
+   "fen": "2bak4/4a4/2c6/2r5p/9/p4RB1P/2n1P4/6N2/2R1A4/c1BA1K3 w",
+   "score_red": 25.603629648685455,
+   "mirror_fen": "4kab2/4a4/6c2/p5r2/9/P1BR4p/4P1n2/2N6/4A1R2/3K1AB1c w",
+   "mirror_score_red": 25.603629648685455
+  }
+ ]
+}

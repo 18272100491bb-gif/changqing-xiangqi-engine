@@ -1,0 +1,96 @@
+{
+ "match_id": "r43-netv3-screen",
+ "file_prefix": "gnv3",
+ "criterion": "v3(bw2.5 s20261217) vs v2, 100 pairs=200 games, 25/style unused r42 openings, fixed 2016597 nodes, only weights differ. >=53.5% clear pass -> ladder; <49% clear fail; else topup 48 pairs (~300 cap). Ladder is final.",
+ "pairs": 100,
+ "node_budget": 2016597,
+ "time_limit": null,
+ "openings_file": "r43_netv3_screen_openings.json",
+ "files_sha256": {
+  "csearch.c": "cbb734b362a7e45f2252b78dfd00992a461e9e19df89318c6ae23585bc1d88ad",
+  "nnue.c": "85a7e071b80e99fc4fc231c6e8df420c6f3198feca40650f20727f0dfc572d59",
+  "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+  "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+  "cboard.c": "8e4b12530ce9987eb50c612ad5310b36c6524cae06f0d6d5d2deb382d33efde4",
+  "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+  "cengine.py": "a1c3d104720453ec9ab3799a440480194b4486afcf4b32a9789e8bc88334b3ea",
+  "r43_netv3_screen_openings.json": "1ea1c2738c5fe1eeb49358867c41da5465677260621a199c62ec48a5c0fce8d2",
+  "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7",
+  "engine_v516r.py": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87",
+  "small-net2.bin": "d4750f13bc4e321b4018318ca749589049b5636ce6b07326b4fe6cfe7d754ad7",
+  "small-net3.bin": "76d358ec81c14b3643ea00b9f4792d5481ca92094020b6df0e46bebf6ad8e0d4",
+  "ref-vectors-v3.json": "b9bfc2fcf60da131c2dc9d7f4ce48c0d158d294753e875ce8d63e9d5f122d051",
+  "run_r43_netv3_screen.py": "064a8e28fc174e0801d6b26846c272245253e3c5da3e679ccfbb342ca6be7cba",
+  "dispatch_guard.py": "482e034426b694fcc1f8549c33ec335c9873b9926ae7ecf5198a3aa3dab3f577"
+ },
+ "arms": {
+  "NN": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 2016597,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_incremental": true,
+    "node_bank": false,
+    "rep_split": false,
+    "nnue_v2": true,
+    "nnue_weights": "small-net3.bin"
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     51040,
+     47997,
+     86817
+    ]
+   }
+  },
+  "CTL": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 2016597,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_incremental": true,
+    "node_bank": false,
+    "rep_split": false,
+    "nnue_v2": true,
+    "nnue_weights": "small-net2.bin"
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     73599,
+     34211,
+     62724
+    ]
+   }
+  }
+ }
+}
