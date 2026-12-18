@@ -1,0 +1,95 @@
+{
+ "match_id": "r43-ext-screen",
+ "file_prefix": "gext43",
+ "criterion": "难棋延长修法筛选(跑前定死): 修法版(bank_ext_fix开) vs 现行银行(关),两臂同为根层修+网络v2+银行,120对开局红黑互换=240局,每手名义2016597节点(B/3)。教练2026-12-18晚定筛选200-300局看方向:点估计>=52%算方向过、搭天梯验;<=49%砍;49-52贴线才考虑加样本,天梯才是真验证。赛后审计触发率(探针预期约13%手)和每局总节点(修法透支摊还,均值不许明显超名义)。胜/和/负分开。",
+ "pairs": 120,
+ "node_budget": 2016597,
+ "time_limit": null,
+ "openings_file": "r42_bank_openings.json",
+ "files_sha256": {
+  "csearch.c": "bf40da6c4c46fd8bd1a339e51e061437d8447cc4ea5346ee40c568a38f27b65d",
+  "nnue.c": "85a7e071b80e99fc4fc231c6e8df420c6f3198feca40650f20727f0dfc572d59",
+  "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+  "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+  "cboard.c": "8e4b12530ce9987eb50c612ad5310b36c6524cae06f0d6d5d2deb382d33efde4",
+  "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+  "cengine.py": "b1b617c879ba32dfc6b6c36032ccc290eed36f6ccfadb699cb811babdde3571b",
+  "r42_bank_openings.json": "2546a2d733d1ea01336ef0d060931b7c720cccd7fbbc25ba1245600289ef4219",
+  "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7",
+  "engine_v516r.py": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87",
+  "small-net2.bin": "d4750f13bc4e321b4018318ca749589049b5636ce6b07326b4fe6cfe7d754ad7",
+  "run_r43_ext_screen.py": "df70dbae5daf9ab93d5fb3b4b352372f97c5162f4f3fc3d8e63bee97bfcffe40"
+ },
+ "arms": {
+  "NN": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 2016597,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_weights": "small-net2.bin",
+    "nnue_incremental": true,
+    "nnue_v2": true,
+    "rep_split": false,
+    "node_bank": true,
+    "bank_ext_fix": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     73599,
+     34211,
+     62724
+    ]
+   }
+  },
+  "CTL": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": false,
+    "node_budget": 2016597,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_weights": "small-net2.bin",
+    "nnue_incremental": true,
+    "nnue_v2": true,
+    "rep_split": false,
+    "node_bank": true,
+    "bank_ext_fix": false
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     73599,
+     34211,
+     62724
+    ]
+   }
+  }
+ }
+}

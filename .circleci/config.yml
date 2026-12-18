@@ -1,10 +1,30 @@
 version: 2.1
 jobs:
-  noop:
+  shard:
     docker: [{image: cimg/python:3.12}]
-    steps: [{run: 'true'}]
+    resource_class: large
+    parameters: {idx: {type: string, default: "17"}}
+    steps:
+      - checkout
+      - run:
+          name: guard+build+attest
+          command: |
+            python3 dispatch_guard.py r43-ext-screen
+            command -v gcc >/dev/null || (sudo apt-get update && sudo apt-get install -y build-essential)
+            gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+            MODE=attest python3 run_r43_ext_screen.py
+      - run:
+          name: play
+          no_output_timeout: 58m
+          command: |
+            MODE=play PAIRS=120 SHARD_INDEX=<< parameters.idx >> SHARD_TOTAL=21 POOL_SIZE=4 python3 -u run_r43_ext_screen.py
+            mkdir -p out-<< parameters.idx >> && mv gext43-pair-*.json out-<< parameters.idx >>/
+      - store_artifacts:
+          path: out-<< parameters.idx >>
 workflows:
-  none:
+  version: 2
+  ext-screen:
     jobs:
-      - noop:
-          filters: {branches: {only: never-r43-ext}}
+      - shard:
+          matrix: {parameters: {idx: ["17","18","19","20"]}}
+          filters: {branches: {only: budget/r43-ext-probe}}

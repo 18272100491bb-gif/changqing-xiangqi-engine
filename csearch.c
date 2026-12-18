@@ -895,6 +895,11 @@ static void cs_root_select(int color, const int *rs_scores,
 static int g_rc_permille = 0, g_rc_margin = 40, g_rc_mode = 0;
 static long long g_bank_ext_cap = 0; static int g_bank_extended = 0;
 void cs_set_bank_ext(long long ext_cap) { g_bank_ext_cap = ext_cap; }
+/* r43: 难棋延长门槛/持续开关(默认 150/0 = r42 逐位行为)。
+ * persist=1 时触发后后续层保持延长帽,且不因 ext_done 提前停表;
+ * r42 代码每层把帽重压回 cap-reserve,延长只活一层。 */
+static int g_bank_drop_th = 150, g_bank_persist = 0;
+void cs_set_bank_ext_cfg(int drop_th, int persist) { g_bank_drop_th = drop_th; g_bank_persist = persist; }
 int cs_last_extended(void) { return g_bank_extended; }
 static char rc_buf[65536];
 static int rc_ran = 0;
@@ -1141,7 +1146,7 @@ int cs_root(const signed char *board, int color, int depth_cap,
             rc_why = "no_start"; break;
         }
         int iter_prev_best = best; long long iter_start_nodes = g_nodes;
-        if (rc_reserve) g_max_nodes = max_nodes - rc_reserve;
+        if (rc_reserve) g_max_nodes = (g_bank_persist && g_bank_extended) ? g_bank_ext_cap : max_nodes - rc_reserve;
         double iter_t0 = now_s();
         int tr_i = -1;
         if (g_trace && tr_niter < TR_MAXITER) {
@@ -1189,12 +1194,12 @@ int cs_root(const signed char *board, int color, int depth_cap,
             }
             sn++;
             if (rc_reserve && sn == 1) {
-                g_max_nodes = max_nodes;
+                g_max_nodes = (g_bank_persist && g_bank_extended) ? g_bank_ext_cap : max_nodes;
                 if (g_rc_mode == 2 && g_bank_ext_cap > max_nodes && completed >= 3
                     && iter_start_nodes >= max_nodes / 12 && iter_prev_best > -700) {
                     int cb = iter_prev_best > 4000 ? 4000 : iter_prev_best < -4000 ? -4000 : iter_prev_best;
                     int cv = val > 4000 ? 4000 : val < -4000 ? -4000 : val;
-                    if (cb - cv >= 150) { g_max_nodes = g_bank_ext_cap; g_bank_extended = 1; }
+                    if (cb - cv >= g_bank_drop_th) { g_max_nodes = g_bank_ext_cap; g_bank_extended = 1; }
                 }
             }
             if (val > cur_best) { cur_best = val; cur_m = move; }
@@ -1231,7 +1236,7 @@ int cs_root(const signed char *board, int color, int depth_cap,
             rs_moves[i] = sc_moves[i];
             rs_exact[i] = sc_exact[i];
         }
-        if (g_rc_mode == 2 && g_bank_extended && g_nodes >= max_nodes * 65 / 100) {
+        if (g_rc_mode == 2 && g_bank_extended && !g_bank_persist && g_nodes >= max_nodes * 65 / 100) {
             rc_why = "ext_done"; break;
         }
         /* ordered 按 -score 稳定重排（同分保持本次搜索顺序） */
