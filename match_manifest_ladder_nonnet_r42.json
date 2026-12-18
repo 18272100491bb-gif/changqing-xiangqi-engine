@@ -1,0 +1,102 @@
+{
+ "match_id": "r42-ladder-nonnet-100-1800",
+ "file_prefix": "gl42nn",
+ "criterion": "r42不带网络天梯(判据开赛前写死,全文 round42/ladder-nonnet/PREREG-r42-ladder-nonnet.md):目的只有一个,算网络大概值多少分。只改一个开关组——nnue/nnue_v2/nnue_incremental全关、nnue_weights=null,回Texel基线;根层修复开、节点银行开、黑库关、重复分向关。其余口径逐项同上一场640局1863.7:我方每搜索手名义6049792节点(银行跨步守恒,书着不进银行,赛后审计每局总节点/(名义x搜索手)<=1.001),对手Pikafish-2023-03-05 Threads1 Hash128 LimitStrength Elo1800 movetime1000ms,四首着idx%4每色idx0-49四式13/13/12/12,红书开,裁决同旧。100局红黑各50,GitLab 50片x2局同色。判据:主读数100局合并Elo=1800+400*log10(p/(1-p));网络价值Delta=1863.7-本场Elo,区间把两场噪声都算(独立抽样SE合成,95%半宽约+-70),Delta只读量级,个位数全是噪声,不许把点估计当定数报。红黑/四式/节点守恒/重复棋谱只报不卡。",
+ "baseline_for_comparison": {
+  "match_id": "r42-ladder-bank-netv2-1800",
+  "n": 640,
+  "w": 298,
+  "d": 160,
+  "l": 182,
+  "score_rate": 0.590625,
+  "equivalent_rating": 1863.7,
+  "ci95": [
+   1840.4,
+   1887.6
+  ],
+  "se_elo": 12.03,
+  "red": [
+   177,
+   73,
+   70
+  ],
+  "black": [
+   121,
+   87,
+   112
+  ],
+  "note": "银行+网络v2,640局三池;本场只关网络"
+ },
+ "opponent": {
+  "type": "pikafish_uci_elo",
+  "release": "Pikafish-2023-03-05",
+  "release_zip_sha256": "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769",
+  "binary": "pika-elo/pikafish",
+  "binary_sha256": "2d2c73c740b01b8e6d525492712c09015629442a84d6d6392d58beadda22b188",
+  "nnue": "pika-elo/pikafish.nnue",
+  "nnue_sha256": "9bed5ed4f2f356d361c859728c68b1f9103fa982e5d9fe658b38f71dcbcec0a9",
+  "options": {
+   "Threads": 1,
+   "Hash": 128,
+   "UCI_LimitStrength": true,
+   "UCI_Elo": 1800
+  },
+  "movetime_ms": 1000
+ },
+ "seed_base": 202612420,
+ "arms": {
+  "NONNET42": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "9b3ce59c60bd800d939757050b35f73b3742c668f7c8c9acb35c039fb4eedd36",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": false,
+    "nnue_weights": null,
+    "nnue_incremental": false,
+    "nnue_v2": false,
+    "node_bank": true,
+    "rep_split": false,
+    "black_book": false,
+    "black_book_path": null
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     85393,
+     37806,
+     108504
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "cbb734b362a7e45f2252b78dfd00992a461e9e19df89318c6ae23585bc1d88ad",
+    "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+    "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+    "cboard.c": "8e4b12530ce9987eb50c612ad5310b36c6524cae06f0d6d5d2deb382d33efde4",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+    "nnue.c": "85a7e071b80e99fc4fc231c6e8df420c6f3198feca40650f20727f0dfc572d59",
+    "r42_nonnet_schedule.json": "80c4d5e057b92f4a02aee7ef3b14609e04843de868fb9b5598341a9d6ca785a7",
+    "run_r42_nonnet.py": "aa68ae85014930049e7fec30d22e7602a54fce833badc9c1dd1a03394f88218b",
+    "engine_v516r.py": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87",
+    "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7",
+    "run_stage3_v514.py": "2ea91a96217870f10eb73689195373f8597aae1e6965c46e4e1354ab91198c81",
+    "dispatch_guard.py": "482e034426b694fcc1f8549c33ec335c9873b9926ae7ecf5198a3aa3dab3f577"
+   },
+   "max_nodes": 6049792
+  }
+ }
+}

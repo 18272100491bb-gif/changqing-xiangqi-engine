@@ -1,0 +1,455 @@
+{
+ "games_per_color": 50,
+ "shards": [
+  {
+   "shard": 0,
+   "color": "red",
+   "idxs": [
+    0,
+    1
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 1,
+   "color": "black",
+   "idxs": [
+    0,
+    1
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 2,
+   "color": "red",
+   "idxs": [
+    2,
+    3
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 3,
+   "color": "black",
+   "idxs": [
+    2,
+    3
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 4,
+   "color": "red",
+   "idxs": [
+    4,
+    5
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 5,
+   "color": "black",
+   "idxs": [
+    4,
+    5
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 6,
+   "color": "red",
+   "idxs": [
+    6,
+    7
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 7,
+   "color": "black",
+   "idxs": [
+    6,
+    7
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 8,
+   "color": "red",
+   "idxs": [
+    8,
+    9
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 9,
+   "color": "black",
+   "idxs": [
+    8,
+    9
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 10,
+   "color": "red",
+   "idxs": [
+    10,
+    11
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 11,
+   "color": "black",
+   "idxs": [
+    10,
+    11
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 12,
+   "color": "red",
+   "idxs": [
+    12,
+    13
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 13,
+   "color": "black",
+   "idxs": [
+    12,
+    13
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 14,
+   "color": "red",
+   "idxs": [
+    14,
+    15
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 15,
+   "color": "black",
+   "idxs": [
+    14,
+    15
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 16,
+   "color": "red",
+   "idxs": [
+    16,
+    17
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 17,
+   "color": "black",
+   "idxs": [
+    16,
+    17
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 18,
+   "color": "red",
+   "idxs": [
+    18,
+    19
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 19,
+   "color": "black",
+   "idxs": [
+    18,
+    19
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 20,
+   "color": "red",
+   "idxs": [
+    20,
+    21
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 21,
+   "color": "black",
+   "idxs": [
+    20,
+    21
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 22,
+   "color": "red",
+   "idxs": [
+    22,
+    23
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 23,
+   "color": "black",
+   "idxs": [
+    22,
+    23
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 24,
+   "color": "red",
+   "idxs": [
+    24,
+    25
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 25,
+   "color": "black",
+   "idxs": [
+    24,
+    25
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 26,
+   "color": "red",
+   "idxs": [
+    26,
+    27
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 27,
+   "color": "black",
+   "idxs": [
+    26,
+    27
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 28,
+   "color": "red",
+   "idxs": [
+    28,
+    29
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 29,
+   "color": "black",
+   "idxs": [
+    28,
+    29
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 30,
+   "color": "red",
+   "idxs": [
+    30,
+    31
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 31,
+   "color": "black",
+   "idxs": [
+    30,
+    31
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 32,
+   "color": "red",
+   "idxs": [
+    32,
+    33
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 33,
+   "color": "black",
+   "idxs": [
+    32,
+    33
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 34,
+   "color": "red",
+   "idxs": [
+    34,
+    35
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 35,
+   "color": "black",
+   "idxs": [
+    34,
+    35
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 36,
+   "color": "red",
+   "idxs": [
+    36,
+    37
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 37,
+   "color": "black",
+   "idxs": [
+    36,
+    37
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 38,
+   "color": "red",
+   "idxs": [
+    38,
+    39
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 39,
+   "color": "black",
+   "idxs": [
+    38,
+    39
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 40,
+   "color": "red",
+   "idxs": [
+    40,
+    41
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 41,
+   "color": "black",
+   "idxs": [
+    40,
+    41
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 42,
+   "color": "red",
+   "idxs": [
+    42,
+    43
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 43,
+   "color": "black",
+   "idxs": [
+    42,
+    43
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 44,
+   "color": "red",
+   "idxs": [
+    44,
+    45
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 45,
+   "color": "black",
+   "idxs": [
+    44,
+    45
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 46,
+   "color": "red",
+   "idxs": [
+    46,
+    47
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 47,
+   "color": "black",
+   "idxs": [
+    46,
+    47
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 48,
+   "color": "red",
+   "idxs": [
+    48,
+    49
+   ],
+   "pool": "gitlab"
+  },
+  {
+   "shard": 49,
+   "color": "black",
+   "idxs": [
+    48,
+    49
+   ],
+   "pool": "gitlab"
+  }
+ ]
+}
