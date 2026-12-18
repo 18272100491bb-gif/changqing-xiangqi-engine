@@ -1,0 +1,21 @@
+version: 2.1
+jobs:
+  shard:
+    docker: [{image: cimg/python:3.12}]
+    resource_class: large
+    parameters: {idx: {type: string, default: "0"}}
+    steps:
+      - checkout
+      - run: |
+          python3 dispatch_guard.py r43-netv3-rescue
+          command -v gcc >/dev/null || (sudo apt-get update && sudo apt-get install -y build-essential)
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          MANIFEST=r43_netv3_topup_manifest.json MODE=play PAIRS=48 SHARD_INDEX=<< parameters.idx >> SHARD_TOTAL=48 POOL_SIZE=1 python3 -u run_r43_netv3_screen.py
+      - store_artifacts: {path: "gnv3t-pair-<< parameters.idx >>.json"}
+workflows:
+  version: 2
+  rescue:
+    jobs:
+      - shard:
+          matrix: {parameters: {idx: ["0","4","7","19"]}}
+          filters: {branches: {only: net/r43-netv3}}
