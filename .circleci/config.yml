@@ -2,16 +2,16 @@ version: 2.1
 jobs:
   guard:
     docker: [{image: cimg/python:3.12}]
-    steps: [checkout, {run: python3 dispatch_guard.py r42-blackbook-probe}]
-  probe:
+    steps: [checkout, {run: python3 dispatch_guard.py r42-blackbook-recheck}]
+  screen:
     docker: [{image: cimg/python:3.12}]
     resource_class: large
     parameters:
-      opening: {type: string}
+      idx: {type: string}
     steps:
       - checkout
       - run:
-          name: Build pinned + official Elo, probe
+          name: Full budget recheck
           no_output_timeout: 55m
           command: |
             if ! command -v gcc >/dev/null; then sudo apt-get update && sudo apt-get install -y build-essential curl git; fi
@@ -24,29 +24,17 @@ jobs:
             curl -fL -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/download/master-net/pikafish.nnue
             echo "071aefc0730e124876a97609a4a75624d62fa5d3155858c9646a1a8272e9e458  pikafish.nnue" | sha256sum -c -
             cd ../..
-            curl -sL -o pika.zip https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2023-03-05/Pikafish.2023-03-05.zip
-            echo "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769  pika.zip" | sha256sum -c -
-            mkdir -p pika-elo
-            python3 -c "
-            import zipfile
-            z=zipfile.ZipFile('pika.zip')
-            z.extract('Linux/pikafish','pika-elo-tmp'); z.extract('pikafish.nnue','pika-elo-tmp')
-            "
-            mv pika-elo-tmp/Linux/pikafish pika-elo/pikafish; mv pika-elo-tmp/pikafish.nnue pika-elo/pikafish.nnue; chmod +x pika-elo/pikafish
-            python3 -u blackbook_r42/replay_probe.py --book blackbook_r42/black-book.json --openings << parameters.opening >> --sims-per-opening 150 --workers 4 --out probe-<< parameters.opening >>.json --repo . --pika Pikafish/src/pikafish --elo-bin pika-elo/pikafish
-            python3 -u blackbook_r42/temp_probe.py --book blackbook_r42/black-book.json --openings << parameters.opening >> --sims 300 --workers 4 --out tempprobe-<< parameters.opening >>.json --repo . --pika Pikafish/src/pikafish
+            python3 -u blackbook_r42/screen_exits.py --entries blackbook_r42/pruned-sample160.json --shard << parameters.idx >>/4 --out recheck-<< parameters.idx >>.jsonl --workers 4 --repo . --pika Pikafish/src/pikafish --engine-nodes 6049792 --force-all
       - store_artifacts:
-          path: probe-<< parameters.opening >>.json
-      - store_artifacts:
-          path: tempprobe-<< parameters.opening >>.json
+          path: recheck-<< parameters.idx >>.jsonl
 workflows:
-  probe:
+  recheck:
     jobs:
       - guard:
-          filters: {branches: {only: book/r42-blackbook-screen}}
-      - probe:
+          filters: {branches: {only: book/r42-blackbook-recheck}}
+      - screen:
           requires: [guard]
           matrix:
             parameters:
-              opening: ["h2e2","b2e2","g3g4","c3c4"]
-          filters: {branches: {only: book/r42-blackbook-screen}}
+              idx: ["0","1","2","3"]
+          filters: {branches: {only: book/r42-blackbook-recheck}}
