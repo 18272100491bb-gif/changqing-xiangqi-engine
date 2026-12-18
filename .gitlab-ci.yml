@@ -1,0 +1,32 @@
+# r43 黑库第三段补片:CircleCI 155 排队的 29 片(2274 条)改切 GitLab 50 小片。
+# 认账规则写死:GitLab 认这 2274 条,CircleCI 只认当时在跑的片27(78 条);
+# CircleCI 排队片之后真跑出来也不进聚合,不重复计数。只网页手动触发。
+stages: [.pre, run]
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - when: never
+default:
+  tags: [saas-linux-small-amd64]
+  interruptible: false
+guard:
+  stage: .pre
+  image: python:3.12-slim
+  script: python3 dispatch_guard.py r43-blackbook-v2-c-gitlab
+shard:
+  stage: run
+  needs: [guard]
+  image: python:3.12
+  timeout: 2h
+  parallel: 50
+  script:
+    - |
+      IDX=$((CI_NODE_INDEX-1))
+      echo "GitLab 片 $IDX/50"
+      bash blackbook_r43/setup.sh
+      python3 -u blackbook_r43/r43_book.py screen --entries blackbook_r43/stagec-queued.json --shard $IDX/50 --engine-nodes 6049792 --out screenc-gl-$IDX.jsonl --workers 2 --repo .
+  artifacts:
+    when: always
+    name: "blackbook-c-gl-$CI_NODE_INDEX"
+    paths: ["screenc-gl-*.jsonl"]
+    expire_in: 30 days
