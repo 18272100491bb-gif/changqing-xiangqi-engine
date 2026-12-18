@@ -18,6 +18,7 @@ AP.add_argument('--sims-per-opening', type=int, default=100)
 AP.add_argument('--workers', type=int, default=4)
 AP.add_argument('--out', required=True)
 AP.add_argument('--games-glob', default=None)
+AP.add_argument('--openings', default=None)
 A = AP.parse_args()
 sys.path.insert(0, os.path.abspath(A.repo))
 import engine_v516r as E  # noqa
@@ -113,7 +114,7 @@ def literal_replay(games):
     return out
 
 def main():
-    tasks = [(op, i) for op in OPENINGS for i in range(A.sims_per_opening)]
+    tasks = [(op, i) for op in (A.openings.split(',') if A.openings else OPENINGS) for i in range(A.sims_per_opening)]
     with Pool(A.workers, initializer=init_worker) as pool:
         sims = pool.map(simulate, tasks)
     result = {'sims': sims}
