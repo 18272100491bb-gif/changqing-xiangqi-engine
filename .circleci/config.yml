@@ -25,5 +25,5 @@ workflows:
       - guard: {filters: {branches: {only: book/r44-redbook}}}
       - shard:
           requires: [guard]
-          matrix: {parameters: {shard: [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]}}
+          matrix: {parameters: {shard: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]}}
           filters: {branches: {only: book/r44-redbook}}
