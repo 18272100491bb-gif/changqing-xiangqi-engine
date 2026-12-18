@@ -1,5 +1,8 @@
 name: netv2-stage1-r42
 on:
+  push:
+    branches: [net/r42-netv2]
+    paths: ['netv2/TRIGGER-stage1']
   workflow_dispatch:
 jobs:
   guard:
