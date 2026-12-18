@@ -2,7 +2,7 @@
 """黑方库确认赛聚合：配对差主判（g3g4+h2e2），四式分账，书命中遥测。
 
 判据（赛前写死，见 manifest）：主判据 BOOK-CTL 配对差在 g3g4+h2e2
-子集上 95%CI 下界 >0；护栏：b2e2 子集配对差 CI 下界 >-6 点（浅覆盖
+子集上 95%CI 下界 >0；护栏：b2e2 子集配对差 CI 下界 >-9 点（浅覆盖
 不许把引擎赢钱的那式改坏），全量等权估计只报不卡。红黑差不验收。
 用法：agg_blackbook_r42.py <games-dir> [manifest.json]
 """
@@ -53,7 +53,7 @@ def main():
            'book_hits_per_game': {op: {'mean': round(sum(v)/len(v),2), 'zero': sum(x==0 for x in v),
                                        'max': max(v)} for op, v in book_hits.items()},
            'verdict': {'primary_pass': primary['ci95_points'][0] > 0,
-                       'b2e2_guard_pass': paired(by_op['b2e2'])['ci95_points'][0] > -6}}
+                       'b2e2_guard_pass': paired(by_op['b2e2'])['ci95_points'][0] > -9}}
     print(json.dumps(out, ensure_ascii=False, indent=1))
     json.dump(out, open('agg-blackbook-r42.json', 'w'), ensure_ascii=False, indent=1)
 

@@ -1,0 +1,10 @@
+{
+ "id": "r42-blackbook-confirm",
+ "split": {
+  "gitlab": 60,
+  "circleci": 36,
+  "actions": 24
+ },
+ "by": "blackbook-line",
+ "issued_at": "2026-12-18T11:20:25+00:00"
+}

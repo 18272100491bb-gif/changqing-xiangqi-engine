@@ -1,0 +1,43 @@
+# 黑方深库确认赛 GitLab 份：网页手动触发带 CONFIRM=r42-blackbook，push 不跑。
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web" && $CONFIRM == "r42-blackbook"'
+    - when: never
+stages: [.pre, play]
+default:
+  image: python:3.12
+  tags: [saas-linux-small-amd64]
+  interruptible: false
+guard:
+  stage: .pre
+  script: python3 dispatch_guard.py r42-blackbook-confirm
+shard:
+  stage: play
+  needs: [guard]
+  timeout: 4h
+  parallel:
+    matrix:
+      - ARM: [BOOK]
+        SHARD: [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]
+      - ARM: [CTL]
+        SHARD: [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]
+  script:
+    - |
+      nproc
+      if ! command -v gcc >/dev/null; then apt-get update -qq && apt-get install -y -qq gcc curl git; fi
+      gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+      git init -q Pikafish && cd Pikafish
+      git remote add origin https://github.com/official-pikafish/Pikafish.git
+      git fetch -q --depth 1 origin f1b2208ba7fb92f72d5e36f40e17ccf1187fbde0
+      git checkout -q FETCH_HEAD
+      cd src && make -j4 build ARCH=x86-64 2>&1 | tail -3
+      curl -fL -o pikafish.nnue https://github.com/official-pikafish/Networks/releases/download/master-net/pikafish.nnue
+      echo "071aefc0730e124876a97609a4a75624d62fa5d3155858c9646a1a8272e9e458  pikafish.nnue" | sha256sum -c -
+      cd ../..
+      MODE=attest ARM=$ARM COLOR=black MANIFEST=match_manifest_blackbook_r42.json python3 run_blackbook_r42.py
+      mkdir -p out-$ARM-$SHARD
+      MODE=play ARM=$ARM COLOR=black MANIFEST=match_manifest_blackbook_r42.json GAMES=1200 SHARD_INDEX=$SHARD SHARD_TOTAL=60 POOL_SIZE=2 OUT_DIR=$PWD/out-$ARM-$SHARD python3 -u run_blackbook_r42.py
+  artifacts:
+    when: always
+    paths: ["out-$ARM-$SHARD/"]
+    expire_in: 30 days
