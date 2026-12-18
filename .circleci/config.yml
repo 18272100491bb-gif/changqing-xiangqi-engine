@@ -36,18 +36,13 @@ workflows:
   confirm:
     jobs:
       - guard:
-          filters: {branches: {only: book/r42-blackbook-tail}}
-      - shard: {name: "t-BOOK-8", requires: [guard], arm: "BOOK", idx: "8", idxs: "698,758,818,878,938,998,1058,1118,1178", filters: {branches: {only: book/r42-blackbook-tail}}}
-      - shard: {name: "t-BOOK-9", requires: [guard], arm: "BOOK", idx: "9", idxs: "699,759,819,879,939,999,1059,1119,1179", filters: {branches: {only: book/r42-blackbook-tail}}}
-      - shard: {name: "t-BOOK-10", requires: [guard], arm: "BOOK", idx: "10", idxs: "700,760,820,880,940,1000,1060,1120,1180", filters: {branches: {only: book/r42-blackbook-tail}}}
-      - shard: {name: "t-BOOK-11", requires: [guard], arm: "BOOK", idx: "11", idxs: "701,761,821,881,941,1001,1061,1121,1181", filters: {branches: {only: book/r42-blackbook-tail}}}
-      - shard: {name: "t-BOOK-12", requires: [guard], arm: "BOOK", idx: "12", idxs: "702,762,822,882,942,1002,1062,1122,1182", filters: {branches: {only: book/r42-blackbook-tail}}}
-      - shard: {name: "t-BOOK-13", requires: [guard], arm: "BOOK", idx: "13", idxs: "703,763,823,883,943,1003,1063,1123,1183", filters: {branches: {only: book/r42-blackbook-tail}}}
-      - shard: {name: "t-BOOK-14", requires: [guard], arm: "BOOK", idx: "14", idxs: "704,764,824,884,944,1004,1064,1124,1184", filters: {branches: {only: book/r42-blackbook-tail}}}
-      - shard: {name: "t-CTL-8", requires: [guard], arm: "CTL", idx: "8", idxs: "698,758,818,878,938,998,1058,1118,1178", filters: {branches: {only: book/r42-blackbook-tail}}}
-      - shard: {name: "t-CTL-9", requires: [guard], arm: "CTL", idx: "9", idxs: "699,759,819,879,939,999,1059,1119,1179", filters: {branches: {only: book/r42-blackbook-tail}}}
-      - shard: {name: "t-CTL-10", requires: [guard], arm: "CTL", idx: "10", idxs: "700,760,820,880,940,1000,1060,1120,1180", filters: {branches: {only: book/r42-blackbook-tail}}}
-      - shard: {name: "t-CTL-11", requires: [guard], arm: "CTL", idx: "11", idxs: "701,761,821,881,941,1001,1061,1121,1181", filters: {branches: {only: book/r42-blackbook-tail}}}
-      - shard: {name: "t-CTL-12", requires: [guard], arm: "CTL", idx: "12", idxs: "702,762,822,882,942,1002,1062,1122,1182", filters: {branches: {only: book/r42-blackbook-tail}}}
-      - shard: {name: "t-CTL-13", requires: [guard], arm: "CTL", idx: "13", idxs: "703,763,823,883,943,1003,1063,1123,1183", filters: {branches: {only: book/r42-blackbook-tail}}}
-      - shard: {name: "t-CTL-14", requires: [guard], arm: "CTL", idx: "14", idxs: "704,764,824,884,944,1004,1064,1124,1184", filters: {branches: {only: book/r42-blackbook-tail}}}
+          filters: {branches: {only: book/r42-blackbook-tail2}}
+      - shard: {name: "r0-BOOK", requires: [guard], arm: "BOOK", idx: "90", idxs: "692,752,812", filters: {branches: {only: book/r42-blackbook-tail2}}}
+      - shard: {name: "r1-BOOK", requires: [guard], arm: "BOOK", idx: "91", idxs: "872,932,992", filters: {branches: {only: book/r42-blackbook-tail2}}}
+      - shard: {name: "r2-BOOK", requires: [guard], arm: "BOOK", idx: "92", idxs: "1052,1112,1172", filters: {branches: {only: book/r42-blackbook-tail2}}}
+      - shard: {name: "r3-BOOK", requires: [guard], arm: "BOOK", idx: "93", idxs: "694,754,814", filters: {branches: {only: book/r42-blackbook-tail2}}}
+      - shard: {name: "r4-BOOK", requires: [guard], arm: "BOOK", idx: "94", idxs: "874,934,994", filters: {branches: {only: book/r42-blackbook-tail2}}}
+      - shard: {name: "r5-BOOK", requires: [guard], arm: "BOOK", idx: "95", idxs: "1054,1114,1174", filters: {branches: {only: book/r42-blackbook-tail2}}}
+      - shard: {name: "r6-CTL", requires: [guard], arm: "CTL", idx: "96", idxs: "695,755,815", filters: {branches: {only: book/r42-blackbook-tail2}}}
+      - shard: {name: "r7-CTL", requires: [guard], arm: "CTL", idx: "97", idxs: "875,935,995", filters: {branches: {only: book/r42-blackbook-tail2}}}
+      - shard: {name: "r8-CTL", requires: [guard], arm: "CTL", idx: "98", idxs: "1055,1115,1175", filters: {branches: {only: book/r42-blackbook-tail2}}}
