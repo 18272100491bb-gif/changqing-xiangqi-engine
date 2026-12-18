@@ -1,8 +1,0 @@
-# 已改派 CircleCI（镜像 30 分钟未同步、网页手动触发子代理做不了），本分支 GitLab 不跑。
-workflow:
-  rules:
-    - when: never
-stages: [run]
-noop:
-  stage: run
-  script: "true"
