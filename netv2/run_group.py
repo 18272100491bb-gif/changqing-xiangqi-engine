@@ -21,13 +21,14 @@ GROUPS = {
         for ep, wd in ((8, 3e-5), (14, 1e-3), (14, 1e-2), (20, 5e-2))],
  # 第二阶段:分叉数据(标签回来、fork-features.npz 备齐后才跑;臂/配方按第一阶段
  # 结果改写死并重新登记,这里先留默认主候选,别直接盲跑)
- 'f1': [(a, s, fw, 14, 3e-5, 2.5e-3) for a in ('foldkr96',) for fw in (1, 4) for s in SEEDS],
- 'f2': [(a, s, fw, 14, 3e-5, 2.5e-3) for a in ('foldkr96',) for fw in (12,) for s in SEEDS]
-       + [('raw', s, 4, 14, 3e-5, 2.5e-3) for s in SEEDS],
+ 'f1': [('fold160',s,0,8,3e-5,2.5e-3) for s in SEEDS]+[('foldkr96',s,0,8,3e-5,2.5e-3) for s in SEEDS[1:]]+[('fold160',s,0,14,3e-5,1e-3) for s in SEEDS],
+ 'f2': [('fold160',s,fw,8,3e-5,2.5e-3) for fw in (4,12) for s in SEEDS],
+ 'f3': [('fold160',s,1,8,3e-5,2.5e-3) for s in SEEDS]+[('foldkr96',s,4,8,3e-5,2.5e-3) for s in SEEDS],
+ 'f4': [('raw',s,4,14,3e-5,2.5e-3) for s in SEEDS]+[('foldkr96',s,12,8,3e-5,2.5e-3) for s in SEEDS],
 }
 g = sys.argv[1]
 for arm, seed, fw, ep, wd, lr in GROUPS[g]:
-    name = f"{arm}-fw{fw:g}-e{ep}-wd{wd:g}-s{seed}"
+    name = f"{arm}-fw{fw:g}-e{ep}-wd{wd:g}-lr{lr:g}-s{seed}"
     print('===', name, flush=True)
     subprocess.run([sys.executable, '-u', 'train_v2.py', '--arm', arm, '--seed', str(seed),
       '--fork-weight', str(fw), '--epochs', str(ep), '--wd', str(wd), '--lr', str(lr),

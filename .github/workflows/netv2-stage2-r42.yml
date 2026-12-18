@@ -1,0 +1,31 @@
+name: netv2-stage2-r42
+on:
+  push:
+    branches: [net/r42-netv2]
+    paths: ['netv2/TRIGGER-stage2']
+  workflow_dispatch:
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dispatch_guard.py r42-netv2-stage2
+  train:
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [f1,f2,f3,f4]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install torch CPU
+        run: pip install -q --index-url https://download.pytorch.org/whl/cpu torch numpy
+      - name: Train group
+        run: cd netv2 && python3 -u run_group.py ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: train-${{ matrix.group }}
+          path: netv2/runs
