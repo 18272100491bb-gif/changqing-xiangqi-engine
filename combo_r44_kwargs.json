@@ -1,0 +1,41 @@
+{
+ "arm": "COMBO44",
+ "base": "8be9e58",
+ "kwargs": {
+  "depth": 99, "time_limit": null, "tt_mode": "flat", "mate_scan": true,
+  "use_book": true, "node_budget": 6049792, "tmfix": true, "qsfix": true,
+  "lazyeval": false, "rootfix": true, "rootreserve": false,
+  "nnue": true, "nnue_weights": "small-net2.bin", "nnue_incremental": true,
+  "nnue_v2": true, "rep_split": false, "node_bank": true, "bank_ext_fix": true,
+  "black_book": true, "black_book_path": "black-book-v2.json",
+  "red_book": true, "red_book_path": "red-book-full.json",
+  "qcheck": 1, "qcheck_hang": 1, "qthreat": 0, "qcheck_qdmax": -1,
+  "qcheck_evmax": 0, "threat_ext": 0, "bank_debt_guard": true
+ },
+ "max_nodes": 6049792,
+ "fingerprint": {
+  "depth": 5,
+  "note": "探针须关 mate_scan/use_book/black_book/red_book(r43 运行器探针没关 red_book,派天梯时要补这一项)",
+  "positions": [
+   "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+   "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+   "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+  ],
+  "nodes_combo": [76623, 34209, 63115],
+  "nodes_switches_off": [73599, 34211, 62724]
+ },
+ "files_sha256": {
+  "cengine.py": "8525f2132ac4948a715e46c13350310b94083fd52b166c69483b6c39d8c41a3d",
+  "csearch.c": "71e54f8fe980a99c62ba63abce31ae8c40bd2dad29bb52f571ef53fb8a003808",
+  "red-book-full.json": "b172b6467a42daabe2f8f02648eb77a2acd14f5fb447a7c2d070296c744b924b",
+  "black-book-v2.json": "579048bfcd283fe4e56c571bc8a1e86069d5317ced1948664150535a8f7fb281",
+  "small-net2.bin": "d4750f13bc4e321b4018318ca749589049b5636ce6b07326b4fe6cfe7d754ad7",
+  "engine_v516r.py": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87",
+  "nnue.c": "85a7e071b80e99fc4fc231c6e8df420c6f3198feca40650f20727f0dfc572d59",
+  "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+  "cboard.c": "8e4b12530ce9987eb50c612ad5310b36c6524cae06f0d6d5d2deb382d33efde4",
+  "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+  "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+  "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7"
+ }
+}
