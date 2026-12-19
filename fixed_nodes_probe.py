@@ -7,7 +7,7 @@ BASE=os.path.dirname(os.path.abspath(__file__))
 BIN=os.path.join(BASE,'pika-elo/pikafish')
 SHARD=int(sys.argv[1]); POOL=sys.argv[2]
 games=json.load(open(os.path.join(BASE,'fixed_nodes_probe_games.json')))[SHARD*4:SHARD*4+4]
-ARMS={'movetime1000':'go movetime 1000','nodes20000':'go nodes 20000','depth5':'go depth 5'}
+ARMS={'movetime1000':'go movetime 1000','nodes120000':'go nodes 120000','depth5':'go depth 5'}
 class E:
  def __init__(s):
   s.p=subprocess.Popen([BIN],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1,cwd=os.path.dirname(BIN))
