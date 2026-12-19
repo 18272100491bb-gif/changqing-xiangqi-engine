@@ -131,7 +131,7 @@ class Engine:
                  tt_mode='flat', mate_scan=True, tmfix=True,
                  qsfix=True, lazyeval=False, node_budget=6049792,
                  nnue=True, nnue_weights='small-net2.bin', nnue_incremental=True, nnue_v2=True,
-                 rootfix=True, rootreserve=False, node_bank=True, rep_split=False, bank_ext_fix=True,
+                 rootfix=True, rootreserve=False, node_bank=True, rep_split=2, bank_ext_fix=True,
                  black_book=True, black_book_path='black-book-v2.json',
                  red_book=True, red_book_path='red-book-full.json',
                  qcheck=1, qcheck_hang=1, qthreat=0, qcheck_qdmax=-1,
@@ -418,7 +418,9 @@ class Engine:
             tl = 0.0
         else:
             cap = 0
-        lib.cs_set_rep(1 if self.rep_split else 0)
+        # 重复罚分:0旧法(>−64扣515) 1=r42分向(封顶900) 2=r44封顶120
+        # (默认;repetition-gate 门实测,True 仍兼容=1)。无 seen 时不进搜索。
+        lib.cs_set_rep(int(self.rep_split))
         lib.cs_set_qcheck(int(self.qcheck), int(self.qcheck_hang))
         lib.cs_set_qthreat(int(self.qthreat))
         lib.cs_set_qcheck_bounds(int(self.qcheck_qdmax),
