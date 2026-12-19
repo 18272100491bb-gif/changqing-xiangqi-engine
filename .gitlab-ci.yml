@@ -1,0 +1,29 @@
+stages: [.pre, run]
+default:
+  tags: [saas-linux-small-amd64]
+  interruptible: false
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_PIPELINE_SOURCE == "trigger"'
+    - if: '$CI_PIPELINE_SOURCE == "api"'
+    - when: never
+guard:
+  stage: .pre
+  image: python:3.12-slim
+  script: python3 dispatch_guard.py r44-conversion-rescue-gl
+shard:
+  stage: run
+  needs: [guard]
+  image: python:3.12
+  timeout: 2h
+  parallel:
+    matrix:
+      - IDX: ["0","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27"]
+  script:
+    - gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+    - OUT_DIR=out-$IDX python3 -u conversion_rescue/run.py $IDX
+  artifacts:
+    when: always
+    paths: ["out-$IDX/"]
+    expire_in: 30 days
