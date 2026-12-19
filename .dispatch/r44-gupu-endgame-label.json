@@ -1,0 +1,10 @@
+{
+ "id": "r44-gupu-endgame-label",
+ "split": {
+  "actions": 20,
+  "circleci": 30,
+  "gitlab": 50
+ },
+ "by": "gupu-endgame-subagent",
+ "issued_at": "2026-12-19T05:32:24+00:00"
+}
