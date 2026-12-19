@@ -11,7 +11,7 @@ workflow:
 guard:
   stage: .pre
   image: python:3.12-slim
-  script: python3 dispatch_guard.py r44-fixed-nodes-v2
+  script: python3 dispatch_guard.py r44-fixed-nodes-b
 shard:
   stage: run
   needs: [guard]
@@ -19,7 +19,7 @@ shard:
   timeout: 2h
   parallel:
     matrix:
-      - IDX: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23"]
+      - IDX: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
   script:
     - curl -sL -o pika.zip https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2023-03-05/Pikafish.2023-03-05.zip
     - echo "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769  pika.zip" | sha256sum -c -

@@ -49,6 +49,6 @@ for g in games:
   e.close(); rec['arms'][arm]=rows
   print(POOL,SHARD,g['color'],g['idx'],arm,len(rows),'plies',flush=True)
  out['games'].append(rec)
-os.makedirs(os.path.join(BASE,f'out-{20+SHARD}'),exist_ok=True)
-json.dump(out,open(os.path.join(BASE,f'out-{20+SHARD}/probe-{POOL}-{SHARD}.json'),'w'))
+os.makedirs(os.path.join(BASE,f'out-{16+SHARD}'),exist_ok=True)
+json.dump(out,open(os.path.join(BASE,f'out-{16+SHARD}/probe-{POOL}-{SHARD}.json'),'w'))
 print('PROBE DONE',POOL,SHARD)
