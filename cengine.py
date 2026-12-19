@@ -129,7 +129,10 @@ class Engine:
                  qsfix=True, lazyeval=False, node_budget=6049792,
                  nnue=True, nnue_weights='small-net2.bin', nnue_incremental=True, nnue_v2=True,
                  rootfix=True, rootreserve=False, node_bank=True, rep_split=False, bank_ext_fix=True,
-                 black_book=True, black_book_path='black-book-v2.json'):
+                 black_book=True, black_book_path='black-book-v2.json',
+                 red_book=True, red_book_path='red-book-full.json',
+                 qcheck=1, qcheck_hang=1, qthreat=0, qcheck_qdmax=-1,
+                 qcheck_evmax=0, threat_ext=0, bank_debt_guard=True):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -213,6 +216,31 @@ class Engine:
         # (余额<-0.5B)就不再延。探针:触发 13% 手,序列模拟总花销 0.9998B/手。
         self.bank_ext_fix = bank_ext_fix
         self.rep_split = rep_split
+        # r44 叶面安静将军(qcheck,默认 1 开,天梯 1969.8 版;K1 筛选版 = qcheck=1/
+        # qcheck_hang=1,其余三项 qthreat/qcheck_bounds/threat_ext 全
+        # 关,跟 r44-qcheck-screen 清单逐项一致)。C 侧是全局量,每步
+        # 重新声明,不继承对手臂。
+        self.qcheck = qcheck
+        self.qcheck_hang = qcheck_hang
+        self.qthreat = qthreat
+        self.qcheck_qdmax = qcheck_qdmax
+        self.qcheck_evmax = qcheck_evmax
+        self.threat_ext = threat_ext
+        # r44 短局借额保护(默认开)。r43 天梯 2 局短重复和棋(搜索手
+        # 20/13)单局节点比 1.0234/1.0462 超 1.02 审计线:借钱式延长
+        # 局初先借 0.6B,短局没手数还。开着时累计欠账有天花板,随已搜
+        # 手数放开:本手帽(普通帽和延长帽都夹)不许让累计花销越过
+        # 1.018*累计名义-8192。8192 是 C 侧越界上界的两倍(主搜索中止
+        # 在 2048 检查点、根复核最多再烧 2048,实花 < 帽+4096),所以
+        # 任何时点停局单局比都 < 1.018,离 1.02 至少 0.002 余量。
+        # 保护只夹帽、不动触发判据和摊还:余额正常时延长余量 =
+        # 0.018*手数*B,约第 34 搜索手起 0.6B 借额全放开。书着不进
+        # 银行也不进这本账,跟审计口径(总节点/(名义*搜索手数))一致。
+        # 账挂在引擎实例上:一局一个实例才对(银行本身也一样)。
+        self.bank_debt_guard = bank_debt_guard
+        self._bank_nominal = 0
+        self._bank_spent = 0
+        self._bank_moves = 0
         self._bank = 0
         # 黑方深库(默认开,黑库v2 9715 条,执黑 1809.8->1884.1)。开开关必须给路径,加载失败当场抛错。书着不进
         # 节点银行:查库在银行记账之前返回,红书同法,名义预算按搜索手守恒。
@@ -227,6 +255,26 @@ class Engine:
                 self._black_book = json.load(f)['moves']
             if not self._black_book:
                 raise RuntimeError(f'black book empty: {p}')
+        # r44 红方深库(默认开,教练 2026-12-19 拍板翻默认)。新库优先于硬编码 BOOK、
+        # 没命中再落回 BOOK,不完全替代:新库的条目就是从 BOOK 的洞口往外
+        # 扩的(模拟先走 BOOK、走出书的局面才入新库),单独拿出来路是断的;
+        # 而且这样验证的开关最干净——red_book 开/关之外两臂逐项相同,
+        # 量到的差就是新库本身的。BOOK 那 135 条没重筛(阶段切片实测红库着
+        # 平均亏 2.2cp、0 坏手),动它等于同时改两个变量。
+        # 判据同黑库:合法 + 不走进重复,书着不进节点银行(查库在记账前返回)。
+        # 文件用补全版 red-book-full.json(15,816 条新条目,不含旧底子,
+        # 旧底子就是硬编码 BOOK 本身)。
+        self.red_book = red_book
+        self.red_book_path = red_book_path
+        self._red_book = {}
+        if red_book:
+            if not red_book_path:
+                raise ValueError('red_book=True requires red_book_path')
+            p = red_book_path if os.path.isabs(red_book_path) else os.path.join(BASE, red_book_path)
+            with open(p) as f:
+                self._red_book = json.load(f)['moves']
+            if not self._red_book:
+                raise RuntimeError(f'red book empty: {p}')
         self.nodes = 0
         self.last_stats = {}
         self._lib = _load()
@@ -280,6 +328,25 @@ class Engine:
             self.last_stats = {'completed_depth': 0, 'book': False,
                                'nodes': 0, 'seconds': 0.0}
             return None, -100000
+        # 红方深库(r44,默认关;优先于硬编码 BOOK,没命中/不合法/走进重复
+        # 都落回下面的 BOOK,BOOK 再没命中才搜索。判据同黑库)
+        if self.red_book and color == 'r':
+            uci = self._red_book.get(_py.to_fen(board, color))
+            if uci is not None:
+                bm = _py.uci_to_move(uci)
+                if bm in moves:
+                    cap = board[bm[1]]
+                    board[bm[1]] = board[bm[0]]
+                    board[bm[0]] = None
+                    repeat = bool(seen) and _py.to_fen(board, 'b') in seen
+                    board[bm[0]] = board[bm[1]]
+                    board[bm[1]] = cap
+                    if not repeat:
+                        self.last_stats = {
+                            'completed_depth': 0, 'book': True,
+                            'red_book': True, 'nodes': 0,
+                            'seconds': round(time.time() - t_start, 3)}
+                        return bm, _py.evaluate(board)
         # 开局库（仅红方；与 Python best_move 同位置、同判据）
         if self.use_book and color == 'r':
             bm = _py.BOOK.get(_py.to_fen(board, color))
@@ -335,7 +402,14 @@ class Engine:
         else:
             cap = 0
         lib.cs_set_rep(1 if self.rep_split else 0)
+        lib.cs_set_qcheck(int(self.qcheck), int(self.qcheck_hang))
+        lib.cs_set_qthreat(int(self.qthreat))
+        lib.cs_set_qcheck_bounds(int(self.qcheck_qdmax),
+                                 int(self.qcheck_evmax))
+        lib.cs_set_threat_ext(int(self.threat_ext))
         _bank_allowance = 0
+        _guard_ceiling = None
+        _ext_cap_final = 0
         if self.node_bank and cap > 0:
             _bank_allowance = cap
             self._bank += cap
@@ -348,8 +422,23 @@ class Engine:
                 base_cap = min(self._bank, int(cap * 1.30))
                 ext_cap = min(self._bank, int(cap * 2.20))
                 lib.cs_set_bank_ext_cfg(150, 0)
+            if self.bank_debt_guard:
+                # 累计天花板(见 __init__ 注释):先把本手名义记进账,
+                # 本手能花的上限 = 1.018*累计名义 - 8192 - 已花。
+                # 普通帽正常情况下夹不住(余额正时普通帽<=B+余额,
+                # 累计到不了名义;欠账时普通帽=B+余额/2,只还一半),
+                # 两个帽一起夹是防账被外部改乱时兜底。上限至少 1:
+                # 名义小到 8192 都盖不住时宁可让帽贴地,也不许负帽
+                # 把 C 侧的无帽语义(<=0 不中止)触发出来。
+                self._bank_nominal += cap
+                self._bank_moves += 1
+                _guard_ceiling = int(self._bank_nominal * 1.018) - 8192
+                _allowed = max(1, _guard_ceiling - self._bank_spent)
+                base_cap = min(base_cap, _allowed)
+                ext_cap = min(ext_cap, _allowed)
             lib.cs_set_rc(180, 40, 2); lib.cs_set_bank_ext(ext_cap)
             cap = base_cap
+            _ext_cap_final = ext_cap
         else:
             lib.cs_set_rc(0, 40, 0); lib.cs_set_bank_ext(0)
         ok = lib.cs_root(_encode(board), 0 if color == 'r' else 1,
@@ -404,6 +493,12 @@ class Engine:
             stats['bank_after'] = self._bank
             stats['bank_extended'] = lib.cs_last_extended()
             stats['bank_base_cap'] = cap
+            stats['bank_ext_cap'] = _ext_cap_final
+            if self.bank_debt_guard:
+                self._bank_spent += out_nodes.value
+                stats['bank_moves'] = self._bank_moves
+                stats['bank_cum_ratio'] = round(
+                    self._bank_spent / self._bank_nominal, 6)
         self.last_stats = stats
         m = out_move.value
         return (m // 90, m % 90), out_score.value
