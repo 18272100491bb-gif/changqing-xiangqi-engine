@@ -1,0 +1,140 @@
+{
+ "match_id": "r44-ladder-redbook-qcheck-1800",
+ "file_prefix": "gl44",
+ "criterion": "# r44 天梯预注册（触发前写死，一局没跑）\n\n教练 2026-12-19 11:21 CST 拍板：红库加将军版一起打天梯。\n组合 = 默认版 8be9e58（根层修复 + 网络 v2 + 节点银行 + 借钱式难棋延长 + 黑库 v2）\n+ 补全版红库（red-book-full.json，15,816 条新条目，钩子落回硬编码 BOOK）\n+ 叶面限一手安静将军 K1（静态搜索路径最多一个安静将军，含抽将）\n+ 短局借额保护（r43 审计红的待办，小修，方向保守，只收紧局初借额）。\n对皮卡鱼 UCI_Elo 1800，640 局（红黑各 320），口径照 r43 天梯逐项不动\n（对手 1 秒/手、我方名义 6,049,792 节点/搜索手、四首着 idx%4、裁决同旧、\n书着不进银行）。默认不翻，master 不合，翻不翻等教练。\n\n## 审计（写死）\n- 全场均值 每局总节点 ÷（名义 × 搜索手数）≤ 1.001\n- 单局 ≤ 1.02（短局保护就是冲这条来的，r43 两局短和棋 1.0234/1.0462 撞过）\n任一超线不算固定节点读数，先查账再谈分数。\n\n## 判据\n主读数：640 局合并 Elo = 1800 + 400·log10(p/(1-p))，三项分布区间。\nΔ = 本场 − 1907.5（r43：320 局 176/64/80，[1873.2, 1944.0]，带审计注记）。\nΔ 区间合成两场噪声（本场 640 对基线 320，半宽约 ±42 分）。不许把 1907.5 当真值卡，\n它本身大概率掺着偏正噪声（r43 报告自认），所以本场点估计持平甚至略低都不等于没涨。\n\n预期先说清：红库验证整本对没书 +11.8 得分点，天梯增量估 +10~20 且只作用执红那半；\nK1 筛选 55.83%（240 局，噪声 ±22），真涨十几还是四十不知道；短局保护略保守、约等于零。\n合起来合理预期 Δ 约 +10 到 +35，盖在噪声里，这场定坐标加方向，分辨不了就照实报。\n\n- 实锤涨：Δ 区间下界 > 0 且审计干净。\n- 方向涨没实锤：Δ 点估计 > 0、区间跨 0。结合红库验证和 K1 筛选的前置证据报，\n  不许把点估计定死。\n- 警报：Δ 点估计 ≤ −15，或执红明显倒退。先查遥测（红库接管手数、K1 触发、\n  延长透支），不许直接判两样没用；−15 到 0 是噪声区，照实报没读出涨。\n\n执红单独看（红库的验收列）：r43 红 1931.9（95/28/37，160 局）、黑 1884.1（81/36/43）。\n红库接管手数目标约 4.7 手/局对旧书 1.1。红黑差不验收。\n\n分开报不卡判据：四式、每池、和棋构成、重复棋谱、红库/黑库接管分布、延长遥测、深度。\n\n## 去重认账（同 r43，看结果前写死）\n每局身份 (颜色, idx)，只认排程 640 局。失败片往空池补，认先完成的完整产物，\n副本丢弃报数，不看结果挑。中途不换引擎不改判据。",
+ "baseline_for_comparison": {
+  "r43": {
+   "match_id": "r43-ladder-ext-blackbook-1800",
+   "n": 320,
+   "w": 176,
+   "d": 64,
+   "l": 80,
+   "equivalent_rating": 1907.5,
+   "ci95": [
+    1873.2,
+    1944.0
+   ],
+   "red": [
+    95,
+    28,
+    37
+   ],
+   "black": [
+    81,
+    36,
+    43
+   ],
+   "red_rating": 1931.9,
+   "black_rating": 1884.1,
+   "note": "2 局单局节点比超 1.02，坐标带审计注记"
+  },
+  "r42": {
+   "match_id": "r42-ladder-bank-netv2-1800",
+   "n": 640,
+   "w": 298,
+   "d": 160,
+   "l": 182,
+   "equivalent_rating": 1863.7,
+   "ci95": [
+    1840.4,
+    1887.6
+   ],
+   "red": [
+    177,
+    73,
+    70
+   ],
+   "black": [
+    121,
+    87,
+    112
+   ],
+   "red_rating": 1920.8,
+   "black_rating": 1809.8
+  }
+ },
+ "opponent": {
+  "type": "pikafish_uci_elo",
+  "release": "Pikafish-2023-03-05",
+  "release_zip_sha256": "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769",
+  "binary": "pika-elo/pikafish",
+  "binary_sha256": "2d2c73c740b01b8e6d525492712c09015629442a84d6d6392d58beadda22b188",
+  "nnue": "pika-elo/pikafish.nnue",
+  "nnue_sha256": "9bed5ed4f2f356d361c859728c68b1f9103fa982e5d9fe658b38f71dcbcec0a9",
+  "options": {
+   "Threads": 1,
+   "Hash": 128,
+   "UCI_LimitStrength": true,
+   "UCI_Elo": 1800
+  },
+  "movetime_ms": 1000
+ },
+ "seed_base": 202612440,
+ "arms": {
+  "COMBO44": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "8525f2132ac4948a715e46c13350310b94083fd52b166c69483b6c39d8c41a3d",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_weights": "small-net2.bin",
+    "nnue_incremental": true,
+    "nnue_v2": true,
+    "node_bank": true,
+    "rep_split": false,
+    "bank_ext_fix": true,
+    "black_book": true,
+    "black_book_path": "black-book-v2.json",
+    "red_book": true,
+    "red_book_path": "red-book-full.json",
+    "qcheck": 1,
+    "qcheck_hang": 1,
+    "qthreat": 0,
+    "qcheck_qdmax": -1,
+    "qcheck_evmax": 0,
+    "threat_ext": 0,
+    "bank_debt_guard": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+    ],
+    "nodes": [
+     76623,
+     34209,
+     63115
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "71e54f8fe980a99c62ba63abce31ae8c40bd2dad29bb52f571ef53fb8a003808",
+    "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+    "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+    "cboard.c": "8e4b12530ce9987eb50c612ad5310b36c6524cae06f0d6d5d2deb382d33efde4",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+    "nnue.c": "85a7e071b80e99fc4fc231c6e8df420c6f3198feca40650f20727f0dfc572d59",
+    "small-net2.bin": "d4750f13bc4e321b4018318ca749589049b5636ce6b07326b4fe6cfe7d754ad7",
+    "black-book-v2.json": "579048bfcd283fe4e56c571bc8a1e86069d5317ced1948664150535a8f7fb281",
+    "red-book-full.json": "b172b6467a42daabe2f8f02648eb77a2acd14f5fb447a7c2d070296c744b924b",
+    "r44_ladder_schedule.json": "73f787c9a8a9f722b4c8ba756a05a61a80f1b7ccd42d8f9deb07e335dd0eeb3d",
+    "run_r44_ladder.py": "2de3a9bf8672de3db404507227c41d6b1b580727a5d17b890de56cbc132ffce6",
+    "engine_v516r.py": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87",
+    "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7",
+    "dispatch_guard.py": "482e034426b694fcc1f8549c33ec335c9873b9926ae7ecf5198a3aa3dab3f577"
+   },
+   "max_nodes": 6049792
+  }
+ }
+}
