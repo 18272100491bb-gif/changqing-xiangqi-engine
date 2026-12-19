@@ -1,0 +1,20 @@
+name: r44-replay592-w3
+on:
+  push: {branches: [replay/r44-replay592-w3]}
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 dispatch_guard.py r44-replay592-w3
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          OUT_DIR=out-${{ matrix.idx }} python3 -u replay592/run_replay.py ${{ matrix.idx }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'replay592-${{ matrix.idx }}', path: "out-${{ matrix.idx }}/", if-no-files-found: warn}
