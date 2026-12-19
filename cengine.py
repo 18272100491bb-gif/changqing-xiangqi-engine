@@ -132,7 +132,8 @@ class Engine:
                  black_book=True, black_book_path='black-book-v2.json',
                  red_book=False, red_book_path='red-book-full.json',
                  qcheck=0, qcheck_hang=1, qthreat=0, qcheck_qdmax=-1,
-                 qcheck_evmax=0, threat_ext=0, bank_debt_guard=False):
+                 qcheck_evmax=0, threat_ext=0, bank_debt_guard=False,
+                 strat=False):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -238,6 +239,13 @@ class Engine:
         # 银行也不进这本账,跟审计口径(总节点/(名义*搜索手数))一致。
         # 账挂在引擎实例上:一局一个实例才对(银行本身也一样)。
         self.bank_debt_guard = bank_debt_guard
+        # r44 replay592:策略臂开关(默认关,见 csearch.c g_strat)与定帽回放。
+        # fixed_caps=(普通帽,延长帽) 非空时,银行记账/借额/天花板全关,
+        # 但搜索算法本身照天梯:条件预留复核 rc(180,40,2)、难棋延长判据
+        # (100,持续)原样,只是两个帽直接给定。直接关 node_bank 会连
+        # rc 一起关掉,那就不是同一个引擎了,回放必须走这条路。
+        self.strat = strat
+        self.fixed_caps = None
         self._bank_nominal = 0
         self._bank_spent = 0
         self._bank_moves = 0
@@ -407,10 +415,15 @@ class Engine:
         lib.cs_set_qcheck_bounds(int(self.qcheck_qdmax),
                                  int(self.qcheck_evmax))
         lib.cs_set_threat_ext(int(self.threat_ext))
+        lib.cs_set_strat(1 if self.strat else 0)
         _bank_allowance = 0
         _guard_ceiling = None
         _ext_cap_final = 0
-        if self.node_bank and cap > 0:
+        if self.fixed_caps:
+            cap, _ext_cap_final = int(self.fixed_caps[0]), int(self.fixed_caps[1])
+            lib.cs_set_bank_ext_cfg(100, 1)
+            lib.cs_set_rc(180, 40, 2); lib.cs_set_bank_ext(_ext_cap_final)
+        elif self.node_bank and cap > 0:
             _bank_allowance = cap
             self._bank += cap
             _bal = self._bank - cap
@@ -488,6 +501,13 @@ class Engine:
                 'root_pv_score': _rs[7],
                 'root_nodes_main': _rs[8],
                 'root_nodes_first': _rs[9]})
+        if self.fixed_caps:
+            stats['bank_extended'] = lib.cs_last_extended()
+            stats['bank_base_cap'] = cap
+            stats['bank_ext_cap'] = _ext_cap_final
+            _sc = (ctypes.c_longlong * 6)()
+            lib.cs_strat_counters(_sc)
+            stats['strat_ctr'] = [int(x) for x in _sc]
         if _bank_allowance:
             self._bank -= out_nodes.value
             stats['bank_after'] = self._bank
