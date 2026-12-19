@@ -1,0 +1,19 @@
+name: r44-redbook-v1-validate
+on:
+  push: {branches: [book/r44-redbook-validate-v1]}
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: ["67", "68", "69", "70", "71", "72", "73", "74", "75", "76"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 dispatch_guard.py r44-redbook-v1-validate
+          python3 -u redbook_validate/run_job.py ${{ matrix.idx }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'redbook-${{ matrix.idx }}', path: "out-${{ matrix.idx }}/", if-no-files-found: warn}

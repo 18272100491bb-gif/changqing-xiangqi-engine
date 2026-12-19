@@ -1,193 +1,1695 @@
 [
  {
-  "name": "positions-0",
+  "name": "validate-0",
   "cmds": [
    [
-    "redbook_validate/gen_positions.py",
+    "redbook_validate/play_validate.py",
     "--book",
     "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
     "--repo",
     ".",
     "--elo-bin",
     "pika-elo/pikafish",
-    "--sims",
-    "140",
-    "--target",
-    "100",
+    "--shard",
+    "0/77",
     "--workers",
     "2",
-    "--shard",
-    "0/8",
-    "--out",
-    "out-0/positions-part-0.json"
+    "--out-dir",
+    "out-0"
    ]
   ]
  },
  {
-  "name": "positions-1",
+  "name": "validate-1",
   "cmds": [
    [
-    "redbook_validate/gen_positions.py",
+    "redbook_validate/play_validate.py",
     "--book",
     "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
     "--repo",
     ".",
     "--elo-bin",
     "pika-elo/pikafish",
-    "--sims",
-    "140",
-    "--target",
-    "100",
+    "--shard",
+    "1/77",
     "--workers",
     "2",
-    "--shard",
-    "1/8",
-    "--out",
-    "out-1/positions-part-1.json"
+    "--out-dir",
+    "out-1"
    ]
   ]
  },
  {
-  "name": "positions-2",
+  "name": "validate-2",
   "cmds": [
    [
-    "redbook_validate/gen_positions.py",
+    "redbook_validate/play_validate.py",
     "--book",
     "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
     "--repo",
     ".",
     "--elo-bin",
     "pika-elo/pikafish",
-    "--sims",
-    "140",
-    "--target",
-    "100",
+    "--shard",
+    "2/77",
     "--workers",
     "2",
-    "--shard",
-    "2/8",
-    "--out",
-    "out-2/positions-part-2.json"
+    "--out-dir",
+    "out-2"
    ]
   ]
  },
  {
-  "name": "positions-3",
+  "name": "validate-3",
   "cmds": [
    [
-    "redbook_validate/gen_positions.py",
+    "redbook_validate/play_validate.py",
     "--book",
     "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
     "--repo",
     ".",
     "--elo-bin",
     "pika-elo/pikafish",
-    "--sims",
-    "140",
-    "--target",
-    "100",
+    "--shard",
+    "3/77",
     "--workers",
     "2",
-    "--shard",
-    "3/8",
-    "--out",
-    "out-3/positions-part-3.json"
+    "--out-dir",
+    "out-3"
    ]
   ]
  },
  {
-  "name": "positions-4",
+  "name": "validate-4",
   "cmds": [
    [
-    "redbook_validate/gen_positions.py",
+    "redbook_validate/play_validate.py",
     "--book",
     "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
     "--repo",
     ".",
     "--elo-bin",
     "pika-elo/pikafish",
-    "--sims",
-    "140",
-    "--target",
-    "100",
+    "--shard",
+    "4/77",
     "--workers",
     "2",
-    "--shard",
-    "4/8",
-    "--out",
-    "out-4/positions-part-4.json"
+    "--out-dir",
+    "out-4"
    ]
   ]
  },
  {
-  "name": "positions-5",
+  "name": "validate-5",
   "cmds": [
    [
-    "redbook_validate/gen_positions.py",
+    "redbook_validate/play_validate.py",
     "--book",
     "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
     "--repo",
     ".",
     "--elo-bin",
     "pika-elo/pikafish",
-    "--sims",
-    "140",
-    "--target",
-    "100",
+    "--shard",
+    "5/77",
     "--workers",
     "2",
-    "--shard",
-    "5/8",
-    "--out",
-    "out-5/positions-part-5.json"
+    "--out-dir",
+    "out-5"
    ]
   ]
  },
  {
-  "name": "positions-6",
+  "name": "validate-6",
   "cmds": [
    [
-    "redbook_validate/gen_positions.py",
+    "redbook_validate/play_validate.py",
     "--book",
     "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
     "--repo",
     ".",
     "--elo-bin",
     "pika-elo/pikafish",
-    "--sims",
-    "140",
-    "--target",
-    "100",
+    "--shard",
+    "6/77",
     "--workers",
     "2",
-    "--shard",
-    "6/8",
-    "--out",
-    "out-6/positions-part-6.json"
+    "--out-dir",
+    "out-6"
    ]
   ]
  },
  {
-  "name": "positions-7",
+  "name": "validate-7",
   "cmds": [
    [
-    "redbook_validate/gen_positions.py",
+    "redbook_validate/play_validate.py",
     "--book",
     "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
     "--repo",
     ".",
     "--elo-bin",
     "pika-elo/pikafish",
-    "--sims",
-    "140",
-    "--target",
-    "100",
+    "--shard",
+    "7/77",
     "--workers",
     "2",
+    "--out-dir",
+    "out-7"
+   ]
+  ]
+ },
+ {
+  "name": "validate-8",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
     "--shard",
-    "7/8",
-    "--out",
-    "out-7/positions-part-7.json"
+    "8/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-8"
+   ]
+  ]
+ },
+ {
+  "name": "validate-9",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "9/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-9"
+   ]
+  ]
+ },
+ {
+  "name": "validate-10",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "10/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-10"
+   ]
+  ]
+ },
+ {
+  "name": "validate-11",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "11/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-11"
+   ]
+  ]
+ },
+ {
+  "name": "validate-12",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "12/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-12"
+   ]
+  ]
+ },
+ {
+  "name": "validate-13",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "13/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-13"
+   ]
+  ]
+ },
+ {
+  "name": "validate-14",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "14/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-14"
+   ]
+  ]
+ },
+ {
+  "name": "validate-15",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "15/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-15"
+   ]
+  ]
+ },
+ {
+  "name": "validate-16",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "16/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-16"
+   ]
+  ]
+ },
+ {
+  "name": "validate-17",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "17/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-17"
+   ]
+  ]
+ },
+ {
+  "name": "validate-18",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "18/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-18"
+   ]
+  ]
+ },
+ {
+  "name": "validate-19",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "19/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-19"
+   ]
+  ]
+ },
+ {
+  "name": "validate-20",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "20/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-20"
+   ]
+  ]
+ },
+ {
+  "name": "validate-21",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "21/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-21"
+   ]
+  ]
+ },
+ {
+  "name": "validate-22",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "22/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-22"
+   ]
+  ]
+ },
+ {
+  "name": "validate-23",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "23/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-23"
+   ]
+  ]
+ },
+ {
+  "name": "validate-24",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "24/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-24"
+   ]
+  ]
+ },
+ {
+  "name": "validate-25",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "25/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-25"
+   ]
+  ]
+ },
+ {
+  "name": "validate-26",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "26/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-26"
+   ]
+  ]
+ },
+ {
+  "name": "validate-27",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "27/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-27"
+   ]
+  ]
+ },
+ {
+  "name": "validate-28",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "28/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-28"
+   ]
+  ]
+ },
+ {
+  "name": "validate-29",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "29/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-29"
+   ]
+  ]
+ },
+ {
+  "name": "validate-30",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "30/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-30"
+   ]
+  ]
+ },
+ {
+  "name": "validate-31",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "31/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-31"
+   ]
+  ]
+ },
+ {
+  "name": "validate-32",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "32/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-32"
+   ]
+  ]
+ },
+ {
+  "name": "validate-33",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "33/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-33"
+   ]
+  ]
+ },
+ {
+  "name": "validate-34",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "34/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-34"
+   ]
+  ]
+ },
+ {
+  "name": "validate-35",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "35/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-35"
+   ]
+  ]
+ },
+ {
+  "name": "validate-36",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "36/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-36"
+   ]
+  ]
+ },
+ {
+  "name": "validate-37",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "37/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-37"
+   ]
+  ]
+ },
+ {
+  "name": "validate-38",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "38/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-38"
+   ]
+  ]
+ },
+ {
+  "name": "validate-39",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "39/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-39"
+   ]
+  ]
+ },
+ {
+  "name": "validate-40",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "40/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-40"
+   ]
+  ]
+ },
+ {
+  "name": "validate-41",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "41/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-41"
+   ]
+  ]
+ },
+ {
+  "name": "validate-42",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "42/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-42"
+   ]
+  ]
+ },
+ {
+  "name": "validate-43",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "43/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-43"
+   ]
+  ]
+ },
+ {
+  "name": "validate-44",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "44/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-44"
+   ]
+  ]
+ },
+ {
+  "name": "validate-45",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "45/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-45"
+   ]
+  ]
+ },
+ {
+  "name": "validate-46",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "46/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-46"
+   ]
+  ]
+ },
+ {
+  "name": "validate-47",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "47/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-47"
+   ]
+  ]
+ },
+ {
+  "name": "validate-48",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "48/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-48"
+   ]
+  ]
+ },
+ {
+  "name": "validate-49",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "49/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-49"
+   ]
+  ]
+ },
+ {
+  "name": "validate-50",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "50/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-50"
+   ]
+  ]
+ },
+ {
+  "name": "validate-51",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "51/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-51"
+   ]
+  ]
+ },
+ {
+  "name": "validate-52",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "52/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-52"
+   ]
+  ]
+ },
+ {
+  "name": "validate-53",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "53/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-53"
+   ]
+  ]
+ },
+ {
+  "name": "validate-54",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "54/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-54"
+   ]
+  ]
+ },
+ {
+  "name": "validate-55",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "55/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-55"
+   ]
+  ]
+ },
+ {
+  "name": "validate-56",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "56/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-56"
+   ]
+  ]
+ },
+ {
+  "name": "validate-57",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "57/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-57"
+   ]
+  ]
+ },
+ {
+  "name": "validate-58",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "58/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-58"
+   ]
+  ]
+ },
+ {
+  "name": "validate-59",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "59/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-59"
+   ]
+  ]
+ },
+ {
+  "name": "validate-60",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "60/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-60"
+   ]
+  ]
+ },
+ {
+  "name": "validate-61",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "61/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-61"
+   ]
+  ]
+ },
+ {
+  "name": "validate-62",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "62/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-62"
+   ]
+  ]
+ },
+ {
+  "name": "validate-63",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "63/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-63"
+   ]
+  ]
+ },
+ {
+  "name": "validate-64",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "64/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-64"
+   ]
+  ]
+ },
+ {
+  "name": "validate-65",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "65/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-65"
+   ]
+  ]
+ },
+ {
+  "name": "validate-66",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "66/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-66"
+   ]
+  ]
+ },
+ {
+  "name": "validate-67",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "67/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-67"
+   ]
+  ]
+ },
+ {
+  "name": "validate-68",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "68/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-68"
+   ]
+  ]
+ },
+ {
+  "name": "validate-69",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "69/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-69"
+   ]
+  ]
+ },
+ {
+  "name": "validate-70",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "70/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-70"
+   ]
+  ]
+ },
+ {
+  "name": "validate-71",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "71/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-71"
+   ]
+  ]
+ },
+ {
+  "name": "validate-72",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "72/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-72"
+   ]
+  ]
+ },
+ {
+  "name": "validate-73",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "73/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-73"
+   ]
+  ]
+ },
+ {
+  "name": "validate-74",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "74/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-74"
+   ]
+  ]
+ },
+ {
+  "name": "validate-75",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "75/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-75"
+   ]
+  ]
+ },
+ {
+  "name": "validate-76",
+  "cmds": [
+   [
+    "redbook_validate/play_validate.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--positions",
+    "redbook_validate/positions.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--shard",
+    "76/77",
+    "--workers",
+    "2",
+    "--out-dir",
+    "out-76"
    ]
   ]
  }
