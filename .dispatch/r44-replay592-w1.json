@@ -1,0 +1,10 @@
+{
+ "id": "r44-replay592-w1",
+ "split": {
+  "actions": 20,
+  "circleci": 30,
+  "gitlab": 50
+ },
+ "by": "replay592-subagent",
+ "issued_at": "2026-12-19T12:11:04+00:00"
+}
