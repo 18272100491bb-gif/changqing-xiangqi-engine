@@ -1,56 +1,28 @@
-# GitLab CI smoke check.
-# Pipelines only run when triggered from the web UI ("Run pipeline") —
-# pushes and mirror pulls never start one, so CI minutes are only spent
-# on demand.
-
+stages: [.pre, run]
+default:
+  tags: [saas-linux-small-amd64]
+  interruptible: false
 workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_PIPELINE_SOURCE == "trigger"'
+    - if: '$CI_PIPELINE_SOURCE == "api"'
     - when: never
-
-smoke:
+guard:
+  stage: .pre
   image: python:3.12-slim
-  script:
-    - python3 --version
-    - ls -la
-    - test -f LICENSE
-    - head -n 1 LICENSE | grep -q "MIT License"
-    - echo "smoke OK"
-
-# 第40轮天梯口径标定（手动触发）：咱引擎 QSNB 对皮卡鱼官方 UCI_Elo
-# 2000 档（Pikafish-2023-03-05 发布版）。与 GitHub Actions 版
-# ucielo-r40.yml 同一运行器/清单；本文件为 GitLab 突发池的等价入口，
-# 只能从 Web UI 建 pipeline 后手动启动。GAMES_PER_COLOR 默认 100，
-# 冒烟可改 5。开赛前运行器双向验明正身，不合拒赛。
-calib-ucielo:
+  script: python3 dispatch_guard.py r44-adv101-deep24
+shard:
+  stage: run
+  needs: [guard]
   image: python:3.12
-  when: manual
+  timeout: 60m
   parallel:
     matrix:
-      - COLOR: [red, black]
-        SHARD: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-  variables:
-    GAMES_PER_COLOR: "100"
+      - IDX: ["10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59"]
   script:
-    - command -v gcc >/dev/null || (apt-get update && apt-get install -y gcc)
-    - curl -sL -o pika.zip https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2023-03-05/Pikafish.2023-03-05.zip
-    - echo "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769  pika.zip" | sha256sum -c -
-    - mkdir -p pika-elo
-    - python3 -c "
-      import zipfile
-      z = zipfile.ZipFile('pika.zip')
-      z.extract('Linux/pikafish', 'pika-elo-tmp')
-      z.extract('pikafish.nnue', 'pika-elo-tmp')
-      "
-    - mv pika-elo-tmp/Linux/pikafish pika-elo/pikafish
-    - mv pika-elo-tmp/pikafish.nnue pika-elo/pikafish.nnue
-    - chmod +x pika-elo/pikafish
-    - gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
-    - gcc -O3 -shared -fPIC -o _cboard.so cboard.c eval_c.c -I.
-    - MODE=attest MANIFEST=match_manifest_ucielo.json python3 run_calib_ucielo.py
-    - GAMES=$GAMES_PER_COLOR SHARD_INDEX=$SHARD SHARD_TOTAL=10 POOL_SIZE=4 MODE=play COLOR=$COLOR MANIFEST=match_manifest_ucielo.json python3 run_calib_ucielo.py
+    - bash adv101/run_shard.sh $IDX 60 2
   artifacts:
     when: always
-    paths:
-      - gu40-*.json
-      - results-gu40-*.json
+    paths: ["out-$IDX/"]
+    expire_in: 30 days
