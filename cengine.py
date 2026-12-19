@@ -409,7 +409,7 @@ class Engine:
             tl = 0.0
         else:
             cap = 0
-        lib.cs_set_rep(1 if self.rep_split else 0)
+        lib.cs_set_rep(int(self.rep_split))  # 0旧法 1=r42分向 2=r44封顶版(True仍=1)
         lib.cs_set_qcheck(int(self.qcheck), int(self.qcheck_hang))
         lib.cs_set_qthreat(int(self.qthreat))
         lib.cs_set_qcheck_bounds(int(self.qcheck_qdmax),
