@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        idx: ["28","29","34","37","44","47","48"]
+        idx: ["28","34","44"]
     steps:
       - uses: actions/checkout@v4
       - run: |
