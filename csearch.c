@@ -178,7 +178,11 @@ static int eval_cheap(void) {
 }
 
 #define INF 1000000000
-#define TT_SIZE (1 << 19)
+#define TT_SIZE (1 << 25) /* r44 TT校准:数组按最大值开,实际表大小运行时定(默认2^19逐位不变) */
+static long g_tt_size = 1 << 19;
+static uint64_t g_tt_mask = (1 << 19) - 1;
+static long long g_tt_ctr[6]; /* probes/hits/stores/异键碰撞/深度优先拒存/异键顶掉 */
+void cs_tt_counters(long long *out) { for (int i=0;i<6;i++) out[i]=g_tt_ctr[i]; }
 #define MAXPLY 1024
 #define MAXMV 512
 
@@ -192,6 +196,12 @@ static int32_t tt_scores[TT_SIZE];
 static int16_t tt_moves[TT_SIZE];
 static uint8_t tt_depths[TT_SIZE], tt_flags[TT_SIZE], tt_occ[TT_SIZE];
 static long tt_count = 0;
+void cs_set_tt_bits(int bits) {
+    if (bits < 12 || bits > 25) return;
+    g_tt_size = 1L << bits; g_tt_mask = (uint64_t)g_tt_size - 1;
+    memset(tt_occ, 0, g_tt_size); tt_count = 0;
+}
+long cs_tt_size(void) { return g_tt_size; }
 static int killers_mv[MAXPLY][2];
 static int killers_n[MAXPLY];
 static int64_t history_tbl[2][90][90];
@@ -300,8 +310,10 @@ static int g_tt_on = 1;
 void cs_set_tt(int on) { g_tt_on = on; }
 static int tt_probe(uint64_t h, int *ed, int *ev, int *eflag, int *emove) {
     if (!g_tt_on) return 0;
-    uint64_t idx = h & (TT_SIZE - 1);
+    g_tt_ctr[0]++;
+    uint64_t idx = h & g_tt_mask;
     if (tt_occ[idx] && tt_keys[idx] == h) {
+        g_tt_ctr[1]++;
         *ed = tt_depths[idx];
         *ev = tt_scores[idx];
         *eflag = tt_flags[idx];
@@ -313,12 +325,15 @@ static int tt_probe(uint64_t h, int *ed, int *ev, int *eflag, int *emove) {
 
 static void tt_store(uint64_t h, int depth, int val, int flag, int bestm) {
     if (!g_tt_on) return;
-    uint64_t idx = h & (TT_SIZE - 1);
+    g_tt_ctr[2]++;
+    uint64_t idx = h & g_tt_mask;
     if (!tt_occ[idx]) {
         tt_occ[idx] = 1;
         tt_count++;
-    } else if (tt_keys[idx] != h && tt_depths[idx] > depth) {
-        return;
+    } else if (tt_keys[idx] != h) {
+        g_tt_ctr[3]++;
+        if (tt_depths[idx] > depth) { g_tt_ctr[4]++; return; }
+        g_tt_ctr[5]++;
     }
     tt_keys[idx] = h;
     tt_scores[idx] = val;
@@ -1245,8 +1260,9 @@ void cs_seen_add(const char *fen) {
 }
 
 void cs_reset(void) {
-    memset(tt_occ, 0, TT_SIZE);
+    memset(tt_occ, 0, g_tt_size);
     tt_count = 0;
+    memset(g_tt_ctr, 0, sizeof(g_tt_ctr));
     memset(killers_n, 0, sizeof(killers_n));
     memset(history_tbl, 0, sizeof(history_tbl));
     g_nodes = 0;
