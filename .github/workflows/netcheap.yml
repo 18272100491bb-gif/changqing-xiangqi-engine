@@ -1,0 +1,19 @@
+name: r44-net-cheap24
+on:
+  push: {branches: [labels/r44-net-cheap24]}
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 dispatch_guard.py r44-net-cheap24
+          bash netcheap/run_shard.sh ${{ matrix.idx }} 50 4
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'netcheap-${{ matrix.idx }}', path: "out-${{ matrix.idx }}/", if-no-files-found: warn}
