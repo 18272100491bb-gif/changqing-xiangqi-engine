@@ -1,0 +1,9 @@
+{
+ "id": "r44-baseline-ladder320",
+ "split": {
+  "circleci": 30,
+  "gitlab": 50
+ },
+ "by": "baseline-ladder",
+ "issued_at": "2026-12-19T21:22:23+00:00"
+}
