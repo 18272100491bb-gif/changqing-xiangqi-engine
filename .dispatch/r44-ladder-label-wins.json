@@ -1,0 +1,9 @@
+{
+ "id": "r44-ladder-label-wins",
+ "split": {
+  "actions": 20,
+  "gitlab": 50
+ },
+ "by": "ladder-wins-subagent",
+ "issued_at": "2026-12-19T05:11:08+00:00"
+}
