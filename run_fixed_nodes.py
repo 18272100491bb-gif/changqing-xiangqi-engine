@@ -192,6 +192,8 @@ class OppElo:
             line = self.p.stdout.readline()
             if not line:
                 raise RuntimeError('pikafish exited')
+            if 'No such option' in line:
+                raise RuntimeError(f'皮卡鱼不认选项,整片判死: {line.strip()}')
             if token in line:
                 return line
 
@@ -213,6 +215,7 @@ class OppElo:
         while True:
             line=self.p.stdout.readline()
             if not line: raise RuntimeError('pikafish exited')
+            if 'No such option' in line: raise RuntimeError(line.strip())
             if line.startswith('info depth'):
                 d=dict(re.findall(r'\b(depth|nodes|time) (\d+)',line))
                 infos.append({k:int(v) for k,v in d.items()})
