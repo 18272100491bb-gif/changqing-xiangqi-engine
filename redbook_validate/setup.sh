@@ -3,7 +3,7 @@
 # 别照抄 blackbook_r43/setup.sh 去编译 Pikafish 源码，那是白烧几分钟。
 set -e
 gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
-curl -sL -o pika.zip https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2023-03-05/Pikafish.2023-03-05.zip
+curl -sL --connect-timeout 15 --max-time 180 --retry 3 --retry-delay 5 -o pika.zip https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2023-03-05/Pikafish.2023-03-05.zip
 echo "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769  pika.zip" | sha256sum -c -
 mkdir -p pika-elo
 python3 -c "
