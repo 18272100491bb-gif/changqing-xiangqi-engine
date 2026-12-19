@@ -770,7 +770,14 @@ int cs_rep_penalty(int val) {
     if (!g_rep_mode) return val > -64 ? 515 : 0;
     if (val <= 200) return 0;
     int pen = (val - 200) * 3 / 2;
-    return pen > 900 ? 900 : pen;
+    /* r44 模式2（封顶版，repetition-gate 预注册门实测过）：第二次走进
+     * 旧局面还不是和棋，代价是和棋风险加丢一手先，值几十cp。515/900
+     * 咱分会逼引擎放弃明显领先次选的正招（592回放钉死29手，r42分向版
+     * 自评高时罚到900、只救回零头）；120咱分（约43cp）只在差不多的
+     * 着法之间把引擎推向不重复的那手。判负着由 adjudication 禁着表先
+     * 摘掉，这里只管合法重复的价格。 */
+    int cap = g_rep_mode == 2 ? 120 : 900;
+    return pen > cap ? cap : pen;
 }
 
 /* r42 预算探针影子轨迹（默认关，关着时搜索语义逐位不变）。
