@@ -1,0 +1,10 @@
+{
+ "id": "r44-gupu-global-deep24",
+ "split": {
+  "actions": 19,
+  "circleci": 30,
+  "gitlab": 50
+ },
+ "by": "patrol-global-deep24",
+ "issued_at": "2026-12-19T07:20:51+00:00"
+}
