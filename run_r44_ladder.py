@@ -156,6 +156,7 @@ if MODE == 'attest':
 ev = importlib.import_module(SPEC['engine_module'])
 from match_runner import OPENINGS, classify  # noqa: E402
 import run_stage3_v514 as s3  # noqa: E402
+import adjudication as adj  # noqa: E402
 
 
 def atomic_dump(obj, fn):
@@ -225,12 +226,21 @@ def play_one(idx):
     seed = sb + idx if COLOR == 'red' else sb + 400000 + idx
     pika = OppElo()
     pika.new_game()
-    moves, log, seen, no_cap = [], [], {}, 0
-    result, reason = 'draw', '步数上限'
+    moves, log, no_cap = [], [], 0
+    positions = [ev.to_fen(s3.board_after([]), 'r')]
+    check_counts = {'r': 0, 'b': 0}
+    adjudication_info = None
+    result, reason = 'draw', '步数上限'  # 240 半步,拐子 2026-12-19 定保留
     ours = ev.Engine(**SPEC['kwargs'])
     t0 = time.time()
     try:
-        while len(moves) < 240:
+        _fuse = float(os.environ.get('GAME_TIME_LIMIT_SEC', '7200'))
+        while True:
+            if time.time() - t0 > _fuse:
+                # 时间保险丝只防一片挂死整场。截断局明标 truncated,
+                # 聚合不许算和、必须点名重跑或剔除报数。
+                result, reason = 'truncated', '时间保险丝截断'
+                break
             turn = 'r' if len(moves) % 2 == 0 else 'b'
             board = s3.board_after(moves)
             legal = ev.legal_moves(board, turn)
@@ -238,14 +248,20 @@ def play_one(idx):
                 result = 'black_win' if turn == 'r' else 'red_win'
                 reason = '绝杀' if ev.in_check(board, turn) else '困毙'
                 break
-            key = ev.to_fen(board, turn)
-            seen[key] = seen.get(key, 0) + 1
-            if seen[key] >= 3:
-                result, reason = 'draw', '三次重复'
+            # r44 裁定修正(拐子拍板):长将/长捉判负、子力不足判和。逻辑在 adjudication.py,引擎禁着共用。
+            v = adj.repetition_verdict(positions, moves) if moves else None
+            if v:
+                adjudication_info = v
+                result = ('draw' if v['verdict'] == 'draw' else
+                          'black_win' if v['verdict'] == 'red_loss' else 'red_win')
+                reason = v['reason']
                 break
-            if no_cap >= 60:
-                result, reason = 'draw', '60步无吃子'
+            if adj.insufficient_material(board):
+                result, reason = 'draw', '子力不足'
                 break
+            # 无吃子判和整条删掉(拐子 20:13 定:60手这个规则不要)
+            if len(moves) >= 240:
+                break  # 步数上限在裁定之后判,第240手长将也算负
             ours_turn = turn == ('r' if COLOR == 'red' else 'b')
             tele = None
             if len(moves) == 0:
@@ -253,10 +269,10 @@ def play_one(idx):
             elif ours_turn:
                 if 'max_nodes' in SPEC:
                     move, _score = ours.best_move(board, turn,
-                                             seen=set(seen),
+                                             seen=set(positions), history=(list(positions), list(moves)),
                                              max_nodes=int(SPEC['max_nodes']))
                 else:
-                    move, _score = ours.best_move(board, turn, seen=set(seen))
+                    move, _score = ours.best_move(board, turn, seen=set(positions), history=(list(positions), list(moves)))
                 st = ours.last_stats
                 tele = {'completed_depth': st.get('completed_depth'),
                         'seconds': st.get('seconds'),
@@ -269,7 +285,8 @@ def play_one(idx):
                         'bank_cum_ratio': st.get('bank_cum_ratio'),
                         'black_book': bool(st.get('black_book')),
                         'red_book': bool(st.get('red_book')),
-                        'book': bool(st.get('book'))}
+                        'book': bool(st.get('book')),
+                     'banned': st.get('banned') or {}}
                 uci = ev.move_to_uci(move)
             else:
                 uci = pika.bestmove(moves)
@@ -289,14 +306,19 @@ def play_one(idx):
             if tele is not None:
                 entry['telemetry'] = tele
             log.append(entry)
-            no_cap = 0 if cap else no_cap + 1
             moves.append(uci)
+            _nb = s3.board_after(moves)
+            _opp = 'b' if turn == 'r' else 'r'
+            no_cap, check_counts = adj.natural_limit_step(
+                no_cap, check_counts, turn, bool(cap), ev.in_check(_nb, _opp))
+            positions.append(ev.to_fen(_nb, _opp))
     finally:
         pika.close()
     g = {'game_index': idx, 'opening': opening, 'our_color': COLOR,
          'opponent': OPP_REPORT, 'manifest_id': MANIFEST['match_id'],
          'arm_report': ARM_REPORT, 'seed': seed, 'result': result,
          'reason': reason, 'plies': len(moves), 'moves': moves,
+         'adjudication': adjudication_info,
          'pool': os.environ.get('POOL','?'), 'shard': (_SCHED or {}).get('shard'),
          'log': log, 'seconds': round(time.time() - t0, 1)}
     atomic_dump(g, fn)
