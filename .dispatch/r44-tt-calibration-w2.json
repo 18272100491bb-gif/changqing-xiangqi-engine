@@ -1,0 +1,9 @@
+{
+ "id": "r44-tt-calibration-w2",
+ "split": {
+  "gitlab": 48,
+  "circleci": 22
+ },
+ "by": "tt-calibration",
+ "issued_at": "2026-12-19T17:57:52+00:00"
+}
