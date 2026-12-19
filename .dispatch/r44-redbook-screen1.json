@@ -1,0 +1,10 @@
+{
+ "id": "r44-redbook-screen1",
+ "split": {
+  "actions": 3,
+  "circleci": 30,
+  "gitlab": 47
+ },
+ "by": "redbook-line",
+ "issued_at": "2026-12-19T00:13:41+00:00"
+}
