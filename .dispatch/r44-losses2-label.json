@@ -1,0 +1,10 @@
+{
+ "id": "r44-losses2-label",
+ "split": {
+  "actions": 5,
+  "circleci": 4,
+  "gitlab": 4
+ },
+ "by": "subagent-losses2",
+ "issued_at": "2026-12-19T08:45:00+00:00"
+}

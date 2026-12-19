@@ -1,0 +1,19 @@
+name: r44-losses2-label
+on:
+  push: {branches: [labels/r44-losses2-label]}
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: ["0", "1", "2", "3", "4"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 dispatch_guard.py r44-losses2-label
+          bash losses2label/run_shard.sh ${{ matrix.idx }} 13 2
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'losses2-label-${{ matrix.idx }}', path: "out-${{ matrix.idx }}/", if-no-files-found: warn}
