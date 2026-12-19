@@ -135,7 +135,7 @@ class Engine:
                  black_book=True, black_book_path='black-book-v2.json',
                  red_book=True, red_book_path='red-book-full.json',
                  qcheck=1, qcheck_hang=1, qthreat=0, qcheck_qdmax=-1,
-                 qcheck_evmax=0, threat_ext=0, bank_debt_guard=True, rules=True):
+                 qcheck_evmax=0, threat_ext=0, bank_debt_guard=True, rules=True, strat=0):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -245,6 +245,8 @@ class Engine:
         # 调用方传 history=(positions,moves) 时,adjudication.py 算根层
         # 禁着,C 根表硬拿掉;不传历史(指纹/验收集)行为逐位不变。
         self.rules = rules
+        # r44 策略模式(默认0关=逐位不变,见 csearch.c g_strat):1全开/2只叶子/3只免缩减/4叶子保留悬空将军过滤/5难棋触发才开
+        self.strat = strat
         self._bank_nominal = 0
         self._bank_spent = 0
         self._bank_moves = 0
@@ -424,6 +426,7 @@ class Engine:
         lib.cs_set_qcheck_bounds(int(self.qcheck_qdmax),
                                  int(self.qcheck_evmax))
         lib.cs_set_threat_ext(int(self.threat_ext))
+        lib.cs_set_strat(int(self.strat))
         _bank_allowance = 0
         _guard_ceiling = None
         _ext_cap_final = 0
@@ -516,6 +519,8 @@ class Engine:
                 stats['bank_moves'] = self._bank_moves
                 stats['bank_cum_ratio'] = round(
                     self._bank_spent / self._bank_nominal, 6)
+        _sc=(ctypes.c_longlong*6)(); lib.cs_strat_counters(_sc)
+        stats['strat_ctr']=[int(x) for x in _sc]
         stats['banned'] = self._last_banned
         self.last_stats = stats
         m = out_move.value

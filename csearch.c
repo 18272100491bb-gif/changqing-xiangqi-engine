@@ -342,6 +342,51 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
  * 滤，g_qcheck_hang=1）可滤掉。将军排在吃子之后，吃子抬高的
  * alpha 自然剪掉没用的将军。 */
 static int g_qcheck = 0, g_qcheck_hang = 1;
+/* r44 replay592 策略臂(默认 0 = 天梯版逐位不变)。一个开关只测一件事:
+ * 进攻着不吃缩减和叶面裁剪,估值/排序/空着裁剪/置换表/根层全不动。
+ * 进攻着的可计算定义(预注册 prereg.md 定死):
+ *  (a) 走完将军(bd_in_check,与主搜索同一口径);或
+ *  (b) 车马炮兵的安静着,落点与对方将帅同路或同线(压将帅十字:
+ *      炮镇中路、车占底线/肋道这类没将军但在织网的着)。
+ * 主搜索:(a)(b) 都免后排安静着的一层缩减(i>=6/depth>=3 的 LMR);
+ * 吃子本来就免缩减,所以主搜索只新增安静进攻着这一类。
+ * 静态搜索:将军的吃子免 delta 裁剪和悬空吃子跳过(qsfix),安静将军
+ * 免悬空过滤(qcheck_hang);限一手安静将军的 K1 路径上限不动——
+ * 放松的是"哪些着有资格被看",不是"看多深",不然两个变量混了。
+ * 空着裁剪是节点级不是着法级,动它等于换一个实验,本臂不碰。 */
+static int g_strat = 0;
+void cs_set_strat(int on) { g_strat = on; }
+/* r44 policy-variants 变体拆分(g_strat 从布尔扩成模式号,0/1 语义不变):
+ *  0 关(天梯版逐位不变)  1 全开(回放592 原策略臂)
+ *  2 只叶子(静态搜索三处放松,主搜索缩减照旧)
+ *  3 只免缩减(主搜索进攻着免 LMR,叶子照旧)
+ *  4 叶子-保留悬空将军过滤(将军吃子免 delta/悬空吃子跳过,
+ *    安静将军的悬空过滤保留——查对照伤害是不是悬空将军招的噪声)
+ *  5 难棋触发才开:搜索开始全关,难棋延长判据(跟实战遥测
+ *    bank_extended 同一条:完成>=3层、已花>=普通帽/12、PV 掉分
+ *    >=100 咱分)一触发,从那一刻起全开跑完这次搜索(剩下的根着、
+ *    后续迭代、复核都带)。这是能直接进实战的版本;回放里另拿
+ *    实战遥测算"整手预知难棋"的理论上限对照,不参选。
+ * g_bank_extended 本体在银行那节定义,这里先声明。 */
+static int g_bank_extended;
+static int strat_lmr_on(void) {
+    return g_strat == 1 || g_strat == 3 || (g_strat == 5 && g_bank_extended);
+}
+static int strat_leaf_on(void) {
+    return g_strat == 1 || g_strat == 2 || g_strat == 4 ||
+           (g_strat == 5 && g_bank_extended);
+}
+static int strat_qhang_on(void) {  /* 安静将军免悬空过滤 */
+    return g_strat == 1 || g_strat == 2 || (g_strat == 5 && g_bank_extended);
+}
+static long long g_strat_ctr[6]; /* lmr候选/免缩减-将军/免缩减-十字/q免delta/q免悬空吃/q免悬空将军 */
+void cs_strat_counters(long long *out) { for (int i=0;i<6;i++) out[i]=g_strat_ctr[i]; }
+static int strat_cross(int piece, int to, int opp) {
+    int t = TYPEOF(piece);
+    if (t != 0 && t != 1 && t != 5 && t != 6) return 0;
+    int kp = king_sq(opp);
+    return kp >= 0 && (to % 9 == kp % 9 || to / 9 == kp / 9);
+}
 void cs_set_qcheck(int k, int hang) { g_qcheck = k; g_qcheck_hang = hang; }
 /* 教练 2026-12-19 04:48 纠正：「不单单是将军了是连环攻势」。将军
  * 链中间夹着非将军的杀着——占位、闷宫、双车错、绝杀威胁，只
@@ -470,7 +515,13 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
             val = -cs_search(opp, depth - 1, -beta, -alpha, ply + 1,
                              nh, nbr, nbb, ext_left);
         } else {
-            if (i >= 6 && depth >= 3 && cap == EMPTY && ply > 0)
+            int lmr = (i >= 6 && depth >= 3 && cap == EMPTY && ply > 0);
+            if (lmr && strat_lmr_on()) {
+                g_strat_ctr[0]++;
+                if (bd_in_check(opp)) { lmr = 0; g_strat_ctr[1]++; }
+                else if (strat_cross(piece, to, opp)) { lmr = 0; g_strat_ctr[2]++; }
+            }
+            if (lmr)
                 val = -cs_search(opp, depth - 2, -alpha - 1, -alpha,
                                  ply + 1, nh, nbr, nbb, ext_left);
             else
@@ -578,14 +629,22 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
         int frm = move / 90, to = move % 90;
         signed char cap = B[to];
         signed char piece = B[frm];
-        if (stand + VALP_T[TYPEOF(cap)] + 258 < alpha) continue;
+        int strat_chk = 0;
+        if (stand + VALP_T[TYPEOF(cap)] + 258 < alpha) {
+            if (!strat_leaf_on()) continue;
+            bd_make(move); strat_chk = bd_in_check(opp); bd_unmake();
+            if (!strat_chk) continue;
+            g_strat_ctr[3]++;
+        }
         int val;
         if (g_qsfix) {
             /* 第三十七轮线 3①：落子后测守备（v5.29 语义逐字）——
              * 大子吃小子、落点被对方攻击且无己方支援才跳过。 */
             bd_make(move);
             if (VALP_T[TYPEOF(piece)] > VALP_T[TYPEOF(cap)] + 150 &&
-                attacked(B, to, opp) && !attacked(B, to, color)) {
+                attacked(B, to, opp) && !attacked(B, to, color) &&
+                !(strat_leaf_on() && (strat_chk || bd_in_check(opp)) &&
+                  (g_strat_ctr[4]++, 1))) {
                 g_qsfix_trig++;
                 bd_unmake();
                 continue;
@@ -620,6 +679,7 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
             int hang = chk && g_qcheck_hang &&
                        attacked(B, move % 90, opp) &&
                        !attacked(B, move % 90, color);
+            if (hang && strat_qhang_on()) { hang = 0; g_strat_ctr[5]++; }
             if (chk && !hang && g_qcheck_evmax > 0 &&
                 gen_legal(opp, 1, 0, thr_b[ply], thr_ps2[ply]) > g_qcheck_evmax)
                 hang = 1;  /* 应招多的将军不展开 */
@@ -1226,6 +1286,7 @@ void cs_reset(void) {
     g_nodes = 0;
     g_aborted = 0;
     g_qsfix_trig = 0;
+    memset(g_strat_ctr, 0, sizeof(g_strat_ctr));
     g_lazy_skip = 0;
     g_lazy_tot = 0;
     for (int i = 0; i < 6; i++) g_lazy_hist[i] = 0;
