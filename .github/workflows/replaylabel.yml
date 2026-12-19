@@ -1,0 +1,19 @@
+name: r44-replay592-label
+on:
+  push: {branches: [labels/r44-replay592-label]}
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 dispatch_guard.py r44-replay592-label
+          bash replaylabel/run_shard.sh ${{ matrix.idx }} 40 2
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'replaylabel-${{ matrix.idx }}', path: "out-${{ matrix.idx }}/", if-no-files-found: warn}
