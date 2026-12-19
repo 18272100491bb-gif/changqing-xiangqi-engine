@@ -1,0 +1,20 @@
+name: r44-policy-screen-rescue2
+on:
+  push: {branches: [screen/r44-policy-rescue2]}
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [210, 213]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 dispatch_guard.py r44-policy-screen-rescue2
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          OUT_DIR=out-${{ matrix.idx }} python3 -u policy_screen/run_screen.py ${{ matrix.idx }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'policy-${{ matrix.idx }}', path: "out-${{ matrix.idx }}/", if-no-files-found: warn}
