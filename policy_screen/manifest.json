@@ -1,0 +1,98 @@
+{
+ "match_id": "r44-policy-screen",
+ "pairs": 150,
+ "games": 300,
+ "node_budget": 6049792,
+ "base": "f1ece84 adjudication + 311b16c rep cap120 (cherry-pick 791ee24)",
+ "fingerprint": {
+  "depth": 5,
+  "positions": [
+   "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+   "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+   "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w"
+  ]
+ },
+ "arms": {
+  "WIN": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_weights": "small-net2.bin",
+    "nnue_incremental": true,
+    "nnue_v2": true,
+    "rep_split": 2,
+    "node_bank": true,
+    "bank_ext_fix": true,
+    "black_book": true,
+    "black_book_path": "black-book-v2.json",
+    "red_book": true,
+    "red_book_path": "red-book-full.json",
+    "qcheck": 1,
+    "qcheck_hang": 1,
+    "qthreat": 0,
+    "qcheck_qdmax": -1,
+    "qcheck_evmax": 0,
+    "threat_ext": 0,
+    "bank_debt_guard": true,
+    "rules": true,
+    "strat": 4
+   },
+   "fingerprint_nodes": [
+    79001,
+    35306,
+    63947
+   ]
+  },
+  "CTL": {
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_weights": "small-net2.bin",
+    "nnue_incremental": true,
+    "nnue_v2": true,
+    "rep_split": 2,
+    "node_bank": true,
+    "bank_ext_fix": true,
+    "black_book": true,
+    "black_book_path": "black-book-v2.json",
+    "red_book": true,
+    "red_book_path": "red-book-full.json",
+    "qcheck": 1,
+    "qcheck_hang": 1,
+    "qthreat": 0,
+    "qcheck_qdmax": -1,
+    "qcheck_evmax": 0,
+    "threat_ext": 0,
+    "bank_debt_guard": true,
+    "rules": true,
+    "strat": 0
+   },
+   "fingerprint_nodes": [
+    76623,
+    34209,
+    63115
+   ]
+  }
+ },
+ "criterion": "见 screen-prereg.md: 主指标自然胶着大坏手率比+平均亏分差, 胜负附报"
+}
