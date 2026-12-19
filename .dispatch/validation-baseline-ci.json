@@ -1,0 +1,8 @@
+{
+ "id": "validation-baseline-ci",
+ "split": {
+  "gitlab": 20
+ },
+ "by": "主线",
+ "issued_at": "2026-12-19T14:21:22+00:00"
+}
