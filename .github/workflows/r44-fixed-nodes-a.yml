@@ -1,6 +1,8 @@
 name: r44-fixed-nodes-a
 on:
-  workflow_dispatch:
+  push:
+    branches: [ladder/r44-fixed-nodes]
+    paths: ['.github/workflows/r44-fixed-nodes-a.yml']
 jobs:
   shard:
     runs-on: ubuntu-latest
