@@ -356,6 +356,29 @@ static int g_qcheck = 0, g_qcheck_hang = 1;
  * 空着裁剪是节点级不是着法级,动它等于换一个实验,本臂不碰。 */
 static int g_strat = 0;
 void cs_set_strat(int on) { g_strat = on; }
+/* r44 policy-variants 变体拆分(g_strat 从布尔扩成模式号,0/1 语义不变):
+ *  0 关(天梯版逐位不变)  1 全开(回放592 原策略臂)
+ *  2 只叶子(静态搜索三处放松,主搜索缩减照旧)
+ *  3 只免缩减(主搜索进攻着免 LMR,叶子照旧)
+ *  4 叶子-保留悬空将军过滤(将军吃子免 delta/悬空吃子跳过,
+ *    安静将军的悬空过滤保留——查对照伤害是不是悬空将军招的噪声)
+ *  5 难棋触发才开:搜索开始全关,难棋延长判据(跟实战遥测
+ *    bank_extended 同一条:完成>=3层、已花>=普通帽/12、PV 掉分
+ *    >=100 咱分)一触发,从那一刻起全开跑完这次搜索(剩下的根着、
+ *    后续迭代、复核都带)。这是能直接进实战的版本;回放里另拿
+ *    实战遥测算"整手预知难棋"的理论上限对照,不参选。
+ * g_bank_extended 本体在银行那节定义,这里先声明。 */
+static int g_bank_extended;
+static int strat_lmr_on(void) {
+    return g_strat == 1 || g_strat == 3 || (g_strat == 5 && g_bank_extended);
+}
+static int strat_leaf_on(void) {
+    return g_strat == 1 || g_strat == 2 || g_strat == 4 ||
+           (g_strat == 5 && g_bank_extended);
+}
+static int strat_qhang_on(void) {  /* 安静将军免悬空过滤 */
+    return g_strat == 1 || g_strat == 2 || (g_strat == 5 && g_bank_extended);
+}
 static long long g_strat_ctr[6]; /* lmr候选/免缩减-将军/免缩减-十字/q免delta/q免悬空吃/q免悬空将军 */
 void cs_strat_counters(long long *out) { for (int i=0;i<6;i++) out[i]=g_strat_ctr[i]; }
 static int strat_cross(int piece, int to, int opp) {
@@ -493,7 +516,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
                              nh, nbr, nbb, ext_left);
         } else {
             int lmr = (i >= 6 && depth >= 3 && cap == EMPTY && ply > 0);
-            if (lmr && g_strat) {
+            if (lmr && strat_lmr_on()) {
                 g_strat_ctr[0]++;
                 if (bd_in_check(opp)) { lmr = 0; g_strat_ctr[1]++; }
                 else if (strat_cross(piece, to, opp)) { lmr = 0; g_strat_ctr[2]++; }
@@ -608,7 +631,7 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
         signed char piece = B[frm];
         int strat_chk = 0;
         if (stand + VALP_T[TYPEOF(cap)] + 258 < alpha) {
-            if (!g_strat) continue;
+            if (!strat_leaf_on()) continue;
             bd_make(move); strat_chk = bd_in_check(opp); bd_unmake();
             if (!strat_chk) continue;
             g_strat_ctr[3]++;
@@ -620,7 +643,7 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
             bd_make(move);
             if (VALP_T[TYPEOF(piece)] > VALP_T[TYPEOF(cap)] + 150 &&
                 attacked(B, to, opp) && !attacked(B, to, color) &&
-                !(g_strat && (strat_chk || bd_in_check(opp)) &&
+                !(strat_leaf_on() && (strat_chk || bd_in_check(opp)) &&
                   (g_strat_ctr[4]++, 1))) {
                 g_qsfix_trig++;
                 bd_unmake();
@@ -656,7 +679,7 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
             int hang = chk && g_qcheck_hang &&
                        attacked(B, move % 90, opp) &&
                        !attacked(B, move % 90, color);
-            if (hang && g_strat) { hang = 0; g_strat_ctr[5]++; }
+            if (hang && strat_qhang_on()) { hang = 0; g_strat_ctr[5]++; }
             if (chk && !hang && g_qcheck_evmax > 0 &&
                 gen_legal(opp, 1, 0, thr_b[ply], thr_ps2[ply]) > g_qcheck_evmax)
                 hang = 1;  /* 应招多的将军不展开 */

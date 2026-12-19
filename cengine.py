@@ -415,7 +415,7 @@ class Engine:
         lib.cs_set_qcheck_bounds(int(self.qcheck_qdmax),
                                  int(self.qcheck_evmax))
         lib.cs_set_threat_ext(int(self.threat_ext))
-        lib.cs_set_strat(1 if self.strat else 0)
+        lib.cs_set_strat(int(self.strat))  # 0关/1全开/2只叶子/3只免缩减/4叶子保留悬空将军过滤/5难棋触发才开
         _bank_allowance = 0
         _guard_ceiling = None
         _ext_cap_final = 0
