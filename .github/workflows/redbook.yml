@@ -1,6 +1,6 @@
-name: r44-redbook-screen1
+name: r44-redbook-screen1-r22
 on:
-  push: {branches: [book/r44-redbook]}
+  push: {branches: [book/r44-redbook-screen1r22]}
 jobs:
   shard:
     runs-on: ubuntu-latest
@@ -8,11 +8,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        idx: ["77", "78", "79"]
+        idx: ["0"]
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 dispatch_guard.py r44-redbook-screen1
+          python3 dispatch_guard.py r44-redbook-screen1-r22
           python3 -u redbook_r44/run_job.py ${{ matrix.idx }}
       - if: always()
         uses: actions/upload-artifact@v4

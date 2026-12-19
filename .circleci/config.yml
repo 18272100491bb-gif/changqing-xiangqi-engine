@@ -6,7 +6,7 @@ parameters:
 jobs:
   guard:
     docker: [{image: cimg/python:3.12}]
-    steps: [checkout, {run: python3 dispatch_guard.py r44-redbook-screen1}]
+    steps: [checkout, {run: python3 dispatch_guard.py r44-redbook-screen1-r22}]
   shard:
     docker: [{image: cimg/python:3.12}]
     resource_class: medium
@@ -22,8 +22,8 @@ workflows:
   main:
     when: {equal: ["yes", << pipeline.parameters.run_wave >>]}
     jobs:
-      - guard: {filters: {branches: {only: book/r44-redbook}}}
+      - guard: {filters: {branches: {only: book/r44-redbook-screen1r22}}}
       - shard:
           requires: [guard]
-          matrix: {parameters: {shard: [47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76]}}
-          filters: {branches: {only: book/r44-redbook}}
+          matrix: {parameters: {shard: [0]}}
+          filters: {branches: {only: book/r44-redbook-screen1r22}}
