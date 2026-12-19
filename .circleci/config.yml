@@ -6,7 +6,7 @@ parameters:
 jobs:
   guard:
     docker: [{image: cimg/python:3.12}]
-    steps: [checkout, {run: python3 dispatch_guard.py r44-ladder-label-wins}]
+    steps: [checkout, {run: python3 dispatch_guard.py r44-ladder-wins-3pool}]
   shard:
     docker: [{image: cimg/python:3.12}]
     parameters: {idx: {type: string, default: "0"}}
