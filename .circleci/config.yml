@@ -13,7 +13,7 @@ jobs:
       - run:
           name: guard+fetch+build+attest
           command: |
-            python3 dispatch_guard.py r44-ladder-redbook-qcheck
+            python3 dispatch_guard.py r44-adjudication-screen240
             command -v gcc >/dev/null || (sudo apt-get update && sudo apt-get install -y build-essential)
             curl -sL -o pika.zip https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2023-03-05/Pikafish.2023-03-05.zip
             echo "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769  pika.zip" | sha256sum -c -
@@ -23,19 +23,23 @@ jobs:
             mv pika-elo-tmp/pikafish.nnue pika-elo/pikafish.nnue
             chmod +x pika-elo/pikafish
             gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
-            MODE=attest SHARD_ID=<< parameters.idx >> python3 run_r44_ladder.py
+            MODE=attest MANIFEST=match_manifest_rules_screen.json python3 run_r44_ladder.py
       - run:
           name: play
           no_output_timeout: 58m
           command: |
-            MODE=play POOL=circleci SHARD_ID=<< parameters.idx >> GAMES=320 POOL_SIZE=4 OUT_DIR=out-<< parameters.idx >> python3 -u run_r44_ladder.py
+            S=<< parameters.idx >>
+            if [ "$S" -lt 12 ]; then COLOR=red; K=$S; else COLOR=black; K=$((S-12)); fi
+            IDXS=$(python3 -c "k=$K;print(','.join(str(i) for i in range(k*10,(k+1)*10)))")
+            echo "shard $S color $COLOR idxs $IDXS"
+            MODE=play MANIFEST=match_manifest_rules_screen.json POOL=circleci COLOR=$COLOR IDXS=$IDXS SHARD_INDEX=$S SHARD_TOTAL=24 GAMES=120 POOL_SIZE=4 OUT_DIR=out-$S python3 -u run_r44_ladder.py
       - store_artifacts:
           path: out-<< parameters.idx >>
 workflows:
   version: 2
-  ladder44:
+  rules240:
     when: {equal: ["yes", << pipeline.parameters.run_wave >>]}
     jobs:
       - shard:
-          matrix: {parameters: {idx: ["2","3","8","9","14","15","20","21","26","27","32","33","38","39","44","45","50","51","56","57","62","63","68","69","74","75","80","81","86","87","92","93","98","99","102","103","106","107","110","111","114","115","118","119","122","123","126","127"]}}
-          filters: {branches: {only: ladder/r44-redbook-qcheck}}
+          matrix: {parameters: {idx: ["0","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23"]}}
+          filters: {branches: {only: screen/r44-adjudication-240}}
