@@ -63,6 +63,9 @@ def _load():
     lib.cs_seen_clear.restype = None
     lib.cs_seen_add.restype = None
     lib.cs_seen_add.argtypes = [ctypes.c_char_p]
+    lib.cs_banned_clear.restype = None
+    lib.cs_banned_add.restype = None
+    lib.cs_banned_add.argtypes = [ctypes.c_int]
     lib.cs_set_flags.restype = None
     lib.cs_set_flags.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_int]
     lib.cs_set_root_flags.restype = None
@@ -132,7 +135,7 @@ class Engine:
                  black_book=True, black_book_path='black-book-v2.json',
                  red_book=True, red_book_path='red-book-full.json',
                  qcheck=1, qcheck_hang=1, qthreat=0, qcheck_qdmax=-1,
-                 qcheck_evmax=0, threat_ext=0, bank_debt_guard=True):
+                 qcheck_evmax=0, threat_ext=0, bank_debt_guard=True, rules=True):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -238,6 +241,10 @@ class Engine:
         # 银行也不进这本账,跟审计口径(总节点/(名义*搜索手数))一致。
         # 账挂在引擎实例上:一局一个实例才对(银行本身也一样)。
         self.bank_debt_guard = bank_debt_guard
+        # r44 裁定守规矩(默认开,拐子 2026-12-19 拍板长将判负)。
+        # 调用方传 history=(positions,moves) 时,adjudication.py 算根层
+        # 禁着,C 根表硬拿掉;不传历史(指纹/验收集)行为逐位不变。
+        self.rules = rules
         self._bank_nominal = 0
         self._bank_spent = 0
         self._bank_moves = 0
@@ -303,7 +310,7 @@ class Engine:
         n = self._lib.cs_iter_times(buf, 128)
         return [buf[i] for i in range(min(n, 128))]
 
-    def best_move(self, board, color, seen=None, max_nodes=0):
+    def best_move(self, board, color, seen=None, max_nodes=0, history=None):
         lib = self._lib
         t_start = time.time()
         lib.cs_reset()
@@ -324,6 +331,13 @@ class Engine:
                               1 if self.rootreserve else 0)
         self.nodes = 0
         moves = _py.legal_moves(board, color)
+        _banned = {}
+        if self.rules and history is not None and moves:
+            import adjudication as _adj
+            _banned = _adj.losing_moves(board, color, history[0], history[1])
+            if len(_banned) >= len(moves):
+                _banned = {}  # 全禁不滤,宁可走也不崩(遥测会露)
+        self._last_banned = {_py.move_to_uci(k): v for k, v in _banned.items()}
         if not moves:
             self.last_stats = {'completed_depth': 0, 'book': False,
                                'nodes': 0, 'seconds': 0.0}
@@ -341,7 +355,7 @@ class Engine:
                     repeat = bool(seen) and _py.to_fen(board, 'b') in seen
                     board[bm[0]] = board[bm[1]]
                     board[bm[1]] = cap
-                    if not repeat:
+                    if not repeat and bm not in _banned:
                         self.last_stats = {
                             'completed_depth': 0, 'book': True,
                             'red_book': True, 'nodes': 0,
@@ -357,7 +371,7 @@ class Engine:
                 repeat = bool(seen) and _py.to_fen(board, 'b') in seen
                 board[bm[0]] = board[bm[1]]
                 board[bm[1]] = cap
-                if not repeat:
+                if not repeat and bm not in _banned:
                     self.last_stats = {
                         'completed_depth': 0, 'book': True, 'nodes': 0,
                         'seconds': round(time.time() - t_start, 3)}
@@ -374,12 +388,15 @@ class Engine:
                     repeat = bool(seen) and _py.to_fen(board, 'r') in seen
                     board[bm[0]] = board[bm[1]]
                     board[bm[1]] = cap
-                    if not repeat:
+                    if not repeat and bm not in _banned:
                         self.last_stats = {
                             'completed_depth': 0, 'book': True,
                             'black_book': True, 'nodes': 0,
                             'seconds': round(time.time() - t_start, 3)}
                         return bm, _py.evaluate(board)
+        lib.cs_banned_clear()
+        for _mv in _banned:
+            lib.cs_banned_add(_mv[0] * 90 + _mv[1])
         lib.cs_seen_clear()
         if seen:
             for fen in seen:
@@ -499,6 +516,7 @@ class Engine:
                 stats['bank_moves'] = self._bank_moves
                 stats['bank_cum_ratio'] = round(
                     self._bank_spent / self._bank_nominal, 6)
+        stats['banned'] = self._last_banned
         self.last_stats = stats
         m = out_move.value
         return (m // 90, m % 90), out_score.value

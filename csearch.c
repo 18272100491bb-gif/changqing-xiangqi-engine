@@ -1199,6 +1199,17 @@ static void cs_aspiration(int color, const int *rs_scores, const int *rs_moves,
 /* ---------------- 对外接口 ---------------- */
 void cs_seen_clear(void) { seen_n = 0; }
 
+/* r44 裁定禁着:Python adjudication.py 算好的根层禁着(走了判负,
+ * 含对方一手应着补全长将/长捉)。硬约束不是罚分:根着法表里直接
+ * 拿掉,搜索内部不感知历史也没关系,当前这手不可能送负。
+ * 全被禁时不滤(理论上不该发生,宁可走一手也不许无着崩掉)。 */
+static int banned_moves[512]; static int banned_n = 0;
+void cs_banned_clear(void) { banned_n = 0; }
+void cs_banned_add(int move) { if (banned_n < 512) banned_moves[banned_n++] = move; }
+static int is_banned(int move) {
+    for (int i=0;i<banned_n;i++) if (banned_moves[i]==move) return 1;
+    return 0;
+}
 void cs_seen_add(const char *fen) {
     if (seen_n < 600) {
         strncpy(seen_fens[seen_n], fen, 99);
@@ -1253,6 +1264,11 @@ int cs_root(const signed char *board, int color, int depth_cap,
     const char *rc_why = 0;
     int moves[MAXMV];
     int n = gen_legal(color, bd_in_check(color), 0, moves, pseudo_buf[MAXPLY]);
+    if (banned_n > 0 && n > 0) {
+        int kept = 0;
+        for (int i=0;i<n;i++) if (!is_banned(moves[i])) moves[kept++]=moves[i];
+        if (kept > 0) n = kept;
+    }
     if (g_trace) {
         tr_niter = 0; tr_nlegal = n < TR_MAXMV ? n : TR_MAXMV;
         for (int i = 0; i < tr_nlegal; i++) {
