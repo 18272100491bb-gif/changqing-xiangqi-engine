@@ -6,7 +6,7 @@ parameters:
 jobs:
   guard:
     docker: [{image: cimg/python:3.12}]
-    steps: [checkout, {run: python3 dispatch_guard.py r44-policy-label}]
+    steps: [checkout, {run: python3 dispatch_guard.py r44-policy-screen-label-w2}]
   shard:
     docker: [{image: cimg/python:3.12}]
     parameters: {idx: {type: string, default: "0"}}
@@ -15,7 +15,7 @@ jobs:
       - run:
           name: label
           no_output_timeout: 58m
-          command: bash policylabel/run_shard.sh << parameters.idx >> 90 2
+          command: bash policylabel/run_shard.sh << parameters.idx >> 45 2
       - store_artifacts:
           path: out-<< parameters.idx >>
 workflows:
@@ -24,8 +24,8 @@ workflows:
     when: {equal: ["yes", << pipeline.parameters.run_wave >>]}
     jobs:
       - guard:
-          filters: {branches: {only: labels/r44-policy-label}}
+          filters: {branches: {only: labels/r44-policy-screen-w2}}
       - shard:
           requires: [guard]
-          matrix: {parameters: {idx: ["10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39"]}}
-          filters: {branches: {only: labels/r44-policy-label}}
+          matrix: {parameters: {idx: []}}
+          filters: {branches: {only: labels/r44-policy-screen-w2}}
