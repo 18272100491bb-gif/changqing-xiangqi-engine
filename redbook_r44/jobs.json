@@ -1,2315 +1,5 @@
 [
  {
-  "name": "screen2-0",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "0/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-0/screen2-0.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-1",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "1/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-1/screen2-1.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-2",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "2/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-2/screen2-2.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-3",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "3/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-3/screen2-3.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-4",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "4/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-4/screen2-4.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-5",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "5/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-5/screen2-5.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-6",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "6/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-6/screen2-6.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-7",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "7/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-7/screen2-7.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-8",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "8/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-8/screen2-8.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-9",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "9/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-9/screen2-9.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-10",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "10/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-10/screen2-10.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-11",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "11/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-11/screen2-11.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-12",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "12/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-12/screen2-12.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-13",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "13/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-13/screen2-13.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-14",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "14/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-14/screen2-14.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-15",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "15/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-15/screen2-15.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-16",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "16/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-16/screen2-16.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-17",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "17/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-17/screen2-17.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-18",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "18/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-18/screen2-18.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-19",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "19/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-19/screen2-19.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-20",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "20/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-20/screen2-20.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-21",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "21/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-21/screen2-21.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-22",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "22/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-22/screen2-22.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-23",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "23/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-23/screen2-23.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-24",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "24/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-24/screen2-24.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-25",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "25/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-25/screen2-25.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-26",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "26/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-26/screen2-26.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-27",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "27/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-27/screen2-27.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-28",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "28/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-28/screen2-28.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-29",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "29/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-29/screen2-29.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-30",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "30/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-30/screen2-30.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-31",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "31/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-31/screen2-31.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-32",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "32/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-32/screen2-32.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-33",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "33/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-33/screen2-33.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-34",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "34/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-34/screen2-34.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-35",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "35/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-35/screen2-35.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-36",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "36/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-36/screen2-36.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-37",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "37/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-37/screen2-37.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-38",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "38/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-38/screen2-38.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-39",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "39/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-39/screen2-39.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-40",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "40/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-40/screen2-40.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-41",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "41/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-41/screen2-41.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-42",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "42/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-42/screen2-42.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-43",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "43/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-43/screen2-43.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-44",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "44/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-44/screen2-44.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-45",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "45/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-45/screen2-45.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-46",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "46/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-46/screen2-46.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-47",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "47/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-47/screen2-47.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-48",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "48/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-48/screen2-48.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-49",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "49/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-49/screen2-49.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-50",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "50/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-50/screen2-50.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-51",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "51/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-51/screen2-51.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-52",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "52/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-52/screen2-52.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-53",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "53/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-53/screen2-53.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-54",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "54/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-54/screen2-54.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-55",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "55/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-55/screen2-55.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-56",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "56/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-56/screen2-56.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-57",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "57/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-57/screen2-57.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-58",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "58/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-58/screen2-58.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-59",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "59/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-59/screen2-59.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-60",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "60/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-60/screen2-60.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-61",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "61/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-61/screen2-61.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-62",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "62/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-62/screen2-62.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-63",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "63/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-63/screen2-63.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-64",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "64/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-64/screen2-64.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-65",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "65/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-65/screen2-65.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-66",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "66/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-66/screen2-66.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-67",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "67/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-67/screen2-67.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-68",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "68/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-68/screen2-68.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-69",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "69/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-69/screen2-69.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-70",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "70/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-70/screen2-70.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-71",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "71/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-71/screen2-71.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-72",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "72/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-72/screen2-72.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-73",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "73/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-73/screen2-73.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-74",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "74/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-74/screen2-74.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-75",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "75/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-75/screen2-75.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-76",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "76/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-76/screen2-76.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-77",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "77/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-77/screen2-77.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-78",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "78/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-78/screen2-78.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-79",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "79/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-79/screen2-79.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-80",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "80/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-80/screen2-80.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-81",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "81/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-81/screen2-81.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-82",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "82/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-82/screen2-82.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-83",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "83/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-83/screen2-83.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-84",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "84/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-84/screen2-84.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-85",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "85/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-85/screen2-85.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-86",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "86/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-86/screen2-86.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-87",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "87/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-87/screen2-87.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-88",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "88/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-88/screen2-88.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-89",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "89/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-89/screen2-89.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-90",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "90/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-90/screen2-90.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-91",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "91/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-91/screen2-91.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-92",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "92/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-92/screen2-92.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-93",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "93/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-93/screen2-93.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-94",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "94/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-94/screen2-94.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-95",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "95/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-95/screen2-95.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-96",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "96/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-96/screen2-96.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-97",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "97/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-97/screen2-97.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-98",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "98/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-98/screen2-98.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-99",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "99/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-99/screen2-99.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-100",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "100/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-100/screen2-100.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-101",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "101/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-101/screen2-101.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-102",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "102/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-102/screen2-102.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-103",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "103/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-103/screen2-103.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-104",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "104/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-104/screen2-104.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-105",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "105/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-105/screen2-105.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-106",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "106/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-106/screen2-106.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-107",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "107/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-107/screen2-107.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-108",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "108/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-108/screen2-108.jsonl"
-   ]
-  ]
- },
- {
-  "name": "screen2-109",
-  "elo": false,
-  "cmds": [
-   [
-    "screen",
-    "--entries",
-    "redbook_r44/entries2.json",
-    "--shard",
-    "109/120",
-    "--engine-nodes",
-    "6049792",
-    "--workers",
-    "2",
-    "--repo",
-    ".",
-    "--out",
-    "out-109/screen2-109.jsonl"
-   ]
-  ]
- },
- {
   "name": "screen2-110",
   "elo": false,
   "cmds": [
@@ -2326,7 +16,7 @@
     "--repo",
     ".",
     "--out",
-    "out-110/screen2-110.jsonl"
+    "out-0/screen2-110.jsonl"
    ]
   ]
  },
@@ -2347,7 +37,7 @@
     "--repo",
     ".",
     "--out",
-    "out-111/screen2-111.jsonl"
+    "out-1/screen2-111.jsonl"
    ]
   ]
  },
@@ -2368,7 +58,7 @@
     "--repo",
     ".",
     "--out",
-    "out-112/screen2-112.jsonl"
+    "out-2/screen2-112.jsonl"
    ]
   ]
  },
@@ -2389,7 +79,7 @@
     "--repo",
     ".",
     "--out",
-    "out-113/screen2-113.jsonl"
+    "out-3/screen2-113.jsonl"
    ]
   ]
  },
@@ -2410,7 +100,7 @@
     "--repo",
     ".",
     "--out",
-    "out-114/screen2-114.jsonl"
+    "out-4/screen2-114.jsonl"
    ]
   ]
  },
@@ -2431,7 +121,7 @@
     "--repo",
     ".",
     "--out",
-    "out-115/screen2-115.jsonl"
+    "out-5/screen2-115.jsonl"
    ]
   ]
  },
@@ -2452,7 +142,7 @@
     "--repo",
     ".",
     "--out",
-    "out-116/screen2-116.jsonl"
+    "out-6/screen2-116.jsonl"
    ]
   ]
  },
@@ -2473,7 +163,7 @@
     "--repo",
     ".",
     "--out",
-    "out-117/screen2-117.jsonl"
+    "out-7/screen2-117.jsonl"
    ]
   ]
  },
@@ -2494,7 +184,7 @@
     "--repo",
     ".",
     "--out",
-    "out-118/screen2-118.jsonl"
+    "out-8/screen2-118.jsonl"
    ]
   ]
  },
@@ -2515,7 +205,254 @@
     "--repo",
     ".",
     "--out",
-    "out-119/screen2-119.jsonl"
+    "out-9/screen2-119.jsonl"
+   ]
+  ]
+ },
+ {
+  "name": "screen-rescue-0",
+  "elo": false,
+  "cmds": [
+   [
+    "screen",
+    "--entries",
+    "redbook_r44/entries-rescue.json",
+    "--shard",
+    "0/3",
+    "--engine-nodes",
+    "6049792",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-10/screen-rescue-0.jsonl"
+   ]
+  ]
+ },
+ {
+  "name": "screen-rescue-1",
+  "elo": false,
+  "cmds": [
+   [
+    "screen",
+    "--entries",
+    "redbook_r44/entries-rescue.json",
+    "--shard",
+    "1/3",
+    "--engine-nodes",
+    "6049792",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-11/screen-rescue-1.jsonl"
+   ]
+  ]
+ },
+ {
+  "name": "screen-rescue-2",
+  "elo": false,
+  "cmds": [
+   [
+    "screen",
+    "--entries",
+    "redbook_r44/entries-rescue.json",
+    "--shard",
+    "2/3",
+    "--engine-nodes",
+    "6049792",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-12/screen-rescue-2.jsonl"
+   ]
+  ]
+ },
+ {
+  "name": "probe-old-g3g4-0",
+  "elo": true,
+  "cmds": [
+   [
+    "probe",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "250",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-13/probe-old-g3g4-0.json"
+   ]
+  ]
+ },
+ {
+  "name": "probe-old-g3g4-1",
+  "elo": true,
+  "cmds": [
+   [
+    "probe",
+    "--side",
+    "r",
+    "--opening",
+    "g3g4",
+    "--sims",
+    "250",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-14/probe-old-g3g4-1.json"
+   ]
+  ]
+ },
+ {
+  "name": "probe-old-c3c4-0",
+  "elo": true,
+  "cmds": [
+   [
+    "probe",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "250",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-15/probe-old-c3c4-0.json"
+   ]
+  ]
+ },
+ {
+  "name": "probe-old-c3c4-1",
+  "elo": true,
+  "cmds": [
+   [
+    "probe",
+    "--side",
+    "r",
+    "--opening",
+    "c3c4",
+    "--sims",
+    "250",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-16/probe-old-c3c4-1.json"
+   ]
+  ]
+ },
+ {
+  "name": "probe-old-b2e2-0",
+  "elo": true,
+  "cmds": [
+   [
+    "probe",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "250",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-17/probe-old-b2e2-0.json"
+   ]
+  ]
+ },
+ {
+  "name": "probe-old-b2e2-1",
+  "elo": true,
+  "cmds": [
+   [
+    "probe",
+    "--side",
+    "r",
+    "--opening",
+    "b2e2",
+    "--sims",
+    "250",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-18/probe-old-b2e2-1.json"
+   ]
+  ]
+ },
+ {
+  "name": "probe-old-h2e2-0",
+  "elo": true,
+  "cmds": [
+   [
+    "probe",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "250",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-19/probe-old-h2e2-0.json"
+   ]
+  ]
+ },
+ {
+  "name": "probe-old-h2e2-1",
+  "elo": true,
+  "cmds": [
+   [
+    "probe",
+    "--side",
+    "r",
+    "--opening",
+    "h2e2",
+    "--sims",
+    "250",
+    "--max-ply",
+    "20",
+    "--workers",
+    "2",
+    "--repo",
+    ".",
+    "--out",
+    "out-20/probe-old-h2e2-1.json"
    ]
   ]
  }
