@@ -1,0 +1,194 @@
+[
+ {
+  "name": "positions-0",
+  "cmds": [
+   [
+    "redbook_validate/gen_positions.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--sims",
+    "140",
+    "--target",
+    "100",
+    "--workers",
+    "2",
+    "--shard",
+    "0/8",
+    "--out",
+    "out-0/positions-part-0.json"
+   ]
+  ]
+ },
+ {
+  "name": "positions-1",
+  "cmds": [
+   [
+    "redbook_validate/gen_positions.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--sims",
+    "140",
+    "--target",
+    "100",
+    "--workers",
+    "2",
+    "--shard",
+    "1/8",
+    "--out",
+    "out-1/positions-part-1.json"
+   ]
+  ]
+ },
+ {
+  "name": "positions-2",
+  "cmds": [
+   [
+    "redbook_validate/gen_positions.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--sims",
+    "140",
+    "--target",
+    "100",
+    "--workers",
+    "2",
+    "--shard",
+    "2/8",
+    "--out",
+    "out-2/positions-part-2.json"
+   ]
+  ]
+ },
+ {
+  "name": "positions-3",
+  "cmds": [
+   [
+    "redbook_validate/gen_positions.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--sims",
+    "140",
+    "--target",
+    "100",
+    "--workers",
+    "2",
+    "--shard",
+    "3/8",
+    "--out",
+    "out-3/positions-part-3.json"
+   ]
+  ]
+ },
+ {
+  "name": "positions-4",
+  "cmds": [
+   [
+    "redbook_validate/gen_positions.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--sims",
+    "140",
+    "--target",
+    "100",
+    "--workers",
+    "2",
+    "--shard",
+    "4/8",
+    "--out",
+    "out-4/positions-part-4.json"
+   ]
+  ]
+ },
+ {
+  "name": "positions-5",
+  "cmds": [
+   [
+    "redbook_validate/gen_positions.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--sims",
+    "140",
+    "--target",
+    "100",
+    "--workers",
+    "2",
+    "--shard",
+    "5/8",
+    "--out",
+    "out-5/positions-part-5.json"
+   ]
+  ]
+ },
+ {
+  "name": "positions-6",
+  "cmds": [
+   [
+    "redbook_validate/gen_positions.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--sims",
+    "140",
+    "--target",
+    "100",
+    "--workers",
+    "2",
+    "--shard",
+    "6/8",
+    "--out",
+    "out-6/positions-part-6.json"
+   ]
+  ]
+ },
+ {
+  "name": "positions-7",
+  "cmds": [
+   [
+    "redbook_validate/gen_positions.py",
+    "--book",
+    "redbook_validate/red-book.json",
+    "--repo",
+    ".",
+    "--elo-bin",
+    "pika-elo/pikafish",
+    "--sims",
+    "140",
+    "--target",
+    "100",
+    "--workers",
+    "2",
+    "--shard",
+    "7/8",
+    "--out",
+    "out-7/positions-part-7.json"
+   ]
+  ]
+ }
+]
