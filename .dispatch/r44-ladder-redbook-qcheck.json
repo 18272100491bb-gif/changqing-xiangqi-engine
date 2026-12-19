@@ -1,0 +1,10 @@
+{
+ "id": "r44-ladder-redbook-qcheck",
+ "split": {
+  "actions": 32,
+  "circleci": 48,
+  "gitlab": 80
+ },
+ "by": "主线",
+ "issued_at": "2026-12-19T03:31:27+00:00"
+}

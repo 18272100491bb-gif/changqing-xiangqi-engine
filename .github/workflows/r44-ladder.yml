@@ -1,0 +1,33 @@
+name: r44-ladder-redbook-qcheck
+on:
+  push: {branches: [ladder/r44-redbook-qcheck]}
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {run: python3 dispatch_guard.py r44-ladder-redbook-qcheck}]
+  shard:
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [4, 5, 10, 11, 16, 17, 22, 23, 28, 29, 34, 35, 40, 41, 46, 47, 52, 53, 58, 59, 64, 65, 70, 71, 76, 77, 82, 83, 88, 89, 94, 95]
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch Pikafish
+        run: |
+          curl -sL -o pika.zip https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2023-03-05/Pikafish.2023-03-05.zip
+          echo "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769  pika.zip" | sha256sum -c -
+          mkdir -p pika-elo
+          python3 -c "import zipfile;z=zipfile.ZipFile('pika.zip');z.extract('Linux/pikafish','pika-elo-tmp');z.extract('pikafish.nnue','pika-elo-tmp')"
+          mv pika-elo-tmp/Linux/pikafish pika-elo/pikafish
+          mv pika-elo-tmp/pikafish.nnue pika-elo/pikafish.nnue
+          chmod +x pika-elo/pikafish
+      - run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          MODE=attest SHARD_ID=${{ matrix.idx }} python3 run_r44_ladder.py
+          MODE=play POOL=actions SHARD_ID=${{ matrix.idx }} GAMES=320 POOL_SIZE=4 OUT_DIR=out-${{ matrix.idx }} python3 -u run_r44_ladder.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'ladder44-${{ matrix.idx }}', path: "out-${{ matrix.idx }}/", if-no-files-found: warn}
