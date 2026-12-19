@@ -1,0 +1,29 @@
+stages: [.pre, run]
+default:
+  tags: [saas-linux-small-amd64]
+  interruptible: false
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_PIPELINE_SOURCE == "trigger"'
+    - if: '$CI_PIPELINE_SOURCE == "api"'
+    - when: never
+guard:
+  stage: .pre
+  image: python:3.12-slim
+  script: python3 dispatch_guard.py r44-tt-calibration-w2
+shard:
+  stage: run
+  needs: [guard]
+  image: python:3.12
+  timeout: 2h
+  parallel:
+    matrix:
+      - IDX: ["135", "136", "137", "138", "139", "140", "141", "142", "143", "144", "145", "146", "147", "148", "149", "150", "151", "152", "153", "154", "155", "156", "157", "158", "159", "160", "161", "162", "163", "164", "165", "166", "167", "168", "169"]
+  script:
+    - gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+    - OUT_DIR=out-$IDX python3 -u ttcal/run_tt.py $IDX
+  artifacts:
+    when: always
+    paths: ["out-$IDX/"]
+    expire_in: 30 days
