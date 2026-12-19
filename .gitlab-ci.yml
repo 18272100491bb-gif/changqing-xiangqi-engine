@@ -11,7 +11,7 @@ workflow:
 guard:
   stage: .pre
   image: python:3.12-slim
-  script: python3 dispatch_guard.py r44-fixed-nodes
+  script: python3 dispatch_guard.py r44-fixed-nodes-v2
 shard:
   stage: run
   needs: [guard]
