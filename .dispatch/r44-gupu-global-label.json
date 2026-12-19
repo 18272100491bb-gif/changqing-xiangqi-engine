@@ -1,0 +1,10 @@
+{
+ "id": "r44-gupu-global-label",
+ "split": {
+  "actions": 19,
+  "circleci": 30,
+  "gitlab": 50
+ },
+ "by": "patrol-global-label",
+ "issued_at": "2026-12-19T06:58:58+00:00"
+}
