@@ -6,7 +6,7 @@ parameters:
 jobs:
   guard:
     docker: [{image: cimg/python:3.12}]
-    steps: [checkout, {run: python3 dispatch_guard.py r44-losses-label}]
+    steps: [checkout, {run: python3 dispatch_guard.py r44-losses-label-c2}]
   shard:
     docker: [{image: cimg/python:3.12}]
     resource_class: medium
@@ -16,14 +16,14 @@ jobs:
       - run:
           name: shard
           no_output_timeout: 55m
-          command: bash losseslabel/run_shard.sh << parameters.shard >> 13
-      - store_artifacts: {path: out-<< parameters.shard >>}
+          command: bash losseslabel/run_shard.sh << parameters.shard >> 13 2
+      - store_artifacts: {when: always, path: out-<< parameters.shard >>}
 workflows:
   main:
     when: {equal: ["yes", << pipeline.parameters.run_wave >>]}
     jobs:
-      - guard: {filters: {branches: {only: labels/r44-losses}}}
+      - guard: {filters: {branches: {only: labels/r44-losses-c2}}}
       - shard:
           requires: [guard]
           matrix: {parameters: {shard: [4, 5, 6, 7, 8, 9, 10, 11, 12]}}
-          filters: {branches: {only: labels/r44-losses}}
+          filters: {branches: {only: labels/r44-losses-c2}}
