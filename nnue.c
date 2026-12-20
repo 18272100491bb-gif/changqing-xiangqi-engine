@@ -55,6 +55,36 @@ static float g_out_b = 0.0f;
 static int g_nn_loaded = 0;
 static char g_nn_path[512] = "";
 
+/* r44 手工威胁旁路（CQNN3 = CQNN2 折叠主干 + 威胁块，开关默认关）。
+ * 特征语义以训练侧 round44/collision-census/threats.py + eyes/prep.py
+ * 为真相（本文件威胁节逐条对），眼睛干净重测 +41/+61 就是这套：
+ * T1 打敌子对（攻方相对行棋方/攻子种/目标种/目标有没有根，打将帅的
+ * 砍掉）、D1 守己子对、24 稠密计数（炮架/马腿/象眼/将帅隔子），
+ * 占用率砍完重编号。砍法不写死在 C 里——t1_map/d1_map/dense_idx
+ * 随权重文件走，训练线换教材换砍法都不用改引擎、更没机会两边
+ * 各抄一份抄岔。重复 id 保留重复（训练 EmbeddingBag sum 就是这么
+ * 吃的，两个车打同一个无根炮是两份权重，不是笔误）。稠密项按
+ * 文件里的 mu/sd 标准化（训练教材上算的），旁路和主干在取整前
+ * 相加。开关关着时威胁代码一步不走，分数跟 r44 逐位一致；
+ * 开着却没加载 CQNN3 直接 abort，不静默少算旁路。 */
+#define NN_T1_RAW 196
+#define NN_D1_RAW 98
+#define NN_DENSE_RAW 24
+static int g_threat_on = 0;
+static int g_threat_loaded = 0;
+static int g_th_nsparse = 0, g_th_ndense = 0;
+static short g_th_t1_map[NN_T1_RAW];   /* -1=砍了（含打将帅） */
+static short g_th_d1_map[NN_D1_RAW];   /* 值已含稀疏偏移 */
+static short g_th_dense_idx[NN_DENSE_RAW];
+static float *g_th_tsp = NULL, *g_th_tdn = NULL;
+static float *g_th_mu = NULL, *g_th_sd = NULL;
+static float g_th_bias = 0.0f;
+static long long g_th_evals = 0;
+void nnue_set_threat(int on) { g_threat_on = on; }
+int nnue_get_threat(void) { return g_threat_on; }
+long long nnue_threat_evals(void) { return g_th_evals; }
+void nnue_threat_reset_counters(void) { g_th_evals = 0; }
+
 /* 返回 0 成功；负数 = 拒绝加载（原因打 stderr），调用方必须当硬错误。
  * 同路径重复加载直接返回 0：比赛进程里红黑两臂交替走，每步调
  * best_move 都会声明自己要的权重路径，不能每步真读一遍盘。 */
@@ -77,9 +107,11 @@ int nnue_load(const char *path) {
         ver = 1; feat = NN_FEAT_V1;
     } else if (memcmp(magic, "CQNN2\0\0\0", 8) == 0 && iv[0] == 2) {
         ver = 2; feat = NN_FEAT_V2;
+    } else if (memcmp(magic, "CQNN3\0\0\0", 8) == 0 && iv[0] == 3) {
+        ver = 3; feat = NN_FEAT_V2;  /* 主干就是 CQNN2，后面跟威胁块 */
     } else {
         fprintf(stderr, "NNUE: bad magic/version in %s "
-                        "(want CQNN1 v1 or CQNN2 v2)\n", path);
+                        "(want CQNN1 v1, CQNN2 v2 or CQNN3 v3)\n", path);
         fclose(f); return -3;
     }
     if (iv[1] != feat || iv[2] != NN_ACC || iv[3] != NN_L1 ||
@@ -114,6 +146,63 @@ int nnue_load(const char *path) {
     if (fread(&g_out_b, sizeof(float), 1, f) != 1) {
         fprintf(stderr, "NNUE: missing output bias in %s\n", path);
         fclose(f); g_nn_loaded = 0; return -6;
+    }
+    g_threat_loaded = 0;
+    if (ver == 3) {
+        /* 威胁块：int32 nsparse,ndense；int16 t1_map[196],d1_map[98],
+         * dense_idx[ndense]；float32 tsp[nsparse],tdn[ndense],bias,
+         * mu[ndense],sd[ndense]。导出侧是 combo/export_cqnn3.py，
+         * 两边对不上就在这里拒绝，不带病跑。 */
+        int32_t tv[2];
+        if (fread(tv, 4, 2, f) != 2 || tv[0] <= 0 ||
+            tv[0] > NN_T1_RAW + NN_D1_RAW || tv[1] <= 0 ||
+            tv[1] > NN_DENSE_RAW) {
+            fprintf(stderr, "NNUE: bad threat dims in %s\n", path);
+            fclose(f); g_nn_loaded = 0; return -9;
+        }
+        g_th_nsparse = tv[0]; g_th_ndense = tv[1];
+        if (fread(g_th_t1_map, 2, NN_T1_RAW, f) != NN_T1_RAW ||
+            fread(g_th_d1_map, 2, NN_D1_RAW, f) != NN_D1_RAW ||
+            fread(g_th_dense_idx, 2, g_th_ndense, f) != (size_t)g_th_ndense) {
+            fprintf(stderr, "NNUE: truncated threat maps in %s\n", path);
+            fclose(f); g_nn_loaded = 0; return -9;
+        }
+        for (int i = 0; i < NN_T1_RAW; i++)
+            if (g_th_t1_map[i] < -1 || g_th_t1_map[i] >= g_th_nsparse) goto th_bad;
+        for (int i = 0; i < NN_D1_RAW; i++)
+            if (g_th_d1_map[i] < -1 || g_th_d1_map[i] >= g_th_nsparse) goto th_bad;
+        for (int i = 0; i < g_th_ndense; i++)
+            if (g_th_dense_idx[i] < 0 || g_th_dense_idx[i] >= NN_DENSE_RAW) goto th_bad;
+        {
+            float **td[4] = {&g_th_tsp, &g_th_tdn, &g_th_mu, &g_th_sd};
+            size_t tc[4] = {(size_t)g_th_nsparse, (size_t)g_th_ndense,
+                            (size_t)g_th_ndense, (size_t)g_th_ndense};
+            /* 盘上顺序 tsp,tdn,bias,mu,sd：bias 夹在 tdn 和 mu 中间 */
+            for (int k = 0; k < 4; k++) {
+                free(*td[k]);
+                *td[k] = (float *)malloc(tc[k] * sizeof(float));
+                if (!*td[k] || fread(*td[k], sizeof(float), tc[k], f) != tc[k]) {
+                    fprintf(stderr, "NNUE: truncated threat weights in %s\n", path);
+                    fclose(f); g_nn_loaded = 0; return -9;
+                }
+                if (k == 1 && fread(&g_th_bias, sizeof(float), 1, f) != 1) {
+                    fprintf(stderr, "NNUE: missing threat bias in %s\n", path);
+                    fclose(f); g_nn_loaded = 0; return -9;
+                }
+            }
+            for (int k = 0; k < 4; k++)
+                for (size_t i = 0; i < tc[k]; i++)
+                    if (!isfinite((*td[k])[i])) goto th_bad;
+            if (!isfinite(g_th_bias)) goto th_bad;
+            for (int i = 0; i < g_th_ndense; i++)
+                if (!(g_th_sd[i] > 0.0f)) goto th_bad;
+        }
+        g_threat_loaded = 1;
+        if (0) {
+        th_bad:
+            fprintf(stderr, "NNUE: bad threat block in %s\n", path);
+            fclose(f); g_nn_loaded = 0; return -9;
+        }
     }
     /* 尾巴必须干净：多出来的字节说明布局理解错了，不许装没看见。 */
     if (fgetc(f) != EOF) {
@@ -217,8 +306,8 @@ static void nn_acc_full(const signed char *b, float acc[2][NN_ACC]) {
         if (p < 0) continue;
         /* 红视角：红子 rel=0，黑子 rel=1；黑视角 rel 对调、只翻 y。
          * 下标全走 nn_feat（v1/v2 按加载版本选），跟增量版同一张表。 */
-        int fr = nn_feat[g_nn_version - 1][0][p][i];
-        int fb = nn_feat[g_nn_version - 1][1][p][i];
+        int fr = nn_feat[g_nn_version >= 2 ? 1 : 0][0][p][i];
+        int fb = nn_feat[g_nn_version >= 2 ? 1 : 0][1][p][i];
         const float *wr = g_ft_w + (size_t)fr * NN_ACC;
         const float *wb = g_ft_w + (size_t)fb * NN_ACC;
         for (int j = 0; j < NN_ACC; j++) acc[0][j] += wr[j];
@@ -260,12 +349,189 @@ static int nn_round(double s) {
     return (int)(s >= 0.0 ? s + 0.5 : s - 0.5);
 }
 
+
+/* ===================================================================
+ * r44 手工威胁特征（按子枚举攻守对，不逐格问 attacked——aux 线
+ * 实测笨办法贵十倍）。语义逐条照训练侧 threats.py extract()，
+ * 两处跟 aux 的 bench_threat.c 不一样、别照 bench 改回来：
+ * 1) cannon_atk 只数炮打着的敌子，bench 把架后有子（含己子）全数了；
+ * 2) 马腿被塞数的是四个正交邻格里在盘上且有子的，不管那条腿的
+ *    两个落点在不在盘上（马贴边、腿在盘上落点全出界也算塞），
+ *    bench 先过滤落点才数腿，贴边的马会少数。
+ * 其余口径：伪合法攻击（车停第一子、炮隔恰一架、马看腿、象看眼
+ * 不过河、仕将限九宫、兵过河才横），有根=目标格被己方任一子
+ * 伪合法守着（虚守/回吃合法性不算，训练就是这个口径，C 不许
+ * 自作主张变聪明）。行棋方相对：rel 0=行棋方 1=对方，坐标用
+ * 绝对盘面算攻击、rel 只进编号，跟训练侧先翻到行棋方视角等价
+ * （对拍在 combo/parity_threat.py，全集逐局面比对）。
+ * =================================================================== */
+
+/* ids 至少 720 格，dense 24 格。raw_mode=0 给训练 sp 口径（砍打
+ * 将帅 T1、过映射表、重复保留），=1 给原始口径（T1 0..195 含打
+ * 将帅、D1 196+0..97），对拍两层都验。返回 id 数。 */
+int nn_threat_feats(const signed char *b, int stm, int *ids, int *dense,
+                    int raw_mode) {
+    static const int DIRS[4][2] = {{1,0},{-1,0},{0,1},{0,-1}};
+    /* 攻守对：攻方颜色/子种、目标格/颜色/子种 */
+    int pc[720], pt[720], ps[720], qc[720], qt[720], np = 0;
+    int king[2] = {-1, -1};
+    for (int i = 0; i < NN_DENSE_RAW; i++) dense[i] = 0;
+    for (int i = 0; i < 90; i++) {
+        int p = b[i];
+        if (p < 0) continue;
+        int color = p < 7 ? 0 : 1, t = p % 7;
+        int rel = color == stm ? 0 : 1;
+        int x = i % 9, y = i / 9;
+        if (t == 4) king[color] = i;
+#define TH_ADD(to) do { int _to = (to); if (b[_to] >= 0 && np < 720) { \
+        pc[np] = color; pt[np] = t; ps[np] = _to; \
+        qc[np] = b[_to] < 7 ? 0 : 1; qt[np] = b[_to] % 7; np++; } } while (0)
+        if (t == 0) {            /* 车：停第一子 */
+            for (int d = 0; d < 4; d++) {
+                int nx = x, ny = y;
+                for (;;) {
+                    nx += DIRS[d][0]; ny += DIRS[d][1];
+                    if (nx < 0 || nx > 8 || ny < 0 || ny > 9) break;
+                    if (b[ny*9+nx] >= 0) { TH_ADD(ny*9+nx); break; }
+                }
+            }
+        } else if (t == 5) {     /* 炮：隔恰一架打架后第一子 */
+            for (int d = 0; d < 4; d++) {
+                int screen = -1, target = -1, nx = x, ny = y;
+                for (;;) {
+                    nx += DIRS[d][0]; ny += DIRS[d][1];
+                    if (nx < 0 || nx > 8 || ny < 0 || ny > 9) break;
+                    int to = ny*9+nx;
+                    if (b[to] < 0) continue;
+                    if (screen < 0) screen = to;
+                    else { target = to; break; }
+                }
+                if (screen < 0) { dense[rel*9+4]++; continue; }
+                dense[rel*9 + ((b[screen] < 7 ? 0 : 1) == color ? 1 : 2)]++;
+                if (target < 0) dense[rel*9+3]++;
+                else {
+                    TH_ADD(target);
+                    if ((b[target] < 7 ? 0 : 1) != color) dense[rel*9+0]++;
+                }
+            }
+        } else if (t == 1) {     /* 马：腿先数（邻格口径），再走 */
+            int blocked = 0;
+            for (int d = 0; d < 4; d++) {
+                int lx = x + DIRS[d][0], ly = y + DIRS[d][1];
+                if (lx >= 0 && lx < 9 && ly >= 0 && ly < 10 &&
+                    b[ly*9+lx] >= 0) blocked++;
+            }
+            dense[rel*9+5] += blocked;
+            if (blocked >= 2) dense[rel*9+6]++;
+            static const int KD[8][4] = {{1,-2,0,-1},{-1,-2,0,-1},
+                {1,2,0,1},{-1,2,0,1},{2,-1,1,0},{2,1,1,0},
+                {-2,1,-1,0},{-2,-1,-1,0}};
+            for (int k = 0; k < 8; k++) {
+                int nx = x + KD[k][0], ny = y + KD[k][1];
+                if (nx < 0 || nx > 8 || ny < 0 || ny > 9) continue;
+                if (b[(y+KD[k][3])*9 + (x+KD[k][2])] >= 0) continue;
+                TH_ADD(ny*9+nx);
+            }
+        } else if (t == 2) {     /* 象：看眼、不过河 */
+            static const int BD[4][2] = {{2,2},{2,-2},{-2,2},{-2,-2}};
+            int eyes = 0, alive = 0;
+            for (int k = 0; k < 4; k++) {
+                int nx = x + BD[k][0], ny = y + BD[k][1];
+                if (nx < 0 || nx > 8 || ny < 0 || ny > 9) continue;
+                if (color == 0 ? ny < 5 : ny > 4) continue;
+                if (b[(y+BD[k][1]/2)*9 + (x+BD[k][0]/2)] >= 0) eyes++;
+                else { alive++; TH_ADD(ny*9+nx); }
+            }
+            dense[rel*9+7] += eyes;
+            if (!alive) dense[rel*9+8]++;
+        } else if (t == 3) {     /* 仕：九宫斜 */
+            static const int AD[4][2] = {{1,1},{1,-1},{-1,1},{-1,-1}};
+            for (int k = 0; k < 4; k++) {
+                int nx = x + AD[k][0], ny = y + AD[k][1];
+                if (nx < 3 || nx > 5) continue;
+                if (color == 0 ? (ny < 7 || ny > 9) : (ny < 0 || ny > 2))
+                    continue;
+                TH_ADD(ny*9+nx);
+            }
+        } else if (t == 4) {     /* 将：九宫直（照面不进攻击对） */
+            for (int d = 0; d < 4; d++) {
+                int nx = x + DIRS[d][0], ny = y + DIRS[d][1];
+                if (nx < 3 || nx > 5) continue;
+                if (color == 0 ? (ny < 7 || ny > 9) : (ny < 0 || ny > 2))
+                    continue;
+                TH_ADD(ny*9+nx);
+            }
+        } else {                 /* 兵：过河才横 */
+            int ny = y + (color == 0 ? -1 : 1);
+            if (ny >= 0 && ny < 10) TH_ADD(ny*9+x);
+            if (color == 0 ? y <= 4 : y >= 5) {
+                if (x > 0) TH_ADD(y*9+x-1);
+                if (x < 8) TH_ADD(y*9+x+1);
+            }
+        }
+#undef TH_ADD
+    }
+    /* 将帅隔子稠密（照面 len==0 只留 gen_same_file，跟训练同） */
+    if (king[0] >= 0 && king[1] >= 0 && king[0] % 9 == king[1] % 9) {
+        int x = king[0] % 9, c = 0, who = -1;
+        int y0 = king[0]/9 < king[1]/9 ? king[0]/9 : king[1]/9;
+        int y1 = king[0]/9 < king[1]/9 ? king[1]/9 : king[0]/9;
+        for (int y = y0 + 1; y < y1; y++)
+            if (b[y*9+x] >= 0) { c++; who = b[y*9+x] < 7 ? 0 : 1; }
+        dense[18] = 1;
+        if (c == 1) { dense[19] = 1; dense[who == stm ? 20 : 21] = 1; }
+        else if (c == 2) dense[22] = 1;
+        else if (c >= 3) dense[23] = 1;
+    }
+    /* 有根：目标格被目标方任一子伪合法守着 */
+    unsigned char defended[90] = {0};
+    for (int i = 0; i < np; i++) if (pc[i] == qc[i]) defended[ps[i]] = 1;
+    int n = 0;
+    for (int pass = 0; pass < 2; pass++)   /* 先 T1 后 D1，照 prep.py 的 sp 顺序 */
+        for (int i = 0; i < np; i++) {
+            int rel = pc[i] == stm ? 0 : 1;
+            if (pass == 0 && pc[i] != qc[i]) {
+                int raw = ((rel*7 + pt[i])*7 + qt[i])*2 + defended[ps[i]];
+                if (raw_mode) ids[n++] = raw;
+                else if (qt[i] != 4 && g_th_t1_map[raw] >= 0)
+                    ids[n++] = g_th_t1_map[raw];
+            } else if (pass == 1 && pc[i] == qc[i]) {
+                int raw = (rel*7 + pt[i])*7 + qt[i];
+                if (raw_mode) ids[n++] = NN_T1_RAW + raw;
+                else if (g_th_d1_map[raw] >= 0) ids[n++] = g_th_d1_map[raw];
+            }
+        }
+    return n;
+}
+
+/* 旁路分（红方视角咱分，未取整）。开关开着没威胁权重 = 程序错误，
+ * 直接 abort——静默少算旁路打出来的天梯分没法解释。 */
+static double nn_threat_eval_f(const signed char *b, int stm) {
+    if (!g_threat_loaded) {
+        fprintf(stderr, "NNUE: threat switch on but weights %s have no "
+                        "threat block (need CQNN3)\n", g_nn_path);
+        abort();
+    }
+    int ids[720], dense[NN_DENSE_RAW];
+    int n = nn_threat_feats(b, stm, ids, dense, 0);
+    g_th_evals++;
+    double raw = g_th_bias;
+    for (int i = 0; i < n; i++) raw += g_th_tsp[ids[i]];
+    for (int i = 0; i < g_th_ndense; i++)
+        raw += (double)g_th_tdn[i] *
+               ((dense[g_th_dense_idx[i]] - g_th_mu[i]) / g_th_sd[i]);
+    double score = raw * (double)g_nn_scale;   /* 行棋方咱分 */
+    return stm == 1 ? -score : score;
+}
+
 /* 网络分（红方视角，咱分，未取整），全量路径。stm = 0 红 1 黑。 */
 double nnue_eval_f(const signed char *b, int stm) {
     nn_require_weights("eval");
     float acc[2][NN_ACC];  /* [0]=红视角 [1]=黑视角 */
     nn_acc_full(b, acc);
-    return nn_forward(acc, stm);
+    double s = nn_forward(acc, stm);
+    if (g_threat_on) s += nn_threat_eval_f(b, stm);
+    return s;
 }
 
 int nnue_eval(const signed char *b, int stm) {
@@ -366,11 +632,11 @@ static void nn_inc_ensure(int level) {
         for (int v = 0; v < 2; v++) {
             const float *par = g_inc_acc[L - 1][v];
             float *acc = g_inc_acc[L][v];
-            const float *wf = g_ft_w + (size_t)nn_feat[g_nn_version - 1][v][piece][frm] * NN_ACC;
-            const float *wt = g_ft_w + (size_t)nn_feat[g_nn_version - 1][v][piece][to] * NN_ACC;
+            const float *wf = g_ft_w + (size_t)nn_feat[g_nn_version >= 2 ? 1 : 0][v][piece][frm] * NN_ACC;
+            const float *wt = g_ft_w + (size_t)nn_feat[g_nn_version >= 2 ? 1 : 0][v][piece][to] * NN_ACC;
             if (cap >= 0) {
                 const float *wc =
-                    g_ft_w + (size_t)nn_feat[g_nn_version - 1][v][cap][to] * NN_ACC;
+                    g_ft_w + (size_t)nn_feat[g_nn_version >= 2 ? 1 : 0][v][cap][to] * NN_ACC;
                 for (int j = 0; j < NN_ACC; j++)
                     acc[j] = par[j] - wf[j] + wt[j] - wc[j];
             } else {
@@ -415,6 +681,10 @@ double nn_inc_eval_f(const signed char *b, int level, int stm) {
         if (di) g_vf_int_diff++;
         if (di > g_vf_max_int) g_vf_max_int = di;
     }
+    /* 威胁旁路不进增量栈：攻守对一步棋能变一大片，增量维护的账
+     * 不划算，每次评估按子现算（速度账在 combo 报告）。验证模式
+     * 上面对拍的是主干累加器，旁路两条路共用同一份现算，不掺和。 */
+    if (g_threat_on) s += nn_threat_eval_f(b, stm);
     return s;
 }
 

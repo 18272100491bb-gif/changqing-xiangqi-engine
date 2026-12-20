@@ -104,6 +104,16 @@ double cs_nnue_eval_f(const signed char *b, int stm) {
     return nnue_eval_f(b, stm);
 }
 int cs_nnue_eval(const signed char *b, int stm) { return nnue_eval(b, stm); }
+/* r44 手工威胁旁路开关（默认关；开着必须加载 CQNN3，nnue.c 里硬查）。
+ * cs_threat_feats 是对拍接口：raw_mode 0=训练 sp 口径 1=原始 T1/D1。 */
+void cs_set_nnue_threat(int on) { nnue_set_threat(on); }
+int cs_get_nnue_threat(void) { return nnue_get_threat(); }
+long long cs_nnue_threat_evals(void) { return nnue_threat_evals(); }
+void cs_nnue_threat_reset(void) { nnue_threat_reset_counters(); }
+int cs_threat_feats(const signed char *b, int stm, int *ids, int *dense,
+                    int raw_mode) {
+    return nn_threat_feats(b, stm, ids, dense, raw_mode);
+}
 
 /* 第四十一轮增量累加器开关（默认关；只在 g_nnue 开着时有意义，
  * cengine 构造时拒绝"增量开、网络关"）。开关动作就是接/摘

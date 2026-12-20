@@ -103,6 +103,11 @@ def _load():
     lib.cs_set_nnue_inc.restype = None
     lib.cs_set_nnue_inc.argtypes = [ctypes.c_int]
     lib.cs_get_nnue_inc.restype = ctypes.c_int
+    lib.cs_set_nnue_threat.restype = None
+    lib.cs_set_nnue_threat.argtypes = [ctypes.c_int]
+    lib.cs_get_nnue_threat.restype = ctypes.c_int
+    lib.cs_nnue_threat_evals.restype = ctypes.c_longlong
+    lib.cs_nnue_threat_reset.restype = None
     _lib = lib
     return lib
 
@@ -130,7 +135,7 @@ class Engine:
     def __init__(self, depth=6, time_limit=6.0, use_book=True,
                  tt_mode='flat', mate_scan=True, tmfix=True,
                  qsfix=True, lazyeval=False, node_budget=6049792,
-                 nnue=True, nnue_weights='small-net2.bin', nnue_incremental=True, nnue_v2=True,
+                 nnue=True, nnue_weights='small-net2.bin', nnue_incremental=True, nnue_v2=True, nnue_threat=False,
                  rootfix=True, rootreserve=False, node_bank=True, rep_split=2, bank_ext_fix=True,
                  black_book=True, black_book_path='black-book-v2.json',
                  red_book=True, red_book_path='red-book-full.json',
@@ -189,6 +194,15 @@ class Engine:
         self.nnue_v2 = nnue_v2
         if nnue_v2 and not nnue:
             raise ValueError('nnue_v2=True requires nnue=True')
+        # r44 手工威胁旁路(默认关,关着与 r44 逐位一致)。开着只收
+        # CQNN3(折叠主干+威胁块);CQNN3 文件也可以关着跑,主干
+        # 就是 CQNN2,同权重开/关旁路正是干净的对照。C 侧开关是
+        # 全局量,每步重新声明,不继承对手臂。
+        self.nnue_threat = nnue_threat
+        if nnue_threat and not nnue:
+            raise ValueError('nnue_threat=True requires nnue=True')
+        if nnue_threat and not nnue_v2:
+            raise ValueError('nnue_threat=True requires nnue_v2=True (CQNN3 trunk is folded)')
         # 第四十一轮根层选着缺陷修复，2026-12-18 教练拍板转正：
         # rootfix 默认开、rootreserve 默认关。3,600 局三臂配对
         # （Actions 50053327727+续跑 50121866039）FIX−CTRL +13.46
@@ -295,6 +309,12 @@ class Engine:
                                f'{self.nnue_weights}')
         want = 2 if self.nnue_v2 else 1
         got = self._lib.cs_nnue_version()
+        if self.nnue_threat and got != 3:
+            raise RuntimeError(
+                f'nnue_threat=True needs CQNN3, {self.nnue_weights} '
+                f'is CQNN{got}. Refusing.')
+        if got == 3 and want == 2:
+            got = 2  # CQNN3 主干就是折叠 v2,旁路开/关由 nnue_threat 管
         if got != want:
             raise RuntimeError(
                 f'nnue version mismatch: nnue_v2={self.nnue_v2} wants '
@@ -327,6 +347,7 @@ class Engine:
         # 增量钩子同样每步重声明：摘/接钩子都会作废累加器栈，
         # cs_root 再从根刷新，对手臂的栈没有机会漏进来。
         lib.cs_set_nnue_inc(1 if self.nnue_incremental else 0)
+        lib.cs_set_nnue_threat(1 if self.nnue_threat else 0)
         lib.cs_set_root_flags(1 if self.rootfix else 0,
                               1 if self.rootreserve else 0)
         self.nodes = 0
