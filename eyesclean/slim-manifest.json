@@ -1,0 +1,147 @@
+{
+ "source": "../eyes/data.npz",
+ "keys": {
+  "old__fold_r": [
+   100161,
+   32
+  ],
+  "old__fold_b": [
+   100161,
+   32
+  ],
+  "old__align_r": [
+   100161,
+   32
+  ],
+  "old__align_b": [
+   100161,
+   32
+  ],
+  "old__side": [
+   100161
+  ],
+  "old__sparse": [
+   100161,
+   48
+  ],
+  "old__dense": [
+   100161,
+   24
+  ],
+  "leaf__fold_r": [
+   20858,
+   32
+  ],
+  "leaf__fold_b": [
+   20858,
+   32
+  ],
+  "leaf__align_r": [
+   20858,
+   32
+  ],
+  "leaf__align_b": [
+   20858,
+   32
+  ],
+  "leaf__side": [
+   20858
+  ],
+  "leaf__sparse": [
+   20858,
+   50
+  ],
+  "leaf__dense": [
+   20858,
+   24
+  ],
+  "leafho__fold_r": [
+   5141,
+   32
+  ],
+  "leafho__fold_b": [
+   5141,
+   32
+  ],
+  "leafho__align_r": [
+   5141,
+   32
+  ],
+  "leafho__align_b": [
+   5141,
+   32
+  ],
+  "leafho__side": [
+   5141
+  ],
+  "leafho__sparse": [
+   5141,
+   46
+  ],
+  "leafho__dense": [
+   5141,
+   24
+  ],
+  "oldho__fold_r": [
+   21402,
+   32
+  ],
+  "oldho__fold_b": [
+   21402,
+   32
+  ],
+  "oldho__align_r": [
+   21402,
+   32
+  ],
+  "oldho__align_b": [
+   21402,
+   32
+  ],
+  "oldho__side": [
+   21402
+  ],
+  "oldho__sparse": [
+   21402,
+   44
+  ],
+  "oldho__dense": [
+   21402,
+   24
+  ],
+  "ext__fold_r": [
+   43001,
+   32
+  ],
+  "ext__fold_b": [
+   43001,
+   32
+  ],
+  "ext__align_r": [
+   43001,
+   32
+  ],
+  "ext__align_b": [
+   43001,
+   32
+  ],
+  "ext__side": [
+   43001
+  ],
+  "ext__sparse": [
+   43001,
+   50
+  ],
+  "ext__dense": [
+   43001,
+   24
+  ],
+  "old__cp": [
+   100161
+  ],
+  "leaf__cp": [
+   20858
+  ]
+ },
+ "sha256": "0d01d7b483771da457bb763f9e4dbd742e20e24c59c168a8cf4699dda89dd707"
+}
