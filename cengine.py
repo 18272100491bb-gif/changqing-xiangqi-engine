@@ -135,7 +135,8 @@ class Engine:
                  black_book=True, black_book_path='black-book-v2.json',
                  red_book=True, red_book_path='red-book-full.json',
                  qcheck=1, qcheck_hang=1, qthreat=0, qcheck_qdmax=-1,
-                 qcheck_evmax=0, threat_ext=0, bank_debt_guard=True, rules=True):
+                 qcheck_evmax=0, threat_ext=0, bank_debt_guard=True, rules=True,
+                 check_order=False):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -241,6 +242,9 @@ class Engine:
         # 银行也不进这本账,跟审计口径(总节点/(名义*搜索手数))一致。
         # 账挂在引擎实例上:一局一个实例才对(银行本身也一样)。
         self.bank_debt_guard = bank_debt_guard
+        # r44 将军着排序+LMR不降深将军(默认关,关着逐位等于311b16c;
+        # 筛选没过教练拍板前不许翻默认)。C侧全局量,每步搜索前重设。
+        self.check_order = check_order
         # r44 裁定守规矩(默认开,拐子 2026-12-19 拍板长将判负)。
         # 调用方传 history=(positions,moves) 时,adjudication.py 算根层
         # 禁着,C 根表硬拿掉;不传历史(指纹/验收集)行为逐位不变。
@@ -422,6 +426,7 @@ class Engine:
         # (默认;repetition-gate 门实测,True 仍兼容=1)。无 seen 时不进搜索。
         lib.cs_set_rep(int(self.rep_split))
         lib.cs_set_qcheck(int(self.qcheck), int(self.qcheck_hang))
+        lib.cs_set_check_order(1 if self.check_order else 0)
         lib.cs_set_qthreat(int(self.qthreat))
         lib.cs_set_qcheck_bounds(int(self.qcheck_qdmax),
                                  int(self.qcheck_evmax))

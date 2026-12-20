@@ -251,6 +251,29 @@ static int gen_legal(int color, int checked, int captures_only,
     return o;
 }
 
+/* r44 将军着排序 + LMR 不降深将军（check_ordering 预注册，默认关，
+ * 关着逐位等于 311b16c）。唯一着探针钉死的病灶：38 个救命着 34 个
+ * 将军、只有 5 个吃子，可排序只认置换表/吃子/杀手/历史，安静将军
+ * 跟闲着一个待遇（中位排第 18 位）；LMR 也不豁免将军，正招线上
+ * 被降深没重搜的 29 次里 27 次砍的是将军着。一个开关两处：
+ *  1) order_into 里安静将军排在吃子之后、杀手之前
+ *     （95000+min(历史,5000)，吃子最低约 100500、杀手 90000；
+ *     开关开着时普通历史封顶 89999，免得攒大了反超）；
+ *  2) LMR 条件加「这手将军就不降深」（吃子本来不降，实际豁免的
+ *     正是安静将军）。空着裁剪和置换表没被证明是病灶，不动。
+ * 将军判定在棋盘上临时落子测对方将帅，不走 bd_make——那条路会
+ * 触发网络增量更新钩子，排序逐手调它太贵。闪将/飞将都算，口径
+ * 跟 bd_in_check 一样。 */
+static int g_check_order = 0;
+void cs_set_check_order(int on) { g_check_order = on; }
+static int gives_check(int frm, int to, int color, int opp_king) {
+    signed char piece = B[frm], cap = B[to];
+    B[to] = piece; B[frm] = EMPTY;
+    int chk = opp_king >= 0 && attacked(B, opp_king, color);
+    B[frm] = piece; B[to] = cap;
+    return chk;
+}
+
 /* ---------------- 排序（_order 对应） ---------------- */
 typedef struct { long long sc; int frm, to, packed; } Scored;
 
@@ -265,6 +288,7 @@ static int scored_cmp(const void *a, const void *b) {
 static void order_into(const int *moves, int n, int color, int ply,
                        int tt_move, int *out) {
     Scored buf[MAXMV];
+    int opp_king = g_check_order ? king_sq(color ^ 1) : -1;
     for (int i = 0; i < n; i++) {
         int packed = moves[i];
         int frm = packed / 90, to = packed % 90;
@@ -281,12 +305,16 @@ static void order_into(const int *moves, int n, int color, int ply,
                 if ((color == 0 && ty <= 2) || (color == 1 && ty >= 7))
                     sc -= 260;
             }
+        } else if (g_check_order && gives_check(frm, to, color, opp_king)) {
+            long long hs = history_tbl[color][frm][to];
+            sc = 95000 + (hs > 5000 ? 5000 : hs);
         } else if (ply < MAXPLY &&
                    ((killers_n[ply] > 0 && killers_mv[ply][0] == packed) ||
                     (killers_n[ply] > 1 && killers_mv[ply][1] == packed))) {
             sc = 90000;
         } else {
             sc = history_tbl[color][frm][to];
+            if (g_check_order && sc > 89999) sc = 89999;
         }
         buf[i].sc = sc; buf[i].frm = frm; buf[i].to = to;
         buf[i].packed = packed;
@@ -470,7 +498,8 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
             val = -cs_search(opp, depth - 1, -beta, -alpha, ply + 1,
                              nh, nbr, nbb, ext_left);
         } else {
-            if (i >= 6 && depth >= 3 && cap == EMPTY && ply > 0)
+            if (i >= 6 && depth >= 3 && cap == EMPTY && ply > 0 &&
+                !(g_check_order && bd_in_check(opp)))
                 val = -cs_search(opp, depth - 2, -alpha - 1, -alpha,
                                  ply + 1, nh, nbr, nbb, ext_left);
             else
