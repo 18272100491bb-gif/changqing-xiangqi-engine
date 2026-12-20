@@ -1,0 +1,10 @@
+{
+ "id": "r44-leaf-d24full",
+ "split": {
+  "actions": 20,
+  "circleci": 30,
+  "gitlab": 50
+ },
+ "by": "leaf-pilot",
+ "issued_at": "2026-12-20T01:51:57+00:00"
+}
