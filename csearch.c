@@ -1283,143 +1283,13 @@ static char rc_buf[65536];
 static int rc_ran = 0;
 void cs_set_rc(int permille, int margin, int mode) { g_rc_permille = permille; g_rc_margin = margin; g_rc_mode = mode; }
 const char *cs_rc_json(void) { return rc_ran ? rc_buf : "null"; }
-static void cs_recheck(int color, const int *rs_scores, const int *rs_moves,
-                       const int *rs_exact, int rs_n, uint64_t h0,
-                       int big_r, int big_b, int completed,
-                       int pv_move, int pv_score, const char *why,
-                       long long nodes_main,
-                       int *out_move, int *out_score) {
-    int idx[MAXMV];
-    for (int i = 0; i < rs_n; i++) idx[i] = i;
-    for (int i = 1; i < rs_n; i++) {
-        int k = idx[i], j = i - 1;
-        while (j >= 0 && rs_scores[idx[j]] < rs_scores[k]) { idx[j+1]=idx[j]; j--; }
-        idx[j+1] = k;
-    }
-    int nc = rs_n < 8 ? rs_n : 8;
-    int cand[8], old[8], was_exact[8], threat[8], exact[8], has[8], deep[8], hasdeep[8];
-    long long cnode[8], dnode[8];
-    int m = 0;
-    /* PV 排第一，其余按表序（前八名里剔 PV） */
-    cand[m]=pv_move; old[m]=pv_score; was_exact[m]=1; m++;
-    for (int i = 0; i < nc && m < 8; i++) {
-        if (rs_moves[idx[i]] == pv_move) continue;
-        cand[m]=rs_moves[idx[i]]; old[m]=rs_scores[idx[i]]; was_exact[m]=rs_exact[idx[i]]; m++;
-    }
-    nc = m;
-    for (int i = 0; i < nc; i++) {
-        bd_make(cand[i]); threat[i]=cs_mate_threat(color); bd_unmake();
-        has[i]=0; hasdeep[i]=0; exact[i]=0; deep[i]=0; cnode[i]=0; dnode[i]=0;
-    }
-    int all = 1;
-    for (int i = 0; i < nc; i++) {
-        int v;
-        if (cs_root_move_value(color, cand[i], completed, h0, big_r, big_b, &v)) { all=0; break; }
-        exact[i]=v; has[i]=1; cnode[i]=g_nodes;
-    }
-    long long nodes_rc = g_nodes;
-    if (all) {
-        /* 加深顺序: PV, 备选按复核分降序 */
-        int ord[8]; ord[0]=0; int no=1;
-        for (int i = 1; i < nc; i++) ord[no++]=i;
-        for (int i = 2; i < no; i++) { int k=ord[i],j=i-1;
-            while (j>=1 && exact[ord[j]] < exact[k]) { ord[j+1]=ord[j]; j--; } ord[j+1]=k; }
-        for (int t = 0; t < no; t++) {
-            int i=ord[t], v;
-            if (cs_root_move_value(color, cand[i], completed+1, h0, big_r, big_b, &v)) break;
-            deep[i]=v; hasdeep[i]=1; dnode[i]=g_nodes;
-        }
-    }
-    int pick = 0;
-    if (has[0]) {
-        int bestalt = -1;
-        for (int i = 1; i < nc; i++)
-            if (has[i] && threat[i] < 2 && (bestalt < 0 || exact[i] > exact[bestalt])) bestalt = i;
-        if (bestalt > 0 && exact[bestalt] > exact[0] + g_rc_margin) pick = bestalt;
-    }
-    *out_move = cand[pick];
-    *out_score = has[pick] ? exact[pick] : old[pick];
-    int o = 0;
-    o += snprintf(rc_buf+o, sizeof(rc_buf)-o,
-      "{\"why\":\"%s\",\"depth\":%d,\"nodes_main\":%lld,\"nodes_rc\":%lld,\"nodes_end\":%lld,\"pick\":%d,\"cands\":[",
-      why, completed, nodes_main, nodes_rc, g_nodes, pick);
-    for (int i = 0; i < nc; i++)
-        o += snprintf(rc_buf+o, sizeof(rc_buf)-o,
-          "%s{\"move\":%d,\"old\":%d,\"was_exact\":%d,\"threat\":%d,\"has\":%d,\"exact\":%d,\"nodes\":%lld,\"hasdeep\":%d,\"deep\":%d,\"dnodes\":%lld}",
-          i?",":"", cand[i], old[i], was_exact[i], threat[i], has[i], exact[i], cnode[i], hasdeep[i], deep[i], dnode[i]);
-    o += snprintf(rc_buf+o, sizeof(rc_buf)-o, "]}");
-    rc_ran = 1;
-    g_rs.ran = 1; g_rs.mate_scan_worst = threat[pick]; g_rs.tie_group = nc;
-    g_rs.rechecked = 0; for (int i=0;i<nc;i++) g_rs.rechecked += has[i];
-    g_rs.deepened = 0; for (int i=0;i<nc;i++) g_rs.deepened += hasdeep[i];
-    g_rs.aborted = !all; g_rs.band = 1; g_rs.attempted = 1; g_rs.first_ok = all;
-    g_rs.eligible = g_rs.rechecked; g_rs.source = 5;
-    g_rs.pv_move = pv_move; g_rs.pv_score = pv_score;
-    g_rs.nodes_main = nodes_main; g_rs.nodes_first = nodes_rc;
-}
-
-
-/* r42 渴望窗定向下一层（g_rc_mode=1）：白烧预留不买同深度全窗复核，
- * 买下一层。PV 用渴望窗（旧分-400, 旧分+250），备选空窗验、更好才确认。 */
-static void cs_aspiration(int color, const int *rs_scores, const int *rs_moves,
-                       const int *rs_exact, int rs_n, uint64_t h0,
-                       int big_r, int big_b, int completed,
-                       int pv_move, int pv_score, const char *why,
-                       long long nodes_main, int *out_move, int *out_score) {
-    (void)rs_exact;
-    int idx[MAXMV];
-    for (int i = 0; i < rs_n; i++) idx[i] = i;
-    for (int i = 1; i < rs_n; i++) { int k=idx[i],j=i-1;
-        while (j>=0 && rs_scores[idx[j]] < rs_scores[k]) { idx[j+1]=idx[j]; j--; } idx[j+1]=k; }
-    int cand[13], old[13], threat[13], has[13], val_[13], kind[13];
-    long long cnode[13];
-    int nc = 0; cand[nc]=pv_move; old[nc]=pv_score; nc++;
-    for (int i = 0; i < rs_n && nc < 13; i++) {
-        if (rs_moves[idx[i]] == pv_move) continue;
-        cand[nc]=rs_moves[idx[i]]; old[nc]=rs_scores[idx[i]]; nc++;
-    }
-    for (int i = 0; i < nc; i++) { bd_make(cand[i]); threat[i]=cs_mate_threat(color); bd_unmake();
-        has[i]=0; val_[i]=0; kind[i]=0; cnode[i]=0; }
-    int d = completed + 1, pvnew, pick = 0, best;
-    long long nodes_pv = g_nodes;
-    if (cs_root_move_value_win(color, pv_move, d, h0, big_r, big_b,
-                               pv_score-400, pv_score+250, &pvnew)) {
-        /* 渴望窗也搜不完：原样保留 */
-        *out_move = pv_move; *out_score = pv_score;
-        snprintf(rc_buf, sizeof(rc_buf),
-          "{\"why\":\"%s\",\"mode\":\"asp\",\"depth\":%d,\"nodes_main\":%lld,\"pv_done\":0,\"pick\":0,\"cands\":[]}",
-          why, d, nodes_main);
-        rc_ran = 1; g_rs.ran=1; g_rs.source=6; g_rs.pv_move=pv_move; g_rs.pv_score=pv_score;
-        g_rs.nodes_main=nodes_main; return;
-    }
-    has[0]=1; val_[0]=pvnew; kind[0]=(pvnew<=pv_score-400)?1:(pvnew>=pv_score+250)?2:0; cnode[0]=g_nodes;
-    nodes_pv = g_nodes; best = pvnew;
-    for (int i = 1; i < nc; i++) {
-        int v;
-        if (cs_root_move_value_win(color, cand[i], d, h0, big_r, big_b, best, best+1, &v)) break;
-        has[i]=1; val_[i]=v; kind[i]=3; cnode[i]=g_nodes;
-        if (v > best && threat[i] < 2) {
-            int v2;
-            if (!cs_root_move_value_win(color, cand[i], d, h0, big_r, big_b, best, INF, &v2)) {
-                val_[i]=v2; kind[i]=4; cnode[i]=g_nodes;
-                if (v2 > best) { best = v2; pick = i; }
-            } else break;
-        }
-    }
-    *out_move = cand[pick]; *out_score = best;
-    int o=0;
-    o += snprintf(rc_buf+o, sizeof(rc_buf)-o,
-      "{\"why\":\"%s\",\"mode\":\"asp\",\"depth\":%d,\"nodes_main\":%lld,\"nodes_pv\":%lld,\"nodes_end\":%lld,\"pv_done\":1,\"pv_new\":%d,\"pick\":%d,\"cands\":[",
-      why, d, nodes_main, nodes_pv, g_nodes, pvnew, pick);
-    for (int i = 0; i < nc; i++)
-        o += snprintf(rc_buf+o, sizeof(rc_buf)-o,
-          "%s{\"move\":%d,\"old\":%d,\"threat\":%d,\"has\":%d,\"exact\":%d,\"kind\":%d,\"nodes\":%lld}",
-          i?",":"", cand[i], old[i], threat[i], has[i], val_[i], kind[i], cnode[i]);
-    o += snprintf(rc_buf+o, sizeof(rc_buf)-o, "]}");
-    rc_ran=1; g_rs.ran=1; g_rs.source=6; g_rs.mate_scan_worst=threat[pick];
-    g_rs.rechecked=0; for(int i=0;i<nc;i++) g_rs.rechecked+=has[i];
-    g_rs.pv_move=pv_move; g_rs.pv_score=pv_score; g_rs.nodes_main=nodes_main;
-}
+/* r44 删死代码:cs_recheck/cs_aspiration 已删(约140行)。cengine 只会
+ * cs_set_rc(180,40,2)(银行开)或 (0,40,0)(银行关);rc_why 只在
+ * rc_reserve>0 时置位,那必然是 mode2,mode0/1 两条复核路从 Python
+ * 接口根本进不来。r42 探针脚本在各自的仓拷贝里,不受影响。
+ * cs_root_select 是活的(mate veto+精确分过滤),它内部的复核搜索
+ * 在 mode2 下 g_max_nodes=g_nodes、第一个2048检查点就中止——那截
+ * 动了会改节点数,留着不碰,报告记档。 */
 
 /* ---------------- 对外接口 ---------------- */
 void cs_seen_clear(void) { seen_n = 0; }
@@ -1671,15 +1541,6 @@ int cs_root(const signed char *board, int color, int depth_cap,
             cs_root_select(color, rs_scores, rs_moves, rs_exact, rs_n, h0,
                            big_r, big_b, completed, t_start, time_limit,
                            bestm, best, &bestm, &best);
-        } else if (rc_why) {
-            if (g_rc_mode == 1)
-                cs_aspiration(color, rs_scores, rs_moves, rs_exact, rs_n, h0,
-                           big_r, big_b, completed, bestm, best, rc_why,
-                           g_nodes, &bestm, &best);
-            else
-                cs_recheck(color, rs_scores, rs_moves, rs_exact, rs_n, h0,
-                           big_r, big_b, completed, bestm, best, rc_why,
-                           g_nodes, &bestm, &best);
         } else {
             cs_root_select(color, rs_scores, rs_moves, rs_exact, rs_n, h0,
                            big_r, big_b, completed, t_start, time_limit,
