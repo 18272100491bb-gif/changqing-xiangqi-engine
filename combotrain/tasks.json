@@ -1,0 +1,98 @@
+[
+ {
+  "arm": "H25",
+  "seed": 7,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "JOIN15",
+  "seed": 7,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H25",
+  "seed": 42,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "JOIN15",
+  "seed": 42,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H25",
+  "seed": 20261217,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "JOIN15",
+  "seed": 20261217,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H25",
+  "seed": 1,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "JOIN15",
+  "seed": 1,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H25",
+  "seed": 2,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "JOIN15",
+  "seed": 2,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H25",
+  "seed": 3,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "JOIN15",
+  "seed": 3,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H25",
+  "seed": 4,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "JOIN15",
+  "seed": 4,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H25",
+  "seed": 5,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "JOIN15",
+  "seed": 5,
+  "script": "train_dose.py",
+  "data": "slim-hvs.npz"
+ }
+]
