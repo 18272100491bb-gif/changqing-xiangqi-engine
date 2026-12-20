@@ -1,0 +1,138 @@
+{
+ "match_id": "r44-combo-ladder2000",
+ "file_prefix": "combo2k",
+ "criterion": "判据见 round44/combo/report-ladder-prep.md:640局红黑各320,idx0-319同idx同首着成对交换红黑,对手Pikafish-2023-03-05 UCI_Elo2000 裸go nodes120000。这场是新坐标:2000档跟1800档的名义200分间距已被魔搭第三批证伪(得分率0.200,不同口径只作量级),不许拿本场分数减1979.5或1980.2报涨幅。主读数=胜和负+得分率+本坐标Elo带95%区间。",
+ "opponent": {
+  "type": "pikafish_uci_elo",
+  "release": "Pikafish-2023-03-05",
+  "release_zip_sha256": "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769",
+  "binary": "pika-elo/pikafish",
+  "binary_sha256": "2d2c73c740b01b8e6d525492712c09015629442a84d6d6392d58beadda22b188",
+  "nnue": "pika-elo/pikafish.nnue",
+  "nnue_sha256": "9bed5ed4f2f356d361c859728c68b1f9103fa982e5d9fe658b38f71dcbcec0a9",
+  "options": {
+   "Threads": 1,
+   "Hash": 128,
+   "UCI_LimitStrength": true,
+   "UCI_Elo": 2000
+  },
+  "go_nodes": 120000,
+  "why_nodes": "120000沿用。2000档level=6.564,第7层挑着;探针83个局面第7层节点中位4202、max11682,120k是它的十倍以上,挑着层掐不着。换550k只会把尾巴置换表灌深、把对手再挪一个坐标,还会跟1800档120k探针多岔一个变量;钉节点一致性对任何N成立,没证据说550k更'真'——名义Elo的拟合时控(TC 60+0.6)硬件未知,接不上。",
+  "pick_layer": 7
+ },
+ "seed_base": 202612450,
+ "arms": {
+  "COMBO44": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "66987a73b8d2be09df4c68ed851c72cd72cf7a601c1dc4b317ec410ea3395049",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_weights": "combo-net.bin",
+    "nnue_incremental": true,
+    "nnue_v2": true,
+    "node_bank": true,
+    "rep_split": 2,
+    "bank_ext_fix": true,
+    "black_book": true,
+    "black_book_path": "black-book-v2.json",
+    "red_book": true,
+    "red_book_path": "red-book-full.json",
+    "qcheck": 1,
+    "qcheck_hang": 1,
+    "qthreat": 0,
+    "qcheck_qdmax": -1,
+    "qcheck_evmax": 0,
+    "threat_ext": 0,
+    "bank_debt_guard": true,
+    "rules": true,
+    "nnue_threat": true,
+    "check_order": true
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w",
+     "r1b1ka1n1/4a3r/2n1bc3/p5p1p/2p1c4/2P1P4/P3N1P1P/1C4N2/9/R1BAKAB1R w"
+    ],
+    "nodes": [
+     44477,
+     78093,
+     57191,
+     18109
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "b168045d2d251273de9783d4da9e3adf6ef3ac53b6325335cd1a77f12c761997",
+    "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+    "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+    "cboard.c": "8e4b12530ce9987eb50c612ad5310b36c6524cae06f0d6d5d2deb382d33efde4",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+    "nnue.c": "f44777242196e37f7d1fd9fd13f79e388158139e85af68374ca2a35f8bd3980c",
+    "black-book-v2.json": "579048bfcd283fe4e56c571bc8a1e86069d5317ced1948664150535a8f7fb281",
+    "red-book-full.json": "b172b6467a42daabe2f8f02648eb77a2acd14f5fb447a7c2d070296c744b924b",
+    "engine_v516r.py": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87",
+    "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7",
+    "dispatch_guard.py": "482e034426b694fcc1f8549c33ec335c9873b9926ae7ecf5198a3aa3dab3f577",
+    "adjudication.py": "c46e3762a8278b016bfb103d63bd5d48d140de9ce3306d4b9f94d4e8fdb8b93e",
+    "run_fixed_nodes.py": "e9d8eabaa1608160750a9c322b6df5bff0e73f20cb9414d1a9dea4144402d6f2",
+    "combo-net.bin": "aa6d7f87afd437478beefaf617cd426cb96195e1fb86f3619c59c4b98913489e",
+    "combo_shard.sh": "333655e85e9ba19e08eaa8446d91a1a3f58259e6e93e567353b6bf6dc94f1e98"
+   },
+   "max_nodes": 6049792
+  }
+ },
+ "match": "r44-combo-ladder2000",
+ "reference_not_subtractable": {
+  "baseline320_1800_movetime": {
+   "n": 320,
+   "w": 225,
+   "d": 22,
+   "l": 73,
+   "score_rate": 0.7375,
+   "elo_on_1800_coordinate": 1979.5,
+   "note": "movetime1000,池差100分,带池子构成读;对手档位和走时方式都变了,不许相减"
+  },
+  "probe128_1800_nodes120k": {
+   "n": 128,
+   "w": 91,
+   "d": 7,
+   "l": 30,
+   "score_rate": 0.73828125,
+   "elo_on_1800_coordinate": 1980.2,
+   "note": "只岔一个变量(UCI_Elo 1800->2000),但名义间距不可信,仍不许相减"
+  },
+  "modelscope3_2000_movetime": {
+   "n": 200,
+   "w": 31,
+   "d": 18,
+   "l": 151,
+   "score_rate": 0.2,
+   "note": "平衡开局集8半步强迫/rep_split=False/f1ece84/movetime1000,败局原料不是坐标,只证名义间距远超200分"
+  }
+ },
+ "combo_arm": {
+  "label": "COMBO种子7 val检查点step480:全量459216 d10 0.7分+0.3结果+分叉10565+真叶面20858 d16来源偏移11遍+手工威胁177+24+辅助题0.025;CQNN3 aa6d7f87;将军排序check_order=True(探针13/38回收+筛选98局53.1%暂代)",
+  "engine_branch": "ladder/r44-combo-ladder2000",
+  "engine_commit": "0d0233d004c64f65239f33d7b4a24a425d7e1111",
+  "weights": "combo-net.bin",
+  "weights_sha256": "aa6d7f87afd437478beefaf617cd426cb96195e1fb86f3619c59c4b98913489e",
+  "nnue_threat": true,
+  "worktree_dirty_at_fill": true
+ },
+ "dependencies_sha256": {
+  "run_stage3_v514.py": "2ea91a96217870f10eb73689195373f8597aae1e6965c46e4e1354ab91198c81"
+ }
+}
