@@ -1,0 +1,258 @@
+[
+ {
+  "arm": "O-C",
+  "seed": 7
+ },
+ {
+  "arm": "SM01",
+  "seed": 7
+ },
+ {
+  "arm": "SM02",
+  "seed": 7
+ },
+ {
+  "arm": "SM03",
+  "seed": 7
+ },
+ {
+  "arm": "SM05",
+  "seed": 7
+ },
+ {
+  "arm": "P-O",
+  "seed": 7
+ },
+ {
+  "arm": "P-SM03",
+  "seed": 7
+ },
+ {
+  "arm": "SM03-D24",
+  "seed": 7
+ },
+ {
+  "arm": "O-C",
+  "seed": 42
+ },
+ {
+  "arm": "SM01",
+  "seed": 42
+ },
+ {
+  "arm": "SM02",
+  "seed": 42
+ },
+ {
+  "arm": "SM03",
+  "seed": 42
+ },
+ {
+  "arm": "SM05",
+  "seed": 42
+ },
+ {
+  "arm": "P-O",
+  "seed": 42
+ },
+ {
+  "arm": "P-SM03",
+  "seed": 42
+ },
+ {
+  "arm": "SM03-D24",
+  "seed": 42
+ },
+ {
+  "arm": "O-C",
+  "seed": 20261217
+ },
+ {
+  "arm": "SM01",
+  "seed": 20261217
+ },
+ {
+  "arm": "SM02",
+  "seed": 20261217
+ },
+ {
+  "arm": "SM03",
+  "seed": 20261217
+ },
+ {
+  "arm": "SM05",
+  "seed": 20261217
+ },
+ {
+  "arm": "P-O",
+  "seed": 20261217
+ },
+ {
+  "arm": "P-SM03",
+  "seed": 20261217
+ },
+ {
+  "arm": "SM03-D24",
+  "seed": 20261217
+ },
+ {
+  "arm": "O-C",
+  "seed": 1
+ },
+ {
+  "arm": "SM01",
+  "seed": 1
+ },
+ {
+  "arm": "SM02",
+  "seed": 1
+ },
+ {
+  "arm": "SM03",
+  "seed": 1
+ },
+ {
+  "arm": "SM05",
+  "seed": 1
+ },
+ {
+  "arm": "P-O",
+  "seed": 1
+ },
+ {
+  "arm": "P-SM03",
+  "seed": 1
+ },
+ {
+  "arm": "SM03-D24",
+  "seed": 1
+ },
+ {
+  "arm": "O-C",
+  "seed": 2
+ },
+ {
+  "arm": "SM01",
+  "seed": 2
+ },
+ {
+  "arm": "SM02",
+  "seed": 2
+ },
+ {
+  "arm": "SM03",
+  "seed": 2
+ },
+ {
+  "arm": "SM05",
+  "seed": 2
+ },
+ {
+  "arm": "P-O",
+  "seed": 2
+ },
+ {
+  "arm": "P-SM03",
+  "seed": 2
+ },
+ {
+  "arm": "SM03-D24",
+  "seed": 2
+ },
+ {
+  "arm": "O-C",
+  "seed": 3
+ },
+ {
+  "arm": "SM01",
+  "seed": 3
+ },
+ {
+  "arm": "SM02",
+  "seed": 3
+ },
+ {
+  "arm": "SM03",
+  "seed": 3
+ },
+ {
+  "arm": "SM05",
+  "seed": 3
+ },
+ {
+  "arm": "P-O",
+  "seed": 3
+ },
+ {
+  "arm": "P-SM03",
+  "seed": 3
+ },
+ {
+  "arm": "SM03-D24",
+  "seed": 3
+ },
+ {
+  "arm": "O-C",
+  "seed": 4
+ },
+ {
+  "arm": "SM01",
+  "seed": 4
+ },
+ {
+  "arm": "SM02",
+  "seed": 4
+ },
+ {
+  "arm": "SM03",
+  "seed": 4
+ },
+ {
+  "arm": "SM05",
+  "seed": 4
+ },
+ {
+  "arm": "P-O",
+  "seed": 4
+ },
+ {
+  "arm": "P-SM03",
+  "seed": 4
+ },
+ {
+  "arm": "SM03-D24",
+  "seed": 4
+ },
+ {
+  "arm": "O-C",
+  "seed": 5
+ },
+ {
+  "arm": "SM01",
+  "seed": 5
+ },
+ {
+  "arm": "SM02",
+  "seed": 5
+ },
+ {
+  "arm": "SM03",
+  "seed": 5
+ },
+ {
+  "arm": "SM05",
+  "seed": 5
+ },
+ {
+  "arm": "P-O",
+  "seed": 5
+ },
+ {
+  "arm": "P-SM03",
+  "seed": 5
+ },
+ {
+  "arm": "SM03-D24",
+  "seed": 5
+ }
+]

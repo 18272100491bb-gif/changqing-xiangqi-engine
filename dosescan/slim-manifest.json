@@ -1,0 +1,27 @@
+{
+ "slim_sha256": "9f7365011784cbac82bebc4395f1ffc79244b3efa2b48de257e8b806c907db3b",
+ "fields": [
+  "ext__fold_b",
+  "ext__fold_r",
+  "ext__side",
+  "leaf__cp",
+  "leaf__cp24",
+  "leaf__fold_b",
+  "leaf__fold_r",
+  "leaf__side",
+  "leafho__fold_b",
+  "leafho__fold_r",
+  "leafho__side",
+  "old__cp",
+  "old__fold_b",
+  "old__fold_r",
+  "old__result",
+  "old__side",
+  "oldho__fold_b",
+  "oldho__fold_r",
+  "oldho__side"
+ ],
+ "old_result_known": 85127,
+ "leaf_mate16": 1937,
+ "leaf_mate24": 3175
+}
