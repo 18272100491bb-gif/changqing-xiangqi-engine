@@ -1,0 +1,50 @@
+[
+ {
+  "arm": "JOIN15PROD",
+  "seed": 7,
+  "script": "train_join15.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "JOIN15PROD",
+  "seed": 42,
+  "script": "train_join15.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "JOIN15PROD",
+  "seed": 20261217,
+  "script": "train_join15.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "JOIN15PROD",
+  "seed": 1,
+  "script": "train_join15.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "JOIN15PROD",
+  "seed": 2,
+  "script": "train_join15.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "JOIN15PROD",
+  "seed": 3,
+  "script": "train_join15.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "JOIN15PROD",
+  "seed": 4,
+  "script": "train_join15.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "JOIN15PROD",
+  "seed": 5,
+  "script": "train_join15.py",
+  "data": "slim-join15.npz"
+ }
+]
