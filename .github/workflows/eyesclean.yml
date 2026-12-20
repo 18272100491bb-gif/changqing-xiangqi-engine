@@ -1,0 +1,21 @@
+name: r44-eyes-clean
+on:
+  push: {branches: [nnue/r44-eyes-clean]}
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: ["0", "1"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          python3 dispatch_guard.py r44-eyes-clean
+          bash eyesclean/run_shard.sh ${{ matrix.idx }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'eyesclean-${{ matrix.idx }}', path: "out-${{ matrix.idx }}/", if-no-files-found: warn}
