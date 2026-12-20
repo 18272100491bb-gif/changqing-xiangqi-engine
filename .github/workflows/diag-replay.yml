@@ -1,0 +1,20 @@
+name: r44-midreplay-w1
+on:
+  push: {branches: [replay/r44-midreplay-w1]}
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 dispatch_guard.py r44-midreplay-w1
+          gcc -O3 -shared -fPIC -o diag-replay/engine/_csearch.so diag-replay/engine/csearch.c diag-replay/engine/eval_c.c -Idiag-replay/engine
+          OUT_DIR=out-${{ matrix.idx }} python3 -u diag-replay/run_replay.py ${{ matrix.idx }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'diag-replay-${{ matrix.idx }}', path: "out-${{ matrix.idx }}/", if-no-files-found: warn}
