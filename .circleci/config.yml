@@ -36,5 +36,5 @@ workflows:
     when: {equal: ["yes", << pipeline.parameters.run_wave >>]}
     jobs:
       - shard:
-          matrix: {parameters: {idx: ["314","320","323","344","347","350","353","362","368"]}}
+          matrix: {parameters: {idx: ["314","320","323","347","350","353","362","368"]}}
           filters: {branches: {only: ladder/r44-search-ladder2000-ext-mv-circleci-1220223414}}
