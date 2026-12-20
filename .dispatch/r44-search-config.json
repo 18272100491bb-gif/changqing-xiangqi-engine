@@ -1,0 +1,10 @@
+{
+ "id": "r44-search-config",
+ "split": {
+  "actions": 10,
+  "circleci": 30,
+  "gitlab": 50
+ },
+ "by": "r44-search-config",
+ "issued_at": "2026-12-20T17:11:32+00:00"
+}
