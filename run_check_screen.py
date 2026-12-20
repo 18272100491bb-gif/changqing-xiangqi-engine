@@ -105,16 +105,15 @@ def play_game(pair_id,on_color):
             'adjudication':adjudication_info,'plies':len(moves),'moves':moves,'log':log,
             'node_budget':NODES,'pool':os.environ.get('POOL','?'),'seconds':round(time.time()-t0,1)}
 
-def play_pair(pid):
-    fn=os.path.join(BASE,f'{PREFIX}-pair-{pid}.json')
-    if os.path.exists(fn): return json.load(open(fn))
-    games=[play_game(pid,'red'),play_game(pid,'black')]; atomic_dump(games,fn)
-    for g in games:
-        print(f"{PREFIX} pair{pid} ON-{g['on_color']}: {g['result']} {g['reason']} {g['plies']}plies {g['seconds']}s",flush=True)
-    return games
+def play_one(task):
+    pid,color=task; g=play_game(pid,color)
+    print(f"{PREFIX} pair{pid} ON-{color}: {g['result']} {g['reason']} {g['plies']}plies {g['seconds']}s",flush=True)
+    return g
 if __name__=='__main__':
     idxs=[int(x) for x in os.environ['PAIR_IDS'].split(',')]
-    with Pool(int(os.environ.get('POOL_SIZE','2'))) as p: pairs=p.map(play_pair,idxs)
-    games=[g for pr in pairs for g in pr]
+    tasks=[(i,c) for i in idxs for c in ('red','black')]
+    with Pool(int(os.environ.get('POOL_SIZE','2'))) as p: games=p.map(play_one,tasks)
+    for i in idxs:
+        atomic_dump([g for g in games if g['pair_id']==i],os.path.join(BASE,f'{PREFIX}-pair-{i}.json'))
     w=sum(g['on_score']==1.0 for g in games); d=sum(g['on_score']==0.5 for g in games)
     print(f"{PREFIX} {idxs}: {len(games)}局 ON {w}W {d}D {len(games)-w-d}L",flush=True)

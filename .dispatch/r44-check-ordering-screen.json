@@ -1,0 +1,9 @@
+{
+ "id": "r44-check-ordering-screen",
+ "split": {
+  "actions": 20,
+  "gitlab": 50
+ },
+ "by": "check-ordering-line",
+ "issued_at": "2026-12-20T03:12:49+00:00"
+}
