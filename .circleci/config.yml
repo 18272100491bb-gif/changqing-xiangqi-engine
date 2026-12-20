@@ -6,7 +6,7 @@ parameters:
 jobs:
   guard:
     docker: [{image: cimg/python:3.12}]
-    steps: [checkout, {run: python3 dispatch_guard.py r44-combo-auxw}]
+    steps: [checkout, {run: python3 dispatch_guard.py r44-combo-auxw-mv-circleci-1220032624
   shard:
     docker: [{image: cimg/python:3.12}]
     parameters: {idx: {type: string, default: "0"}}
@@ -24,8 +24,8 @@ workflows:
     when: {equal: ["yes", << pipeline.parameters.run_wave >>]}
     jobs:
       - guard:
-          filters: {branches: {only: nnue/r44-combo-auxw}}
+          filters: {branches: {only: nnue/r44-combo-auxw-mv-circleci-1220032624}}
       - shard:
           requires: [guard]
-          matrix: {parameters: {idx: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31"]}}
-          filters: {branches: {only: nnue/r44-combo-auxw}}
+          matrix: {parameters: {idx: ["0"]}}
+          filters: {branches: {only: nnue/r44-combo-auxw-mv-circleci-1220032624}}
