@@ -53,8 +53,15 @@ static int king_sq(int color) {
     return -1;
 }
 
-/* sq 是否被 by（0=红 1=黑）攻击；语义同 Python is_attacked。 */
-static int attacked(const signed char *b, int sq, int by) {
+/* sq 是否被 by（0=红 1=黑）攻击；语义同 Python is_attacked。
+ * real_king=0(原样):将帅当无限射程车——判飞将/合法性/in_check 必须这样,
+ *   这一路一字不许改。
+ * real_king=1(r44 幻影将帅修复,只给 qsearch 悬子测试):将帅只在
+ *   (a) 与 sq 正交相邻且 sq 在 by 方九宫内(真能走过来吃),
+ *   (b) sq 上是对方将帅且同路无遮挡(飞将)
+ *   时算攻击者;否则将帅只是炮架。仕象攻击两种口径都不含(既有缺口,
+ *   这次不混变量,不修)。 */
+static int attacked_impl(const signed char *b, int sq, int by, int real_king) {
     int x = sq % 9, y = sq / 9;
     signed char rook = by == 0 ? 0 : 7, king = by == 0 ? 4 : 11,
                 cannon = by == 0 ? 5 : 12, horse = by == 0 ? 1 : 8,
@@ -69,7 +76,16 @@ static int attacked(const signed char *b, int sq, int by) {
             signed char q = b[ny * 9 + nx];
             if (q != EMPTY) {
                 if (screens == 0) {
-                    if (q == rook || q == king) return 1;
+                    if (q == rook) return 1;
+                    if (q == king) {
+                        if (!real_king) return 1;
+                        int dist = abs(nx - x) + abs(ny - y);
+                        int foe_king = (by == 0) ? 11 : 4;
+                        if (dist == 1 && x >= 3 && x <= 5 &&
+                            (by == 0 ? (y >= 7 && y <= 9) : (y >= 0 && y <= 2)))
+                            return 1;
+                        if (b[sq] == foe_king && d >= 2) return 1; /* 飞将只同路 */
+                    }
                     screens = 1;
                 } else {
                     if (q == cannon) return 1;
@@ -105,6 +121,13 @@ static int attacked(const signed char *b, int sq, int by) {
         }
     }
     return 0;
+}
+
+static int attacked(const signed char *b, int sq, int by) {
+    return attacked_impl(b, sq, by, 0);
+}
+static int attacked_real(const signed char *b, int sq, int by) {
+    return attacked_impl(b, sq, by, 1);
 }
 
 int bd_in_check(int color) {

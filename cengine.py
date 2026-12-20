@@ -147,7 +147,7 @@ class Engine:
                  fut_nonpv=True, fut_ex_pressure=True, fut_ex_killer=True,
                  lmr2=False, lmr_min_depth=3, lmr_min_index=3,
                  lmr_base_milli=750, lmr_div_milli=2500,
-                 lmr_hist1=2000, lmr_hist2=12000):
+                 lmr_hist1=2000, lmr_hist2=12000, real_king=0, placebo_tie=0):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -278,6 +278,8 @@ class Engine:
         self.lmr_min_index=lmr_min_index; self.lmr_base_milli=lmr_base_milli
         self.lmr_div_milli=lmr_div_milli; self.lmr_hist1=lmr_hist1
         self.lmr_hist2=lmr_hist2
+        self.real_king = real_king  # 0关(默认逐位不变)/1悬子走真实攻击/2探针
+        self.placebo_tie=placebo_tie
         # r44 裁定守规矩(默认开,拐子 2026-12-19 拍板长将判负)。
         # 调用方传 history=(positions,moves) 时,adjudication.py 算根层
         # 禁着,C 根表硬拿掉;不传历史(指纹/验收集)行为逐位不变。
@@ -466,6 +468,8 @@ class Engine:
         # (默认;repetition-gate 门实测,True 仍兼容=1)。无 seen 时不进搜索。
         lib.cs_set_rep(int(self.rep_split))
         lib.cs_set_qcheck(int(self.qcheck), int(self.qcheck_hang))
+        lib.cs_set_placebo_tie(int(self.placebo_tie))
+        lib.cs_set_real_king(int(self.real_king))  # r44 幻影将帅;每步重声明,不继承对手臂
         lib.cs_set_check_order(1 if self.check_order else 0)
         lib.cs_set_qthreat(int(self.qthreat))
         lib.cs_set_qcheck_bounds(int(self.qcheck_qdmax),

@@ -287,9 +287,16 @@ static int gives_check(int frm, int to, int color, int opp_king) {
 /* ---------------- 排序（_order 对应） ---------------- */
 typedef struct { long long sc; int frm, to, packed; } Scored;
 
+static int g_placebo_tie = 0;
+void cs_set_placebo_tie(int on) { g_placebo_tie = on; }
 static int scored_cmp(const void *a, const void *b) {
     const Scored *x = (const Scored *)a, *y = (const Scored *)b;
     if (x->sc != y->sc) return x->sc > y->sc ? -1 : 1;   /* -sc 升序 */
+    if (g_placebo_tie) { /* 安慰剂:同分着按定死哈希打乱,搜索逻辑一字不动 */
+        unsigned hx = (unsigned)x->packed * 2654435761u ^ 0x9e3779b9u;
+        unsigned hy = (unsigned)y->packed * 2654435761u ^ 0x9e3779b9u;
+        if (hx != hy) return hx < hy ? -1 : 1;
+    }
     if (x->frm != y->frm) return x->frm < y->frm ? -1 : 1;
     if (x->to != y->to) return x->to < y->to ? -1 : 1;
     return 0;
@@ -381,6 +388,25 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
  * alpha 自然剪掉没用的将军。 */
 static int g_qcheck = 0, g_qcheck_hang = 1;
 void cs_set_qcheck(int k, int hang) { g_qcheck = k; g_qcheck_hang = hang; }
+/* r44 幻影将帅修复开关(默认 0 关=默认逐位不变)。1=qsearch 四处悬子
+ * 测试走 attacked_real(将帅相邻九宫/飞将才算攻击者);2=同 1 外加
+ * 探针计数(新旧口径差多少次,多算一遍旧口径,只给本地探针,不进量测臂)。
+ * 合法性/in_check/将军判定永远走原 attacked,不受这开关影响。 */
+static int g_real_king = 0;
+static long long g_hang_tests = 0, g_phantom_diff = 0;
+void cs_set_real_king(int on) { g_real_king = on; }
+void cs_phantom_counts(long long *tests, long long *diff) {
+    *tests = g_hang_tests; *diff = g_phantom_diff;
+}
+static int attacked_hang(const signed char *b, int sq, int by) {
+    if (!g_real_king) return attacked(b, sq, by);
+    int r = attacked_real(b, sq, by);
+    if (g_real_king == 2) {
+        g_hang_tests++;
+        if (!r && attacked(b, sq, by)) g_phantom_diff++;
+    }
+    return r;
+}
 /* 教练 2026-12-19 04:48 纠正：「不单单是将军了是连环攻势」。将军
  * 链中间夹着非将军的杀着——占位、闷宫、双车错、绝杀威胁，只
  * 展开将军只看得见几环。g_qthreat = 一条静态路径上最多展开几个
@@ -777,7 +803,7 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
              * 大子吃小子、落点被对方攻击且无己方支援才跳过。 */
             bd_make(move);
             if (VALP_T[TYPEOF(piece)] > VALP_T[TYPEOF(cap)] + 150 &&
-                attacked(B, to, opp) && !attacked(B, to, color)) {
+                attacked_hang(B, to, opp) && !attacked_hang(B, to, color)) {
                 g_qsfix_trig++;
                 bd_unmake();
                 continue;
@@ -788,7 +814,7 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
             /* 死剪枝原样保留（bug 兼容）：落子前测，第三合取恒假，
              * 与 Python 行为逐字一致（永不触发）。 */
             if (VALP_T[TYPEOF(B[frm])] > VALP_T[TYPEOF(cap)] + 150 &&
-                attacked(B, to, opp) && !attacked(B, to, color))
+                attacked_hang(B, to, opp) && !attacked_hang(B, to, color))
                 continue;
             bd_make(move);
             val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1, qchecks_left, threats_left, qd + 1);
@@ -810,8 +836,8 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
             bd_make(move);
             int chk = bd_in_check(opp);
             int hang = chk && g_qcheck_hang &&
-                       attacked(B, move % 90, opp) &&
-                       !attacked(B, move % 90, color);
+                       attacked_hang(B, move % 90, opp) &&
+                       !attacked_hang(B, move % 90, color);
             if (chk && !hang && g_qcheck_evmax > 0 &&
                 gen_legal(opp, 1, 0, thr_b[ply], thr_ps2[ply]) > g_qcheck_evmax)
                 hang = 1;  /* 应招多的将军不展开 */
@@ -843,8 +869,8 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
                 if (abs(to % 9 - kx) > 2 && abs(to / 9 - ky) > 2) continue;
                 bd_make(move);
                 int ok = !bd_in_check(opp) &&
-                         !(g_qcheck_hang && attacked(B, to, opp) &&
-                           !attacked(B, to, color)) &&
+                         !(g_qcheck_hang && attacked_hang(B, to, opp) &&
+                           !attacked_hang(B, to, color)) &&
                          has_mate1(color, ply);
                 bd_unmake();
                 if (ok) mv[nc++] = move;
