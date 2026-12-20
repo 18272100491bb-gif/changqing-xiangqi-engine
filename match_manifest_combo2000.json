@@ -1,7 +1,7 @@
 {
- "match_id": "r44-combo-ladder2000",
- "file_prefix": "combo2k",
- "criterion": "判据见 round44/combo/report-ladder-prep.md:640局红黑各320,idx0-319同idx同首着成对交换红黑,对手Pikafish-2023-03-05 UCI_Elo2000 裸go nodes120000。这场是新坐标:2000档跟1800档的名义200分间距已被魔搭第三批证伪(得分率0.200,不同口径只作量级),不许拿本场分数减1979.5或1980.2报涨幅。主读数=胜和负+得分率+本坐标Elo带95%区间。",
+ "match_id": "r44-anchor-ladder2000",
+ "file_prefix": "anchor2k",
+ "criterion": "r44锚点:原装r44(small-net2双关)同配置打2000档go nodes120000,320局红黑各160 idx0-159。用途只有一个:跟合体640局同坐标相减得涨幅(差值SE约26分)。判据round44/combo/report-ladder-prep.md第2条。",
  "opponent": {
   "type": "pikafish_uci_elo",
   "release": "Pikafish-2023-03-05",
@@ -38,7 +38,7 @@
     "rootfix": true,
     "rootreserve": false,
     "nnue": true,
-    "nnue_weights": "combo-net.bin",
+    "nnue_weights": "small-net2.bin",
     "nnue_incremental": true,
     "nnue_v2": true,
     "node_bank": true,
@@ -56,8 +56,8 @@
     "threat_ext": 0,
     "bank_debt_guard": true,
     "rules": true,
-    "nnue_threat": true,
-    "check_order": true
+    "nnue_threat": false,
+    "check_order": false
    },
    "fingerprint": {
     "depth": 5,
@@ -68,10 +68,10 @@
      "r1b1ka1n1/4a3r/2n1bc3/p5p1p/2p1c4/2P1P4/P3N1P1P/1C4N2/9/R1BAKAB1R w"
     ],
     "nodes": [
-     44477,
-     78093,
-     57191,
-     18109
+     76623,
+     34209,
+     63115,
+     18533
     ]
    },
    "extra_files_sha256": {
@@ -88,13 +88,13 @@
     "dispatch_guard.py": "482e034426b694fcc1f8549c33ec335c9873b9926ae7ecf5198a3aa3dab3f577",
     "adjudication.py": "c46e3762a8278b016bfb103d63bd5d48d140de9ce3306d4b9f94d4e8fdb8b93e",
     "run_fixed_nodes.py": "e9d8eabaa1608160750a9c322b6df5bff0e73f20cb9414d1a9dea4144402d6f2",
-    "combo-net.bin": "aa6d7f87afd437478beefaf617cd426cb96195e1fb86f3619c59c4b98913489e",
-    "combo_shard.sh": "333655e85e9ba19e08eaa8446d91a1a3f58259e6e93e567353b6bf6dc94f1e98"
+    "small-net2.bin": "d4750f13bc4e321b4018318ca749589049b5636ce6b07326b4fe6cfe7d754ad7",
+    "combo_shard.sh": "83da5fa97f62d2422c287351f226f2415d10b9e53251f9685a1db89422d92f14"
    },
    "max_nodes": 6049792
   }
  },
- "match": "r44-combo-ladder2000",
+ "match": "r44-anchor-ladder2000",
  "reference_not_subtractable": {
   "baseline320_1800_movetime": {
    "n": 320,
@@ -124,12 +124,12 @@
   }
  },
  "combo_arm": {
-  "label": "COMBO种子7 val检查点step480:全量459216 d10 0.7分+0.3结果+分叉10565+真叶面20858 d16来源偏移11遍+手工威胁177+24+辅助题0.025;CQNN3 aa6d7f87;将军排序check_order=True(探针13/38回收+筛选98局53.1%暂代)",
-  "engine_branch": "ladder/r44-combo-ladder2000",
-  "engine_commit": "0d0233d004c64f65239f33d7b4a24a425d7e1111",
-  "weights": "combo-net.bin",
-  "weights_sha256": "aa6d7f87afd437478beefaf617cd426cb96195e1fb86f3619c59c4b98913489e",
-  "nnue_threat": true,
+  "label": "r44锚点:原装311b16c行为(small-net2,威胁关,check_order关,双关指纹=原装),同2000档配置320局idx0-159红黑,给合体涨幅当分母",
+  "engine_branch": "ladder/r44-anchor2000",
+  "engine_commit": "9496aec8889c2ba65d7aa5debed5bbbe09b57d1d",
+  "weights": "small-net2.bin",
+  "weights_sha256": "d4750f13bc4e321b4018318ca749589049b5636ce6b07326b4fe6cfe7d754ad7",
+  "nnue_threat": false,
   "worktree_dirty_at_fill": true
  },
  "dependencies_sha256": {
