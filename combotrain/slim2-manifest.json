@@ -1,0 +1,407 @@
+{
+ "stats": {
+  "train": {
+   "n0": 459216,
+   "n": 459216,
+   "leak": 0
+  },
+  "val": {
+   "n0": 24500,
+   "n": 24500,
+   "leak": 0
+  },
+  "fork": {
+   "n0": 10565,
+   "n": 10565,
+   "leak": 0
+  },
+  "aux_rows_in_train": 100161,
+  "threat_recheck": {
+   "sparse": true,
+   "dense": true,
+   "n": 21
+  }
+ },
+ "sha256": "50178013461dd2643e92d5b708f90cb683a771fe3666865535d2a0b65a0fe875",
+ "keys": {
+  "train__fold_r": [
+   459216,
+   32
+  ],
+  "train__fold_b": [
+   459216,
+   32
+  ],
+  "train__side": [
+   459216
+  ],
+  "train__cp": [
+   459216
+  ],
+  "train__result": [
+   459216
+  ],
+  "train__sparse": [
+   459216,
+   50
+  ],
+  "train__dense": [
+   459216,
+   24
+  ],
+  "train__v1idx": [
+   459216
+  ],
+  "val__fold_r": [
+   24500,
+   32
+  ],
+  "val__fold_b": [
+   24500,
+   32
+  ],
+  "val__side": [
+   24500
+  ],
+  "val__cp": [
+   24500
+  ],
+  "val__result": [
+   24500
+  ],
+  "val__sparse": [
+   24500,
+   42
+  ],
+  "val__dense": [
+   24500,
+   24
+  ],
+  "val__v1idx": [
+   24500
+  ],
+  "fork__fold_r": [
+   10565,
+   32
+  ],
+  "fork__fold_b": [
+   10565,
+   32
+  ],
+  "fork__side": [
+   10565
+  ],
+  "fork__cp": [
+   10565
+  ],
+  "fork__sparse": [
+   10565,
+   51
+  ],
+  "fork__dense": [
+   10565,
+   24
+  ],
+  "leaf__fold_r": [
+   20858,
+   32
+  ],
+  "leaf__fold_b": [
+   20858,
+   32
+  ],
+  "leaf__side": [
+   20858
+  ],
+  "leaf__sparse": [
+   20858,
+   50
+  ],
+  "leaf__dense": [
+   20858,
+   24
+  ],
+  "leafho__fold_r": [
+   5141,
+   32
+  ],
+  "leafho__fold_b": [
+   5141,
+   32
+  ],
+  "leafho__side": [
+   5141
+  ],
+  "leafho__sparse": [
+   5141,
+   46
+  ],
+  "leafho__dense": [
+   5141,
+   24
+  ],
+  "oldho__fold_r": [
+   21402,
+   32
+  ],
+  "oldho__fold_b": [
+   21402,
+   32
+  ],
+  "oldho__side": [
+   21402
+  ],
+  "oldho__sparse": [
+   21402,
+   44
+  ],
+  "oldho__dense": [
+   21402,
+   24
+  ],
+  "ext__fold_r": [
+   43001,
+   32
+  ],
+  "ext__fold_b": [
+   43001,
+   32
+  ],
+  "ext__side": [
+   43001
+  ],
+  "ext__sparse": [
+   43001,
+   50
+  ],
+  "ext__dense": [
+   43001,
+   24
+  ],
+  "leaf__cp": [
+   20858
+  ],
+  "train__auxrow": [
+   459216
+  ],
+  "aux_cap": [
+   100161
+  ],
+  "aux_chk": [
+   100161
+  ],
+  "aux_typ": [
+   100161
+  ],
+  "aux_gap": [
+   100161
+  ]
+ },
+ "keep_t1": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  10,
+  11,
+  12,
+  13,
+  14,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  24,
+  25,
+  26,
+  27,
+  28,
+  40,
+  41,
+  52,
+  66,
+  70,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  80,
+  81,
+  82,
+  83,
+  86,
+  89,
+  91,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  108,
+  109,
+  110,
+  111,
+  112,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  122,
+  123,
+  124,
+  125,
+  126,
+  128,
+  136,
+  138,
+  139,
+  140,
+  150,
+  156,
+  164,
+  168,
+  170,
+  171,
+  172,
+  173,
+  174,
+  175,
+  178,
+  179,
+  180,
+  181,
+  184,
+  185,
+  186,
+  187,
+  189,
+  194,
+  195
+ ],
+ "keep_d1": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  19,
+  20,
+  21,
+  22,
+  24,
+  25,
+  26,
+  28,
+  29,
+  30,
+  31,
+  33,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  67,
+  68,
+  69,
+  70,
+  71,
+  73,
+  74,
+  75,
+  77,
+  78,
+  79,
+  80,
+  82,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  96,
+  97
+ ],
+ "dense_names": [
+  "cannon_atk_stm",
+  "cannon_screen_own_stm",
+  "cannon_screen_opp_stm",
+  "cannon_screen_notarget_stm",
+  "cannon_noscreen_rays_stm",
+  "horse_leg_blocked_stm",
+  "horse_hobbled2_stm",
+  "elephant_eye_blocked_stm",
+  "elephant_dead_stm",
+  "cannon_atk_opp",
+  "cannon_screen_own_opp",
+  "cannon_screen_opp_opp",
+  "cannon_screen_notarget_opp",
+  "cannon_noscreen_rays_opp",
+  "horse_leg_blocked_opp",
+  "horse_hobbled2_opp",
+  "elephant_eye_blocked_opp",
+  "elephant_dead_opp",
+  "gen_same_file",
+  "gen_between1",
+  "gen_between1_stm_piece",
+  "gen_between1_opp_piece",
+  "gen_between2",
+  "gen_between3plus"
+ ]
+}

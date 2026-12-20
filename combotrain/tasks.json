@@ -1,0 +1,146 @@
+[
+ {
+  "arm": "COMBO",
+  "seed": 7,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "PROD",
+  "seed": 7,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "LIT",
+  "seed": 7,
+  "script": "train_combo.py",
+  "data": "slim1.npz"
+ },
+ {
+  "arm": "COMBO",
+  "seed": 42,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "PROD",
+  "seed": 42,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "LIT",
+  "seed": 42,
+  "script": "train_combo.py",
+  "data": "slim1.npz"
+ },
+ {
+  "arm": "COMBO",
+  "seed": 20261217,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "PROD",
+  "seed": 20261217,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "LIT",
+  "seed": 20261217,
+  "script": "train_combo.py",
+  "data": "slim1.npz"
+ },
+ {
+  "arm": "COMBO",
+  "seed": 1,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "PROD",
+  "seed": 1,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "LIT",
+  "seed": 1,
+  "script": "train_combo.py",
+  "data": "slim1.npz"
+ },
+ {
+  "arm": "COMBO",
+  "seed": 2,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "PROD",
+  "seed": 2,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "LIT",
+  "seed": 2,
+  "script": "train_combo.py",
+  "data": "slim1.npz"
+ },
+ {
+  "arm": "COMBO",
+  "seed": 3,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "PROD",
+  "seed": 3,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "LIT",
+  "seed": 3,
+  "script": "train_combo.py",
+  "data": "slim1.npz"
+ },
+ {
+  "arm": "COMBO",
+  "seed": 4,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "PROD",
+  "seed": 4,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "LIT",
+  "seed": 4,
+  "script": "train_combo.py",
+  "data": "slim1.npz"
+ },
+ {
+  "arm": "COMBO",
+  "seed": 5,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "PROD",
+  "seed": 5,
+  "script": "train_full.py",
+  "data": "slim2.npz"
+ },
+ {
+  "arm": "LIT",
+  "seed": 5,
+  "script": "train_combo.py",
+  "data": "slim1.npz"
+ }
+]
