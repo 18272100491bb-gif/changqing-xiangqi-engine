@@ -1,0 +1,19 @@
+name: r44-human-leaf-sample
+on:
+  push: {branches: [labels/r44-human-leaf-sample]}
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 dispatch_guard.py r44-human-leaf-sample
+          bash humanleaf/run_shard.sh ${{ matrix.idx }} 87 4
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'humanleaf-${{ matrix.idx }}', path: "out-${{ matrix.idx }}/", if-no-files-found: warn}

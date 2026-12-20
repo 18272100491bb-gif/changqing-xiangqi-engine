@@ -1,0 +1,10 @@
+{
+ "id": "r44-human-leaf-sample",
+ "split": {
+  "actions": 10,
+  "circleci": 30,
+  "gitlab": 47
+ },
+ "by": "human-leaf-cloud",
+ "issued_at": "2026-12-20T05:20:20+00:00"
+}
