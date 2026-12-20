@@ -1,0 +1,130 @@
+[
+ {
+  "arm": "O-C",
+  "seed": 7
+ },
+ {
+  "arm": "O-C",
+  "seed": 42
+ },
+ {
+  "arm": "O-C",
+  "seed": 20261217
+ },
+ {
+  "arm": "O-C",
+  "seed": 1
+ },
+ {
+  "arm": "O-C",
+  "seed": 2
+ },
+ {
+  "arm": "O-C",
+  "seed": 3
+ },
+ {
+  "arm": "O-C",
+  "seed": 4
+ },
+ {
+  "arm": "O-C",
+  "seed": 5
+ },
+ {
+  "arm": "SM03",
+  "seed": 7
+ },
+ {
+  "arm": "SM03",
+  "seed": 42
+ },
+ {
+  "arm": "SM03",
+  "seed": 20261217
+ },
+ {
+  "arm": "SM03",
+  "seed": 1
+ },
+ {
+  "arm": "SM03",
+  "seed": 2
+ },
+ {
+  "arm": "SM03",
+  "seed": 3
+ },
+ {
+  "arm": "SM03",
+  "seed": 4
+ },
+ {
+  "arm": "SM03",
+  "seed": 5
+ },
+ {
+  "arm": "SM1",
+  "seed": 7
+ },
+ {
+  "arm": "SM1",
+  "seed": 42
+ },
+ {
+  "arm": "SM1",
+  "seed": 20261217
+ },
+ {
+  "arm": "SM1",
+  "seed": 1
+ },
+ {
+  "arm": "SM1",
+  "seed": 2
+ },
+ {
+  "arm": "SM1",
+  "seed": 3
+ },
+ {
+  "arm": "SM1",
+  "seed": 4
+ },
+ {
+  "arm": "SM1",
+  "seed": 5
+ },
+ {
+  "arm": "SM3",
+  "seed": 7
+ },
+ {
+  "arm": "SM3",
+  "seed": 42
+ },
+ {
+  "arm": "SM3",
+  "seed": 20261217
+ },
+ {
+  "arm": "SM3",
+  "seed": 1
+ },
+ {
+  "arm": "SM3",
+  "seed": 2
+ },
+ {
+  "arm": "SM3",
+  "seed": 3
+ },
+ {
+  "arm": "SM3",
+  "seed": 4
+ },
+ {
+  "arm": "SM3",
+  "seed": 5
+ }
+]

@@ -1,0 +1,23 @@
+{
+ "slim_sha256": "a58bf17cb30c86a2199411cc6266a8b809e040ebc383e2dcbe3662ab8746cb21",
+ "fields": [
+  "ext__fold_b",
+  "ext__fold_r",
+  "ext__side",
+  "leaf__cp",
+  "leaf__fold_b",
+  "leaf__fold_r",
+  "leaf__side",
+  "leafho__fold_b",
+  "leafho__fold_r",
+  "leafho__side",
+  "old__cp",
+  "old__fold_b",
+  "old__fold_r",
+  "old__side",
+  "oldho__fold_b",
+  "oldho__fold_r",
+  "oldho__side"
+ ],
+ "source": "../data.npz"
+}
