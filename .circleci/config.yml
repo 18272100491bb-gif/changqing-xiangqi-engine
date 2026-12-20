@@ -1,0 +1,40 @@
+version: 2.1
+parameters:
+  run_wave:
+    type: string
+    default: "no"
+jobs:
+  shard:
+    docker: [{image: cimg/python:3.12}]
+    resource_class: large
+    parameters: {idx: {type: string, default: "0"}}
+    steps:
+      - checkout
+      - run:
+          name: guard+fetch+build+attest
+          command: |
+            python3 dispatch_guard.py r44-anchor-ladder2000
+            command -v gcc >/dev/null || (sudo apt-get update && sudo apt-get install -y build-essential)
+            curl -sL -o pika.zip https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2023-03-05/Pikafish.2023-03-05.zip
+            echo "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769  pika.zip" | sha256sum -c -
+            mkdir -p pika-elo
+            python3 -c "import zipfile;z=zipfile.ZipFile('pika.zip');z.extract('Linux/pikafish','pika-elo-tmp');z.extract('pikafish.nnue','pika-elo-tmp')"
+            mv pika-elo-tmp/Linux/pikafish pika-elo/pikafish
+            mv pika-elo-tmp/pikafish.nnue pika-elo/pikafish.nnue
+            chmod +x pika-elo/pikafish
+            gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+            MODE=attest MANIFEST=match_manifest_combo2000.json python3 run_fixed_nodes.py
+      - run:
+          name: play
+          no_output_timeout: 58m
+          command: bash combo_shard.sh << parameters.idx >> circleci 4
+      - store_artifacts:
+          path: out-<< parameters.idx >>
+workflows:
+  version: 2
+  anchor2kder:
+    when: {equal: ["yes", << pipeline.parameters.run_wave >>]}
+    jobs:
+      - shard:
+          matrix: {parameters: {idx: ["0", "3", "6", "9", "12", "15", "18", "21", "24", "27", "30", "33", "35", "37", "38", "39", "40", "43", "46", "49", "52", "55", "58", "61", "64", "67", "70", "73", "76", "77", "78", "79"]}}
+          filters: {branches: {only: ladder/r44-anchor2000}}
