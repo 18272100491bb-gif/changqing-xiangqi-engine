@@ -135,13 +135,13 @@ class Engine:
     def __init__(self, depth=6, time_limit=6.0, use_book=True,
                  tt_mode='flat', mate_scan=True, tmfix=True,
                  qsfix=True, lazyeval=False, node_budget=6049792,
-                 nnue=True, nnue_weights='small-net2.bin', nnue_incremental=True, nnue_v2=True, nnue_threat=False,
+                 nnue=True, nnue_weights='combo-net.bin', nnue_incremental=True, nnue_v2=True, nnue_threat=True,
                  rootfix=True, rootreserve=False, node_bank=True, rep_split=2, bank_ext_fix=True,
                  black_book=True, black_book_path='black-book-v2.json',
                  red_book=True, red_book_path='red-book-full.json',
                  qcheck=1, qcheck_hang=1, qthreat=0, qcheck_qdmax=-1,
                  qcheck_evmax=0, threat_ext=0, bank_debt_guard=True, rules=True,
-                 check_order=False):
+                 check_order=True):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
