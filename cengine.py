@@ -141,7 +141,13 @@ class Engine:
                  red_book=True, red_book_path='red-book-full.json',
                  qcheck=1, qcheck_hang=1, qthreat=0, qcheck_qdmax=-1,
                  qcheck_evmax=0, threat_ext=0, bank_debt_guard=True, rules=True,
-                 check_order=True):
+                 check_order=True,
+                 futility=False, fut_d1=True, fut_d2=True,
+                 fut_margin1=300, fut_margin2=550, fut_lmp1=6, fut_lmp2=12,
+                 fut_nonpv=True, fut_ex_pressure=True, fut_ex_killer=True,
+                 lmr2=False, lmr_min_depth=3, lmr_min_index=3,
+                 lmr_base_milli=750, lmr_div_milli=2500,
+                 lmr_hist1=2000, lmr_hist2=12000):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -259,6 +265,19 @@ class Engine:
         # r44 将军着排序+LMR不降深将军(默认关,关着逐位等于311b16c;
         # 筛选没过教练拍板前不许翻默认)。C侧全局量,每步搜索前重设。
         self.check_order = check_order
+        # r44 搜索效率(默认全关=23089d9逐位):futility=深度<=2无用着/
+        # 晚着剪枝,边距300/550帽6/12是占位,等地基线误差分布90分位;
+        # lmr2=log减层表+验证级联一整件,验证不单独成开关。180验收
+        # 集上不许调任何常数。C侧全局量,每步搜索前重设。
+        self.futility=futility; self.fut_d1=fut_d1; self.fut_d2=fut_d2
+        self.fut_margin1=fut_margin1; self.fut_margin2=fut_margin2
+        self.fut_lmp1=fut_lmp1; self.fut_lmp2=fut_lmp2
+        self.fut_nonpv=fut_nonpv; self.fut_ex_pressure=fut_ex_pressure
+        self.fut_ex_killer=fut_ex_killer
+        self.lmr2=lmr2; self.lmr_min_depth=lmr_min_depth
+        self.lmr_min_index=lmr_min_index; self.lmr_base_milli=lmr_base_milli
+        self.lmr_div_milli=lmr_div_milli; self.lmr_hist1=lmr_hist1
+        self.lmr_hist2=lmr_hist2
         # r44 裁定守规矩(默认开,拐子 2026-12-19 拍板长将判负)。
         # 调用方传 history=(positions,moves) 时,adjudication.py 算根层
         # 禁着,C 根表硬拿掉;不传历史(指纹/验收集)行为逐位不变。
@@ -452,6 +471,15 @@ class Engine:
         lib.cs_set_qcheck_bounds(int(self.qcheck_qdmax),
                                  int(self.qcheck_evmax))
         lib.cs_set_threat_ext(int(self.threat_ext))
+        lib.cs_set_futility(1 if self.futility else 0,
+            1 if self.fut_d1 else 0, 1 if self.fut_d2 else 0,
+            int(self.fut_margin1), int(self.fut_margin2),
+            int(self.fut_lmp1), int(self.fut_lmp2),
+            1 if self.fut_nonpv else 0, int(self.fut_ex_pressure),
+            1 if self.fut_ex_killer else 0)
+        lib.cs_set_lmr2(1 if self.lmr2 else 0, int(self.lmr_min_depth),
+            int(self.lmr_min_index), int(self.lmr_base_milli),
+            int(self.lmr_div_milli), int(self.lmr_hist1), int(self.lmr_hist2))
         _bank_allowance = 0
         _guard_ceiling = None
         _ext_cap_final = 0
@@ -504,6 +532,11 @@ class Engine:
                  'seconds': round(time.time() - t_start, 3),
                  'salvaged': lib.cs_last_salvaged(),
                  'main_frac': round(lib.cs_last_main_frac(), 4)}
+        _pc=(ctypes.c_longlong*10)(); lib.cs_prune_counters(_pc,10)
+        stats['prune_counters']=dict(zip(
+            ('fut1','fut2','lmp1','lmp2','ex_check','ex_pressure',
+             'lmr_reduced','lmr_research','lmr_false','fut_nodes'),
+            [int(x) for x in _pc]))
         _qs = ctypes.c_longlong(0)
         _ls = ctypes.c_longlong(0)
         _lt = ctypes.c_longlong(0)

@@ -436,6 +436,93 @@ static int has_mate1(int color, int ply) {
     }
     return 0;
 }
+
+/* ===== r44 搜索效率两件套(默认全关,关着逐位等于 23089d9) =====
+ * 教练 2026-12-20 23:29 拍板全序列:幻影将帅(另线)→本文件这两件
+ * →置换表。实现并行、验收按顺序消融,本线不下验收结论。
+ *
+ * g_fut(深度<=2 前向剪枝):Claude 实测(手工估分版)深度1排第五
+ * 以后的安静着底下占全部节点 53.6%,最后两层此前只有空着。
+ *  1) 无用着:静态估分+边距<=alpha 的安静非将军着直接跳;
+ *  2) 晚着:安静着按序号封顶(已搜安静着数到帽就跳后面的安静着)。
+ * 豁免:吃子、将军着、被将节点、置换表着、杀手(可关)、对方攻势
+ * 压力 attack_pressure(opp) 为真(可关,粗滤可能大面积为真,触发
+ * 率由地基线量)、杀棋分窗口、节点第一手。默认只在非 PV 节点剪
+ * (PV 要精确分,国际象棋引擎同法;g_fut_nonpv=0 可消融放开)。
+ * 边距/帽全是占位参数:咱分约 2.8x cp,老 Stockfish 深度1/2 边距
+ * 约 120/200cp 折过来再因网络叶面弱放宽,先给 300/550;帽 6/12
+ * 比国际象棋(3-5/6-10)保守,咱排序弱、将军遍地。正式值等地基线
+ * |静态-搜索| 90 分位,180 验收集上不许调。
+ *
+ * g_lmr2(LMR 重写):旧法只减一层、2.5% 节点触发、空窗验证条件永
+ * 假(抽样 41% 减出来的 fail-high 是假的)、杀手应将也被减。新法
+ * log(depth)*log(index) 减层表,PV 少减一层、好历史少减,豁免
+ * 将军/杀手/置换表着/被将/吃子;级联=减层空窗→(>alpha)全深空窗
+ * →(PV 且在窗内)全窗。验证不单独成开关:关 g_lmr2 就是旧法原样,
+ * 开就减层和验证一起上,免得谁把光验证版拿去上线白烧节点。 */
+static int g_fut = 0, g_fut_d1 = 1, g_fut_d2 = 1, g_fut_nonpv = 1;
+static int g_fut_margin1 = 300, g_fut_margin2 = 550;
+static int g_fut_lmp1 = 6, g_fut_lmp2 = 12;
+static int g_fut_ex_pressure = 1, g_fut_ex_killer = 1;
+void cs_set_futility(int on, int d1, int d2, int margin1, int margin2,
+                     int lmp1, int lmp2, int nonpv, int ex_pressure,
+                     int ex_killer) {
+    g_fut = on; g_fut_d1 = d1; g_fut_d2 = d2;
+    g_fut_margin1 = margin1; g_fut_margin2 = margin2;
+    g_fut_lmp1 = lmp1; g_fut_lmp2 = lmp2; g_fut_nonpv = nonpv;
+    g_fut_ex_pressure = ex_pressure; g_fut_ex_killer = ex_killer;
+}
+static int g_lmr2 = 0, g_lmr_min_depth = 3, g_lmr_min_index = 3;
+static int g_lmr_hist1 = 2000, g_lmr_hist2 = 12000;
+static int lmr_table[64][128]; static int lmr_table_ready = 0;
+static void lmr_build(double base, double div) {
+    for (int d = 0; d < 64; d++)
+        for (int i = 0; i < 128; i++) {
+            double r = (d > 0 && i > 0)
+                ? base + log((double)d) * log((double)i) / div : 0.0;
+            lmr_table[d][i] = r > 0 ? (int)r : 0;
+        }
+    lmr_table_ready = 1;
+}
+void cs_set_lmr2(int on, int min_depth, int min_index,
+                 int base_milli, int div_milli, int hist1, int hist2) {
+    g_lmr2 = on; g_lmr_min_depth = min_depth; g_lmr_min_index = min_index;
+    g_lmr_hist1 = hist1; g_lmr_hist2 = hist2;
+    lmr_build(base_milli / 1000.0, div_milli / 1000.0);
+}
+/* 遥测(每步 cs_reset 清零):剪了多少、豁免吃掉多少、LMR 减/重搜/
+ * 假 fail-high 各多少。验收线拿它看机制真在干活,别只看节点比。 */
+static long long g_pc[10];
+void cs_prune_counters(long long *out, int max) {
+    int n = max < 10 ? max : 10;
+    for (int i = 0; i < n; i++) out[i] = g_pc[i];
+}
+enum { PC_FUT1, PC_FUT2, PC_LMP1, PC_LMP2, PC_EX_CHECK, PC_EX_PRESS,
+       PC_LMR_RED, PC_LMR_RE, PC_LMR_FALSE, PC_FUT_NODES };
+/* 严格攻势压力(g_fut_ex_pressure=2):原 attack_pressure 是十字带
+ * 或关系,本地小集实测它豁免了 258 万手、只放行 16 万剪枝,等于
+ * 剪枝没开。严格版要求攻击方至少两个车马炮兵真压进将帅周围的
+ * 方框(|dx|<=2 且 |dy|<=3)。三档都留着消融,验收线定。 */
+static int fut_pressure_strict(int attacker) {
+    int kp = king_sq(attacker ^ 1);
+    if (kp < 0) return 0;
+    int kx = kp % 9, ky = kp / 9, c = 0;
+    for (int i = 0; i < 90; i++) {
+        signed char q = B[i];
+        if (q == EMPTY || !OWN(q, attacker)) continue;
+        int t = TYPEOF(q);
+        if (t != 0 && t != 1 && t != 5 && t != 6) continue;
+        if (abs(i % 9 - kx) <= 2 && abs(i / 9 - ky) <= 3)
+            if (++c >= 2) return 1;
+    }
+    return 0;
+}
+static int is_killer(int ply, int move) {
+    return ply < MAXPLY &&
+           ((killers_n[ply] > 0 && killers_mv[ply][0] == move) ||
+            (killers_n[ply] > 1 && killers_mv[ply][1] == move));
+}
+
 static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
                       int qchecks_left, int threats_left, int qd);
 
@@ -490,10 +577,42 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
     if (n == 0) return -100000 + ply;
     order_into(mv, n, color, ply, tt_move, ord);
     int best = -INF, bestm = mv[0];
+    /* r44 剪枝节点级预备:开关关着整块不进,语义逐位不变 */
+    int fut_on = g_fut && ply > 0 && !checked &&
+                 ((depth == 1 && g_fut_d1) || (depth == 2 && g_fut_d2)) &&
+                 (!g_fut_nonpv || beta - alpha == 1) &&
+                 alpha > -90000 && beta < 90000;
+    int fut_static = 0, fut_pressure = -1, quiets_searched = 0, searched = 0;
+    int fut_opp_king = -2;
+    if (fut_on) { fut_static = eval_stm(color); g_pc[PC_FUT_NODES]++; }
     for (int i = 0; i < n; i++) {
         int move = ord[i];
         int frm = move / 90, to = move % 90;
         signed char piece = B[frm], cap = B[to];
+        if (fut_on && cap == EMPTY && searched > 0 && move != tt_move) {
+            int margin = depth == 1 ? g_fut_margin1 : g_fut_margin2;
+            int lmp_cap = depth == 1 ? g_fut_lmp1 : g_fut_lmp2;
+            int by_fut = margin >= 0 && fut_static + margin <= alpha;
+            int by_lmp = lmp_cap >= 0 && quiets_searched >= lmp_cap;
+            if ((by_fut || by_lmp) &&
+                !(g_fut_ex_killer && is_killer(ply, move))) {
+                if (g_fut_ex_pressure) {
+                    if (fut_pressure < 0) fut_pressure = g_fut_ex_pressure == 2 ? fut_pressure_strict(opp) : attack_pressure(opp);
+                    if (fut_pressure) { g_pc[PC_EX_PRESS]++; goto search_move; }
+                }
+                if (fut_opp_king == -2) fut_opp_king = king_sq(opp);
+                if (gives_check(frm, to, color, fut_opp_king)) {
+                    g_pc[PC_EX_CHECK]++;
+                } else {
+                    g_pc[by_fut ? (depth == 1 ? PC_FUT1 : PC_FUT2)
+                                : (depth == 1 ? PC_LMP1 : PC_LMP2)]++;
+                    continue;
+                }
+            }
+        }
+      search_move:
+        searched++;
+        if (cap == EMPTY) quiets_searched++;
         bd_make(move);
         uint64_t nh = h ^ ZOB_SIDE ^ ZOB[piece][frm] ^ ZOB[piece][to];
         int nbr = big_r, nbb = big_b;
@@ -507,6 +626,40 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
         if (i == 0) {
             val = -cs_search(opp, depth - 1, -beta, -alpha, ply + 1,
                              nh, nbr, nbb, ext_left);
+        } else if (g_lmr2) {
+            /* r44 LMR 重写:减层表+豁免+验证级联一整件 */
+            int red = 0;
+            if (depth >= g_lmr_min_depth && i >= g_lmr_min_index &&
+                cap == EMPTY && ply > 0 && !checked &&
+                move != tt_move && !is_killer(ply, move) &&
+                !bd_in_check(opp)) {
+                int d = depth < 63 ? depth : 63, ix = i < 127 ? i : 127;
+                if (!lmr_table_ready) lmr_build(0.75, 2.5);
+                red = lmr_table[d][ix];
+                if (beta - alpha0 > 1) red--;          /* PV 少减 */
+                long long hs = history_tbl[color][frm][to];
+                if (hs >= g_lmr_hist2) red -= 2;       /* 好历史少减 */
+                else if (hs >= g_lmr_hist1) red--;
+                if (red > depth - 2) red = depth - 2; /* 至少留一层 */
+                if (red < 0) red = 0;
+            }
+            if (red > 0) {
+                g_pc[PC_LMR_RED]++;
+                val = -cs_search(opp, depth - 1 - red, -alpha - 1, -alpha,
+                                 ply + 1, nh, nbr, nbb, ext_left);
+                if (!g_aborted && val > alpha) {
+                    g_pc[PC_LMR_RE]++;
+                    val = -cs_search(opp, depth - 1, -alpha - 1, -alpha,
+                                     ply + 1, nh, nbr, nbb, ext_left);
+                    if (!g_aborted && val <= alpha) g_pc[PC_LMR_FALSE]++;
+                }
+            } else {
+                val = -cs_search(opp, depth - 1, -alpha - 1, -alpha,
+                                 ply + 1, nh, nbr, nbb, ext_left);
+            }
+            if (!g_aborted && alpha < val && val < beta)
+                val = -cs_search(opp, depth - 1, -beta, -alpha,
+                                 ply + 1, nh, nbr, nbb, ext_left);
         } else {
             if (i >= 6 && depth >= 3 && cap == EMPTY && ply > 0 &&
                 !(g_check_order && bd_in_check(opp)))
@@ -1275,6 +1428,7 @@ void cs_reset(void) {
     g_lazy_skip = 0;
     g_lazy_tot = 0;
     for (int i = 0; i < 6; i++) g_lazy_hist[i] = 0;
+    for (int i = 0; i < 10; i++) g_pc[i] = 0;
 }
 
 /* best_move 的搜索部分（开局库由 Python 包装层处理，时机与 Python
