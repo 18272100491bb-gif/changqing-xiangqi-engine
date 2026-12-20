@@ -1,0 +1,27 @@
+version: 2.1
+parameters:
+  run_wave:
+    type: string
+    default: "no"
+jobs:
+  shard:
+    docker: [{image: cimg/python:3.12}]
+    parameters: {idx: {type: string, default: "0"}}
+    steps:
+      - checkout
+      - run:
+          name: label
+          no_output_timeout: 58m
+          command: |
+            python3 dispatch_guard.py r44-phantom-label
+            bash label/run_shard.sh << parameters.idx >> 6 2
+      - store_artifacts:
+          path: out-<< parameters.idx >>
+workflows:
+  version: 2
+  labelphantom:
+    when: {equal: ["yes", << pipeline.parameters.run_wave >>]}
+    jobs:
+      - shard:
+          matrix: {parameters: {idx: ["0", "1", "2", "3", "4", "5"]}}
+          filters: {branches: {only: label/r44-phantom-label}}
