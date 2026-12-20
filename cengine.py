@@ -141,7 +141,7 @@ class Engine:
                  red_book=True, red_book_path='red-book-full.json',
                  qcheck=1, qcheck_hang=1, qthreat=0, qcheck_qdmax=-1,
                  qcheck_evmax=0, threat_ext=0, bank_debt_guard=True, rules=True,
-                 check_order=True):
+                 check_order=True, real_king=0):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -259,6 +259,7 @@ class Engine:
         # r44 将军着排序+LMR不降深将军(默认关,关着逐位等于311b16c;
         # 筛选没过教练拍板前不许翻默认)。C侧全局量,每步搜索前重设。
         self.check_order = check_order
+        self.real_king = real_king  # 0关(默认逐位不变)/1悬子走真实攻击/2探针
         # r44 裁定守规矩(默认开,拐子 2026-12-19 拍板长将判负)。
         # 调用方传 history=(positions,moves) 时,adjudication.py 算根层
         # 禁着,C 根表硬拿掉;不传历史(指纹/验收集)行为逐位不变。
@@ -447,6 +448,7 @@ class Engine:
         # (默认;repetition-gate 门实测,True 仍兼容=1)。无 seen 时不进搜索。
         lib.cs_set_rep(int(self.rep_split))
         lib.cs_set_qcheck(int(self.qcheck), int(self.qcheck_hang))
+        lib.cs_set_real_king(int(self.real_king))  # r44 幻影将帅;每步重声明,不继承对手臂
         lib.cs_set_check_order(1 if self.check_order else 0)
         lib.cs_set_qthreat(int(self.qthreat))
         lib.cs_set_qcheck_bounds(int(self.qcheck_qdmax),
