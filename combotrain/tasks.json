@@ -1,0 +1,242 @@
+[
+ {
+  "arm": "SELF",
+  "seed": 7,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "HUMAN",
+  "seed": 7,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "MIX",
+  "seed": 7,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100",
+  "seed": 7,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100D",
+  "seed": 7,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "SELF",
+  "seed": 42,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "HUMAN",
+  "seed": 42,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "MIX",
+  "seed": 42,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100",
+  "seed": 42,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100D",
+  "seed": 42,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "SELF",
+  "seed": 20261217,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "HUMAN",
+  "seed": 20261217,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "MIX",
+  "seed": 20261217,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100",
+  "seed": 20261217,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100D",
+  "seed": 20261217,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "SELF",
+  "seed": 1,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "HUMAN",
+  "seed": 1,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "MIX",
+  "seed": 1,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100",
+  "seed": 1,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100D",
+  "seed": 1,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "SELF",
+  "seed": 2,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "HUMAN",
+  "seed": 2,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "MIX",
+  "seed": 2,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100",
+  "seed": 2,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100D",
+  "seed": 2,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "SELF",
+  "seed": 3,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "HUMAN",
+  "seed": 3,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "MIX",
+  "seed": 3,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100",
+  "seed": 3,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100D",
+  "seed": 3,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "SELF",
+  "seed": 4,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "HUMAN",
+  "seed": 4,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "MIX",
+  "seed": 4,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100",
+  "seed": 4,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100D",
+  "seed": 4,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "SELF",
+  "seed": 5,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "HUMAN",
+  "seed": 5,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "MIX",
+  "seed": 5,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100",
+  "seed": 5,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ },
+ {
+  "arm": "H100D",
+  "seed": 5,
+  "script": "train_hvs.py",
+  "data": "slim-hvs.npz"
+ }
+]

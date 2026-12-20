@@ -1,0 +1,219 @@
+{
+ "stats": {
+  "layers": {
+   "H": 12478,
+   "M": 5249,
+   "Q": 3131
+  },
+  "self": {
+   "n": 20858,
+   "games": 512,
+   "roots": null,
+   "mate_rate": 0.0929,
+   "abs_cp_ge1200": 0.1179,
+   "cp_abs_median": 531.0
+  },
+  "hum20": {
+   "n": 20858,
+   "games": 2987,
+   "roots": 12313,
+   "mate_rate": 0.0787,
+   "abs_cp_ge1200": 0.1058,
+   "cp_abs_median": 548.0
+  },
+  "hum100": {
+   "n": 100000,
+   "games": 3067,
+   "roots": 17846,
+   "mate_rate": 0.0764,
+   "abs_cp_ge1200": 0.1051,
+   "cp_abs_median": 547.0
+  },
+  "mix": {
+   "self_n": 10428,
+   "hum_n": 10430
+  }
+ },
+ "sha256": "a544810a5700e28f8c2b73a87f3c7f76502d3ea3da2084fe7ef81948cd15f65d",
+ "keys": {
+  "old__fold_r": [
+   100161,
+   32
+  ],
+  "old__fold_b": [
+   100161,
+   32
+  ],
+  "old__side": [
+   100161
+  ],
+  "old__sparse": [
+   100161,
+   48
+  ],
+  "old__dense": [
+   100161,
+   24
+  ],
+  "leaf__fold_r": [
+   20858,
+   32
+  ],
+  "leaf__fold_b": [
+   20858,
+   32
+  ],
+  "leaf__side": [
+   20858
+  ],
+  "leaf__sparse": [
+   20858,
+   50
+  ],
+  "leaf__dense": [
+   20858,
+   24
+  ],
+  "leafho__fold_r": [
+   5141,
+   32
+  ],
+  "leafho__fold_b": [
+   5141,
+   32
+  ],
+  "leafho__side": [
+   5141
+  ],
+  "leafho__sparse": [
+   5141,
+   46
+  ],
+  "leafho__dense": [
+   5141,
+   24
+  ],
+  "oldho__fold_r": [
+   21402,
+   32
+  ],
+  "oldho__fold_b": [
+   21402,
+   32
+  ],
+  "oldho__side": [
+   21402
+  ],
+  "oldho__sparse": [
+   21402,
+   44
+  ],
+  "oldho__dense": [
+   21402,
+   24
+  ],
+  "ext__fold_r": [
+   43001,
+   32
+  ],
+  "ext__fold_b": [
+   43001,
+   32
+  ],
+  "ext__side": [
+   43001
+  ],
+  "ext__sparse": [
+   43001,
+   50
+  ],
+  "ext__dense": [
+   43001,
+   24
+  ],
+  "old__cp": [
+   100161
+  ],
+  "leaf__cp": [
+   20858
+  ],
+  "aux_cap": [
+   100161
+  ],
+  "aux_chk": [
+   100161
+  ],
+  "aux_typ": [
+   100161
+  ],
+  "aux_gap": [
+   100161
+  ],
+  "self__layer": [
+   20858
+  ],
+  "hum__fold_r": [
+   100000,
+   32
+  ],
+  "hum__fold_b": [
+   100000,
+   32
+  ],
+  "hum__side": [
+   100000
+  ],
+  "hum__sparse": [
+   100000,
+   52
+  ],
+  "hum__dense": [
+   100000,
+   24
+  ],
+  "hum__cp": [
+   100000
+  ],
+  "hum__layer": [
+   100000
+  ],
+  "humho__fold_r": [
+   12000,
+   32
+  ],
+  "humho__fold_b": [
+   12000,
+   32
+  ],
+  "humho__side": [
+   12000
+  ],
+  "humho__sparse": [
+   12000,
+   48
+  ],
+  "humho__dense": [
+   12000,
+   24
+  ],
+  "hum20_idx": [
+   20858
+  ],
+  "mix_self_idx": [
+   10428
+  ],
+  "mix_hum_idx": [
+   10430
+  ],
+  "mix_order": [
+   20858
+  ],
+  "dn_mu": [
+   24
+  ],
+  "dn_sd": [
+   24
+  ]
+ },
+ "source": "slim1(-old__result)+human-leaf-features threat-extracted, humho truth local"
+}
