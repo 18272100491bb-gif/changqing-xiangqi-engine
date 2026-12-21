@@ -1,0 +1,20 @@
+name: r44-initiative-flip1
+on:
+  push: {branches: [screen/r44-initiative-flip]}
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 dispatch_guard.py r44-initiative-flip1
+          gcc -O3 -shared -fPIC -o flip/engine/_csearch.so flip/engine/csearch.c flip/engine/eval_c.c -Iflip/engine
+          PROCS=4 python3 -u flip/run_shard.py ${{ matrix.shard }} 20 out/shard-${{ matrix.shard }}.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'flip-${{ matrix.shard }}', path: "out/", if-no-files-found: warn}
