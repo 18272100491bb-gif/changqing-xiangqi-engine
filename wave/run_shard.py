@@ -21,6 +21,9 @@ def work(items):
   rec=dict(r)
   lib.cs_oc_clear(); lib.cs_oc_set(1,0,0); rec['base']=run(e,r); rec['stats']=stats()
   lib.cs_oc_set(2,0,0); rec['oracle']=run(e,r); rec['oracle_hits']=stats()[61]; rec['oracle_entries']=rec['stats'][60]
+  lib.cs_oc_set(3,0,0); rec['oracle_quiet']=run(e,r)
+  lib.cs_oc_set(4,0,0); rec['oracle_cap']=run(e,r)
+  if os.environ.get('QUICK'): out.append(rec); print(r['idx'],'quick',rec['base']['nodes'],rec['oracle_quiet']['nodes'],rec['oracle_cap']['nodes'],flush=True); continue
   lib.cs_oc_set(0,1,0); rec['nohist']=run(e,r)
   rec['placebo']=[]
   for sd in SEEDS:

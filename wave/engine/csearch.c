@@ -206,7 +206,7 @@ static int killers_mv[MAXPLY][2];
 static int killers_n[MAXPLY];
 static int64_t history_tbl[2][90][90];
 /* ordering-ceiling 诊断:mode 0关 1记录+统计 2作弊回放;no_hist 关表;placebo_seed */
-static int g_oc_mode=0, g_oc_no_hist=0, g_oc_iter=0, g_oc_final=0; static unsigned g_oc_seed=0;
+static int g_oc_omove=-1; static int g_oc_mode=0, g_oc_no_hist=0, g_oc_iter=0, g_oc_final=0; static unsigned g_oc_seed=0;
 #define OC_SIZE (1<<21)
 static uint64_t oc_keys[OC_SIZE]; static int32_t oc_moves[OC_SIZE]; static uint8_t oc_occ[OC_SIZE];
 static long long g_oc[64];
@@ -346,6 +346,7 @@ static void order_into(const int *moves, int n, int color, int ply,
             sc = oc_hist(color,frm,to);
             if (g_check_order && sc > 89999) sc = 89999;
         }
+        if(packed==g_oc_omove){ if(g_oc_mode==3 && sc<89999) sc=89999; if(g_oc_mode==4 && sc<999999) sc=999999; }
         buf[i].sc = sc; buf[i].frm = frm; buf[i].to = to;
         buf[i].packed = packed;
     }
@@ -615,8 +616,8 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
     int n = gen_legal(color, checked, 0, mv, pseudo_buf[ply]);
     if (n == 0) return -100000 + ply;
     int oc_tt_move = tt_move;
-    if (g_oc_mode==2 && ply>0 && g_oc_iter==g_oc_final) { int om=oc_probe(h ^ ((uint64_t)depth*0x9e3779b97f4a7c15ULL)); if(om>=0){ for(int k=0;k<n;k++) if(mv[k]==om){tt_move=om;g_oc[61]++;break;} } }
-    order_into(mv, n, color, ply, tt_move, ord);
+    if (g_oc_mode>=2 && ply>0 && g_oc_iter==g_oc_final) { int om=oc_probe(h ^ ((uint64_t)depth*0x9e3779b97f4a7c15ULL)); if(om>=0 && (g_oc_mode==2 || (g_oc_mode==3 && B[om%90]==EMPTY) || (g_oc_mode==4 && B[om%90]!=EMPTY))){ for(int k=0;k<n;k++) if(mv[k]==om){ if(g_oc_mode==2) tt_move=om; else g_oc_omove=om; g_oc[61]++;break;} } }
+    order_into(mv, n, color, ply, tt_move, ord); g_oc_omove=-1;
     if (g_oc_mode==1 && g_oc_iter==g_oc_final && ply<128) for(int k=0;k<n;k++){int m2=ord[k];oc_hist_snap[ply][k]=history_tbl[color][m2/90][m2%90];oc_cap_snap[ply][k]=B[m2%90];}
     int best = -INF, bestm = mv[0];
     if(g_oc_mode==1 && g_oc_iter==g_oc_final){g_oc[36]++; if(beta-alpha>1)g_oc[37]++;}
