@@ -7,4 +7,4 @@ mkdir -p pika-elo
 python3 -c "import zipfile;z=zipfile.ZipFile('pika.zip');z.extract('Linux/pikafish','pika-elo-tmp');z.extract('pikafish.nnue','pika-elo-tmp')"
 mv pika-elo-tmp/Linux/pikafish pika-elo/pikafish; mv pika-elo-tmp/pikafish.nnue pika-elo/pikafish.nnue; chmod +x pika-elo/pikafish
 gcc -O3 -shared -fPIC -o bf/engine/_csearch.so bf/engine/csearch.c bf/engine/eval_c.c -Ibf/engine
-python3 -u bf/bf.py $S $PROCS
+MODE=$(cat bf/mode.txt); if [ "$MODE" = wave1 ]; then python3 -u bf/bf.py $S $PROCS; else python3 -u bf/wave2.py $MODE $S $TOTAL $PROCS; fi
