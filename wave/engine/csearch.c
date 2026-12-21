@@ -284,10 +284,48 @@ static int see_bad(int frm,int to,int color){
 long long cs_see_bench(int color,long long iters){ int mv[512]; int n=gen_pseudo2(color,1,mv); long long t=0;
   for(long long i=0;i<iters;i++) for(int k=0;k<n;k++) if(B[mv[k]%90]!=EMPTY && TYPEOF(B[mv[k]%90])!=4) t+=see_bad(mv[k]/90,mv[k]%90,color);
   return t; }
-/* 回归赛弃子读数:只读导出同一个 see_bad 判定(调用方先 bd_set),不进搜索路径 */
-int cs_see_bad_move(int frm,int to,int color){ if(B[to]==EMPTY||TYPEOF(B[to])==4) return 0; return see_bad(frm,to,color); }
 int cs_see_bench_n(int color){ int mv[512]; int n=gen_pseudo2(color,1,mv),c=0;
   for(int k=0;k<n;k++) if(B[mv[k]%90]!=EMPTY && TYPEOF(B[mv[k]%90])!=4)c++; return c; }
+
+/* ===== qsearch SEE 诊断/试点 (2026-12-21, 默认0关=逐位不变) =====
+ * 1诊断(不改搜索) 2亏本非将军吃子降带到吃子带末 3剪无支援亏本非将军
+ * 4剪全部亏本非将军。只动 stand-pat 分支吃子环;被将军分支(全部应招)
+ * 与安静将军(qcheck)只计数,永不剪。将军吃子一律豁免。
+ * v0 标记=see_bad 同口径(贵>50 且合法回吃存在),另报落点有无己方
+ * 真攻击者(伪合法,含仕象;被钉住的支援也算有支援,保守方向)。
+ * 现有 delta(stand+victim+258<alpha) 与 qsfix(差>150 悬子) 原样保留,
+ * 试点剪在 delta 之后、qsfix 之前。统计布局见 qrun_shard.py。 */
+static int g_qmode=0; static long long g_q[256];
+static SeeIv *q_iv=0; static long q_iv_n=0, q_iv_cap=0;
+void cs_q_set(int m){g_qmode=m;}
+void cs_q_clear(void){memset(g_q,0,sizeof(g_q)); q_iv_n=0;}
+static void q_push(long long a,long long b,int k){ if(b<=a)return;
+  if(q_iv_n==q_iv_cap){q_iv_cap=q_iv_cap?q_iv_cap*2:65536; q_iv=realloc(q_iv,q_iv_cap*sizeof(SeeIv));}
+  q_iv[q_iv_n++]=(SeeIv){a,b,k}; }
+void cs_q_stats(long long*out){ for(int i=0;i<256;i++)out[i]=g_q[i];
+  if(q_iv_n){ qsort(q_iv,q_iv_n,sizeof(SeeIv),see_iv_cmp);
+    for(int k=0;k<10;k++){ long long cs=-1,ce=-1,tot=0;
+      for(long i=0;i<q_iv_n;i++){ if(q_iv[i].kind!=k)continue;
+        if(q_iv[i].s>ce){ if(ce>cs)tot+=ce-cs; cs=q_iv[i].s; ce=q_iv[i].e; }
+        else if(q_iv[i].e>ce)ce=q_iv[i].e; }
+      if(ce>cs)tot+=ce-cs; out[80+k]=tot; } } }
+/* 返回 0不亏 1亏本无支援 2亏本有支援 */
+static int q_flag(int frm,int to,int color){
+  signed char piece=B[frm],cap=B[to]; int mt=TYPEOF(piece),vt=TYPEOF(cap);
+  g_q[9]++;
+  if(mt==4 || VALP_T[mt]<=VALP_T[vt]+50) return 0;
+  g_q[10]++;
+  B[to]=piece; B[frm]=EMPTY;
+  int at[32],na=see_attackers(to,color^1,at),bad=0;
+  for(int i=0;i<na&&!bad;i++){ int a=at[i]; signed char ap=B[a];
+    B[to]=ap; B[a]=EMPTY; int kp=king_sq(color^1);
+    if(kp>=0 && !attacked(B,kp,color)) bad=1;
+    B[a]=ap; B[to]=piece; }
+  int def=0;
+  if(bad){ int dt[32]; def=see_attackers(to,color,dt)>0; g_q[19]++; }
+  B[frm]=piece; B[to]=cap;
+  return bad?(def?2:1):0; }
+static int q_loss_bucket(int loss){ return loss<=100?0:loss<=250?1:loss<=350?2:loss<=450?3:loss<=700?4:5; }
 
 
 static int pseudo_buf[MAXPLY + 8][MAXMV];
@@ -863,7 +901,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
 
 static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
                       int qchecks_left, int threats_left, int qd) {
-    g_nodes++; if(g_see_mode)g_see[5]++;
+    g_nodes++; if(g_see_mode)g_see[5]++; if(g_qmode)g_q[0]++;
     if ((g_nodes & 2047) == 0 && abort_check()) {
         g_aborted = 1;
         return 0;
@@ -873,12 +911,14 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
     int *mv = moves_buf[ply];
     int *ord = ord_buf[ply];
     if (checked) {
+        if(g_qmode)g_q[1]++;
         int n = gen_legal(color, 1, 0, mv, pseudo_buf[ply]);
         if (n == 0) return -100000 + ply;
         if (ply > 24) return eval_stm(color);
         order_into(mv, n, color, ply, -1, ord);
         for (int i = 0; i < n; i++) {
             int move = ord[i];
+            if(g_qmode){g_q[15]++; if(B[move%90]!=EMPTY)g_q[16]++;}
             bd_make(move);
             int val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1, qchecks_left, threats_left, qd + 1);
             bd_unmake();
@@ -922,33 +962,46 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
     } else {
         stand = eval_stm(color);
     }
-    if (stand >= beta) return beta;
+    if (stand >= beta) { if(g_qmode)g_q[17]++; return beta; }
     if (stand > alpha) alpha = stand;
     if (ply > 24) return alpha;
     int n = gen_legal(color, checked, 1, mv, pseudo_buf[ply]);
     order_into(mv, n, color, ply, -1, ord);
+    int q_best_cat=-1; signed char qf[512]; signed char qchk[512];
+    if(g_qmode){ g_q[2]++; g_q[3]+=n; memset(qf,0,sizeof(qf)); memset(qchk,0,sizeof(qchk));
+      if(g_qmode==2){ /* 降带需要全环标记(税照实计);将军亏本吃子留在原带 */
+        int ok=king_sq(opp);
+        for(int i=0;i<n;i++){ int f=ord[i]/90,t=ord[i]%90; qf[i]=(signed char)q_flag(f,t,color);
+          if(qf[i]){g_q[11]++; qchk[i]=(signed char)gives_check(f,t,color,ok);} }
+        int tmp[512]; signed char tf[512],tc[512]; int m=0;
+        for(int pass=0;pass<2;pass++) for(int i=0;i<n;i++){
+          int dem=(qf[i]&&!qchk[i]); if(dem==pass){tmp[m]=ord[i];tf[m]=qf[i];tc[m]=qchk[i];m++;} }
+        for(int i=0;i<n;i++){ord[i]=tmp[i];qf[i]=tf[i];qchk[i]=tc[i];} } }
     for (int i = 0; i < n; i++) {
         int move = ord[i];
         int frm = move / 90, to = move % 90;
         signed char cap = B[to];
         signed char piece = B[frm];
-        if (stand + VALP_T[TYPEOF(cap)] + 258 < alpha) continue;
-        int val;
+        if(g_qmode)g_q[4]++;
+        if (stand + VALP_T[TYPEOF(cap)] + 258 < alpha) { if(g_qmode)g_q[5]++; continue; }
+        int fl=0,chk=0;
+        if(g_qmode){
+          if(g_qmode==2){ fl=qf[i]; chk=qchk[i]; }
+          else { fl=q_flag(frm,to,color);
+            if(fl||g_qmode==1){ g_q[11]++; chk=gives_check(frm,to,color,king_sq(opp)); } }
+          if(fl&&!chk&&(g_qmode==4||(g_qmode==3&&fl==1))){ g_q[8]++; continue; } }
+        int val; long long qs0=g_nodes; int alpha0=alpha;
         if (g_qsfix) {
-            /* 第三十七轮线 3①：落子后测守备（v5.29 语义逐字）——
-             * 大子吃小子、落点被对方攻击且无己方支援才跳过。 */
             bd_make(move);
             if (VALP_T[TYPEOF(piece)] > VALP_T[TYPEOF(cap)] + 150 &&
                 attacked_hang(B, to, opp) && !attacked_hang(B, to, color)) {
-                g_qsfix_trig++;
+                g_qsfix_trig++; if(g_qmode){g_q[6]++; if(fl)g_q[7]++;}
                 bd_unmake();
                 continue;
             }
             val = -cs_qsearch(opp, -beta, -alpha, ply + 1, -1, qchecks_left, threats_left, qd + 1);
             bd_unmake();
         } else {
-            /* 死剪枝原样保留（bug 兼容）：落子前测，第三合取恒假，
-             * 与 Python 行为逐字一致（永不触发）。 */
             if (VALP_T[TYPEOF(B[frm])] > VALP_T[TYPEOF(cap)] + 150 &&
                 attacked_hang(B, to, opp) && !attacked_hang(B, to, color))
                 continue;
@@ -957,6 +1010,22 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
             bd_unmake();
         }
         if (g_aborted) return 0;
+        if(g_qmode){
+          /* cat:0好非将 1好将 2亏非将无援 3亏非将有援 4亏将无援 5亏将有援 */
+          int cat=!fl?(chk?1:0):chk?(fl==1?4:5):(fl==1?2:3);
+          long long sz=g_nodes-qs0; int cut=val>=beta, raise=!cut&&val>alpha0;
+          g_q[20+cat]++; g_q[60+cat]+=sz; if(!cut&&!raise)g_q[70+cat]+=sz;
+          if(cut)g_q[30+cat]++; if(raise){g_q[40+cat]++; q_best_cat=cat;
+            long long d=val-alpha0; g_q[180+cat]+=d; if(d>g_q[190+cat])g_q[190+cat]=d; }
+          q_push(qs0,g_nodes,6);
+          if(fl){ q_push(qs0,g_nodes,2);
+            if(chk) q_push(qs0,g_nodes,3);
+            else { q_push(qs0,g_nodes,0); if(!cut&&!raise)q_push(qs0,g_nodes,1);
+              q_push(qs0,g_nodes,fl==1?4:5);
+              if(!cut&&!raise)q_push(qs0,g_nodes,fl==1?9:7);
+              int b=q_loss_bucket(VALP_T[TYPEOF(piece)]-VALP_T[TYPEOF(cap)]);
+              int base=fl==1?100:140;
+              g_q[base+b]++; if(raise)g_q[base+10+b]++; if(cut)g_q[base+20+b]++; g_q[base+30+b]+=sz; } } }
         if (val >= beta) return beta;
         if (val > alpha) alpha = val;
     }
@@ -982,11 +1051,14 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
         }
         order_into(mv, nc, color, ply, -1, ord);
         for (int i = 0; i < nc; i++) {
+            long long qs0=g_nodes; int alpha0=alpha;
             bd_make(ord[i]);
             int val = -cs_qsearch(opp, -beta, -alpha, ply + 1, 1,
                                   qchecks_left - 1, threats_left, qd + 1);
             bd_unmake();
             if (g_aborted) return 0;
+            if(g_qmode){ g_q[12]++; q_push(qs0,g_nodes,8);
+              if(val>=beta)g_q[13]++; else if(val>alpha0){g_q[14]++; q_best_cat=-2;} }
             if (val >= beta) return beta;
             if (val > alpha) alpha = val;
         }
@@ -1023,6 +1095,7 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
             }
         }
     }
+    if(g_qmode&&q_best_cat>=0)g_q[50+q_best_cat]++;
     return alpha;
 }
 
