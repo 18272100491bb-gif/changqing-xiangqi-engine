@@ -13,7 +13,7 @@ jobs:
       - run:
           name: guard+fetch+build+attest
           command: |
-            python3 dispatch_guard.py r44-initiative-v3-512
+            python3 dispatch_guard.py r44-cnball-ladder384
             command -v gcc >/dev/null || (sudo apt-get update && sudo apt-get install -y build-essential)
             curl -sL -o pika.zip https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2023-03-05/Pikafish.2023-03-05.zip
             echo "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769  pika.zip" | sha256sum -c -
@@ -23,18 +23,18 @@ jobs:
             mv pika-elo-tmp/pikafish.nnue pika-elo/pikafish.nnue
             chmod +x pika-elo/pikafish
             gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
-            MODE=attest MANIFEST=match_manifest_initiative_v3.json python3 run_fixed_nodes.py
+            MODE=attest MANIFEST=match_manifest_cnball.json python3 run_fixed_nodes.py
       - run:
           name: play
           no_output_timeout: 100m
-          command: bash initiative_v3_shard.sh << parameters.idx >> circleci 4
+          command: bash cnball_shard.sh << parameters.idx >> circleci 4
       - store_artifacts:
           path: out-<< parameters.idx >>
 workflows:
   version: 2
-  initv3:
+  cnball:
     when: {equal: ["yes", << pipeline.parameters.run_wave >>]}
     jobs:
       - shard:
-          matrix: {parameters: {idx: ["0", "2", "4", "6", "8", "10", "12", "14", "16", "18", "20", "22", "24", "26", "28", "30", "32", "34", "36", "38", "40", "42", "44", "46", "48", "50", "52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "66", "68", "70", "72", "74", "76", "78", "80", "82", "84", "86", "88", "90", "92", "94", "96", "98", "100", "102", "104", "106", "108", "110", "112", "114", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127"]}}
-          filters: {branches: {only: ladder/r44-initiative-v3-512}}
+          matrix: {parameters: {idx: ["0", "2", "4", "6", "8", "10", "12", "14", "16", "18", "20", "22", "24", "26", "28", "30", "32", "34", "36", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "50", "52", "54", "56", "58", "60", "62", "64", "66", "68", "70", "72", "74", "76", "78", "80", "82", "84", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95"]}}
+          filters: {branches: {only: ladder/r44-cnball-ladder384}}
