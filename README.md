@@ -1,16 +1,20 @@
 # Changqing Xiangqi Engine
 
-This project is building a xiangqi learning network — a place where amateur players can practise against opponents of a known level, review their games, and actually see themselves improve. The engine in this repository is the foundation for that, not the point by itself. A strong engine on its own doesn't teach anyone anything. What players need is a ladder they can trust.
+**English** | [简体中文](README.zh-CN.md)
 
-Right now xiangqi doesn't have one. The game has very strong engines and very weak ones, but no credible way to say "this opponent plays at amateur level 5," so a player who wants to train can't find the right opponent or tell whether a month of practice moved them at all. Our aim is to grade one engine across amateur levels 1–9 （业1–业9）, then put those levels on a public website where players try them, report their results, and help calibrate what each grade really means. Their games and feedback feed back into the scale and the training material. That's the network: players, levels, reviews, and calibration improving each other in the open.
+Honestly, I'm not trying to build a stronger xiangqi engine than the ones that already exist.
 
-The calibration has to be public or it isn't worth much — methods, match conditions, and games open for anyone to check. No secretly testing on unwitting players or on other platforms' accounts; a scale nobody can audit isn't a scale.
+Pikafish is right there, and I'll probably never beat it at full strength. What's actually missing is something else. Say you play at amateur level 5 and you want an opponent who's about level 5, or half a grade better, so you can train properly. You can't find one you can trust. You either get steamrolled by a strong engine and learn nothing, or you beat up on a weak one that hangs pieces, and you still have no idea whether you've improved.
 
-To be clear about where things stand: the engine exists and its results are below. The website and the player network don't exist yet. This repository is us building the ground floor properly before inviting anyone in.
+So the plan is to grade my own engine across amateur levels 1–9 （业1–业9）, put those levels on a public website, and invite real players to play them and tell me how they felt — too easy, too hard, about right — until each grade actually means something. The games pile up into reviews and practice material, the practice brings in more games, and the calibration keeps getting sharper. I call that a learning network. The name sounds grander than the thing itself, which is really just players, honest levels, and feedback improving each other in the open.
 
-## Current result
+Let me be upfront, though: there's no website yet and there are no players yet. This repository is the engine and the results I've measured game by game. I'd rather get the ground floor right before I invite anyone in. And the calibration has to happen in public, methods and games open for anyone to check. A scale built by secretly testing people who don't know they're playing an engine isn't a scale I'd trust, so I won't ask you to.
 
-On 2026-12-21 the engine scored **1058 wins, 580 draws, 922 losses over 2560 games** against Pikafish (2023-03-05 release) limited to UCI_Elo 2000, for a point estimate of **2018.5, 95% interval [2006.6, 2030.3]**. That's the first positive record this engine has had against that rung, and this time the interval's lower end sits above 2000 too. The sample combines an initial 640 games (2011.9) with a 1920-game extension on fresh indices under identical conditions (2020.7); the two batches differ by +8.7 points, 95% [-18.6, +36.0], so the first batch wasn't a lucky draw.
+## Where the engine stands
+
+On 2026-12-21 it finished **2560 games against Pikafish (2023-03-05) limited to UCI_Elo 2000: 1058 wins, 580 draws, 922 losses, for 2018.5 with a 95% interval of [2006.6, 2030.3]**.
+
+That's its first positive record against that rung, and the lower end of the interval clears 2000 too, so this isn't me picking a flattering point estimate. I ran 640 games first (2011.9), didn't trust that it wasn't luck, and added 1920 more on fresh indices under identical conditions (2020.7). The two batches sit 8.7 points apart. The first one wasn't a lucky draw.
 
 | | Games | W | D | L | Rating [95%] |
 |---|---|---|---|---|---|
@@ -18,45 +22,49 @@ On 2026-12-21 the engine scored **1058 wins, 580 draws, 922 losses over 2560 gam
 | As Red | 1280 | 583 | 277 | 420 | 2044.5 [2027.5, 2061.4] |
 | As Black | 1280 | 475 | 303 | 502 | 1992.7 [1976.0, 2009.3] |
 
-Black is still the weaker colour by roughly 52 points, and its interval straddles 2000 rather than clearing it.
+Black is still the weak colour by about 52 points, and its interval straddles 2000 instead of clearing it. I know. That's on the list.
 
-One caveat matters more than the number: Pikafish's UCI_Elo 2000 is an engine setting, not a human rating. Until real players calibrate these levels in public, this project won't claim any amateur grade for the engine.
+One thing matters more than the number, so don't let 2018.5 fool you: Pikafish's 2000 rung is an engine setting, not a human rating, and definitely not "amateur 8." Until real players calibrate these levels, I won't put a human grade on this engine. That would just be making it up.
 
-### How the match was run
+### How the match was run, in case you're wondering whether I cherry-picked
 
-- **Opponent pinned by nodes, not by clock.** Pikafish searched a fixed `go nodes 120000` per move. Clock-based limits made the opponent weaker on slow machines — we measured a roughly 100-point split between cloud pools before pinning nodes, and replays after pinning matched ply for ply.
-- **Rules adjudication:** perpetual check and perpetual chase lose, a 240-ply cap, and no draw for long stretches without captures.
-- **Paired openings:** 1280 indices in total, each played with colours swapped, across four first moves. The extension used fresh indices rather than reusing the first batch's, and 2557 of the 2560 games are distinct records. Zero missing, truncated, or illegal games. Duplicate copies created when queued shards were moved to idle pools were excluded rather than counted.
-- The previous version scored 1918.7 on the identical setup. On the first 640 games, the ones directly paired with that run, this round gained **+93.2 points, paired 95% [+59.6, +126.8]**. That gain belongs jointly to a retrained evaluation network and a search overhaul (a real bug fix in attack detection, futility pruning, and late move reduction with verification). We don't attribute it to search alone, because the network changed in the same round.
+- **The opponent was pinned by nodes, not by clock.** Pikafish searched a fixed `go nodes 120000` every move. Clock limits made it noticeably weaker on slow machines — I measured roughly a 100-point split between cloud pools before I caught it. That isn't noise, that's a different opponent. After pinning, replays matched ply for ply, which is when I started trusting the number.
+- **Adjudication:** perpetual check and perpetual chase lose, a 240-ply cap, and long stretches without captures don't get called draws.
+- **Paired openings:** 1280 indices, each played with colours swapped, across four first moves. The extension used fresh indices instead of reusing old ones. 2557 of the 2560 games are distinct; zero missing, truncated, or illegal. When queued shards got moved to idle pools and produced duplicate copies, I excluded the copies rather than counting them.
+- The previous version scored 1918.7 on the identical setup. On the 640 games directly paired with that run, this round gained **+93.2 points, paired 95% [+59.6, +126.8]**. But let me split that bill honestly: the evaluation network and the search changed in the same round. The search work included fixing a real bug where attack detection treated the king as an unlimited-range rook — the king could effectively leave the palace, which is as bad as it sounds — plus futility pruning and late move reduction with verification. The 93 points belong to both changes together, and I won't hand them all to search.
 
-## How the engine improves
+## How this engine actually got better
 
-The working loop is deliberately unglamorous: play matches, mine the lost games for the chess logic that explains the losses, turn those logic problems into engineering tasks, and only then let matches act as the final exam. Toggle experiments without a known logic gap mostly measure noise, and we burned enough compute learning that.
+I took the long way first. Toggle experiments, mostly: flip this switch, nudge that constant, run a few thousand games, stare at the score. The score moved around and I couldn't tell you why. I burned a lot of compute learning very little.
 
-A few rules the project holds itself to:
+The loop that works is duller and it goes in a specific order. Play matches, then sit with the lost games until I understand what chess logic explains the losses, turn those logic problems into engineering tasks, and only let matches back in at the end as the final exam. The score is a result, not a diagnosis. Get that order backwards and nothing really moves.
 
-- **Small samples prove a line works; big samples price it.** Screening runs a few hundred games and reports "can't tell" when the interval is wide, instead of calling a change useless.
-- **Tuning sets and acceptance sets stay separate.** Constants get chosen on one set of positions and judged on a locked set nobody touched.
-- **The ruler doesn't grow.** Node-pinned Pikafish is the reference, because our own engine changes every round and can't measure itself.
-- **Wins, draws, and losses get reported separately,** with intervals, and estimates get labelled as estimates.
+A few rules I hold myself to now:
 
-Recent diagnosis, as an example: even middlegame positions after development are where this engine actually bleeds. The broad middlegame holds about 42% of moves and 67% of big blunders in our labelled sample, and the count of major pieces across the river predicts blunder rate before the fact. A small trained move-ordering network aimed at those positions won its offline pilot and then failed the online gate, because history and killers already teach the search most of what the net knew. We kept the diagnosis and dropped the fix, which is how this project is supposed to work.
+- Small samples prove a line can work; big samples price it. When a few hundred games leave the interval too wide, I say "can't tell yet" instead of calling a change useless.
+- Tuning sets and acceptance sets stay separate and locked. Writing your own exam and then taking it isn't measurement.
+- The ruler doesn't get to grow. Node-pinned Pikafish is the reference because my engine changes every round, and an engine can't measure itself.
+- Wins, draws, and losses get reported separately, with intervals. Estimates get labelled as estimates.
+
+A recent example, because it shows the loop better than any slogan. In our labelled sample the broad middlegame — developed pieces, not yet simplified — holds about 42% of moves and 67% of the big blunders, and counting major pieces across the river predicts the blunder rate before the fact. I trained a small move-ordering network aimed at exactly those positions. It won its offline pilot comfortably and then fell flat in real search, because history and killers learn most of what the net knew within seconds, and they learn the more useful version of it. So I kept the diagnosis, which is real, and dropped the fix. I don't argue with sunk costs.
 
 ## What's in here
 
-The search core is C (`csearch.c`, `cboard.c`, `eval_c.c`, `nnue.c`), loaded through `cengine.py`, which also handles the opening books. Evaluation combines a hand-written component with a small neural network (`join15-net.bin` in the current version) that takes threat inputs alongside piece placement. Around the engine there's a lot of match and analysis infrastructure: adjudication, distributed match runners across several CI providers, labelling pipelines, and the dispatch gate that keeps cloud jobs from duplicating or queueing themselves into a corner.
+The search core is C (`csearch.c`, `cboard.c`, `eval_c.c`, `nnue.c`), loaded through `cengine.py`, which also handles the opening books. Evaluation is part hand-written, part a small neural network (`join15-net.bin` right now) that sees threat relations alongside piece placement — who's attacking whom matters a lot to how this engine reads a position.
 
-This repository is a working lab notebook as much as a product. Older rounds, experiments, and dead ends are still here because deleting the evidence felt wrong, but it does mean the top level is messy.
+Around it there's a pile of working infrastructure: adjudication, match runners spread across several CI providers, labelling pipelines, and a dispatch gate that stops cloud jobs from duplicating themselves or all queueing into one pool while the others sit idle. Every piece of that exists because something went wrong first. A match once sat in a queue for four hours while I reported it as running. I don't plan to repeat that.
 
-## Building and running
+Fair warning: this is a lab notebook more than a polished product. Old rounds, failed experiments, and dead ends are all still here, so the top level is messy. Deleting the evidence felt wrong.
 
-You need Python 3 and a C compiler. The loader compiles the shared library itself on first use:
+## If you want to run it
+
+You'll need Python 3 and a C compiler. The loader builds the shared library itself on first use, or you can do it by hand:
 
 ```bash
 gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I .
 ```
 
-Then the engine is a Python object:
+Then it's just a Python object:
 
 ```python
 import cengine
@@ -75,66 +83,37 @@ board, turn = cengine.parse_fen(cengine.START_FEN)
 move = engine.best_move(board, turn)
 ```
 
-The exact keyword arguments for the ladder match, including node budget, books, and pruning constants, are recorded in the match manifest on the `ladder/r44-search-ladder2000` branch. Search switches default to off in code so that old fingerprints reproduce exactly; the tested configuration turns them on explicitly, and we'd rather show that honestly than flip defaults without re-verifying.
+The exact parameters from the ladder match live in the manifest on the `ladder/r44-search-ladder2000` branch. Search switches default to off in code so old fingerprints still reproduce exactly; the tested configuration turns them on explicitly. I won't quietly flip defaults I haven't re-verified, and I'd rather say so here than let you find out the hard way.
 
-## Where we are, and where this goes
+## Where things are, and where I want this to go
 
-### Right now
+### Right now, without the sales pitch
 
-- The engine is real and measured: **2018.5 [2006.6, 2030.3] over 2560 games** against node-pinned Pikafish's 2000 rung, with the full match conditions above. Black still trails Red by about 52 points, and the middlegame is where most of the remaining blunders live.
-- Public calibration hasn't started. No human player has been measured against this engine in any organised way, so there are no human grade labels yet, and we won't invent any.
-- There's no website and no user base. This is a young, single-maintainer project, and it isn't anywhere near full-strength Pikafish.
+- The engine is real and it's measured: 2018.5 over 2560 games against that pinned 2000 rung, conditions above. Black trails Red by about 52 points and most of the remaining blunders live in the middlegame.
+- Public calibration hasn't started at all. Nobody human has been measured against this engine in an organised way, so there are no grade labels, and I won't invent a few to look further along.
+- No website, no users, one maintainer. It's nowhere near full-strength Pikafish and I know it.
 
 ### The stages ahead
 
-These are stages, not promised dates. Each one has to earn the next.
+Stages, not promised dates. Each one has to earn the next, or this turns into an abandoned roadmap with confident wording.
 
-1. **Keep strengthening the engine.** Loss analysis first, then targeted fixes, then matches as the final exam. A learning network built on a weak or badly measured engine wouldn't teach anyone much.
-2. **Draft the amateur 1–9 levels.** Limit the engine in controlled ways and space the levels evenly on our own ruler first. At this stage they're internal rungs, not human grades, and they'll be labelled that way.
-3. **Put the engine on a public website.** Players pick a level, play it, and get a review of their game — where the position turned, which moves actually cost them, what to work on next.
-4. **Invite players in public.** Through the website and open invitations, we want real amateurs at different levels to try the rungs and report how they felt: too easy, too hard, about right. Their consent and their own reported grades are the input, not data scraped from somewhere else.
-5. **Calibrate against human games.** As consented games accumulate, fit the rungs to real amateur grades and publish the fit, including where it's uncertain. Only after this does a level get to call itself 业5.
-6. **Grow the learning side.** Reviews, common-mistake collections by level, and practice positions drawn from what players at each grade actually get wrong. The calibration makes the teaching honest; the teaching brings in more games; the games sharpen the calibration.
+1. **Keep making the engine stronger.** Loss analysis first, targeted fixes, matches as the exam. A learning network on top of a weak or badly measured engine wouldn't teach anyone much.
+2. **Draft the nine levels.** Limit the engine in controlled ways and space the rungs evenly on my own ruler first. At that point they're internal rungs and I'll label them that way, plainly.
+3. **Put it on a public website.** You pick a level, you play, and afterwards you get a review in plain language: where the game actually turned, which moves really cost you, what to work on next. A column of scores isn't a review.
+4. **Invite players in public.** Different levels, honest feedback, your own reported grade. Your consent and your own words are the data. I'm not scraping anything from anywhere else.
+5. **Calibrate against the human games.** Once enough consented games exist, fit the rungs to real amateur grades and publish the fit, including the parts we're unsure about. Only then does a level get to call itself 业5.
+6. **Build the learning side properly.** Reviews, common mistakes collected by level, practice positions drawn from what players at each grade actually get wrong. What trips up a level 4 player and what trips up a level 7 player aren't the same thing, so the exercises shouldn't be either.
 
-### Boundaries we won't cross
+### Lines I won't cross
 
-- **No secret testing.** We won't test the engine on 天天象棋 or any other platform's accounts, and we won't measure players who don't know they're playing an engine. A scale that has to be built in secret isn't one anyone should trust.
-- **Pikafish's 2000 rung is not a human rating.** It's an engine setting. Our 2018.5 says where we stand against that setting, nothing more.
-- **No amateur grade labels before human calibration.** Internal rungs stay labelled as internal until real players anchor them.
-- **Methods and games stay public and checkable.** Match conditions, adjudication rules, intervals, and the dead ends too.
-- **This isn't commercial.** The engine is MIT, and the calibration data and methods stay open.
+- **No secret testing.** I won't put this engine on 天天象棋 or any other platform's accounts, and I won't measure people who don't know they're playing software. People have suggested the small-scale, nobody-will-notice version of this. I said no. A scale you have to build in secret isn't one anybody should trust.
+- **Pikafish's 2000 rung isn't a human rating.** 2018.5 says where I stand against that setting. Nothing more, so please don't stretch it.
+- **No amateur grades before human calibration.** Internal rungs stay called internal rungs.
+- **Methods and games stay public.** Conditions, rules, intervals, dead ends included. If you think I've got something wrong, come and show me.
+- **This isn't commercial.** MIT engine, open calibration data and methods. I want the scale to exist; I'm not trying to sell it.
 
-The learning network gets built on top of numbers players can trust, not before them.
-
-## 中文简介
-
-这个项目在打造一个学棋网络，让业余棋友能找到已知水平的对手练棋、复盘自己的棋、看得见自己进步。仓库里的引擎是这件事的地基，不是目的本身。引擎再强，单独摆在那儿也教不了人，棋友真正缺的是一把可信的尺子。
-
-象棋界有强软也有弱软，唯独没人能可信地说"这个对手是业5水平"。我们想把一台引擎做成业1到业9的公开档位，再挂到网站上，请棋友来试、回报结果，一起把每个档位校准准。棋谱和反馈再喂回档位和训练材料，棋友、档位、复盘、校准互相推着走，这就是学棋网络的意思。校准方法、比赛口径和棋谱全公开，谁都能核，绝不暗测不知情的真人。
-
-现状说清：引擎有了，结果在下面；网站和棋友网络还没建。这个仓库是我们在请人进来之前，先把地基打正。
-
-2026 年 12 月 21 日，引擎对钉节点的皮卡鱼 2000 档打了 2560 局，1058 胜 580 和 922 负，点估 2018.5 分，95% 区间 [2006.6, 2030.3]，区间下沿这次也在 2000 上面。执红 2044.5，执黑 1992.7，黑方还是短板。
-
-**目前到哪儿了。**引擎量过了，口径在上面英文部分写全了。公开校准还没开始，真人还没被有组织地测过，所以现在没有真人档位标签，也没网站、没用户。这是年轻的单人维护项目，离满血皮卡鱼还远。
-
-**后期怎么开展，写的是阶段不是承诺日期，每一步得挣出下一步。**
-
-1. 引擎继续涨。先挖败局、再定向修复、比赛当最后验收。地基弱，学棋网络也教不了什么。
-2. 先划业1到业9的内部档位，在咱自己的尺子上把间距拉匀。这阶段它们只是内部档，不是真人段位，标签也这么写。
-3. 引擎挂上公开网站。棋友选档下棋，下完拿到复盘：局面在哪儿转的、哪几手真亏了分、下一步练什么。
-4. 公开邀请棋友来试并回报结果。太简单、太难、还是差不多，棋友自己报的段位和同意才是输入，不从别处扒数据。
-5. 拿真人棋谱校准。同意参与的棋局攒够了，把档位拟合到真业余段位上，拟合结果连不确定处一起公开。过了这一步，一个档位才配叫业5。
-6. 把学棋那侧做起来。复盘、按档位整理的常见错着、从各段棋友真错的地方抽的练习局面。校准让教学诚实，教学带来更多棋局，棋局再把校准磨准。
-
-**边界标死。**
-
-- 不暗测。不拿引擎去天天象棋或任何平台的账号上测，也不测不知道自己在跟引擎下棋的人。得偷着建的尺子，没人该信。
-- 皮卡鱼的 2000 档是引擎档位，不是真人段位。2018.5 只说明咱对那个档位站哪儿。
-- 没真人校准前不标业级，内部档就叫内部档。
-- 方法和棋谱公开可核，死胡同也留着。
-- 非商业。引擎 MIT，校准数据和方法都保持公开。
+The learning network gets built on numbers players can trust. Shouting about it before those numbers stand up would just be lying to myself first.
 
 ## License
 
-MIT. The engine, the calibration data, and the methods stay public.
+MIT. The engine, the calibration data, and the methods all stay public.
