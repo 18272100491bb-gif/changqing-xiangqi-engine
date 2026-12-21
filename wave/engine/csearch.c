@@ -217,6 +217,76 @@ void cs_oc_stats(long long*out){for(int i=0;i<64;i++)out[i]=g_oc[i];}
 static void oc_store(uint64_t h,int mv){uint64_t i=h&(OC_SIZE-1);while(oc_occ[i]&&oc_keys[i]!=h)i=(i+1)&(OC_SIZE-1);if(!oc_occ[i]){oc_occ[i]=1;oc_keys[i]=h;g_oc[60]++;}oc_moves[i]=mv;}
 static int oc_probe(uint64_t h){uint64_t i=h&(OC_SIZE-1);while(oc_occ[i]){if(oc_keys[i]==h)return oc_moves[i];i=(i+1)&(OC_SIZE-1);}return -1;}
 static long long oc_hist(int c,int f,int t){return g_oc_no_hist?0:history_tbl[c][f][t];}
+/* SEE v0: 0关 1诊断(不改序) 2亏本垫底 3杀手后冷安静着前(有历史安静着仍在前) */
+static int g_see_mode=0, g_see_main=0;
+static long long g_see[32];
+static signed char see_bad_snap[256][512];
+typedef struct { long long s,e; int kind; } SeeIv;
+static SeeIv *see_iv=0; static long see_iv_n=0, see_iv_cap=0;
+void cs_see_set(int m){g_see_mode=m;}
+void cs_see_clear(void){memset(g_see,0,sizeof(g_see)); see_iv_n=0;}
+static void see_push(long long a,long long b,int k){ if(b<=a)return;
+  if(see_iv_n==see_iv_cap){see_iv_cap=see_iv_cap?see_iv_cap*2:65536; see_iv=realloc(see_iv,see_iv_cap*sizeof(SeeIv));}
+  see_iv[see_iv_n++]=(SeeIv){a,b,k}; }
+static int see_iv_cmp(const void*a,const void*b){const SeeIv*x=a,*y=b;
+  if(x->kind!=y->kind)return x->kind-y->kind; if(x->s!=y->s)return x->s<y->s?-1:1; return x->e<y->e?-1:x->e>y->e;}
+void cs_see_stats(long long*out){ for(int i=0;i<32;i++)out[i]=g_see[i];
+  if(see_iv_n){ qsort(see_iv,see_iv_n,sizeof(SeeIv),see_iv_cmp);
+    for(int k=0;k<2;k++){ long long cs=-1,ce=-1,tot=0;
+      for(long i=0;i<see_iv_n;i++){ if(see_iv[i].kind!=k)continue;
+        if(see_iv[i].s>ce){ if(ce>cs)tot+=ce-cs; cs=see_iv[i].s; ce=see_iv[i].e; }
+        else if(see_iv[i].e>ce)ce=see_iv[i].e; }
+      if(ce>cs)tot+=ce-cs; out[20+k]=tot; } } }
+/* 攻击者枚举(真将帅,含仕象):attacked() 不含仕象且将帅是幻影车,悬子判定不能借它 */
+static int see_attackers(int sq,int by,int*out){
+  int x=sq%9,y=sq/9,n=0;
+  signed char rook=by?7:0,horse=by?8:1,ele=by?9:2,adv=by?10:3,king=by?11:4,can=by?12:5,pawn=by?13:6;
+  static const int D[4][2]={{1,0},{-1,0},{0,1},{0,-1}};
+  for(int d=0;d<4;d++){int scr=0,nx=x,ny=y;
+    for(;;){nx+=D[d][0];ny+=D[d][1]; if(nx<0||nx>8||ny<0||ny>9)break;
+      signed char q=B[ny*9+nx]; if(q==EMPTY)continue;
+      if(!scr){ if(q==rook)out[n++]=ny*9+nx;
+        if(q==king && abs(nx-x)+abs(ny-y)==1 && x>=3&&x<=5 && (by?(y<=2):(y>=7)))out[n++]=ny*9+nx;
+        scr=1; }
+      else { if(q==can)out[n++]=ny*9+nx; break; } } }
+  static const int KD[8][4]={{1,-2,0,-1},{-1,-2,0,-1},{1,2,0,1},{-1,2,0,1},{2,-1,1,0},{2,1,1,0},{-2,-1,-1,0},{-2,1,-1,0}};
+  for(int k=0;k<8;k++){int hx=x-KD[k][0],hy=y-KD[k][1];
+    if(hx<0||hx>8||hy<0||hy>9)continue;
+    if(B[hy*9+hx]==horse && B[(hy+KD[k][3])*9+hx+KD[k][2]]==EMPTY)out[n++]=hy*9+hx; }
+  if(by?(y<=4):(y>=5)) for(int dx=-2;dx<=2;dx+=4)for(int dy=-2;dy<=2;dy+=4){
+    int ex=x+dx,ey=y+dy; if(ex<0||ex>8||ey<0||ey>9)continue;
+    if(B[ey*9+ex]==ele && B[(y+dy/2)*9+x+dx/2]==EMPTY)out[n++]=ey*9+ex; }
+  if(x>=3&&x<=5 && (by?(y<=2):(y>=7))) for(int dx=-1;dx<=1;dx+=2)for(int dy=-1;dy<=1;dy+=2){
+    int ax=x+dx,ay=y+dy; if(ax<3||ax>5||ay<0||ay>9)continue;
+    if(B[ay*9+ax]==adv)out[n++]=ay*9+ax; }
+  int py=by?y-1:y+1;
+  if(py>=0&&py<10&&B[py*9+x]==pawn)out[n++]=py*9+x;
+  if(by?(y>=5):(y<=4)){ if(x>0&&B[y*9+x-1]==pawn)out[n++]=y*9+x-1;
+    if(x<8&&B[y*9+x+1]==pawn)out[n++]=y*9+x+1; }
+  return n; }
+/* 亏本标记:贵出半兵(50)以上,且吃完后对方真能回吃。攻击判定在吃子后的
+   临时棋盘上(起点已空,炮架跟着走);回吃逐个验合法性——回吃后自家将帅
+   不许被攻,飞将包含在 attacked() 里。标记从不宣称吃子是好的。 */
+static int see_bad(int frm,int to,int color){
+  signed char piece=B[frm],cap=B[to]; int mt=TYPEOF(piece),vt=TYPEOF(cap);
+  g_see[1]++;
+  if(mt==4 || VALP_T[mt]<=VALP_T[vt]+50) return 0;
+  g_see[2]++;
+  B[to]=piece; B[frm]=EMPTY;
+  int at[32],na=see_attackers(to,color^1,at),bad=0;
+  for(int i=0;i<na&&!bad;i++){ int a=at[i]; signed char ap=B[a];
+    B[to]=ap; B[a]=EMPTY; int kp=king_sq(color^1);
+    if(kp>=0 && !attacked(B,kp,color)) bad=1; else g_see[3]++;
+    B[a]=ap; B[to]=piece; }
+  B[frm]=piece; B[to]=cap;
+  if(bad)g_see[4]++;
+  return bad; }
+long long cs_see_bench(int color,long long iters){ int mv[512]; int n=gen_pseudo2(color,1,mv); long long t=0;
+  for(long long i=0;i<iters;i++) for(int k=0;k<n;k++) if(B[mv[k]%90]!=EMPTY && TYPEOF(B[mv[k]%90])!=4) t+=see_bad(mv[k]/90,mv[k]%90,color);
+  return t; }
+int cs_see_bench_n(int color){ int mv[512]; int n=gen_pseudo2(color,1,mv),c=0;
+  for(int k=0;k<n;k++) if(B[mv[k]%90]!=EMPTY && TYPEOF(B[mv[k]%90])!=4)c++; return c; }
+
 
 static int pseudo_buf[MAXPLY + 8][MAXMV];
 static int moves_buf[MAXPLY + 8][MAXMV];
@@ -298,7 +368,7 @@ static int gives_check(int frm, int to, int color, int opp_king) {
 }
 
 /* ---------------- 排序（_order 对应） ---------------- */
-typedef struct { long long sc; int frm, to, packed; } Scored;
+typedef struct { long long sc; int frm, to, packed, bad; } Scored;
 
 static int g_placebo_tie = 0;
 void cs_set_placebo_tie(int on) { g_placebo_tie = on; }
@@ -323,12 +393,17 @@ static void order_into(const int *moves, int n, int color, int ply,
         int packed = moves[i];
         int frm = packed / 90, to = packed % 90;
         signed char cap = B[to];
-        long long sc;
+        long long sc; int badflag=0;
         if (packed == tt_move) {
             sc = 10000000;
         } else if (cap != EMPTY) {
             int vt = TYPEOF(cap), mt = TYPEOF(B[frm]);
             sc = 100000 + 10LL * VALP_T[vt] - VALP_T[mt] / 10;
+            if (g_see_mode && g_see_main && see_bad(frm,to,color)) {
+                badflag=1;
+                if (g_see_mode==2) sc -= 200000;               /* 垫底,带内仍 MVV */
+                else if (g_see_mode==3) sc = 500 + VALP_T[vt] - VALP_T[mt]/10; /* 冷安静着(0)前,有历史(>=1001)后 */
+            }
             if (VALP_T[vt] <= 60 && (mt == 0 || mt == 5)) sc -= 150;
             if ((vt == 2 || vt == 3) && (mt == 0 || mt == 5)) {
                 int ty = to / 9;
@@ -345,13 +420,15 @@ static void order_into(const int *moves, int n, int color, int ply,
         } else {
             sc = oc_hist(color,frm,to);
             if (g_check_order && sc > 89999) sc = 89999;
+            if (g_see_mode==3 && g_see_main && sc>0) sc = 1000 + (sc>88000?88000:sc);
         }
         if(packed==g_oc_omove){ if(g_oc_mode==3 && sc<89999) sc=89999; if(g_oc_mode==4 && sc<999999) sc=999999; }
         buf[i].sc = sc; buf[i].frm = frm; buf[i].to = to;
-        buf[i].packed = packed;
+        buf[i].packed = packed; buf[i].bad = badflag;
     }
     qsort(buf, n, sizeof(Scored), scored_cmp);
-    for (int i = 0; i < n; i++) out[i] = buf[i].packed;
+    for (int i = 0; i < n; i++) { out[i] = buf[i].packed;
+        if (g_see_main && ply<256) see_bad_snap[ply][i]=(signed char)buf[i].bad; }
 }
 
 /* ---------------- 置换表 ---------------- */
@@ -617,7 +694,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
     if (n == 0) return -100000 + ply;
     int oc_tt_move = tt_move;
     if (g_oc_mode>=2 && ply>0 && g_oc_iter==g_oc_final) { int om=oc_probe(h ^ ((uint64_t)depth*0x9e3779b97f4a7c15ULL)); if(om>=0 && (g_oc_mode==2 || (g_oc_mode==3 && B[om%90]==EMPTY) || (g_oc_mode==4 && B[om%90]!=EMPTY))){ for(int k=0;k<n;k++) if(mv[k]==om){ if(g_oc_mode==2) tt_move=om; else g_oc_omove=om; g_oc[61]++;break;} } }
-    order_into(mv, n, color, ply, tt_move, ord); g_oc_omove=-1;
+    g_see_main=1; order_into(mv, n, color, ply, tt_move, ord); g_see_main=0; g_oc_omove=-1; if(g_see_mode)g_see[0]++;
     if (g_oc_mode==1 && g_oc_iter==g_oc_final && ply<128) for(int k=0;k<n;k++){int m2=ord[k];oc_hist_snap[ply][k]=history_tbl[color][m2/90][m2%90];oc_cap_snap[ply][k]=B[m2%90];}
     int best = -INF, bestm = mv[0];
     if(g_oc_mode==1 && g_oc_iter==g_oc_final){g_oc[36]++; if(beta-alpha>1)g_oc[37]++;}
@@ -627,6 +704,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
                  (!g_fut_nonpv || beta - alpha == 1) &&
                  alpha > -90000 && beta < 90000;
     int fut_static = 0, fut_pressure = -1, quiets_searched = 0, searched = 0;
+    long long see_s[MAXMV], see_e[MAXMV]; signed char see_done[MAXMV]; memset(see_done,0,n);
     int fut_opp_king = -2;
     if (fut_on) { fut_static = eval_stm(color); g_pc[PC_FUT_NODES]++; }
     for (int i = 0; i < n; i++) {
@@ -655,6 +733,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
             }
         }
       search_move:
+        see_s[i]=g_nodes; see_done[i]=1;
         searched++;
         if (cap == EMPTY) quiets_searched++;
         bd_make(move);
@@ -716,11 +795,20 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
                 val = -cs_search(opp, depth - 1, -beta, -alpha,
                                  ply + 1, nh, nbr, nbb, ext_left);
         }
-        bd_unmake();
+        bd_unmake(); see_e[i]=g_nodes;
         if (g_aborted) return 0;
         if (val > best) { best = val; bestm = move; }
         if (best > alpha) alpha = best;
         if (alpha >= beta) {
+            if (g_see_mode==1 && ply<256) {
+                g_see[7]++; if(see_bad_snap[ply][i])g_see[8]++;
+                int anybad=0;
+                for(int k=0;k<i;k++){ if(!see_done[k])continue; int m2=ord[k];
+                    if(B[m2%90]==EMPTY)continue;
+                    g_see[10]++; g_see[12]+=see_e[k]-see_s[k]; see_push(see_s[k],see_e[k],1);
+                    if(see_bad_snap[ply][k]){ anybad=1; g_see[9]++; g_see[11]+=see_e[k]-see_s[k]; see_push(see_s[k],see_e[k],0); } }
+                if(anybad){ g_see[13]++; if(cap==EMPTY)g_see[14]++; }
+            }
             if (g_oc_mode==1 && g_oc_iter==g_oc_final) {
                 oc_store(h ^ ((uint64_t)depth*0x9e3779b97f4a7c15ULL), move);
                 int ty; /*0 tt 1 cap 2 check 3 killer 4 quiet*/
@@ -773,7 +861,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
 
 static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
                       int qchecks_left, int threats_left, int qd) {
-    g_nodes++;
+    g_nodes++; if(g_see_mode)g_see[5]++;
     if ((g_nodes & 2047) == 0 && abort_check()) {
         g_aborted = 1;
         return 0;
