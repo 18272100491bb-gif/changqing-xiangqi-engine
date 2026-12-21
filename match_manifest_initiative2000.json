@@ -1,0 +1,179 @@
+{
+ "match_id": "r44-initiative-ladder2000",
+ "file_prefix": "init2k",
+ "criterion": "攻势特征中小样本天梯512局,对手和口径逐字照2018.5那场(r44-search-ladder2000+ext,2560局):Pikafish-2023-03-05 UCI_Elo2000 裸go nodes 120000,裁判长将长捉判负/240半步/无吃子判和已删,四首着idx%4。512局红黑各256,idx1280-1535同idx同首着成对交换红黑,每色每首着64局,不重用基线局号。变量账:相对2018.5不止攻击特征一件——(1)攻势特征联训网initiative-net.bin(稠密24->54,整棵initiative/engine树);(2)交错版see_mode=3(基线清单还没有,300局回归只证没塌);(3)边距150 q_mode=5(约1分量级,搭车)。本场对2018.5的差是攻击特征+交错版+边距150的合账,不许全记攻击特征头上。判读预注册:考卷涨的是通用定价(主考卷+3.7八种子全正),325专项没量出效应,天梯涨了也别给贪小便宜结案。中途盯增量:过半后95%区间整段在基线2018.5下面且红黑大致均衡,就切掉剩余;贴线跑完。2000档只是皮卡鱼的档,没真人校准,不许写业级。",
+ "opponent": {
+  "type": "pikafish_uci_elo",
+  "release": "Pikafish-2023-03-05",
+  "release_zip_sha256": "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769",
+  "binary": "pika-elo/pikafish",
+  "binary_sha256": "2d2c73c740b01b8e6d525492712c09015629442a84d6d6392d58beadda22b188",
+  "nnue": "pika-elo/pikafish.nnue",
+  "nnue_sha256": "9bed5ed4f2f356d361c859728c68b1f9103fa982e5d9fe658b38f71dcbcec0a9",
+  "options": {
+   "Threads": 1,
+   "Hash": 128,
+   "UCI_LimitStrength": true,
+   "UCI_Elo": 2000
+  },
+  "go_nodes": 120000,
+  "why_nodes": "120000沿用。2000档level=6.564,第7层挑着;探针83个局面第7层节点中位4202、max11682,120k是它的十倍以上,挑着层掐不着。换550k只会把尾巴置换表灌深、把对手再挪一个坐标,还会跟1800档120k探针多岔一个变量;钉节点一致性对任何N成立,没证据说550k更'真'——名义Elo的拟合时控(TC 60+0.6)硬件未知,接不上。",
+  "pick_layer": 7
+ },
+ "seed_base": 202612450,
+ "arms": {
+  "COMBO44": {
+   "engine_module": "cengine",
+   "engine_file_sha256": "d2161d710361a8afefd9dfaab8f9d947fd1e6495c4c9f6a44484ef306e00b6af",
+   "kwargs": {
+    "depth": 99,
+    "time_limit": null,
+    "tt_mode": "flat",
+    "mate_scan": true,
+    "use_book": true,
+    "node_budget": 6049792,
+    "tmfix": true,
+    "qsfix": true,
+    "lazyeval": false,
+    "rootfix": true,
+    "rootreserve": false,
+    "nnue": true,
+    "nnue_weights": "initiative-net.bin",
+    "nnue_incremental": true,
+    "nnue_v2": true,
+    "node_bank": true,
+    "rep_split": 2,
+    "bank_ext_fix": true,
+    "black_book": true,
+    "black_book_path": "black-book-v2.json",
+    "red_book": true,
+    "red_book_path": "red-book-full.json",
+    "qcheck": 1,
+    "qcheck_hang": 1,
+    "qthreat": 0,
+    "qcheck_qdmax": -1,
+    "qcheck_evmax": 0,
+    "threat_ext": 0,
+    "bank_debt_guard": true,
+    "rules": true,
+    "nnue_threat": true,
+    "check_order": true,
+    "real_king": 1,
+    "futility": true,
+    "fut_d1": true,
+    "fut_d2": true,
+    "fut_margin1": 250,
+    "fut_margin2": 450,
+    "fut_lmp1": -1,
+    "fut_lmp2": -1,
+    "fut_nonpv": true,
+    "fut_ex_pressure": 0,
+    "fut_ex_killer": true,
+    "lmr2": true,
+    "lmr_min_depth": 3,
+    "lmr_min_index": 3,
+    "lmr_base_milli": 750,
+    "lmr_div_milli": 2500,
+    "lmr_hist1": 2000,
+    "lmr_hist2": 12000,
+    "see_mode": 3,
+    "q_mode": 5
+   },
+   "fingerprint": {
+    "depth": 5,
+    "positions": [
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+     "r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w",
+     "rnbakabnr/9/1c5c1/p1p1p1p1p/9/2P3P2/P3P3P/1C5C1/9/RNBAKABNR w",
+     "r1b1ka1n1/4a3r/2n1bc3/p5p1p/2p1c4/2P1P4/P3N1P1P/1C4N2/9/R1BAKAB1R w"
+    ],
+    "nodes": [
+     128327,
+     58935,
+     76523,
+     11197
+    ]
+   },
+   "extra_files_sha256": {
+    "csearch.c": "66bfdbcb6f65b39a35b5f23ff2b3bf346baa94e501e516b06206ccf4dfc7ee6a",
+    "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+    "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+    "cboard.c": "7d5f12f90780cdfc961b527ae7eda78281e3343b53a023eefbcd8c860ae77d84",
+    "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+    "nnue.c": "c03f893fdf19281caa9be8b279cebd15ffefd203fe05a079cd98662679c3d5c9",
+    "black-book-v2.json": "579048bfcd283fe4e56c571bc8a1e86069d5317ced1948664150535a8f7fb281",
+    "red-book-full.json": "b172b6467a42daabe2f8f02648eb77a2acd14f5fb447a7c2d070296c744b924b",
+    "engine_v516r.py": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87",
+    "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7",
+    "dispatch_guard.py": "482e034426b694fcc1f8549c33ec335c9873b9926ae7ecf5198a3aa3dab3f577",
+    "adjudication.py": "c46e3762a8278b016bfb103d63bd5d48d140de9ce3306d4b9f94d4e8fdb8b93e",
+    "run_fixed_nodes.py": "e9d8eabaa1608160750a9c322b6df5bff0e73f20cb9414d1a9dea4144402d6f2",
+    "initiative-net.bin": "08228f39021e29bb39add7cad09d3d2a6cbd7f4f2921e59d55afe4689b6a04e1",
+    "initiative_shard.sh": "1be267149ca83b942b221820940415e30dfe4c05b22fbaab8390e6c12de1412d"
+   },
+   "max_nodes": 6049792
+  }
+ },
+ "match": "r44-initiative-ladder2000",
+ "reference_not_subtractable": {
+  "baseline320_1800_movetime": {
+   "n": 320,
+   "w": 225,
+   "d": 22,
+   "l": 73,
+   "score_rate": 0.7375,
+   "elo_on_1800_coordinate": 1979.5,
+   "note": "movetime1000,池差100分,带池子构成读;对手档位和走时方式都变了,不许相减"
+  },
+  "probe128_1800_nodes120k": {
+   "n": 128,
+   "w": 91,
+   "d": 7,
+   "l": 30,
+   "score_rate": 0.73828125,
+   "elo_on_1800_coordinate": 1980.2,
+   "note": "只岔一个变量(UCI_Elo 1800->2000),但名义间距不可信,仍不许相减"
+  },
+  "modelscope3_2000_movetime": {
+   "n": 200,
+   "w": 31,
+   "d": 18,
+   "l": 151,
+   "score_rate": 0.2,
+   "note": "平衡开局集8半步强迫/rep_split=False/f1ece84/movetime1000,败局原料不是坐标,只证名义间距远超200分"
+  }
+ },
+ "combo_arm": {
+  "label": "攻势特征联训网(种子7,稠密54)+交错版see_mode3+边距150 q_mode5;其余锁定配置照initiative/config-locked.json,lmr_off默认关不进kwargs",
+  "weights": "initiative-net.bin",
+  "weights_sha256": "08228f39021e29bb39add7cad09d3d2a6cbd7f4f2921e59d55afe4689b6a04e1",
+  "nnue_threat": true,
+  "config_locked": {
+   "real_king": 1,
+   "futility": true,
+   "fut_d1": true,
+   "fut_d2": true,
+   "fut_margin1": 250,
+   "fut_margin2": 450,
+   "fut_lmp1": -1,
+   "fut_lmp2": -1,
+   "fut_nonpv": true,
+   "fut_ex_pressure": 0,
+   "fut_ex_killer": true,
+   "lmr2": true,
+   "lmr_min_depth": 3,
+   "lmr_min_index": 3,
+   "lmr_base_milli": 750,
+   "lmr_div_milli": 2500,
+   "lmr_hist1": 2000,
+   "lmr_hist2": 12000,
+   "see_mode": 3,
+   "q_mode": 5
+  },
+  "baseline": "r44-search-ladder2000+ext 2560局 1058胜580和922负 = 2018.5 [2006.6,2030.3],同尺;变量账见criterion(合账)",
+  "q150_patch": "apply_q150.py csearch打上;cengine锚点被lmr_off挡住,同三处插入手工适配,内容一字不改"
+ },
+ "dependencies_sha256": {
+  "run_stage3_v514.py": "2ea91a96217870f10eb73689195373f8597aae1e6965c46e4e1354ab91198c81"
+ }
+}

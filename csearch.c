@@ -205,6 +205,120 @@ static long tt_count = 0;
 static int killers_mv[MAXPLY][2];
 static int killers_n[MAXPLY];
 static int64_t history_tbl[2][90][90];
+/* ordering-ceiling 诊断:mode 0关 1记录+统计 2作弊回放;no_hist 关表;placebo_seed */
+static int g_oc_omove=-1; static int g_oc_mode=0, g_oc_no_hist=0, g_oc_iter=0, g_oc_final=0; static unsigned g_oc_seed=0;
+#define OC_SIZE (1<<21)
+static uint64_t oc_keys[OC_SIZE]; static int32_t oc_moves[OC_SIZE]; static uint8_t oc_occ[OC_SIZE];
+static long long g_oc[64];
+static long long oc_hist_snap[128][512]; static signed char oc_cap_snap[128][512];
+void cs_oc_set(int mode,int no_hist,unsigned seed){g_oc_mode=mode;g_oc_no_hist=no_hist;g_oc_seed=seed;}
+void cs_oc_clear(void){memset(oc_occ,0,sizeof(oc_occ));memset(g_oc,0,sizeof(g_oc));}
+void cs_oc_stats(long long*out){for(int i=0;i<64;i++)out[i]=g_oc[i];}
+static void oc_store(uint64_t h,int mv){uint64_t i=h&(OC_SIZE-1);while(oc_occ[i]&&oc_keys[i]!=h)i=(i+1)&(OC_SIZE-1);if(!oc_occ[i]){oc_occ[i]=1;oc_keys[i]=h;g_oc[60]++;}oc_moves[i]=mv;}
+static int oc_probe(uint64_t h){uint64_t i=h&(OC_SIZE-1);while(oc_occ[i]){if(oc_keys[i]==h)return oc_moves[i];i=(i+1)&(OC_SIZE-1);}return -1;}
+static long long oc_hist(int c,int f,int t){return g_oc_no_hist?0:history_tbl[c][f][t];}
+/* SEE v0: 0关 1诊断(不改序) 2亏本垫底 3杀手后冷安静着前(有历史安静着仍在前) */
+static int g_see_mode=0, g_see_main=0;
+static long long g_see[32];
+static signed char see_bad_snap[256][512];
+typedef struct { long long s,e; int kind; } SeeIv;
+static SeeIv *see_iv=0; static long see_iv_n=0, see_iv_cap=0;
+void cs_see_set(int m){g_see_mode=m;}
+void cs_see_clear(void){memset(g_see,0,sizeof(g_see)); see_iv_n=0;}
+static void see_push(long long a,long long b,int k){ if(b<=a)return;
+  if(see_iv_n==see_iv_cap){see_iv_cap=see_iv_cap?see_iv_cap*2:65536; see_iv=realloc(see_iv,see_iv_cap*sizeof(SeeIv));}
+  see_iv[see_iv_n++]=(SeeIv){a,b,k}; }
+static int see_iv_cmp(const void*a,const void*b){const SeeIv*x=a,*y=b;
+  if(x->kind!=y->kind)return x->kind-y->kind; if(x->s!=y->s)return x->s<y->s?-1:1; return x->e<y->e?-1:x->e>y->e;}
+void cs_see_stats(long long*out){ for(int i=0;i<32;i++)out[i]=g_see[i];
+  if(see_iv_n){ qsort(see_iv,see_iv_n,sizeof(SeeIv),see_iv_cmp);
+    for(int k=0;k<2;k++){ long long cs=-1,ce=-1,tot=0;
+      for(long i=0;i<see_iv_n;i++){ if(see_iv[i].kind!=k)continue;
+        if(see_iv[i].s>ce){ if(ce>cs)tot+=ce-cs; cs=see_iv[i].s; ce=see_iv[i].e; }
+        else if(see_iv[i].e>ce)ce=see_iv[i].e; }
+      if(ce>cs)tot+=ce-cs; out[20+k]=tot; } } }
+/* 攻击者枚举(真将帅,含仕象):attacked() 不含仕象且将帅是幻影车,悬子判定不能借它 */
+static int see_attackers(int sq,int by,int*out){
+  int x=sq%9,y=sq/9,n=0;
+  signed char rook=by?7:0,horse=by?8:1,ele=by?9:2,adv=by?10:3,king=by?11:4,can=by?12:5,pawn=by?13:6;
+  static const int D[4][2]={{1,0},{-1,0},{0,1},{0,-1}};
+  for(int d=0;d<4;d++){int scr=0,nx=x,ny=y;
+    for(;;){nx+=D[d][0];ny+=D[d][1]; if(nx<0||nx>8||ny<0||ny>9)break;
+      signed char q=B[ny*9+nx]; if(q==EMPTY)continue;
+      if(!scr){ if(q==rook)out[n++]=ny*9+nx;
+        if(q==king && abs(nx-x)+abs(ny-y)==1 && x>=3&&x<=5 && (by?(y<=2):(y>=7)))out[n++]=ny*9+nx;
+        scr=1; }
+      else { if(q==can)out[n++]=ny*9+nx; break; } } }
+  static const int KD[8][4]={{1,-2,0,-1},{-1,-2,0,-1},{1,2,0,1},{-1,2,0,1},{2,-1,1,0},{2,1,1,0},{-2,-1,-1,0},{-2,1,-1,0}};
+  for(int k=0;k<8;k++){int hx=x-KD[k][0],hy=y-KD[k][1];
+    if(hx<0||hx>8||hy<0||hy>9)continue;
+    if(B[hy*9+hx]==horse && B[(hy+KD[k][3])*9+hx+KD[k][2]]==EMPTY)out[n++]=hy*9+hx; }
+  if(by?(y<=4):(y>=5)) for(int dx=-2;dx<=2;dx+=4)for(int dy=-2;dy<=2;dy+=4){
+    int ex=x+dx,ey=y+dy; if(ex<0||ex>8||ey<0||ey>9)continue;
+    if(B[ey*9+ex]==ele && B[(y+dy/2)*9+x+dx/2]==EMPTY)out[n++]=ey*9+ex; }
+  if(x>=3&&x<=5 && (by?(y<=2):(y>=7))) for(int dx=-1;dx<=1;dx+=2)for(int dy=-1;dy<=1;dy+=2){
+    int ax=x+dx,ay=y+dy; if(ax<3||ax>5||ay<0||ay>9)continue;
+    if(B[ay*9+ax]==adv)out[n++]=ay*9+ax; }
+  int py=by?y-1:y+1;
+  if(py>=0&&py<10&&B[py*9+x]==pawn)out[n++]=py*9+x;
+  if(by?(y>=5):(y<=4)){ if(x>0&&B[y*9+x-1]==pawn)out[n++]=y*9+x-1;
+    if(x<8&&B[y*9+x+1]==pawn)out[n++]=y*9+x+1; }
+  return n; }
+/* 亏本标记:贵出半兵(50)以上,且吃完后对方真能回吃。攻击判定在吃子后的
+   临时棋盘上(起点已空,炮架跟着走);回吃逐个验合法性——回吃后自家将帅
+   不许被攻,飞将包含在 attacked() 里。标记从不宣称吃子是好的。 */
+static int see_bad(int frm,int to,int color){
+  signed char piece=B[frm],cap=B[to]; int mt=TYPEOF(piece),vt=TYPEOF(cap);
+  g_see[1]++;
+  if(mt==4 || VALP_T[mt]<=VALP_T[vt]+50) return 0;
+  g_see[2]++;
+  B[to]=piece; B[frm]=EMPTY;
+  int at[32],na=see_attackers(to,color^1,at),bad=0;
+  for(int i=0;i<na&&!bad;i++){ int a=at[i]; signed char ap=B[a];
+    B[to]=ap; B[a]=EMPTY; int kp=king_sq(color^1);
+    if(kp>=0 && !attacked(B,kp,color)) bad=1; else g_see[3]++;
+    B[a]=ap; B[to]=piece; }
+  B[frm]=piece; B[to]=cap;
+  if(bad)g_see[4]++;
+  return bad; }
+long long cs_see_bench(int color,long long iters){ int mv[512]; int n=gen_pseudo2(color,1,mv); long long t=0;
+  for(long long i=0;i<iters;i++) for(int k=0;k<n;k++) if(B[mv[k]%90]!=EMPTY && TYPEOF(B[mv[k]%90])!=4) t+=see_bad(mv[k]/90,mv[k]%90,color);
+  return t; }
+/* 回归赛弃子读数:只读导出同一个 see_bad 判定(调用方先 bd_set),不进搜索路径 */
+int cs_see_bad_move(int frm,int to,int color){ if(B[to]==EMPTY||TYPEOF(B[to])==4) return 0; return see_bad(frm,to,color); }
+int cs_see_bench_n(int color){ int mv[512]; int n=gen_pseudo2(color,1,mv),c=0;
+  for(int k=0;k<n;k++) if(B[mv[k]%90]!=EMPTY && TYPEOF(B[mv[k]%90])!=4)c++; return c; }
+
+/* ===== qsearch 边距150剪枝 q150 (2026-12-21, 默认0关=逐位不变) =====
+ * 出处 ordering-see/qwt cs_q_set,540局面天花板1.61%、边距150中盘
+ * 几何省1.06%节点/一致率99.1%(qsearch-report.md)。这里只留剪枝判定,
+ * 诊断统计没移植(不影响搜索)。mode 5=边距150(搭车版,配置 q_mode:5);
+ * 3只剪无支援 4全剪 6边距50 保留试点原语义备查;1诊断2降带未移植,
+ * Python 侧传 1/2 直接报错。只动 stand-pat 分支吃子环,delta 之后、
+ * qsfix 之前;被将军应招与安静将军永不剪,将军吃子一律豁免。
+ * 标记与 see_bad 同口径(贵>50 且合法回吃存在),另报落点有无己方
+ * 真攻击者(伪合法,含仕象;被钉住的支援也算有支援,保守方向)。 */
+static int g_qmode=0;
+void cs_q_set(int m){g_qmode=m;}
+/* 返回 0不亏 1亏本无支援 2亏本有支援;mode>=5 时 q_cheap_recap=
+   最便宜的合法回吃子价值(两层粗账要用,所以不早停) */
+static int q_cheap_recap=0;
+static int q_flag(int frm,int to,int color){
+  signed char piece=B[frm],cap=B[to]; int mt=TYPEOF(piece),vt=TYPEOF(cap);
+  if(mt==4 || VALP_T[mt]<=VALP_T[vt]+50) return 0;
+  B[to]=piece; B[frm]=EMPTY;
+  int at[32],na=see_attackers(to,color^1,at),bad=0; q_cheap_recap=0;
+  for(int i=0;i<na;i++){ if(bad&&g_qmode<5)break; int a=at[i]; signed char ap=B[a];
+    B[to]=ap; B[a]=EMPTY; int kp=king_sq(color^1);
+    if(kp>=0 && !attacked(B,kp,color)){ bad=1;
+      int v=VALP_T[TYPEOF(ap)]; if(!q_cheap_recap||v<q_cheap_recap)q_cheap_recap=v; }
+    B[a]=ap; B[to]=piece; }
+  int def=0;
+  if(bad){ int dt[32]; def=see_attackers(to,color,dt)>0; }
+  B[frm]=piece; B[to]=cap;
+  return bad?(def?2:1):0; }
+
+
 static int pseudo_buf[MAXPLY + 8][MAXMV];
 static int moves_buf[MAXPLY + 8][MAXMV];
 static int ord_buf[MAXPLY + 8][MAXMV];
@@ -285,7 +399,7 @@ static int gives_check(int frm, int to, int color, int opp_king) {
 }
 
 /* ---------------- 排序（_order 对应） ---------------- */
-typedef struct { long long sc; int frm, to, packed; } Scored;
+typedef struct { long long sc; int frm, to, packed, bad; } Scored;
 
 static int g_placebo_tie = 0;
 void cs_set_placebo_tie(int on) { g_placebo_tie = on; }
@@ -293,8 +407,8 @@ static int scored_cmp(const void *a, const void *b) {
     const Scored *x = (const Scored *)a, *y = (const Scored *)b;
     if (x->sc != y->sc) return x->sc > y->sc ? -1 : 1;   /* -sc 升序 */
     if (g_placebo_tie) { /* 安慰剂:同分着按定死哈希打乱,搜索逻辑一字不动 */
-        unsigned hx = (unsigned)x->packed * 2654435761u ^ 0x9e3779b9u;
-        unsigned hy = (unsigned)y->packed * 2654435761u ^ 0x9e3779b9u;
+        unsigned hx = ((unsigned)x->packed ^ g_oc_seed) * 2654435761u ^ 0x9e3779b9u ^ (g_oc_seed*2246822519u);
+        unsigned hy = ((unsigned)y->packed ^ g_oc_seed) * 2654435761u ^ 0x9e3779b9u ^ (g_oc_seed*2246822519u);
         if (hx != hy) return hx < hy ? -1 : 1;
     }
     if (x->frm != y->frm) return x->frm < y->frm ? -1 : 1;
@@ -310,12 +424,17 @@ static void order_into(const int *moves, int n, int color, int ply,
         int packed = moves[i];
         int frm = packed / 90, to = packed % 90;
         signed char cap = B[to];
-        long long sc;
+        long long sc; int badflag=0;
         if (packed == tt_move) {
             sc = 10000000;
         } else if (cap != EMPTY) {
             int vt = TYPEOF(cap), mt = TYPEOF(B[frm]);
             sc = 100000 + 10LL * VALP_T[vt] - VALP_T[mt] / 10;
+            if (g_see_mode && g_see_main && see_bad(frm,to,color)) {
+                badflag=1;
+                if (g_see_mode==2) sc -= 200000;               /* 垫底,带内仍 MVV */
+                else if (g_see_mode==3) sc = 500 + VALP_T[vt] - VALP_T[mt]/10; /* 冷安静着(0)前,有历史(>=1001)后 */
+            }
             if (VALP_T[vt] <= 60 && (mt == 0 || mt == 5)) sc -= 150;
             if ((vt == 2 || vt == 3) && (mt == 0 || mt == 5)) {
                 int ty = to / 9;
@@ -323,21 +442,24 @@ static void order_into(const int *moves, int n, int color, int ply,
                     sc -= 260;
             }
         } else if (g_check_order && gives_check(frm, to, color, opp_king)) {
-            long long hs = history_tbl[color][frm][to];
+            long long hs = oc_hist(color,frm,to);
             sc = 95000 + (hs > 5000 ? 5000 : hs);
         } else if (ply < MAXPLY &&
                    ((killers_n[ply] > 0 && killers_mv[ply][0] == packed) ||
                     (killers_n[ply] > 1 && killers_mv[ply][1] == packed))) {
             sc = 90000;
         } else {
-            sc = history_tbl[color][frm][to];
+            sc = oc_hist(color,frm,to);
             if (g_check_order && sc > 89999) sc = 89999;
+            if (g_see_mode==3 && g_see_main && sc>0) sc = 1000 + (sc>88000?88000:sc);
         }
+        if(packed==g_oc_omove){ if(g_oc_mode==3 && sc<89999) sc=89999; if(g_oc_mode==4 && sc<999999) sc=999999; }
         buf[i].sc = sc; buf[i].frm = frm; buf[i].to = to;
-        buf[i].packed = packed;
+        buf[i].packed = packed; buf[i].bad = badflag;
     }
     qsort(buf, n, sizeof(Scored), scored_cmp);
-    for (int i = 0; i < n; i++) out[i] = buf[i].packed;
+    for (int i = 0; i < n; i++) { out[i] = buf[i].packed;
+        if (g_see_main && ply<256) see_bad_snap[ply][i]=(signed char)buf[i].bad; }
 }
 
 /* ---------------- 置换表 ---------------- */
@@ -499,6 +621,9 @@ void cs_set_futility(int on, int d1, int d2, int margin1, int margin2,
     g_fut_ex_pressure = ex_pressure; g_fut_ex_killer = ex_killer;
 }
 static int g_lmr2 = 0, g_lmr_min_depth = 3, g_lmr_min_index = 3;
+/* initiative flip test: lmr2=0 alone reverts to legacy LMR; g_lmr_off=1 disables both. Default 0 = unchanged. */
+static int g_lmr_off = 0;
+void cs_set_lmr_off(int on) { g_lmr_off = on; }
 static int g_lmr_hist1 = 2000, g_lmr_hist2 = 12000;
 static int lmr_table[64][128]; static int lmr_table_ready = 0;
 static void lmr_build(double base, double div) {
@@ -601,14 +726,19 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
     int *ord = ord_buf[ply];
     int n = gen_legal(color, checked, 0, mv, pseudo_buf[ply]);
     if (n == 0) return -100000 + ply;
-    order_into(mv, n, color, ply, tt_move, ord);
+    int oc_tt_move = tt_move;
+    if (g_oc_mode>=2 && ply>0 && g_oc_iter==g_oc_final) { int om=oc_probe(h ^ ((uint64_t)depth*0x9e3779b97f4a7c15ULL)); if(om>=0 && (g_oc_mode==2 || (g_oc_mode==3 && B[om%90]==EMPTY) || (g_oc_mode==4 && B[om%90]!=EMPTY))){ for(int k=0;k<n;k++) if(mv[k]==om){ if(g_oc_mode==2) tt_move=om; else g_oc_omove=om; g_oc[61]++;break;} } }
+    g_see_main=1; order_into(mv, n, color, ply, tt_move, ord); g_see_main=0; g_oc_omove=-1; if(g_see_mode)g_see[0]++;
+    if (g_oc_mode==1 && g_oc_iter==g_oc_final && ply<128) for(int k=0;k<n;k++){int m2=ord[k];oc_hist_snap[ply][k]=history_tbl[color][m2/90][m2%90];oc_cap_snap[ply][k]=B[m2%90];}
     int best = -INF, bestm = mv[0];
+    if(g_oc_mode==1 && g_oc_iter==g_oc_final){g_oc[36]++; if(beta-alpha>1)g_oc[37]++;}
     /* r44 剪枝节点级预备:开关关着整块不进,语义逐位不变 */
     int fut_on = g_fut && ply > 0 && !checked &&
                  ((depth == 1 && g_fut_d1) || (depth == 2 && g_fut_d2)) &&
                  (!g_fut_nonpv || beta - alpha == 1) &&
                  alpha > -90000 && beta < 90000;
     int fut_static = 0, fut_pressure = -1, quiets_searched = 0, searched = 0;
+    long long see_s[MAXMV], see_e[MAXMV]; signed char see_done[MAXMV]; memset(see_done,0,n);
     int fut_opp_king = -2;
     if (fut_on) { fut_static = eval_stm(color); g_pc[PC_FUT_NODES]++; }
     for (int i = 0; i < n; i++) {
@@ -637,6 +767,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
             }
         }
       search_move:
+        see_s[i]=g_nodes; see_done[i]=1;
         searched++;
         if (cap == EMPTY) quiets_searched++;
         bd_make(move);
@@ -652,7 +783,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
         if (i == 0) {
             val = -cs_search(opp, depth - 1, -beta, -alpha, ply + 1,
                              nh, nbr, nbb, ext_left);
-        } else if (g_lmr2) {
+        } else if (g_lmr2 && !g_lmr_off) {
             /* r44 LMR 重写:减层表+豁免+验证级联一整件 */
             int red = 0;
             if (depth >= g_lmr_min_depth && i >= g_lmr_min_index &&
@@ -663,7 +794,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
                 if (!lmr_table_ready) lmr_build(0.75, 2.5);
                 red = lmr_table[d][ix];
                 if (beta - alpha0 > 1) red--;          /* PV 少减 */
-                long long hs = history_tbl[color][frm][to];
+                long long hs = oc_hist(color,frm,to);
                 if (hs >= g_lmr_hist2) red -= 2;       /* 好历史少减 */
                 else if (hs >= g_lmr_hist1) red--;
                 if (red > depth - 2) red = depth - 2; /* 至少留一层 */
@@ -687,7 +818,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
                 val = -cs_search(opp, depth - 1, -beta, -alpha,
                                  ply + 1, nh, nbr, nbb, ext_left);
         } else {
-            if (i >= 6 && depth >= 3 && cap == EMPTY && ply > 0 &&
+            if (!g_lmr_off && i >= 6 && depth >= 3 && cap == EMPTY && ply > 0 &&
                 !(g_check_order && bd_in_check(opp)))
                 val = -cs_search(opp, depth - 2, -alpha - 1, -alpha,
                                  ply + 1, nh, nbr, nbb, ext_left);
@@ -698,11 +829,48 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
                 val = -cs_search(opp, depth - 1, -beta, -alpha,
                                  ply + 1, nh, nbr, nbb, ext_left);
         }
-        bd_unmake();
+        bd_unmake(); see_e[i]=g_nodes;
         if (g_aborted) return 0;
         if (val > best) { best = val; bestm = move; }
         if (best > alpha) alpha = best;
         if (alpha >= beta) {
+            if (g_see_mode==1 && ply<256) {
+                g_see[7]++; if(see_bad_snap[ply][i])g_see[8]++;
+                int anybad=0;
+                for(int k=0;k<i;k++){ if(!see_done[k])continue; int m2=ord[k];
+                    if(B[m2%90]==EMPTY)continue;
+                    g_see[10]++; g_see[12]+=see_e[k]-see_s[k]; see_push(see_s[k],see_e[k],1);
+                    if(see_bad_snap[ply][k]){ anybad=1; g_see[9]++; g_see[11]+=see_e[k]-see_s[k]; see_push(see_s[k],see_e[k],0); } }
+                if(anybad){ g_see[13]++; if(cap==EMPTY)g_see[14]++; }
+            }
+            if (g_oc_mode==1 && g_oc_iter==g_oc_final) {
+                oc_store(h ^ ((uint64_t)depth*0x9e3779b97f4a7c15ULL), move);
+                int ty; /*0 tt 1 cap 2 check 3 killer 4 quiet*/
+                if (move==oc_tt_move) ty=0;
+                else if (cap!=EMPTY) ty=1;
+                else if (g_check_order && gives_check(frm,to,color,king_sq(opp))) ty=2;
+                else if (is_killer(ply,move)) ty=3;
+                else ty=4;
+                g_oc[0]++; if(searched==1)g_oc[1]++; g_oc[2]+=searched-1; g_oc[3]+=i;
+                g_oc[4+ty*3]++; if(searched==1)g_oc[5+ty*3]++; g_oc[6+ty*3]+=searched-1;
+                int db = depth<=2?0:1; g_oc[40+db*3]++; if(searched==1)g_oc[41+db*3]++; g_oc[42+db*3]+=searched-1;
+                if (cap==EMPTY) { /* all quiet cutters incl tt/check/killer for failed quiets */
+                    g_oc[20]++; g_oc[21]+=quiets_searched-1;
+                }
+                if (ty==4 && ply<128) {
+                    g_oc[22]++; g_oc[23]+=quiets_searched-1;
+                    if(quiets_searched-1>=1)g_oc[24]++; if(quiets_searched-1>=3)g_oc[25]++; if(quiets_searched-1>=5)g_oc[26]++;
+                    long long myh=oc_hist_snap[ply][i]; int rank=1,nq=0;
+                    for(int k=0;k<n;k++) if(oc_cap_snap[ply][k]==EMPTY){nq++; if(oc_hist_snap[ply][k]>myh)rank++;}
+                    g_oc[27]+=rank; g_oc[28]+=nq;
+                    if(rank==1)g_oc[29]++; if(rank<=3)g_oc[30]++; if(rank<=5)g_oc[31]++;
+                    if(myh==0)g_oc[32]++;
+                    g_oc[33]+=i; /* order index of quiet cutter */
+                    /* failed quiets with hist>0 : malus targets actually carrying credit */
+                    for(int k=0;k<i;k++) if(oc_cap_snap[ply][k]==EMPTY && oc_hist_snap[ply][k]>0) g_oc[34]++;
+                    for(int k=0;k<i;k++) if(oc_cap_snap[ply][k]==EMPTY && oc_hist_snap[ply][k]>myh) g_oc[35]++;
+                }
+            }
             if (cap == EMPTY) {
                 if (ply < MAXPLY) {
                     int kn = killers_n[ply];
@@ -714,7 +882,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
                         killers_mv[ply][0] = move;
                         killers_n[ply] = kn + 1 > 2 ? 2 : kn + 1;
                     }
-                    history_tbl[color][frm][to] += (long long)depth * depth;
+                    if(!g_oc_no_hist) history_tbl[color][frm][to] += (long long)depth * depth;
                 }
             }
             break;
@@ -727,7 +895,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
 
 static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
                       int qchecks_left, int threats_left, int qd) {
-    g_nodes++;
+    g_nodes++; if(g_see_mode)g_see[5]++;
     if ((g_nodes & 2047) == 0 && abort_check()) {
         g_aborted = 1;
         return 0;
@@ -797,6 +965,15 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
         signed char cap = B[to];
         signed char piece = B[frm];
         if (stand + VALP_T[TYPEOF(cap)] + 258 < alpha) continue;
+        if (g_qmode) {  /* q150:亏本非将军吃子两层粗账,见文件前部 q_flag */
+            int fl = q_flag(frm, to, color);
+            if (fl && !gives_check(frm, to, color, king_sq(opp))) {
+                if (g_qmode == 4 || (g_qmode == 3 && fl == 1)) continue;
+                if (g_qmode >= 5) { /* 亏=攻-被吃-(有援?最便宜回吃子:0),
+                       回吃后己方还能吃回那个子,账往乐观算=少剪;5边距150 6边距50 */
+                    int eff = VALP_T[TYPEOF(piece)] - VALP_T[TYPEOF(cap)]
+                              - (fl == 2 ? q_cheap_recap : 0);
+                    if (eff > (g_qmode == 5 ? 150 : 50)) continue; } } }
         int val;
         if (g_qsfix) {
             /* 第三十七轮线 3①：落子后测守备（v5.29 语义逐字）——
@@ -1406,7 +1583,8 @@ int cs_root(const signed char *board, int color, int depth_cap,
     g_main_end_frac = -1.0;
     int rs_scores[MAXMV], rs_moves[MAXMV], rs_exact[MAXMV], rs_n = 0;
     int opp = color ^ 1;
-    for (int d = 1; d <= depth_cap; d++) {
+    g_oc_final=depth_cap;
+    for (int d = 1; d <= depth_cap; d++) { g_oc_iter=d;
         if (rc_reserve && completed >= 2 && g_nodes >= max_nodes - rc_reserve) {
             rc_why = "no_start"; break;
         }

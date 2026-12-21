@@ -69,7 +69,7 @@ static char g_nn_path[512] = "";
  * 开着却没加载 CQNN3 直接 abort，不静默少算旁路。 */
 #define NN_T1_RAW 196
 #define NN_D1_RAW 98
-#define NN_DENSE_RAW 24
+#define NN_DENSE_RAW 54  /* 24 威胁 + 30 攻势(见 nn_initiative_feats) */
 static int g_threat_on = 0;
 static int g_threat_loaded = 0;
 static int g_th_nsparse = 0, g_th_ndense = 0;
@@ -366,7 +366,146 @@ static int nn_round(double s) {
  * （对拍在 combo/parity_threat.py，全集逐局面比对）。
  * =================================================================== */
 
-/* ids 至少 720 格，dense 24 格。raw_mode=0 给训练 sp 口径（砍打
+
+/* ===================================================================
+ * r44 攻势特征（dense[24..53]，30 个稠密标量，训练侧直接调本函数
+ * 提取，所以训练和引擎只有这一份口径，没有 Python 副本可漂移）
+ *
+ * 为什么加：700 折叠落子特征看不见子与子的关系，威胁旁路补了
+ * 谁打谁/谁守谁，但先手这块还是空的——活动量、开放线、装弹炮、
+ * 九宫压力都不在输入里。败局分类（exchange-losses，325 手小交换
+ * 坏手）显示病灶正在这儿：兵的价格标对了，吃兵卖掉的先手没标价。
+ * 悬子和原始攻击计数故意不加：静态搜索在叶面先兑现一轮吃子，
+ * 再标一遍是重复记账，威胁稀疏项也已经盖住了打子对。
+ *
+ * 口径（伪合法，不看牵制/将军，跟威胁旁路同一档近似）：
+ * rel 0=行棋方 1=对方，每边 14 项（dense[24+rel*14+k]）：
+ *   0/1/2 车/炮/马活动量 = 伪合法落点数之和（空格+敌子；
+ *         炮的落点含隔恰一架打到的敌子，不含架后空格）
+ *   3     困子数：车/炮落点<=2 或马落点<=1 的大子个数
+ *   4/5   车占开放线（该路无任何兵）/半开放线（无己兵、有敌兵）
+ *   6/7   装弹炮射线数：恰一架、架后第一子是敌子，且它在敌九宫
+ *         内（6）或本身是车马炮（7）。两项可重叠，线性旁路不怕
+ *   8     中炮装弹：中路炮朝敌方恰一架打到敌子
+ *   9     九宫压力：车炮马兵打到敌九宫九格的次数（炮按攻击图算，
+ *         即架后空格也算被打、到第一个子为止；其余按落点/射线）
+ *   10    敌九宫被打到的格子数（去重，封顶 9）
+ *   11    攻九宫的子数减一（下限 0）：第二、第三个攻子才算协同
+ *   12/13 过河大子数 / 深入敌方底三行的大子数
+ * dense[52]=1 恒定项（行棋方相对编码里它就是先手/轮到谁走的价格），
+ * dense[53]=双方大子总数（跟恒定项配对读：先手价随子力多少变）。
+ * 镜像和换色都构造性不变：全部计数不分左右，rel 只认行棋方。
+ * =================================================================== */
+static void nn_initiative_feats(const signed char *b, int stm, int *dense) {
+    static const int DIRS[4][2] = {{1,0},{-1,0},{0,1},{0,-1}};
+    int pawn_file[2][9] = {{0}};
+    int palace_hit[2][90] = {{0}};   /* [rel] 敌九宫格被打标记 */
+    int attackers[2] = {0, 0};
+    int majors = 0;
+    for (int i = 0; i < 90; i++)
+        if (b[i] >= 0 && b[i] % 7 == 6) pawn_file[b[i] < 7 ? 0 : 1][i % 9]++;
+    for (int i = 0; i < 90; i++) {
+        int p = b[i];
+        if (p < 0) continue;
+        int color = p < 7 ? 0 : 1, t = p % 7;
+        int rel = color == stm ? 0 : 1;
+        int *d = dense + 24 + rel * 14;
+        int x = i % 9, y = i / 9;
+        /* 敌九宫：红攻 y 0..2，黑攻 y 7..9，x 3..5 */
+        int py0 = color == 0 ? 0 : 7;
+#define IN_PALACE(nx, ny) ((nx) >= 3 && (nx) <= 5 && (ny) >= py0 && (ny) <= py0 + 2)
+        int hit_palace = 0;
+#define PRESS(nx, ny) do { if (IN_PALACE(nx, ny)) { d[9]++; \
+        palace_hit[rel][(ny)*9+(nx)] = 1; hit_palace = 1; } } while (0)
+        if (t == 0 || t == 5 || t == 1) {
+            majors++;
+            if (color == 0 ? y <= 4 : y >= 5) d[12]++;
+            if (color == 0 ? y <= 2 : y >= 7) d[13]++;
+        }
+        if (t == 0) {                    /* 车 */
+            int mob = 0;
+            for (int k = 0; k < 4; k++) {
+                int nx = x, ny = y;
+                for (;;) {
+                    nx += DIRS[k][0]; ny += DIRS[k][1];
+                    if (nx < 0 || nx > 8 || ny < 0 || ny > 9) break;
+                    PRESS(nx, ny);
+                    if (b[ny*9+nx] >= 0) {
+                        if ((b[ny*9+nx] < 7 ? 0 : 1) != color) mob++;
+                        break;
+                    }
+                    mob++;
+                }
+            }
+            d[0] += mob;
+            if (mob <= 2) d[3]++;
+            if (!pawn_file[color][x])
+                d[pawn_file[color ^ 1][x] ? 5 : 4]++;
+        } else if (t == 5) {             /* 炮 */
+            int mob = 0;
+            for (int k = 0; k < 4; k++) {
+                int nx = x, ny = y, screens = 0;
+                for (;;) {
+                    nx += DIRS[k][0]; ny += DIRS[k][1];
+                    if (nx < 0 || nx > 8 || ny < 0 || ny > 9) break;
+                    int q = b[ny*9+nx];
+                    if (screens == 0) {
+                        if (q < 0) { mob++; continue; }
+                        screens = 1; continue;
+                    }
+                    /* 架后：攻击图到第一个子为止，落点只认敌子 */
+                    PRESS(nx, ny);
+                    if (q >= 0) {
+                        if ((q < 7 ? 0 : 1) != color) {
+                            mob++;
+                            if (IN_PALACE(nx, ny)) d[6]++;
+                            if (q % 7 == 0 || q % 7 == 1 || q % 7 == 5) d[7]++;
+                            if (x == 4 && DIRS[k][0] == 0 &&
+                                DIRS[k][1] == (color == 0 ? -1 : 1)) d[8]++;
+                        }
+                        break;
+                    }
+                }
+            }
+            d[1] += mob;
+            if (mob <= 2) d[3]++;
+        } else if (t == 1) {             /* 马 */
+            static const int KD[8][4] = {{1,-2,0,-1},{-1,-2,0,-1},
+                {1,2,0,1},{-1,2,0,1},{2,-1,1,0},{2,1,1,0},
+                {-2,1,-1,0},{-2,-1,-1,0}};
+            int mob = 0;
+            for (int k = 0; k < 8; k++) {
+                int nx = x + KD[k][0], ny = y + KD[k][1];
+                if (nx < 0 || nx > 8 || ny < 0 || ny > 9) continue;
+                if (b[(y+KD[k][3])*9 + (x+KD[k][2])] >= 0) continue;
+                PRESS(nx, ny);
+                if (b[ny*9+nx] < 0 || (b[ny*9+nx] < 7 ? 0 : 1) != color) mob++;
+            }
+            d[2] += mob;
+            if (mob <= 1) d[3]++;
+        } else if (t == 6) {             /* 兵只进九宫压力 */
+            int ny = y + (color == 0 ? -1 : 1);
+            if (ny >= 0 && ny < 10) PRESS(x, ny);
+            if (color == 0 ? y <= 4 : y >= 5) {
+                if (x > 0) PRESS(x - 1, y);
+                if (x < 8) PRESS(x + 1, y);
+            }
+        }
+        if (hit_palace) attackers[rel]++;
+#undef PRESS
+#undef IN_PALACE
+    }
+    for (int rel = 0; rel < 2; rel++) {
+        int *d = dense + 24 + rel * 14, sq = 0;
+        for (int i = 0; i < 90; i++) sq += palace_hit[rel][i];
+        d[10] = sq;
+        d[11] = attackers[rel] > 0 ? attackers[rel] - 1 : 0;
+    }
+    dense[52] = 1;
+    dense[53] = majors;
+}
+
+/* ids 至少 720 格，dense 54 格。raw_mode=0 给训练 sp 口径（砍打
  * 将帅 T1、过映射表、重复保留），=1 给原始口径（T1 0..195 含打
  * 将帅、D1 196+0..97），对拍两层都验。返回 id 数。 */
 int nn_threat_feats(const signed char *b, int stm, int *ids, int *dense,
@@ -501,6 +640,8 @@ int nn_threat_feats(const signed char *b, int stm, int *ids, int *dense,
                 else if (g_th_d1_map[raw] >= 0) ids[n++] = g_th_d1_map[raw];
             }
         }
+    /* 旧24稠密权重不付攻势提取的钱;raw_mode是训练/对拍口径,恒算 */
+    if (raw_mode || g_th_ndense > 24) nn_initiative_feats(b, stm, dense);
     return n;
 }
 
