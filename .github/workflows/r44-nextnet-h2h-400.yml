@@ -1,0 +1,44 @@
+name: r44-nextnet-h2h-400
+# 只备不自启:触发路径只有两个——主线走 dispatch.py go 把票(.dispatch/r44-nextnet-h2h-400.json)
+# 推上本分支时自动触发,或手动 workflow_dispatch。备配置的 push 不碰票路径,不会误触发。
+# 第一段 400 局:Actions 吃 op100-199(本 workflow,20 片 x 10 局),op0-99 留 CNB。
+on:
+  workflow_dispatch:
+  push:
+    branches: [h2h/r44-nextnet-400]
+    paths: ['.dispatch/r44-nextnet-h2h-400.json']
+permissions:
+  contents: write
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dispatch_guard.py r44-nextnet-h2h-400
+  shards:
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build+attest
+        run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          MODE=attest MANIFEST=match_manifest_h2h.json python3 run_h2h.py
+      - run: bash h2h400_shard.sh ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h2h400-s${{ matrix.shard }}
+          path: |
+            out-actions-s${{ matrix.shard }}/
+            h2h400-s${{ matrix.shard }}.log

@@ -1,6 +1,6 @@
 {
  "match_id": "r44-nextnet-h2h",
- "status": "SMOKE - 新网nextsp-s7已填,NPS比1.011同预算,冒烟4局x两池逐字节,过了主线才登记400",
+ "status": "SMOKE PASSED 2026-12-22:两台Actions runner同4局走法串逐字节一致,NEW 1.5/4,0截断;400局触发权在主线",
  "purpose": "决策门:新网是不是真比现役候选网强、值不值得上。不是涨幅测量仪(教练2026-12-22)。指标=时间等价自对弈Elo,不换算天梯分,不编折扣系数。",
  "arms": {
   "NEW": {
@@ -212,11 +212,48 @@
   "openings_done": true,
   "adjudication_replay_done": "只许皮卡鱼杀棋分裁定或干脆不裁,见plan.md",
   "nps_ratio": "2026-12-22实测:12开局局面x2轮30万节点,同架构只换权重,配对中位NEW/CURRENT=1.011(均值1.018,逐局面0.90-1.15噪声),两边node_budget同6049792不调,调2%是把噪声写进配置;nps.json",
-  "cross_machine": "TODO:同4开局在Actions/CircleCI/CNB各跑一遍,走法串逐字节一致才开全量",
-  "smoke": "TODO 4局冒烟"
+  "cross_machine": "实测过:Actions两台runner(a/b)同开局0/1红黑4局,moves逐字节一致,result一致",
+  "smoke": "过:4局全唯一(op0/op1红黑),NEW得分1.5/4(样本太小不作棋力读数),truncated 0"
  },
  "rules": "长将长捉判负/240半步/子力不足和,同adjudication.py;禁止墙钟判负,时间保险丝只标truncated剔除重跑;每片含两色成对局,片在池间交错",
  "ladder_after": "胜者打皮卡鱼2000档768局量级防翻车,区间原样印,只抓大事故;校准日志记头对头+天梯两个数,不为校准加样本",
  "engine_module": "cengine",
- "engine_file_sha256": "d2161d710361a8afefd9dfaab8f9d947fd1e6495c4c9f6a44484ef306e00b6af"
+ "engine_file_sha256": "d2161d710361a8afefd9dfaab8f9d947fd1e6495c4c9f6a44484ef306e00b6af",
+ "smoke_timing": {
+  "note": "满预算头对头单局实测:A runner 4353-9120秒(最长240半步2.53小时),B runner 3170-6263秒;慢不是卡死,是两边都6049792节点/手、Actions约31秒/手。400局排期教训:必须1局1片(或片内逐局落盘+进度),CircleCI 60分钟硬上限装不下单局,只能Actions/CNB;原plan的CircleCI 30片作废",
+  "games": [
+   {
+    "op": 0,
+    "new": "b",
+    "result": "draw",
+    "plies": 240,
+    "sec_a": 9119.9,
+    "sec_b": 6263.4
+   },
+   {
+    "op": 0,
+    "new": "r",
+    "result": "black_win",
+    "plies": 152,
+    "sec_a": 6186.1,
+    "sec_b": 5144.5
+   },
+   {
+    "op": 1,
+    "new": "b",
+    "result": "red_win",
+    "plies": 147,
+    "sec_a": 6596.0,
+    "sec_b": 4975.4
+   },
+   {
+    "op": 1,
+    "new": "r",
+    "result": "red_win",
+    "plies": 97,
+    "sec_a": 4352.9,
+    "sec_b": 3170.2
+   }
+  ]
+ }
 }
