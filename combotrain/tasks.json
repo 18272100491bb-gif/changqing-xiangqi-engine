@@ -1,0 +1,98 @@
+[
+ {
+  "arm": "INIT",
+  "seed": 7,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INIT",
+  "seed": 42,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INIT",
+  "seed": 20261217,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INIT",
+  "seed": 1,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INIT",
+  "seed": 2,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INIT",
+  "seed": 3,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INIT",
+  "seed": 4,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INIT",
+  "seed": 5,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INITPLAC",
+  "seed": 7,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INITPLAC",
+  "seed": 42,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INITPLAC",
+  "seed": 20261217,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INITPLAC",
+  "seed": 1,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INITPLAC",
+  "seed": 2,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INITPLAC",
+  "seed": 3,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INITPLAC",
+  "seed": 4,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "INITPLAC",
+  "seed": 5,
+  "script": "train_joint.py",
+  "data": "slim-join15.npz"
+ }
+]
