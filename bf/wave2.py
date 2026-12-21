@@ -109,6 +109,9 @@ def main():
     mode,shard,total=sys.argv[1],int(sys.argv[2]),int(sys.argv[3])
     workers=int(sys.argv[4]) if len(sys.argv)>4 else 4
     out=REPO/f'out-{shard}'; out.mkdir(exist_ok=True); t0=time.time()
+    if mode=='validate':
+        mode='probe' if shard<8 else 'games'
+        if mode=='games': shard-=8
     if mode in ('screen','screen2'):
         entries=json.load(open(R/('entries.json' if mode=='screen' else 'entries-rescue.json')))
         mine=entries[shard::total]
