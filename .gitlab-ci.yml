@@ -11,7 +11,7 @@ workflow:
 guard:
   stage: .pre
   image: python:3.12-slim
-  script: python3 dispatch_guard.py r44-initiative-ladder2000
+  script: python3 dispatch_guard.py r44-initiative-ladder2000-mv-gitlab-1221043409
 shard:
   stage: run
   needs: [guard]
@@ -19,7 +19,7 @@ shard:
   timeout: 2h
   parallel:
     matrix:
-      - IDX: ["1", "4", "7", "10", "13", "16", "19", "22", "25", "28", "31", "34", "37", "40", "43", "46", "65", "68", "71", "74", "77", "80", "83", "86", "89", "92", "95", "98", "101", "104", "107", "110"]
+      - IDX: ["15","27","30","33","36","42","50","53","54","60","62","85","103","114","115","116","117","119","121","125"]
   script:
     - curl -sL -o pika.zip https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2023-03-05/Pikafish.2023-03-05.zip
     - echo "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769  pika.zip" | sha256sum -c -
