@@ -1,0 +1,10 @@
+{
+ "id": "r44-initiative-ladder2000",
+ "split": {
+  "gitlab": 32,
+  "circleci": 64,
+  "actions": 32
+ },
+ "by": "r44-initiative-ladder2000",
+ "issued_at": "2026-12-21T03:50:51+00:00"
+}
