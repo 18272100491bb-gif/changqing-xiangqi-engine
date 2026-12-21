@@ -1,0 +1,98 @@
+[
+ {
+  "arm": "CNBALL",
+  "seed": 7,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBALL",
+  "seed": 42,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBALL",
+  "seed": 20261217,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBALL",
+  "seed": 1,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBALL",
+  "seed": 2,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBALL",
+  "seed": 3,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBALL",
+  "seed": 4,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBALL",
+  "seed": 5,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBQUIET",
+  "seed": 7,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBQUIET",
+  "seed": 42,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBQUIET",
+  "seed": 20261217,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBQUIET",
+  "seed": 1,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBQUIET",
+  "seed": 2,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBQUIET",
+  "seed": 3,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBQUIET",
+  "seed": 4,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ },
+ {
+  "arm": "CNBQUIET",
+  "seed": 5,
+  "script": "train_contrast.py",
+  "data": "slim-join15.npz"
+ }
+]
