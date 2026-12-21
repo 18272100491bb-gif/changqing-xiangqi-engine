@@ -1,0 +1,20 @@
+{
+ "real_king": 1,
+ "futility": true,
+ "fut_d1": true,
+ "fut_d2": true,
+ "fut_margin1": 250,
+ "fut_margin2": 450,
+ "fut_lmp1": -1,
+ "fut_lmp2": -1,
+ "fut_nonpv": true,
+ "fut_ex_pressure": 0,
+ "fut_ex_killer": true,
+ "lmr2": true,
+ "lmr_min_depth": 3,
+ "lmr_min_index": 3,
+ "lmr_base_milli": 750,
+ "lmr_div_milli": 2500,
+ "lmr_hist1": 2000,
+ "lmr_hist2": 12000
+}
