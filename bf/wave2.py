@@ -109,10 +109,13 @@ def main():
     mode,shard,total=sys.argv[1],int(sys.argv[2]),int(sys.argv[3])
     workers=int(sys.argv[4]) if len(sys.argv)>4 else 4
     out=REPO/f'out-{shard}'; out.mkdir(exist_ok=True); t0=time.time()
-    if mode=='screen':
-        entries=json.load(open(R/'entries.json'))
+    if mode in ('screen','screen2'):
+        entries=json.load(open(R/('entries.json' if mode=='screen' else 'entries-rescue.json')))
         mine=entries[shard::total]
-        with Pool(workers,initializer=init_screen) as p: res=p.map(screen_one,mine)
+        res=[]
+        with Pool(workers,initializer=init_screen) as p:
+            for i,x in enumerate(p.imap_unordered(screen_one,mine)):
+                res.append(x); print('done',i+1,'/',len(mine),x['verdict'],flush=True)
         json.dump(res,open(out/f'screen-{shard}.json','w'),ensure_ascii=False)
         print('screen',shard,len(res),round(time.time()-t0))
     elif mode=='probe':
