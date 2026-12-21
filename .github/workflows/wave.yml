@@ -1,6 +1,6 @@
-name: r44-ordering-ceiling2
+name: r44-ordering-see
 on:
-  push: {branches: [search/r44-ordering-ceiling2]}
+  push: {branches: [search/r44-ordering-see]}
 jobs:
   shard:
     runs-on: ubuntu-latest
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 dispatch_guard.py r44-ordering-ceiling2
+          python3 dispatch_guard.py r44-ordering-see
           gcc -O3 -shared -fPIC -o wave/engine/_csearch.so wave/engine/csearch.c wave/engine/eval_c.c -Iwave/engine && python3 -u wave_run.py ${{ matrix.idx }}
       - if: always()
         uses: actions/upload-artifact@v4
