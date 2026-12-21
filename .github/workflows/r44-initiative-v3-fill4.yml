@@ -1,0 +1,35 @@
+name: r44-initiative-v3-fill4
+on:
+  push:
+    branches: [ladder/r44-initiative-v3-fill4]
+    paths: ['.github/workflows/r44-initiative-v3-fill4.yml']
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [63]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dispatch_guard.py r44-initiative-v3-fill4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: fetch+build+attest
+        run: |
+          curl -sL -o pika.zip https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2023-03-05/Pikafish.2023-03-05.zip
+          echo "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769  pika.zip" | sha256sum -c -
+          mkdir -p pika-elo
+          python3 -c "import zipfile;z=zipfile.ZipFile('pika.zip');z.extract('Linux/pikafish','pika-elo-tmp');z.extract('pikafish.nnue','pika-elo-tmp')"
+          mv pika-elo-tmp/Linux/pikafish pika-elo/pikafish
+          mv pika-elo-tmp/pikafish.nnue pika-elo/pikafish.nnue
+          chmod +x pika-elo/pikafish
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          MODE=attest MANIFEST=match_manifest_initiative_v3.json python3 run_fixed_nodes.py
+      - run: bash initiative_v3ext256_shard.sh ${{ matrix.idx }} actions 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: initv3fill-${{ matrix.idx }}
+          path: out-${{ matrix.idx }}/
