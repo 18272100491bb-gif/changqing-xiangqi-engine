@@ -284,6 +284,8 @@ static int see_bad(int frm,int to,int color){
 long long cs_see_bench(int color,long long iters){ int mv[512]; int n=gen_pseudo2(color,1,mv); long long t=0;
   for(long long i=0;i<iters;i++) for(int k=0;k<n;k++) if(B[mv[k]%90]!=EMPTY && TYPEOF(B[mv[k]%90])!=4) t+=see_bad(mv[k]/90,mv[k]%90,color);
   return t; }
+/* 回归赛弃子读数:只读导出同一个 see_bad 判定(调用方先 bd_set),不进搜索路径 */
+int cs_see_bad_move(int frm,int to,int color){ if(B[to]==EMPTY||TYPEOF(B[to])==4) return 0; return see_bad(frm,to,color); }
 int cs_see_bench_n(int color){ int mv[512]; int n=gen_pseudo2(color,1,mv),c=0;
   for(int k=0;k<n;k++) if(B[mv[k]%90]!=EMPTY && TYPEOF(B[mv[k]%90])!=4)c++; return c; }
 
