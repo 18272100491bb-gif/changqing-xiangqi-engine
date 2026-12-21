@@ -10,7 +10,7 @@ jobs:
           name: see
           no_output_timeout: 60m
           command: |
-            python3 dispatch_guard.py r44-qsearch-see-circle
+            python3 dispatch_guard.py r44-qsearch-see2-circle
             gcc -O3 -shared -fPIC -o wave/engine/_csearch.so wave/engine/csearch.c wave/engine/eval_c.c -Iwave/engine
             python3 -u circle_run.py << parameters.idx >>
       - store_artifacts:

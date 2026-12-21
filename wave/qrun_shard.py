@@ -11,7 +11,7 @@
 import sys,os,json,ctypes,time,multiprocessing as mp,pathlib
 R=pathlib.Path(__file__).resolve().parent
 WT=R/'qwt' if (R/'qwt').exists() else R/'engine'
-ARMS=[('diag',1),('order',2),('undef',3),('naive',4)]
+ARMS=[(x.split(':')[0],int(x.split(':')[1])) for x in os.environ.get('ARMS','diag:1,order:2,undef:3,naive:4').split(',')]
 def work(items):
  sys.path.insert(0,str(WT)); os.chdir(WT)
  import cengine as ev
@@ -30,7 +30,7 @@ def work(items):
   rec=dict(r)
   for k,m in ARMS: rec[k]=run(r,m)
   out.append(rec); print(r['idx'],r['group'],[rec[k]['nodes'] for k,_ in ARMS],
-    'qshare',round(rec['diag']['q'][0]/rec['diag']['nodes'],3),flush=True)
+    flush=True)
  return out
 if __name__=='__main__':
  lo,hi,out=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]

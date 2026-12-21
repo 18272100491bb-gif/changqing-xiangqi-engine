@@ -310,16 +310,18 @@ void cs_q_stats(long long*out){ for(int i=0;i<256;i++)out[i]=g_q[i];
         else if(q_iv[i].e>ce)ce=q_iv[i].e; }
       if(ce>cs)tot+=ce-cs; out[80+k]=tot; } } }
 /* 返回 0不亏 1亏本无支援 2亏本有支援 */
+static int q_cheap_recap=0;
 static int q_flag(int frm,int to,int color){
   signed char piece=B[frm],cap=B[to]; int mt=TYPEOF(piece),vt=TYPEOF(cap);
   g_q[9]++;
   if(mt==4 || VALP_T[mt]<=VALP_T[vt]+50) return 0;
   g_q[10]++;
   B[to]=piece; B[frm]=EMPTY;
-  int at[32],na=see_attackers(to,color^1,at),bad=0;
-  for(int i=0;i<na&&!bad;i++){ int a=at[i]; signed char ap=B[a];
+  int at[32],na=see_attackers(to,color^1,at),bad=0; q_cheap_recap=0;
+  for(int i=0;i<na;i++){ if(bad&&g_qmode<5)break; int a=at[i]; signed char ap=B[a];
     B[to]=ap; B[a]=EMPTY; int kp=king_sq(color^1);
-    if(kp>=0 && !attacked(B,kp,color)) bad=1;
+    if(kp>=0 && !attacked(B,kp,color)){ bad=1;
+      int v=VALP_T[TYPEOF(ap)]; if(!q_cheap_recap||v<q_cheap_recap)q_cheap_recap=v; }
     B[a]=ap; B[to]=piece; }
   int def=0;
   if(bad){ int dt[32]; def=see_attackers(to,color,dt)>0; g_q[19]++; }
@@ -989,7 +991,11 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
           if(g_qmode==2){ fl=qf[i]; chk=qchk[i]; }
           else { fl=q_flag(frm,to,color);
             if(fl||g_qmode==1){ g_q[11]++; chk=gives_check(frm,to,color,king_sq(opp)); } }
-          if(fl&&!chk&&(g_qmode==4||(g_qmode==3&&fl==1))){ g_q[8]++; continue; } }
+          if(fl&&!chk&&(g_qmode==4||(g_qmode==3&&fl==1))){ g_q[8]++; continue; }
+          if(fl&&!chk&&g_qmode>=5){ /* 两层交换粗账:亏=攻-被吃-(有援?最便宜回吃子:0),
+               回吃后己方还能吃回那个子,账往乐观算=少剪;5边距150 6边距50 */
+            int eff=VALP_T[TYPEOF(piece)]-VALP_T[TYPEOF(cap)]-(fl==2?q_cheap_recap:0);
+            if(eff>(g_qmode==5?150:50)){ g_q[8]++; continue; } } }
         int val; long long qs0=g_nodes; int alpha0=alpha;
         if (g_qsfix) {
             bd_make(move);
