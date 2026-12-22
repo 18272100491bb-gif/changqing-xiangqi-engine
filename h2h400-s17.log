@@ -1,0 +1,13 @@
+ATTESTED [NEW] weights=nextsp-s7-net.bin fp=[88622, 62961, 69607, 9637]
+ATTESTED [CURRENT] weights=cnball-s7-net.bin fp=[53968, 58852, 68140, 11755]
+h2h actions-s17 op185 NEW=r: black_win 绝杀 78plies 3412.1s new_score=0.0
+h2h actions-s17 op185 NEW=b: black_win 绝杀 92plies 3995.5s new_score=1.0
+h2h actions-s17 op186 NEW=r: black_win 长捉判负 106plies 4640.3s new_score=0.0
+h2h actions-s17 op188 NEW=r: draw 三次重复 32plies 1157.5s new_score=0.5
+h2h actions-s17 op186 NEW=b: red_win 绝杀 133plies 6022.4s new_score=0.0
+h2h actions-s17 op187 NEW=b: black_win 绝杀 108plies 4703.0s new_score=1.0
+h2h actions-s17 op188 NEW=b: draw 三次重复 92plies 4041.6s new_score=0.5
+h2h actions-s17 op189 NEW=r: black_win 绝杀 132plies 5422.5s new_score=0.0
+h2h actions-s17 op187 NEW=r: draw 步数上限 240plies 8162.6s new_score=0.5
+h2h actions-s17 op189 NEW=b: draw 三次重复 201plies 6610.2s new_score=0.5
+H2H actions-s17 10局 NEW得分 4.0/10 truncated=0
