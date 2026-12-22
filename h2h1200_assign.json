@@ -3,331 +3,661 @@
  "branch": "h2h/r44-nextnet-1200",
  "pool": "actions",
  "match": "NEW nextsp-s7-net.bin vs CURRENT cnball-s7-net.bin, 6049792 nodes/move, openings-h2h.json 12-ply prefixes",
- "coverage": "Stage 2 (cumulative 1200): Actions: op500-599 (100 openings x 2 colors = 200 games). op200-499 (600 games) on CNB order r44-nextnet-h2h-1200-cnb; op0-199 already played in stage 1.",
- "shard_count": 20,
- "games_per_shard": 10,
+ "coverage": "Stage 2 (cumulative 1200): Actions: op500-599 (100 openings x 2 colors = 200 games), 50 shards x 4 games (2 openings x 2 colors), POOL_SIZE=4 one round per shard (duration gate refused 20x10: 3 rounds x p90 97.2min/game). op200-499 (600 games) on CNB order r44-nextnet-h2h-1200-cnb; op0-199 already played in stage 1.",
+ "shard_count": 50,
+ "games_per_shard": 4,
  "total_games": 200,
  "per_game_upload": "run_h2h.py writes each game atomically; shard script commits each finished game to the shard's results branch immediately (plus upload-artifact at job end as backup)",
  "shards": [
   {
    "shard": 0,
    "op_start": 500,
-   "op_end": 504,
+   "op_end": 501,
    "openings": [
     500,
-    501,
-    502,
-    503,
-    504
+    501
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s0",
    "out_dir": "out-actions-s0",
    "results_branch": "results/r44-nextnet-h2h-1200-s0"
   },
   {
    "shard": 1,
-   "op_start": 505,
-   "op_end": 509,
+   "op_start": 502,
+   "op_end": 503,
    "openings": [
-    505,
-    506,
-    507,
-    508,
-    509
+    502,
+    503
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s1",
    "out_dir": "out-actions-s1",
    "results_branch": "results/r44-nextnet-h2h-1200-s1"
   },
   {
    "shard": 2,
-   "op_start": 510,
-   "op_end": 514,
+   "op_start": 504,
+   "op_end": 505,
    "openings": [
-    510,
-    511,
-    512,
-    513,
-    514
+    504,
+    505
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s2",
    "out_dir": "out-actions-s2",
    "results_branch": "results/r44-nextnet-h2h-1200-s2"
   },
   {
    "shard": 3,
-   "op_start": 515,
-   "op_end": 519,
+   "op_start": 506,
+   "op_end": 507,
    "openings": [
-    515,
-    516,
-    517,
-    518,
-    519
+    506,
+    507
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s3",
    "out_dir": "out-actions-s3",
    "results_branch": "results/r44-nextnet-h2h-1200-s3"
   },
   {
    "shard": 4,
-   "op_start": 520,
-   "op_end": 524,
+   "op_start": 508,
+   "op_end": 509,
    "openings": [
-    520,
-    521,
-    522,
-    523,
-    524
+    508,
+    509
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s4",
    "out_dir": "out-actions-s4",
    "results_branch": "results/r44-nextnet-h2h-1200-s4"
   },
   {
    "shard": 5,
-   "op_start": 525,
-   "op_end": 529,
+   "op_start": 510,
+   "op_end": 511,
    "openings": [
-    525,
-    526,
-    527,
-    528,
-    529
+    510,
+    511
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s5",
    "out_dir": "out-actions-s5",
    "results_branch": "results/r44-nextnet-h2h-1200-s5"
   },
   {
    "shard": 6,
-   "op_start": 530,
-   "op_end": 534,
+   "op_start": 512,
+   "op_end": 513,
    "openings": [
-    530,
-    531,
-    532,
-    533,
-    534
+    512,
+    513
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s6",
    "out_dir": "out-actions-s6",
    "results_branch": "results/r44-nextnet-h2h-1200-s6"
   },
   {
    "shard": 7,
-   "op_start": 535,
-   "op_end": 539,
+   "op_start": 514,
+   "op_end": 515,
    "openings": [
-    535,
-    536,
-    537,
-    538,
-    539
+    514,
+    515
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s7",
    "out_dir": "out-actions-s7",
    "results_branch": "results/r44-nextnet-h2h-1200-s7"
   },
   {
    "shard": 8,
-   "op_start": 540,
-   "op_end": 544,
+   "op_start": 516,
+   "op_end": 517,
    "openings": [
-    540,
-    541,
-    542,
-    543,
-    544
+    516,
+    517
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s8",
    "out_dir": "out-actions-s8",
    "results_branch": "results/r44-nextnet-h2h-1200-s8"
   },
   {
    "shard": 9,
-   "op_start": 545,
-   "op_end": 549,
+   "op_start": 518,
+   "op_end": 519,
    "openings": [
-    545,
-    546,
-    547,
-    548,
-    549
+    518,
+    519
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s9",
    "out_dir": "out-actions-s9",
    "results_branch": "results/r44-nextnet-h2h-1200-s9"
   },
   {
    "shard": 10,
-   "op_start": 550,
-   "op_end": 554,
+   "op_start": 520,
+   "op_end": 521,
    "openings": [
-    550,
-    551,
-    552,
-    553,
-    554
+    520,
+    521
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s10",
    "out_dir": "out-actions-s10",
    "results_branch": "results/r44-nextnet-h2h-1200-s10"
   },
   {
    "shard": 11,
-   "op_start": 555,
-   "op_end": 559,
+   "op_start": 522,
+   "op_end": 523,
    "openings": [
-    555,
-    556,
-    557,
-    558,
-    559
+    522,
+    523
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s11",
    "out_dir": "out-actions-s11",
    "results_branch": "results/r44-nextnet-h2h-1200-s11"
   },
   {
    "shard": 12,
-   "op_start": 560,
-   "op_end": 564,
+   "op_start": 524,
+   "op_end": 525,
    "openings": [
-    560,
-    561,
-    562,
-    563,
-    564
+    524,
+    525
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s12",
    "out_dir": "out-actions-s12",
    "results_branch": "results/r44-nextnet-h2h-1200-s12"
   },
   {
    "shard": 13,
-   "op_start": 565,
-   "op_end": 569,
+   "op_start": 526,
+   "op_end": 527,
    "openings": [
-    565,
-    566,
-    567,
-    568,
-    569
+    526,
+    527
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s13",
    "out_dir": "out-actions-s13",
    "results_branch": "results/r44-nextnet-h2h-1200-s13"
   },
   {
    "shard": 14,
-   "op_start": 570,
-   "op_end": 574,
+   "op_start": 528,
+   "op_end": 529,
    "openings": [
-    570,
-    571,
-    572,
-    573,
-    574
+    528,
+    529
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s14",
    "out_dir": "out-actions-s14",
    "results_branch": "results/r44-nextnet-h2h-1200-s14"
   },
   {
    "shard": 15,
-   "op_start": 575,
-   "op_end": 579,
+   "op_start": 530,
+   "op_end": 531,
    "openings": [
-    575,
-    576,
-    577,
-    578,
-    579
+    530,
+    531
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s15",
    "out_dir": "out-actions-s15",
    "results_branch": "results/r44-nextnet-h2h-1200-s15"
   },
   {
    "shard": 16,
-   "op_start": 580,
-   "op_end": 584,
+   "op_start": 532,
+   "op_end": 533,
    "openings": [
-    580,
-    581,
-    582,
-    583,
-    584
+    532,
+    533
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s16",
    "out_dir": "out-actions-s16",
    "results_branch": "results/r44-nextnet-h2h-1200-s16"
   },
   {
    "shard": 17,
-   "op_start": 585,
-   "op_end": 589,
+   "op_start": 534,
+   "op_end": 535,
    "openings": [
-    585,
-    586,
-    587,
-    588,
-    589
+    534,
+    535
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s17",
    "out_dir": "out-actions-s17",
    "results_branch": "results/r44-nextnet-h2h-1200-s17"
   },
   {
    "shard": 18,
-   "op_start": 590,
-   "op_end": 594,
+   "op_start": 536,
+   "op_end": 537,
    "openings": [
-    590,
-    591,
-    592,
-    593,
-    594
+    536,
+    537
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s18",
    "out_dir": "out-actions-s18",
    "results_branch": "results/r44-nextnet-h2h-1200-s18"
   },
   {
    "shard": 19,
-   "op_start": 595,
-   "op_end": 599,
+   "op_start": 538,
+   "op_end": 539,
    "openings": [
-    595,
-    596,
-    597,
-    598,
-    599
+    538,
+    539
    ],
-   "games": 10,
+   "games": 4,
    "pool": "actions-s19",
    "out_dir": "out-actions-s19",
    "results_branch": "results/r44-nextnet-h2h-1200-s19"
+  },
+  {
+   "shard": 20,
+   "op_start": 540,
+   "op_end": 541,
+   "openings": [
+    540,
+    541
+   ],
+   "games": 4,
+   "pool": "actions-s20",
+   "out_dir": "out-actions-s20",
+   "results_branch": "results/r44-nextnet-h2h-1200-s20"
+  },
+  {
+   "shard": 21,
+   "op_start": 542,
+   "op_end": 543,
+   "openings": [
+    542,
+    543
+   ],
+   "games": 4,
+   "pool": "actions-s21",
+   "out_dir": "out-actions-s21",
+   "results_branch": "results/r44-nextnet-h2h-1200-s21"
+  },
+  {
+   "shard": 22,
+   "op_start": 544,
+   "op_end": 545,
+   "openings": [
+    544,
+    545
+   ],
+   "games": 4,
+   "pool": "actions-s22",
+   "out_dir": "out-actions-s22",
+   "results_branch": "results/r44-nextnet-h2h-1200-s22"
+  },
+  {
+   "shard": 23,
+   "op_start": 546,
+   "op_end": 547,
+   "openings": [
+    546,
+    547
+   ],
+   "games": 4,
+   "pool": "actions-s23",
+   "out_dir": "out-actions-s23",
+   "results_branch": "results/r44-nextnet-h2h-1200-s23"
+  },
+  {
+   "shard": 24,
+   "op_start": 548,
+   "op_end": 549,
+   "openings": [
+    548,
+    549
+   ],
+   "games": 4,
+   "pool": "actions-s24",
+   "out_dir": "out-actions-s24",
+   "results_branch": "results/r44-nextnet-h2h-1200-s24"
+  },
+  {
+   "shard": 25,
+   "op_start": 550,
+   "op_end": 551,
+   "openings": [
+    550,
+    551
+   ],
+   "games": 4,
+   "pool": "actions-s25",
+   "out_dir": "out-actions-s25",
+   "results_branch": "results/r44-nextnet-h2h-1200-s25"
+  },
+  {
+   "shard": 26,
+   "op_start": 552,
+   "op_end": 553,
+   "openings": [
+    552,
+    553
+   ],
+   "games": 4,
+   "pool": "actions-s26",
+   "out_dir": "out-actions-s26",
+   "results_branch": "results/r44-nextnet-h2h-1200-s26"
+  },
+  {
+   "shard": 27,
+   "op_start": 554,
+   "op_end": 555,
+   "openings": [
+    554,
+    555
+   ],
+   "games": 4,
+   "pool": "actions-s27",
+   "out_dir": "out-actions-s27",
+   "results_branch": "results/r44-nextnet-h2h-1200-s27"
+  },
+  {
+   "shard": 28,
+   "op_start": 556,
+   "op_end": 557,
+   "openings": [
+    556,
+    557
+   ],
+   "games": 4,
+   "pool": "actions-s28",
+   "out_dir": "out-actions-s28",
+   "results_branch": "results/r44-nextnet-h2h-1200-s28"
+  },
+  {
+   "shard": 29,
+   "op_start": 558,
+   "op_end": 559,
+   "openings": [
+    558,
+    559
+   ],
+   "games": 4,
+   "pool": "actions-s29",
+   "out_dir": "out-actions-s29",
+   "results_branch": "results/r44-nextnet-h2h-1200-s29"
+  },
+  {
+   "shard": 30,
+   "op_start": 560,
+   "op_end": 561,
+   "openings": [
+    560,
+    561
+   ],
+   "games": 4,
+   "pool": "actions-s30",
+   "out_dir": "out-actions-s30",
+   "results_branch": "results/r44-nextnet-h2h-1200-s30"
+  },
+  {
+   "shard": 31,
+   "op_start": 562,
+   "op_end": 563,
+   "openings": [
+    562,
+    563
+   ],
+   "games": 4,
+   "pool": "actions-s31",
+   "out_dir": "out-actions-s31",
+   "results_branch": "results/r44-nextnet-h2h-1200-s31"
+  },
+  {
+   "shard": 32,
+   "op_start": 564,
+   "op_end": 565,
+   "openings": [
+    564,
+    565
+   ],
+   "games": 4,
+   "pool": "actions-s32",
+   "out_dir": "out-actions-s32",
+   "results_branch": "results/r44-nextnet-h2h-1200-s32"
+  },
+  {
+   "shard": 33,
+   "op_start": 566,
+   "op_end": 567,
+   "openings": [
+    566,
+    567
+   ],
+   "games": 4,
+   "pool": "actions-s33",
+   "out_dir": "out-actions-s33",
+   "results_branch": "results/r44-nextnet-h2h-1200-s33"
+  },
+  {
+   "shard": 34,
+   "op_start": 568,
+   "op_end": 569,
+   "openings": [
+    568,
+    569
+   ],
+   "games": 4,
+   "pool": "actions-s34",
+   "out_dir": "out-actions-s34",
+   "results_branch": "results/r44-nextnet-h2h-1200-s34"
+  },
+  {
+   "shard": 35,
+   "op_start": 570,
+   "op_end": 571,
+   "openings": [
+    570,
+    571
+   ],
+   "games": 4,
+   "pool": "actions-s35",
+   "out_dir": "out-actions-s35",
+   "results_branch": "results/r44-nextnet-h2h-1200-s35"
+  },
+  {
+   "shard": 36,
+   "op_start": 572,
+   "op_end": 573,
+   "openings": [
+    572,
+    573
+   ],
+   "games": 4,
+   "pool": "actions-s36",
+   "out_dir": "out-actions-s36",
+   "results_branch": "results/r44-nextnet-h2h-1200-s36"
+  },
+  {
+   "shard": 37,
+   "op_start": 574,
+   "op_end": 575,
+   "openings": [
+    574,
+    575
+   ],
+   "games": 4,
+   "pool": "actions-s37",
+   "out_dir": "out-actions-s37",
+   "results_branch": "results/r44-nextnet-h2h-1200-s37"
+  },
+  {
+   "shard": 38,
+   "op_start": 576,
+   "op_end": 577,
+   "openings": [
+    576,
+    577
+   ],
+   "games": 4,
+   "pool": "actions-s38",
+   "out_dir": "out-actions-s38",
+   "results_branch": "results/r44-nextnet-h2h-1200-s38"
+  },
+  {
+   "shard": 39,
+   "op_start": 578,
+   "op_end": 579,
+   "openings": [
+    578,
+    579
+   ],
+   "games": 4,
+   "pool": "actions-s39",
+   "out_dir": "out-actions-s39",
+   "results_branch": "results/r44-nextnet-h2h-1200-s39"
+  },
+  {
+   "shard": 40,
+   "op_start": 580,
+   "op_end": 581,
+   "openings": [
+    580,
+    581
+   ],
+   "games": 4,
+   "pool": "actions-s40",
+   "out_dir": "out-actions-s40",
+   "results_branch": "results/r44-nextnet-h2h-1200-s40"
+  },
+  {
+   "shard": 41,
+   "op_start": 582,
+   "op_end": 583,
+   "openings": [
+    582,
+    583
+   ],
+   "games": 4,
+   "pool": "actions-s41",
+   "out_dir": "out-actions-s41",
+   "results_branch": "results/r44-nextnet-h2h-1200-s41"
+  },
+  {
+   "shard": 42,
+   "op_start": 584,
+   "op_end": 585,
+   "openings": [
+    584,
+    585
+   ],
+   "games": 4,
+   "pool": "actions-s42",
+   "out_dir": "out-actions-s42",
+   "results_branch": "results/r44-nextnet-h2h-1200-s42"
+  },
+  {
+   "shard": 43,
+   "op_start": 586,
+   "op_end": 587,
+   "openings": [
+    586,
+    587
+   ],
+   "games": 4,
+   "pool": "actions-s43",
+   "out_dir": "out-actions-s43",
+   "results_branch": "results/r44-nextnet-h2h-1200-s43"
+  },
+  {
+   "shard": 44,
+   "op_start": 588,
+   "op_end": 589,
+   "openings": [
+    588,
+    589
+   ],
+   "games": 4,
+   "pool": "actions-s44",
+   "out_dir": "out-actions-s44",
+   "results_branch": "results/r44-nextnet-h2h-1200-s44"
+  },
+  {
+   "shard": 45,
+   "op_start": 590,
+   "op_end": 591,
+   "openings": [
+    590,
+    591
+   ],
+   "games": 4,
+   "pool": "actions-s45",
+   "out_dir": "out-actions-s45",
+   "results_branch": "results/r44-nextnet-h2h-1200-s45"
+  },
+  {
+   "shard": 46,
+   "op_start": 592,
+   "op_end": 593,
+   "openings": [
+    592,
+    593
+   ],
+   "games": 4,
+   "pool": "actions-s46",
+   "out_dir": "out-actions-s46",
+   "results_branch": "results/r44-nextnet-h2h-1200-s46"
+  },
+  {
+   "shard": 47,
+   "op_start": 594,
+   "op_end": 595,
+   "openings": [
+    594,
+    595
+   ],
+   "games": 4,
+   "pool": "actions-s47",
+   "out_dir": "out-actions-s47",
+   "results_branch": "results/r44-nextnet-h2h-1200-s47"
+  },
+  {
+   "shard": 48,
+   "op_start": 596,
+   "op_end": 597,
+   "openings": [
+    596,
+    597
+   ],
+   "games": 4,
+   "pool": "actions-s48",
+   "out_dir": "out-actions-s48",
+   "results_branch": "results/r44-nextnet-h2h-1200-s48"
+  },
+  {
+   "shard": 49,
+   "op_start": 598,
+   "op_end": 599,
+   "openings": [
+    598,
+    599
+   ],
+   "games": 4,
+   "pool": "actions-s49",
+   "out_dir": "out-actions-s49",
+   "results_branch": "results/r44-nextnet-h2h-1200-s49"
   }
  ]
 }

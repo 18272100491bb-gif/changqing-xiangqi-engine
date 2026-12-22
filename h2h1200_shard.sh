@@ -1,5 +1,5 @@
 #!/bin/bash
-# r44-nextnet-h2h-1200 Actions 分片:20 片,每片 5 开局 x 红黑 2 色 = 10 局,覆盖 op500-599(共 200 局,第二段 Actions 半段)。
+# r44-nextnet-h2h-1200 Actions 分片:50 片,每片 2 开局 x 红黑 2 色 = 4 局(时长门拒 20 片 x 10 局的 3 轮排法,改一片一轮),覆盖 op500-599(共 200 局,第二段 Actions 半段)。
 # op200-499 共 600 局归 CNB 单 r44-nextnet-h2h-1200-cnb;op0-199 第一段已打完。本脚本只认 h2h1200_assign.json 里本片的段。
 # 逐局落盘(run_h2h.py 原生:每局 atomic 写 h2h-<pool>-op<idx>-new<r|b>.json,已落盘自动跳过)
 # + 逐局增量提交:监督循环每 45 秒把新落盘的局提交推到本片 results 分支,巡检随时看得见,
