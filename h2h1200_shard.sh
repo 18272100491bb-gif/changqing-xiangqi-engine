@@ -1,6 +1,6 @@
 #!/bin/bash
-# r44-nextnet-h2h-400 Actions 分片:20 片,每片 5 开局 x 红黑 2 色 = 10 局,覆盖 op100-199(共 200 局)。
-# op0-99 留给 CNB(探针 0-31 在跑,主线测完上限后补 32-99),本脚本只认 h2h400_assign.json 里本片的段。
+# r44-nextnet-h2h-1200 Actions 分片:20 片,每片 5 开局 x 红黑 2 色 = 10 局,覆盖 op500-599(共 200 局,第二段 Actions 半段)。
+# op200-499 共 600 局归 CNB 单 r44-nextnet-h2h-1200-cnb;op0-199 第一段已打完。本脚本只认 h2h1200_assign.json 里本片的段。
 # 逐局落盘(run_h2h.py 原生:每局 atomic 写 h2h-<pool>-op<idx>-new<r|b>.json,已落盘自动跳过)
 # + 逐局增量提交:监督循环每 45 秒把新落盘的局提交推到本片 results 分支,巡检随时看得见,
 #   不再整片跑完才传(冒烟 83 分钟零可见的教训)。job 结束再走 upload-artifact 兜底。
@@ -12,16 +12,16 @@ S=${1:?shard index 0-19}
 cd "$(dirname "$0")"
 read -r OP0 OP1 RBRANCH <<< "$(python3 -c "
 import json
-a=json.load(open('h2h400_assign.json'))
+a=json.load(open('h2h1200_assign.json'))
 s=[x for x in a['shards'] if x['shard']==$S]
 assert s, 'shard $S not in assign'
 x=s[0]; print(x['op_start'], x['op_end'], x['results_branch'])")"
 POOLNAME=actions-s$S
 OUT=out-$POOLNAME
 OPS=$(seq -s, "$OP0" "$OP1")
-echo "H2H400 shard $S openings $OP0-$OP1 pool $POOLNAME results-branch $RBRANCH start $(date -Is)"
+echo "H2H1200 shard $S openings $OP0-$OP1 pool $POOLNAME results-branch $RBRANCH start $(date -Is)"
 git config user.email "ci@changqing.local"
-git config user.name "h2h400-s$S"
+git config user.name "h2h1200-s$S"
 mkdir -p "$OUT"
 # 断点续:拉回本片已提交的局(首次跑 results 分支不存在,跳过)
 if git fetch -q origin "$RBRANCH" 2>/dev/null; then
@@ -41,19 +41,19 @@ commit_new() {
   for f in "$OUT"/h2h-*.json; do
     [ -e "$f" ] || continue
     if ! git ls-files --error-unmatch "$f" >/dev/null 2>&1; then
-      git add "$f" && git commit -q -m "h2h400 s$S ${f##*/}" && push_results
+      git add "$f" && git commit -q -m "h2h1200 s$S ${f##*/}" && push_results
       echo "committed $f $(date -Is)"
     fi
   done
 }
 MODE=play MANIFEST=match_manifest_h2h.json OPENINGS="$OPS" POOL=$POOLNAME OUT_DIR=$OUT POOL_SIZE=4 GAME_TIME_LIMIT_SEC=14400 \
-  python3 -u run_h2h.py > "h2h400-s$S.log" 2>&1 &
+  python3 -u run_h2h.py > "h2h1200-s$S.log" 2>&1 &
 RUNPID=$!
 while kill -0 $RUNPID 2>/dev/null; do commit_new; sleep 45; done
 wait $RUNPID; RC=$?
 commit_new
-git add "h2h400-s$S.log" "$OUT/results-h2h-$POOLNAME.json" 2>/dev/null || true
-git commit -q -m "h2h400 s$S done rc=$RC" 2>/dev/null || true
+git add "h2h1200-s$S.log" "$OUT/results-h2h-$POOLNAME.json" 2>/dev/null || true
+git commit -q -m "h2h1200 s$S done rc=$RC" 2>/dev/null || true
 push_results || true
-echo "H2H400 shard $S done rc=$RC $(date -Is)"
+echo "H2H1200 shard $S done rc=$RC $(date -Is)"
 exit $RC
