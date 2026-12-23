@@ -1,0 +1,47 @@
+name: r44-nextnet-h2h-1200-cover114
+# 只备不自启:触发路径只有两个——主线走 dispatch.py go 把票(.dispatch/r44-nextnet-h2h-1200-cover114.json)
+# 推上本分支时自动触发,或手动 workflow_dispatch。备配置的 push 不碰票路径,不会误触发。
+# 补缺:makeup(run 51126967210)的 shard 114 job 失败,4 局只落盘 1 局(op428 NEW 红/和棋),
+# 本单只重跑 shard 114 一片:断点续拉回已落盘那局自动跳过,实际打缺的 3 局
+# (op428 NEW 黑、op429 NEW 红、op429 NEW 黑),结果仍回写原 results 分支
+# results/r44-nextnet-h2h-1200-makeup-s114,与 makeup 点数口径无缝合账。
+on:
+  workflow_dispatch:
+  push:
+    branches: [h2h/r44-nextnet-1200-cover114]
+    paths: ['.dispatch/r44-nextnet-h2h-1200-cover114.json']
+permissions:
+  contents: write
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dispatch_guard.py r44-nextnet-h2h-1200-cover114
+  shards:
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [114]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build+attest
+        run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          MODE=attest MANIFEST=match_manifest_h2h.json python3 run_h2h.py
+      - run: bash h2h1200_cover114_shard.sh ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h2h1200c114-s${{ matrix.shard }}
+          path: |
+            out-makeup-s${{ matrix.shard }}/
+            h2h1200mk-s${{ matrix.shard }}.log
