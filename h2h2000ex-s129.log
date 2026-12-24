@@ -1,0 +1,7 @@
+ATTESTED [NEW] weights=nextsp-s7-net.bin fp=[88622, 62961, 69607, 9637]
+ATTESTED [CURRENT] weights=cnball-s7-net.bin fp=[53968, 58852, 68140, 11755]
+h2h expand-s129 op859 NEW=r: red_win 绝杀 87plies 2845.6s new_score=1.0
+h2h expand-s129 op858 NEW=b: red_win 绝杀 95plies 3022.1s new_score=0.0
+h2h expand-s129 op859 NEW=b: red_win 绝杀 119plies 3680.4s new_score=0.0
+h2h expand-s129 op858 NEW=r: red_win 绝杀 129plies 3891.1s new_score=1.0
+H2H expand-s129 4局 NEW得分 2.0/4 truncated=0
