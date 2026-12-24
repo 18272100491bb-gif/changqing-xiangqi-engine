@@ -1,0 +1,7 @@
+ATTESTED [NEW] weights=nextsp-s7-net.bin fp=[88622, 62961, 69607, 9637]
+ATTESTED [CURRENT] weights=cnball-s7-net.bin fp=[53968, 58852, 68140, 11755]
+h2h expand-s192 op985 NEW=b: red_win 绝杀 93plies 2862.1s new_score=0.0
+h2h expand-s192 op984 NEW=r: draw 三次重复 100plies 3108.5s new_score=0.5
+h2h expand-s192 op985 NEW=r: draw 三次重复 206plies 5290.7s new_score=0.5
+h2h expand-s192 op984 NEW=b: draw 步数上限 240plies 5736.8s new_score=0.5
+H2H expand-s192 4局 NEW得分 1.5/4 truncated=0
