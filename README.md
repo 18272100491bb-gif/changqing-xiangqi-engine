@@ -24,6 +24,15 @@ That's its first positive record against that rung, and the lower end of the int
 
 Black is still the weak colour by about 52 points, and its interval straddles 2000 instead of clearing it. I know. That's on the list.
 
+### The final round (2026-12-25): where it actually stopped
+
+The 2018.5 above was the previous configuration. The engine's last round replaced its evaluation network with one trained on audited self-play data labelled by Pikafish (the full method is written up in [TRAINING.md](TRAINING.md)), and the new net had to earn its place in games, not on exam scores:
+
+- **Head-to-head, new net vs. old net, 2000 games:** 457 wins, 1182 draws, 361 losses — **+16.7 Elo, 95% CI [1.5, 31.9]**, clearing the win line of +15 that was written down before the match started. A thin win, recorded as one.
+- **Ladder check, same pinned-node protocol, 384 games:** **2081.1, 95% CI [2049.5, 2112.6]** (Red 2110.3 / Black 2052.9). Different configuration and a different sample size from the 2560-game run above, so the two numbers are not subtracted to claim a gain — the gain is the head-to-head's +16.7.
+
+On 2026-12-25 the project was stopped and archived as planned, at this state. A further 7,200 self-play games (126,784 labelled rows) for the next network were collected, audited and archived unused. The current network in this repo is `nextsp-s7-net.bin`.
+
 One thing matters more than the number, so don't let 2018.5 fool you: Pikafish's 2000 rung is an engine setting, not a human rating, and definitely not "amateur 8." Until real players calibrate these levels, I won't put a human grade on this engine. That would just be making it up.
 
 ### How the match was run, in case you're wondering whether I cherry-picked
@@ -50,7 +59,7 @@ A recent example, because it shows the loop better than any slogan. In our label
 
 ## What's in here
 
-The search core is C (`csearch.c`, `cboard.c`, `eval_c.c`, `nnue.c`), loaded through `cengine.py`, which also handles the opening books. Evaluation is part hand-written, part a small neural network (`join15-net.bin` right now) that sees threat relations alongside piece placement — who's attacking whom matters a lot to how this engine reads a position.
+The search core is C (`csearch.c`, `cboard.c`, `eval_c.c`, `nnue.c`), loaded through `cengine.py`, which also handles the opening books. Evaluation is part hand-written, part a small neural network (`nextsp-s7-net.bin` right now) that sees threat relations alongside piece placement — who's attacking whom matters a lot to how this engine reads a position. How that network was trained — data, audit, recipe, and the acceptance gates — is written up in full in [TRAINING.md](TRAINING.md), with the final round's raw records under `round44-nextnet/`.
 
 Around it there's a pile of working infrastructure: adjudication, match runners spread across several CI providers, labelling pipelines, and a dispatch gate that stops cloud jobs from duplicating themselves or all queueing into one pool while the others sit idle. Every piece of that exists because something went wrong first. A match once sat in a queue for four hours while I reported it as running. I don't plan to repeat that.
 
@@ -89,7 +98,7 @@ The exact parameters from the ladder match live in the manifest on the `ladder/r
 
 ### Right now, without the sales pitch
 
-- The engine is real and it's measured: 2018.5 over 2560 games against that pinned 2000 rung, conditions above. Black trails Red by about 52 points and most of the remaining blunders live in the middlegame.
+- The engine is real and it's measured: the final configuration stands at 2081.1 over 384 games against that pinned 2000 rung, after winning its head-to-head against the previous net (+16.7 over 2000 games); the earlier configuration measured 2018.5 over 2560 games, conditions above. Black still trails Red, and most of the remaining blunders live in the middlegame. The project is archived at this state as of 2026-12-25.
 - Public calibration hasn't started at all. Nobody human has been measured against this engine in an organised way, so there are no grade labels, and I won't invent a few to look further along.
 - No website, no users, one maintainer. It's nowhere near full-strength Pikafish and I know it.
 

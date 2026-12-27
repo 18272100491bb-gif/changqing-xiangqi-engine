@@ -1,0 +1,116 @@
+{
+ "cumulative_1197_verified": {
+  "D": 711,
+  "L": 210,
+  "W": 276,
+  "check": "276=95+52+129; 711=230+120+361; 210=75+28+107; 631.5=210.0+112.0+309.5",
+  "elo_point": 19.1,
+  "games": 1197,
+  "pts": 631.5,
+  "trunc": 0
+ },
+ "current_net_sha256": "c706fa9ef3e24591626e7fc9395e85f7c4cffdbd53b71c9aacdd35457c62f670",
+ "final_1200": {
+  "games": 1200,
+  "W": 278,
+  "D": 711,
+  "L": 211,
+  "pts": 633.5,
+  "score_rate": 0.5279,
+  "elo_point": 19.3,
+  "status": "FINAL",
+  "verdict_vs_stage2_gate": "NOT RESOLVED: +19.3 < +24 win line and > -3 futile line. Escalates to stage 3 (cumulative 2000, gate >=+15 / <=+1)."
+ },
+ "match": "NEW nextsp-s7-net.bin vs CURRENT cnball-s7-net.bin, 6049792 nodes/move, openings-h2h.json 12-ply prefixes",
+ "new_net_sha256": "9e519c21192d28a891fe364d0db5fe556e3143e291a066b7b9b31a5faac20c67",
+ "parent_order": "r44-nextnet-h2h-1200",
+ "segments": [
+  {
+   "D": 230,
+   "L": 75,
+   "W": 95,
+   "elo_ci95": [
+    -4.8,
+    39.7
+   ],
+   "elo_point": 17.4,
+   "games": 400,
+   "openings": "op0-199",
+   "orders": [
+    "r44-nextnet-h2h-400",
+    "r44-nextnet-h2h-fix4"
+   ],
+   "pts": 210.0,
+   "runs": [
+    "50919471689 (cancelled, 396/400 landed)",
+    "50983697989 (fix4 cover, +4 games)"
+   ],
+   "segment": "stage1-400",
+   "source": "h2h-stage1-closeout.md (per-game files rechecked, unique keys OK)",
+   "trunc": 0
+  },
+  {
+   "D": 120,
+   "L": 28,
+   "W": 52,
+   "games": 200,
+   "openings": "op500-599",
+   "orders": [
+    "r44-nextnet-h2h-1200"
+   ],
+   "pts": 112.0,
+   "runs": [
+    "51046890189"
+   ],
+   "segment": "stage2-actions-op500-599",
+   "source": "derived: cumulative-1197 aggregate minus stage1 (file) minus makeup (file); consistent with prior main-line re-tally",
+   "trunc": 0
+  },
+  {
+   "D": 361,
+   "L": 107,
+   "W": 129,
+   "games": 597,
+   "note": "shard 114 landed only 1 of 4 games (op428 NEW red, draw, 0.5); 3 games missing -> cover114",
+   "openings": "op200-499",
+   "orders": [
+    "r44-nextnet-h2h-1200-makeup"
+   ],
+   "pts": 309.5,
+   "runs": [
+    "51126967210"
+   ],
+   "segment": "stage2-makeup-op200-499",
+   "source": "makeup-tally.json (per-game new_score from results branches results/r44-nextnet-h2h-1200-makeup-s0..s149)",
+   "trunc": 0
+  },
+  {
+   "D": 0,
+   "L": 1,
+   "W": 2,
+   "expected_games": [
+    "op428-newb",
+    "op429-newr",
+    "op429-newb"
+   ],
+   "games": 3,
+   "openings": "op428-429 (remainder)",
+   "orders": [
+    "r44-nextnet-h2h-1200-cover114"
+   ],
+   "pts": 2.0,
+   "results_branch": "results/r44-nextnet-h2h-1200-makeup-s114",
+   "runs": [
+    "51302443372"
+   ],
+   "segment": "cover114-makeup-shard114-remainder",
+   "status": "TALLIED by main line from run artifact h2h1200c114-s114 (branch push was non-fast-forward rejected; games intact in artifact)",
+   "trunc": 0
+  }
+ ],
+ "stage2_gate": {
+  "futile_le_elo": -3,
+  "games": 1200,
+  "win_ge_elo": 24
+ }
+}

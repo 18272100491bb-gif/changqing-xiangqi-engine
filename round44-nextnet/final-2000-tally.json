@@ -1,0 +1,2069 @@
+{
+ "match": "NEW nextsp-s7-net.bin vs CURRENT cnball-s7-net.bin, 6049792 nodes/move, openings-h2h.json 12-ply prefixes",
+ "new_net_sha256": "9e519c21192d28a891fe364d0db5fe556e3143e291a066b7b9b31a5faac20c67",
+ "current_net_sha256": "c706fa9ef3e24591626e7fc9395e85f7c4cffdbd53b71c9aacdd35457c62f670",
+ "parent_order": "r44-nextnet-h2h-1200",
+ "order": "r44-nextnet-h2h-2000-expand",
+ "run": "actions:51336192043 (completed, conclusion success, 200/200 jobs success, 2026-12-23T12:48:56Z -> 2026-12-24T09:24:18Z)",
+ "stage3_expand800": {
+  "games": 800,
+  "W": 179,
+  "D": 471,
+  "L": 150,
+  "pts": 414.5,
+  "score_rate": 0.518125,
+  "elo_point": 12.6,
+  "elo_ci95": [
+   -11.5,
+   36.7
+  ],
+  "trunc": 0,
+  "openings": "op600-999",
+  "sources": {
+   "results_branches": "results/r44-nextnet-h2h-2000-expand-s0..s199: 771 games tallied per-game from branch files out-expand-s<N>/h2h-expand-s<N>-op<idx>-new<r|b>.json (new_score cross-checked vs result+new_color on every game, 0 anomalies, 0 dups)",
+   "run_artifacts": "29 games missing from 14 branches (s0,5,7,9,11,14,16,17,18,19,20,23,26,31) recovered from run 51336192043 artifacts h2h2000ex-s<N>; all 27 games present in both channels byte-identical; recovered W7 D17 L5 pts15.5"
+  },
+  "new_red": {
+   "games": 400,
+   "W": 96,
+   "D": 227,
+   "L": 77,
+   "pts": 209.5,
+   "elo_point": 16.5
+  },
+  "new_black": {
+   "games": 400,
+   "W": 83,
+   "D": 244,
+   "L": 73,
+   "pts": 205.0,
+   "elo_point": 8.7
+  }
+ },
+ "cumulative_2000": {
+  "games": 2000,
+  "W": 457,
+  "D": 1182,
+  "L": 361,
+  "pts": 1048.0,
+  "score_rate": 0.524,
+  "elo_point": 16.7,
+  "elo_ci95": [
+   1.5,
+   31.9
+  ],
+  "check": "457=278+179; 1182=711+471; 361=211+150; 1048.0=633.5+414.5 (prior 1200 from final-1200-tally.json FINAL)"
+ },
+ "stage3_gate": {
+  "games": 2000,
+  "win_ge_elo": 15,
+  "futile_le_elo": 1,
+  "source": "manifest-h2h.json stages[2] + decision text; prep-queue cnb-selfplay-winner-net requires h2h-stage3-verdict: 过+15=nextsp赢"
+ },
+ "verdict": "PASS: cumulative +16.7 >= +15 win line (and > +1 futile line). nextsp-s7-net.bin wins the head-to-head; winner net for CNB selfplay = nextsp. Margin is thin (+1.7 over the line; CI95 lower bound +1.5) but the pre-registered rule judges the point estimate, as at stages 1-2.",
+ "elo_method": "agg_ucielo.py (repo-h2h): p=(W+D/2)/N, Elo=400*log10(p/(1-p)), Wilson95 CI endpoints converted identically",
+ "per_shard": {
+  "0": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 1,
+   "artifact_recovered_files": 3
+  },
+  "1": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "2": {
+   "games": 4,
+   "W": 2,
+   "D": 2,
+   "L": 0,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "3": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "4": {
+   "games": 4,
+   "W": 0,
+   "D": 2,
+   "L": 2,
+   "pts": 1.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "5": {
+   "games": 4,
+   "W": 0,
+   "D": 2,
+   "L": 2,
+   "pts": 1.0,
+   "trunc": 0,
+   "branch_files": 1,
+   "artifact_recovered_files": 3
+  },
+  "6": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "7": {
+   "games": 4,
+   "W": 3,
+   "D": 1,
+   "L": 0,
+   "pts": 3.5,
+   "trunc": 0,
+   "branch_files": 1,
+   "artifact_recovered_files": 3
+  },
+  "8": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "9": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 1,
+   "artifact_recovered_files": 3
+  },
+  "10": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "11": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 2,
+   "artifact_recovered_files": 2
+  },
+  "12": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "13": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "14": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 2,
+   "artifact_recovered_files": 2
+  },
+  "15": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "16": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 1,
+   "artifact_recovered_files": 3
+  },
+  "17": {
+   "games": 4,
+   "W": 0,
+   "D": 2,
+   "L": 2,
+   "pts": 1.0,
+   "trunc": 0,
+   "branch_files": 2,
+   "artifact_recovered_files": 2
+  },
+  "18": {
+   "games": 4,
+   "W": 2,
+   "D": 1,
+   "L": 1,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 3,
+   "artifact_recovered_files": 1
+  },
+  "19": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 3,
+   "artifact_recovered_files": 1
+  },
+  "20": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 3,
+   "artifact_recovered_files": 1
+  },
+  "21": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "22": {
+   "games": 4,
+   "W": 0,
+   "D": 2,
+   "L": 2,
+   "pts": 1.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "23": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 3,
+   "artifact_recovered_files": 1
+  },
+  "24": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "25": {
+   "games": 4,
+   "W": 2,
+   "D": 2,
+   "L": 0,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "26": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 2,
+   "artifact_recovered_files": 2
+  },
+  "27": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "28": {
+   "games": 4,
+   "W": 2,
+   "D": 1,
+   "L": 1,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "29": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "30": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "31": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 2,
+   "artifact_recovered_files": 2
+  },
+  "32": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "33": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "34": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "35": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "36": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "37": {
+   "games": 4,
+   "W": 3,
+   "D": 1,
+   "L": 0,
+   "pts": 3.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "38": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "39": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "40": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "41": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "42": {
+   "games": 4,
+   "W": 2,
+   "D": 0,
+   "L": 2,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "43": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "44": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "45": {
+   "games": 4,
+   "W": 3,
+   "D": 1,
+   "L": 0,
+   "pts": 3.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "46": {
+   "games": 4,
+   "W": 2,
+   "D": 1,
+   "L": 1,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "47": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "48": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "49": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "50": {
+   "games": 4,
+   "W": 2,
+   "D": 2,
+   "L": 0,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "51": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "52": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "53": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "54": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "55": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "56": {
+   "games": 4,
+   "W": 2,
+   "D": 2,
+   "L": 0,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "57": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "58": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "59": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "60": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "61": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "62": {
+   "games": 4,
+   "W": 0,
+   "D": 2,
+   "L": 2,
+   "pts": 1.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "63": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "64": {
+   "games": 4,
+   "W": 2,
+   "D": 1,
+   "L": 1,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "65": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "66": {
+   "games": 4,
+   "W": 2,
+   "D": 1,
+   "L": 1,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "67": {
+   "games": 4,
+   "W": 3,
+   "D": 1,
+   "L": 0,
+   "pts": 3.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "68": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "69": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "70": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "71": {
+   "games": 4,
+   "W": 2,
+   "D": 2,
+   "L": 0,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "72": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "73": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "74": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "75": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "76": {
+   "games": 4,
+   "W": 2,
+   "D": 1,
+   "L": 1,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "77": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "78": {
+   "games": 4,
+   "W": 2,
+   "D": 0,
+   "L": 2,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "79": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "80": {
+   "games": 4,
+   "W": 2,
+   "D": 2,
+   "L": 0,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "81": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "82": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "83": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "84": {
+   "games": 4,
+   "W": 0,
+   "D": 1,
+   "L": 3,
+   "pts": 0.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "85": {
+   "games": 4,
+   "W": 2,
+   "D": 2,
+   "L": 0,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "86": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "87": {
+   "games": 4,
+   "W": 3,
+   "D": 1,
+   "L": 0,
+   "pts": 3.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "88": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "89": {
+   "games": 4,
+   "W": 0,
+   "D": 2,
+   "L": 2,
+   "pts": 1.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "90": {
+   "games": 4,
+   "W": 2,
+   "D": 1,
+   "L": 1,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "91": {
+   "games": 4,
+   "W": 2,
+   "D": 2,
+   "L": 0,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "92": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "93": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "94": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "95": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "96": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "97": {
+   "games": 4,
+   "W": 2,
+   "D": 1,
+   "L": 1,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "98": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "99": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "100": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "101": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "102": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "103": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "104": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "105": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "106": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "107": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "108": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "109": {
+   "games": 4,
+   "W": 2,
+   "D": 1,
+   "L": 1,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "110": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "111": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "112": {
+   "games": 4,
+   "W": 0,
+   "D": 2,
+   "L": 2,
+   "pts": 1.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "113": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "114": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "115": {
+   "games": 4,
+   "W": 0,
+   "D": 2,
+   "L": 2,
+   "pts": 1.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "116": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "117": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "118": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "119": {
+   "games": 4,
+   "W": 2,
+   "D": 2,
+   "L": 0,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "120": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "121": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "122": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "123": {
+   "games": 4,
+   "W": 0,
+   "D": 2,
+   "L": 2,
+   "pts": 1.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "124": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "125": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "126": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "127": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "128": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "129": {
+   "games": 4,
+   "W": 2,
+   "D": 0,
+   "L": 2,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "130": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "131": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "132": {
+   "games": 4,
+   "W": 2,
+   "D": 2,
+   "L": 0,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "133": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "134": {
+   "games": 4,
+   "W": 2,
+   "D": 0,
+   "L": 2,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "135": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "136": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "137": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "138": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "139": {
+   "games": 4,
+   "W": 3,
+   "D": 0,
+   "L": 1,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "140": {
+   "games": 4,
+   "W": 2,
+   "D": 0,
+   "L": 2,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "141": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "142": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "143": {
+   "games": 4,
+   "W": 3,
+   "D": 0,
+   "L": 1,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "144": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "145": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "146": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "147": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "148": {
+   "games": 4,
+   "W": 2,
+   "D": 1,
+   "L": 1,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "149": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "150": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "151": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "152": {
+   "games": 4,
+   "W": 2,
+   "D": 1,
+   "L": 1,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "153": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "154": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "155": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "156": {
+   "games": 4,
+   "W": 2,
+   "D": 1,
+   "L": 1,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "157": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "158": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "159": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "160": {
+   "games": 4,
+   "W": 0,
+   "D": 2,
+   "L": 2,
+   "pts": 1.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "161": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "162": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "163": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "164": {
+   "games": 4,
+   "W": 2,
+   "D": 2,
+   "L": 0,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "165": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "166": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "167": {
+   "games": 4,
+   "W": 0,
+   "D": 2,
+   "L": 2,
+   "pts": 1.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "168": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "169": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "170": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "171": {
+   "games": 4,
+   "W": 2,
+   "D": 2,
+   "L": 0,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "172": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "173": {
+   "games": 4,
+   "W": 0,
+   "D": 2,
+   "L": 2,
+   "pts": 1.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "174": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "175": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "176": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "177": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "178": {
+   "games": 4,
+   "W": 2,
+   "D": 0,
+   "L": 2,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "179": {
+   "games": 4,
+   "W": 0,
+   "D": 2,
+   "L": 2,
+   "pts": 1.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "180": {
+   "games": 4,
+   "W": 2,
+   "D": 1,
+   "L": 1,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "181": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "182": {
+   "games": 4,
+   "W": 0,
+   "D": 4,
+   "L": 0,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "183": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "184": {
+   "games": 4,
+   "W": 0,
+   "D": 1,
+   "L": 3,
+   "pts": 0.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "185": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "186": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "187": {
+   "games": 4,
+   "W": 2,
+   "D": 1,
+   "L": 1,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "188": {
+   "games": 4,
+   "W": 0,
+   "D": 2,
+   "L": 2,
+   "pts": 1.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "189": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "190": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "191": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "192": {
+   "games": 4,
+   "W": 0,
+   "D": 3,
+   "L": 1,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "193": {
+   "games": 4,
+   "W": 3,
+   "D": 1,
+   "L": 0,
+   "pts": 3.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "194": {
+   "games": 4,
+   "W": 2,
+   "D": 2,
+   "L": 0,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "195": {
+   "games": 4,
+   "W": 1,
+   "D": 3,
+   "L": 0,
+   "pts": 2.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "196": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "197": {
+   "games": 4,
+   "W": 1,
+   "D": 1,
+   "L": 2,
+   "pts": 1.5,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "198": {
+   "games": 4,
+   "W": 1,
+   "D": 2,
+   "L": 1,
+   "pts": 2.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  },
+  "199": {
+   "games": 4,
+   "W": 2,
+   "D": 2,
+   "L": 0,
+   "pts": 3.0,
+   "trunc": 0,
+   "branch_files": 4,
+   "artifact_recovered_files": 0
+  }
+ },
+ "spot_check": "shard1 op602-newr (branch results/r44-nextnet-h2h-2000-expand-s1, file out-expand-s1/h2h-expand-s1-op602-newr.json): result=black_win, NEW red -> new_score=0.0, plies=140, reason=绝杀, seconds=4740.4 — consistent. Recovered-channel spot: shard0 op601-newr from artifact 17686609834, new_score consistent with result+color.",
+ "tallied_at": "2026-12-24 CST by closeout subagent; branch snapshot = remote tips fetched 2026-12-24 (ls-remote: 200/200 results branches present)"
+}
