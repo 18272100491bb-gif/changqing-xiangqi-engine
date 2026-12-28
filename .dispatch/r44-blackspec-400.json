@@ -2,8 +2,9 @@
  "id": "r44-blackspec-400",
  "split": {
   "actions": 160,
-  "circleci": 120
+  "circleci": 120,
+  "gitlab": 3
  },
- "by": "长青备台",
- "issued_at": "2026-12-28T23:04:17+00:00"
+ "by": "长青改单",
+ "issued_at": "2026-12-28T23:23:31+00:00"
 }
