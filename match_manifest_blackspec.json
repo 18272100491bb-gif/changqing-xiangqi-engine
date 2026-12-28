@@ -43,7 +43,6 @@
     "adjudication.py": "c46e3762a8278b016bfb103d63bd5d48d140de9ce3306d4b9f94d4e8fdb8b93e",
     "black-book-v3.json": "6de4386f5461562e2ac9c276b79e72f0e62b4f36f04a74e0b116a49c24c7a578",
     "openings-h2h.json": "0d401ea2d5431f0fbcc8d22826dddb6b4c003795b468e206cda79bb149049360",
-    "run_stage3_v514.py": "2ea91a96217870f10eb73689195373f8597aae1e6965c46e4e1354ab91198c81",
     "nextsp-s7-net.bin": "9e519c21192d28a891fe364d0db5fe556e3143e291a066b7b9b31a5faac20c67",
     "run_blackspec.py": "31dee5e03b8f107eb55a55281126563def2aa851981f49056013c1092f1bbb59"
    },
@@ -118,5 +117,8 @@
     ]
    }
   }
+ },
+ "dependencies_sha256": {
+  "run_stage3_v514.py": "2ea91a96217870f10eb73689195373f8597aae1e6965c46e4e1354ab91198c81"
  }
 }
