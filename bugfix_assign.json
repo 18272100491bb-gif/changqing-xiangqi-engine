@@ -1,937 +1,342 @@
 {
- "match_id": "r45-bug02-screen",
- "manifest": "match_manifest_bugfix02.json",
- "games_total": 300,
- "shards": [
-  {
-   "pool": "actions",
-   "shard": 0,
-   "openings": [
-    0,
-    1
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 1,
-   "openings": [
-    2,
-    3
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 2,
-   "openings": [
-    4,
-    5
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 3,
-   "openings": [
-    6,
-    7
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 4,
-   "openings": [
-    8,
-    9
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 5,
-   "openings": [
-    10,
-    11
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 6,
-   "openings": [
-    12,
-    13
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 7,
-   "openings": [
-    14,
-    15
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 8,
-   "openings": [
-    16,
-    17
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 9,
-   "openings": [
-    18,
-    19
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 10,
-   "openings": [
-    20,
-    21
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 11,
-   "openings": [
-    22,
-    23
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 12,
-   "openings": [
-    24,
-    25
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 13,
-   "openings": [
-    26,
-    27
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 14,
-   "openings": [
-    28,
-    29
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 15,
-   "openings": [
-    30,
-    31
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 16,
-   "openings": [
-    32,
-    33
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 17,
-   "openings": [
-    34,
-    35
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 18,
-   "openings": [
-    36,
-    37
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 19,
-   "openings": [
-    38,
-    39
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 0,
-   "openings": [
-    40
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 1,
-   "openings": [
+ "meta": {
+  "id": "r45-bug02-screen-rescue",
+  "branch": "bugfix/r45-bug02-rescue",
+  "manifest": "match_manifest_bugfix02.json",
+  "note": "补跑 r45-bug02-screen 的 GitLab 阵亡开局（缺 40-80,82-149；81 已由原单 GitLab 片41 完成）"
+ },
+ "pools": {
+  "actions": 55
+ },
+ "assign": {
+  "0": {
+   "actions": [
+    40,
     41
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 2,
-   "openings": [
-    42
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 3,
-   "openings": [
+  "1": {
+   "actions": [
+    42,
     43
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 4,
-   "openings": [
-    44
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 5,
-   "openings": [
+  "2": {
+   "actions": [
+    44,
     45
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 6,
-   "openings": [
-    46
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 7,
-   "openings": [
+  "3": {
+   "actions": [
+    46,
     47
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 8,
-   "openings": [
-    48
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 9,
-   "openings": [
+  "4": {
+   "actions": [
+    48,
     49
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 10,
-   "openings": [
-    50
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 11,
-   "openings": [
+  "5": {
+   "actions": [
+    50,
     51
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 12,
-   "openings": [
-    52
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 13,
-   "openings": [
+  "6": {
+   "actions": [
+    52,
     53
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 14,
-   "openings": [
-    54
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 15,
-   "openings": [
+  "7": {
+   "actions": [
+    54,
     55
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 16,
-   "openings": [
-    56
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 17,
-   "openings": [
+  "8": {
+   "actions": [
+    56,
     57
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 18,
-   "openings": [
-    58
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 19,
-   "openings": [
+  "9": {
+   "actions": [
+    58,
     59
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 20,
-   "openings": [
-    60
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 21,
-   "openings": [
+  "10": {
+   "actions": [
+    60,
     61
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 22,
-   "openings": [
-    62
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 23,
-   "openings": [
+  "11": {
+   "actions": [
+    62,
     63
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 24,
-   "openings": [
-    64
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 25,
-   "openings": [
+  "12": {
+   "actions": [
+    64,
     65
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 26,
-   "openings": [
-    66
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 27,
-   "openings": [
+  "13": {
+   "actions": [
+    66,
     67
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 28,
-   "openings": [
-    68
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 29,
-   "openings": [
+  "14": {
+   "actions": [
+    68,
     69
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 30,
-   "openings": [
-    70
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 31,
-   "openings": [
+  "15": {
+   "actions": [
+    70,
     71
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 32,
-   "openings": [
-    72
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 33,
-   "openings": [
+  "16": {
+   "actions": [
+    72,
     73
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 34,
-   "openings": [
-    74
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 35,
-   "openings": [
+  "17": {
+   "actions": [
+    74,
     75
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 36,
-   "openings": [
-    76
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 37,
-   "openings": [
+  "18": {
+   "actions": [
+    76,
     77
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 38,
-   "openings": [
-    78
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 39,
-   "openings": [
+  "19": {
+   "actions": [
+    78,
     79
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 40,
-   "openings": [
-    80
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 41,
-   "openings": [
-    81
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 42,
-   "openings": [
+  "20": {
+   "actions": [
+    80,
     82
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 43,
-   "openings": [
-    83
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 44,
-   "openings": [
+  "21": {
+   "actions": [
+    83,
     84
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 45,
-   "openings": [
-    85
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 46,
-   "openings": [
+  "22": {
+   "actions": [
+    85,
     86
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 47,
-   "openings": [
-    87
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 48,
-   "openings": [
+  "23": {
+   "actions": [
+    87,
     88
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 49,
-   "openings": [
-    89
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 50,
-   "openings": [
+  "24": {
+   "actions": [
+    89,
     90
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 51,
-   "openings": [
-    91
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 52,
-   "openings": [
+  "25": {
+   "actions": [
+    91,
     92
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 53,
-   "openings": [
-    93
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 54,
-   "openings": [
+  "26": {
+   "actions": [
+    93,
     94
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 55,
-   "openings": [
-    95
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 56,
-   "openings": [
+  "27": {
+   "actions": [
+    95,
     96
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 57,
-   "openings": [
-    97
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 58,
-   "openings": [
+  "28": {
+   "actions": [
+    97,
     98
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 59,
-   "openings": [
-    99
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 60,
-   "openings": [
+  "29": {
+   "actions": [
+    99,
     100
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 61,
-   "openings": [
-    101
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 62,
-   "openings": [
+  "30": {
+   "actions": [
+    101,
     102
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 63,
-   "openings": [
-    103
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 64,
-   "openings": [
+  "31": {
+   "actions": [
+    103,
     104
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 65,
-   "openings": [
-    105
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 66,
-   "openings": [
+  "32": {
+   "actions": [
+    105,
     106
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 67,
-   "openings": [
-    107
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 68,
-   "openings": [
+  "33": {
+   "actions": [
+    107,
     108
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 69,
-   "openings": [
-    109
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 70,
-   "openings": [
+  "34": {
+   "actions": [
+    109,
     110
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 71,
-   "openings": [
-    111
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 72,
-   "openings": [
+  "35": {
+   "actions": [
+    111,
     112
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 73,
-   "openings": [
-    113
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 74,
-   "openings": [
+  "36": {
+   "actions": [
+    113,
     114
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 75,
-   "openings": [
-    115
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 76,
-   "openings": [
+  "37": {
+   "actions": [
+    115,
     116
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 77,
-   "openings": [
-    117
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 78,
-   "openings": [
+  "38": {
+   "actions": [
+    117,
     118
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 79,
-   "openings": [
-    119
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 80,
-   "openings": [
+  "39": {
+   "actions": [
+    119,
     120
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 81,
-   "openings": [
-    121
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 82,
-   "openings": [
+  "40": {
+   "actions": [
+    121,
     122
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 83,
-   "openings": [
-    123
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 84,
-   "openings": [
+  "41": {
+   "actions": [
+    123,
     124
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 85,
-   "openings": [
-    125
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 86,
-   "openings": [
+  "42": {
+   "actions": [
+    125,
     126
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 87,
-   "openings": [
-    127
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 88,
-   "openings": [
+  "43": {
+   "actions": [
+    127,
     128
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 89,
-   "openings": [
-    129
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 90,
-   "openings": [
+  "44": {
+   "actions": [
+    129,
     130
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 91,
-   "openings": [
-    131
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 92,
-   "openings": [
+  "45": {
+   "actions": [
+    131,
     132
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 93,
-   "openings": [
-    133
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 94,
-   "openings": [
+  "46": {
+   "actions": [
+    133,
     134
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 95,
-   "openings": [
-    135
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 96,
-   "openings": [
+  "47": {
+   "actions": [
+    135,
     136
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 97,
-   "openings": [
-    137
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 98,
-   "openings": [
+  "48": {
+   "actions": [
+    137,
     138
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 99,
-   "openings": [
-    139
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 100,
-   "openings": [
+  "49": {
+   "actions": [
+    139,
     140
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 101,
-   "openings": [
-    141
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 102,
-   "openings": [
+  "50": {
+   "actions": [
+    141,
     142
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 103,
-   "openings": [
-    143
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 104,
-   "openings": [
+  "51": {
+   "actions": [
+    143,
     144
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 105,
-   "openings": [
-    145
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 106,
-   "openings": [
+  "52": {
+   "actions": [
+    145,
     146
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 107,
-   "openings": [
-    147
-   ]
-  },
-  {
-   "pool": "gitlab",
-   "shard": 108,
-   "openings": [
+  "53": {
+   "actions": [
+    147,
     148
    ]
   },
-  {
-   "pool": "gitlab",
-   "shard": 109,
-   "openings": [
+  "54": {
+   "actions": [
     149
    ]
   }
- ]
+ }
 }
