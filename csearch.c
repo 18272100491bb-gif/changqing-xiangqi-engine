@@ -457,7 +457,20 @@ static void order_into(const int *moves, int n, int color, int ply,
         buf[i].sc = sc; buf[i].frm = frm; buf[i].to = to;
         buf[i].packed = packed; buf[i].bad = badflag;
     }
-    qsort(buf, n, sizeof(Scored), scored_cmp);
+    /* Keep every tie break, including the diagnostic random order. */
+    if (n <= 64) {
+        for (int i = 1; i < n; ++i) {
+            Scored v = buf[i];
+            int j = i;
+            while (j > 0 && scored_cmp(&v, &buf[j-1]) < 0) {
+                buf[j] = buf[j-1];
+                --j;
+            }
+            buf[j] = v;
+        }
+    } else {
+        qsort(buf, n, sizeof(Scored), scored_cmp);
+    }
     for (int i = 0; i < n; i++) { out[i] = buf[i].packed;
         if (g_see_main && ply<256) see_bad_snap[ply][i]=(signed char)buf[i].bad; }
 }
