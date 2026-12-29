@@ -80,6 +80,29 @@ static float *g_th_tsp = NULL, *g_th_tdn = NULL;
 static float *g_th_mu = NULL, *g_th_sd = NULL;
 static float g_th_bias = 0.0f;
 static long long g_th_evals = 0;
+/* Cache only the board-only threat branch. Do not memoize the
+ * path-dependent floating-point accumulator or the final rounded score. */
+typedef struct {
+    double score;
+    signed char board[90];
+    unsigned char side_tag;
+} ThreatSlot;
+static ThreatSlot threat_slots[8192];
+static long long threat_hits;
+long long cq_threat_hits(void) { return threat_hits; }
+void cq_clear_threat(void) {
+    memset(threat_slots, 0, sizeof(threat_slots));
+    threat_hits = 0;
+}
+static ThreatSlot *threat_slot(const signed char *b, int side) {
+    uint64_t x = (unsigned)side + 1, word;
+    for (int i = 0; i < 88; i += 8) {
+        memcpy(&word, b + i, sizeof(word));
+        x = (x ^ word) * 0x9e3779b97f4a7c15ULL;
+    }
+    x ^= (unsigned char)b[88] + 256u * (unsigned char)b[89];
+    return &threat_slots[(x * 0x9e3779b97f4a7c15ULL) >> 51];
+}
 void nnue_set_threat(int on) { g_threat_on = on; }
 int nnue_get_threat(void) { return g_threat_on; }
 long long nnue_threat_evals(void) { return g_th_evals; }
@@ -225,6 +248,7 @@ int nnue_load(const char *path) {
     nn_inc_invalidate();  /* 换了权重，旧累加器栈整栈作废 */
     strncpy(g_nn_path, path, sizeof(g_nn_path) - 1);
     g_nn_path[sizeof(g_nn_path) - 1] = 0;
+    cq_clear_threat();
     g_nn_loaded = 1;
     return 0;
 }
@@ -653,16 +677,24 @@ static double nn_threat_eval_f(const signed char *b, int stm) {
                         "threat block (need CQNN3)\n", g_nn_path);
         abort();
     }
+    g_th_evals++;
+    ThreatSlot *slot = threat_slot(b, stm);
+    if (slot->side_tag == stm + 1 && memcmp(slot->board, b, 90) == 0) {
+        ++threat_hits;
+        return slot->score;
+    }
     int ids[720], dense[NN_DENSE_RAW];
     int n = nn_threat_feats(b, stm, ids, dense, 0);
-    g_th_evals++;
     double raw = g_th_bias;
     for (int i = 0; i < n; i++) raw += g_th_tsp[ids[i]];
     for (int i = 0; i < g_th_ndense; i++)
         raw += (double)g_th_tdn[i] *
                ((dense[g_th_dense_idx[i]] - g_th_mu[i]) / g_th_sd[i]);
     double score = raw * (double)g_nn_scale;   /* 行棋方咱分 */
-    return stm == 1 ? -score : score;
+    memcpy(slot->board, b, 90);
+    slot->side_tag = stm + 1;
+    slot->score = stm == 1 ? -score : score;
+    return slot->score;
 }
 
 /* 网络分（红方视角，咱分，未取整），全量路径。stm = 0 红 1 黑。 */
