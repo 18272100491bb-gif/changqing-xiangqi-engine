@@ -48,6 +48,14 @@ void bd_get(signed char *out) { memcpy(out, B, 90); }
 
 static int king_sq(int color) {
     signed char k = (color == 0) ? 4 : 11;
+    /* Look in the palace first. No cached state to maintain during SEE. */
+    int origin = color == 0 ? 66 : 3;
+    for (int row = origin; row <= origin + 18; row += 9) {
+        if (B[row] == k) return row;
+        if (B[row+1] == k) return row+1;
+        if (B[row+2] == k) return row+2;
+    }
+    /* Keep the old fallback for positions with a king outside its palace. */
     for (int i = 0; i < 90; i++)
         if (B[i] == k) return i;
     return -1;
