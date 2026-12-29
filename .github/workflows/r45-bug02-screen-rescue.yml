@@ -4,7 +4,7 @@ name: r45-bug02-screen-rescue
 on:
   workflow_dispatch:
   push:
-    branches: [bugfix/r45-bug02-rescue-rescue]
+    branches: [bugfix/r45-bug02-rescue]
     paths: ['.dispatch/r45-bug02-screen-rescue.json']
 permissions:
   contents: read
