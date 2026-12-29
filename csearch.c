@@ -1007,19 +1007,25 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
          * （不含仕象攻击）。 */
         int n2 = gen_legal(color, 0, 0, mv, pseudo_buf[ply]);
         int nc = 0;
+        int king = king_sq(opp);
+        int already = king >= 0 && attacked(B, king, color);
         for (int i = 0; i < n2; i++) {
-            int move = mv[i];
-            if (B[move % 90] != EMPTY) continue;
+            int move = mv[i], from = move / 90, to = move % 90;
+            if (B[to] != EMPTY || king < 0) continue;
+            /* Rook, cannon, king and pawn checks touch a king ray.
+             * A vacated horse leg is diagonal, one step from the king.
+             * far_off rules out both. A moving horse can still check. */
+            if (!already && TYPEOF(B[from]) != 1 && far_off(from, to, king)) continue;
+            if (!gives_check(from, to, color, king)) continue;
             bd_make(move);
-            int chk = bd_in_check(opp);
-            int hang = chk && g_qcheck_hang &&
+            int hang = g_qcheck_hang &&
                        attacked_hang(B, move % 90, opp) &&
                        !attacked_hang(B, move % 90, color);
-            if (chk && !hang && g_qcheck_evmax > 0 &&
+            if (!hang && g_qcheck_evmax > 0 &&
                 gen_legal(opp, 1, 0, thr_b[ply], thr_ps2[ply]) > g_qcheck_evmax)
                 hang = 1;  /* 应招多的将军不展开 */
             bd_unmake();
-            if (chk && !hang) mv[nc++] = move;
+            if (!hang) mv[nc++] = move;
         }
         order_into(mv, nc, color, ply, -1, ord);
         for (int i = 0; i < nc; i++) {
