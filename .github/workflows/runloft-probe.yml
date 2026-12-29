@@ -3,6 +3,9 @@ name: r45-runloft-probe
 # 只许 workflow_dispatch 手动触发;runner 必须是 runloft 的 4cpu 标签。
 on:
   workflow_dispatch:
+  push:
+    branches: [probe/runloft]
+    paths: ['probe-trigger.txt']
 permissions:
   contents: read
 jobs:
