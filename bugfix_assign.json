@@ -1,10 +1,10 @@
 {
- "match_id": "r45-bug03-screen",
+ "match_id": "r45-bug03-movecc",
  "manifest": "match_manifest_bugfix03.json",
- "games_total": 300,
+ "games_total": 260,
  "shards": [
   {
-   "pool": "actions",
+   "pool": "circleci",
    "shard": 0,
    "openings": [
     0,
@@ -12,596 +12,517 @@
    ]
   },
   {
-   "pool": "actions",
+   "pool": "circleci",
    "shard": 1,
-   "openings": [
-    2,
-    3
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 2,
-   "openings": [
-    4,
-    5
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 3,
-   "openings": [
-    6,
-    7
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 4,
    "openings": [
     8,
     9
    ]
   },
   {
-   "pool": "actions",
-   "shard": 5,
-   "openings": [
-    10,
-    11
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 6,
-   "openings": [
-    12,
-    13
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 7,
+   "pool": "circleci",
+   "shard": 2,
    "openings": [
     14,
     15
    ]
   },
   {
-   "pool": "actions",
-   "shard": 8,
-   "openings": [
-    16,
-    17
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 9,
+   "pool": "circleci",
+   "shard": 3,
    "openings": [
     18,
     19
    ]
   },
   {
-   "pool": "actions",
-   "shard": 10,
+   "pool": "circleci",
+   "shard": 4,
    "openings": [
     20,
     21
    ]
   },
   {
-   "pool": "actions",
-   "shard": 11,
-   "openings": [
-    22,
-    23
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 12,
-   "openings": [
-    24,
-    25
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 13,
-   "openings": [
-    26,
-    27
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 14,
+   "pool": "circleci",
+   "shard": 5,
    "openings": [
     28,
     29
    ]
   },
   {
-   "pool": "actions",
-   "shard": 15,
+   "pool": "circleci",
+   "shard": 6,
    "openings": [
     30,
     31
    ]
   },
   {
-   "pool": "actions",
-   "shard": 16,
-   "openings": [
-    32,
-    33
-   ]
-  },
-  {
-   "pool": "actions",
-   "shard": 17,
+   "pool": "circleci",
+   "shard": 7,
    "openings": [
     34,
     35
    ]
   },
   {
-   "pool": "actions",
-   "shard": 18,
+   "pool": "circleci",
+   "shard": 8,
    "openings": [
     36,
     37
    ]
   },
   {
-   "pool": "actions",
-   "shard": 19,
+   "pool": "circleci",
+   "shard": 9,
    "openings": [
     38,
     39
    ]
   },
   {
-   "pool": "actions",
-   "shard": 20,
+   "pool": "circleci",
+   "shard": 10,
    "openings": [
     40,
     41
    ]
   },
   {
-   "pool": "actions",
-   "shard": 21,
+   "pool": "circleci",
+   "shard": 11,
    "openings": [
     42,
     43
    ]
   },
   {
-   "pool": "actions",
-   "shard": 22,
+   "pool": "circleci",
+   "shard": 12,
    "openings": [
     44,
     45
    ]
   },
   {
-   "pool": "actions",
-   "shard": 23,
+   "pool": "circleci",
+   "shard": 13,
    "openings": [
     46,
     47
    ]
   },
   {
-   "pool": "actions",
-   "shard": 24,
+   "pool": "circleci",
+   "shard": 14,
    "openings": [
     48,
     49
    ]
   },
   {
-   "pool": "actions",
-   "shard": 25,
+   "pool": "circleci",
+   "shard": 15,
    "openings": [
     50,
     51
    ]
   },
   {
-   "pool": "actions",
-   "shard": 26,
+   "pool": "circleci",
+   "shard": 16,
    "openings": [
     52,
     53
    ]
   },
   {
-   "pool": "actions",
-   "shard": 27,
+   "pool": "circleci",
+   "shard": 17,
    "openings": [
     54,
     55
    ]
   },
   {
-   "pool": "actions",
-   "shard": 28,
+   "pool": "circleci",
+   "shard": 18,
    "openings": [
     56,
     57
    ]
   },
   {
-   "pool": "actions",
-   "shard": 29,
+   "pool": "circleci",
+   "shard": 19,
    "openings": [
     58,
     59
    ]
   },
   {
-   "pool": "actions",
-   "shard": 30,
+   "pool": "circleci",
+   "shard": 20,
    "openings": [
     60,
     61
    ]
   },
   {
-   "pool": "actions",
-   "shard": 31,
+   "pool": "circleci",
+   "shard": 21,
    "openings": [
     62,
     63
    ]
   },
   {
-   "pool": "actions",
-   "shard": 32,
+   "pool": "circleci",
+   "shard": 22,
    "openings": [
     64,
     65
    ]
   },
   {
-   "pool": "actions",
-   "shard": 33,
+   "pool": "circleci",
+   "shard": 23,
    "openings": [
     66,
     67
    ]
   },
   {
-   "pool": "actions",
-   "shard": 34,
+   "pool": "circleci",
+   "shard": 24,
    "openings": [
     68,
     69
    ]
   },
   {
-   "pool": "actions",
-   "shard": 35,
+   "pool": "circleci",
+   "shard": 25,
    "openings": [
     70,
     71
    ]
   },
   {
-   "pool": "actions",
-   "shard": 36,
+   "pool": "circleci",
+   "shard": 26,
    "openings": [
     72,
     73
    ]
   },
   {
-   "pool": "actions",
-   "shard": 37,
+   "pool": "circleci",
+   "shard": 27,
    "openings": [
     74,
     75
    ]
   },
   {
-   "pool": "actions",
-   "shard": 38,
+   "pool": "circleci",
+   "shard": 28,
    "openings": [
     76,
     77
    ]
   },
   {
-   "pool": "actions",
-   "shard": 39,
+   "pool": "circleci",
+   "shard": 29,
    "openings": [
     78,
     79
    ]
   },
   {
-   "pool": "actions",
-   "shard": 40,
+   "pool": "circleci",
+   "shard": 30,
    "openings": [
     80,
     81
    ]
   },
   {
-   "pool": "actions",
-   "shard": 41,
+   "pool": "circleci",
+   "shard": 31,
    "openings": [
     82,
     83
    ]
   },
   {
-   "pool": "actions",
-   "shard": 42,
+   "pool": "circleci",
+   "shard": 32,
    "openings": [
     84,
     85
    ]
   },
   {
-   "pool": "actions",
-   "shard": 43,
+   "pool": "circleci",
+   "shard": 33,
    "openings": [
     86,
     87
    ]
   },
   {
-   "pool": "actions",
-   "shard": 44,
+   "pool": "circleci",
+   "shard": 34,
    "openings": [
     88,
     89
    ]
   },
   {
-   "pool": "actions",
-   "shard": 45,
+   "pool": "circleci",
+   "shard": 35,
    "openings": [
     90,
     91
    ]
   },
   {
-   "pool": "actions",
-   "shard": 46,
+   "pool": "circleci",
+   "shard": 36,
    "openings": [
     92,
     93
    ]
   },
   {
-   "pool": "actions",
-   "shard": 47,
+   "pool": "circleci",
+   "shard": 37,
    "openings": [
     94,
     95
    ]
   },
   {
-   "pool": "actions",
-   "shard": 48,
+   "pool": "circleci",
+   "shard": 38,
    "openings": [
     96,
     97
    ]
   },
   {
-   "pool": "actions",
-   "shard": 49,
+   "pool": "circleci",
+   "shard": 39,
    "openings": [
     98,
     99
    ]
   },
   {
-   "pool": "actions",
-   "shard": 50,
+   "pool": "circleci",
+   "shard": 40,
    "openings": [
     100,
     101
    ]
   },
   {
-   "pool": "actions",
-   "shard": 51,
+   "pool": "circleci",
+   "shard": 41,
    "openings": [
     102,
     103
    ]
   },
   {
-   "pool": "actions",
-   "shard": 52,
+   "pool": "circleci",
+   "shard": 42,
    "openings": [
     104,
     105
    ]
   },
   {
-   "pool": "actions",
-   "shard": 53,
+   "pool": "circleci",
+   "shard": 43,
    "openings": [
     106,
     107
    ]
   },
   {
-   "pool": "actions",
-   "shard": 54,
+   "pool": "circleci",
+   "shard": 44,
    "openings": [
     108,
     109
    ]
   },
   {
-   "pool": "actions",
-   "shard": 55,
+   "pool": "circleci",
+   "shard": 45,
    "openings": [
     110,
     111
    ]
   },
   {
-   "pool": "actions",
-   "shard": 56,
+   "pool": "circleci",
+   "shard": 46,
    "openings": [
     112,
     113
    ]
   },
   {
-   "pool": "actions",
-   "shard": 57,
+   "pool": "circleci",
+   "shard": 47,
    "openings": [
     114,
     115
    ]
   },
   {
-   "pool": "actions",
-   "shard": 58,
+   "pool": "circleci",
+   "shard": 48,
    "openings": [
     116,
     117
    ]
   },
   {
-   "pool": "actions",
-   "shard": 59,
+   "pool": "circleci",
+   "shard": 49,
    "openings": [
     118,
     119
    ]
   },
   {
-   "pool": "actions",
-   "shard": 60,
+   "pool": "circleci",
+   "shard": 50,
    "openings": [
     120,
     121
    ]
   },
   {
-   "pool": "actions",
-   "shard": 61,
+   "pool": "circleci",
+   "shard": 51,
    "openings": [
     122,
     123
    ]
   },
   {
-   "pool": "actions",
-   "shard": 62,
+   "pool": "circleci",
+   "shard": 52,
    "openings": [
     124,
     125
    ]
   },
   {
-   "pool": "actions",
-   "shard": 63,
+   "pool": "circleci",
+   "shard": 53,
    "openings": [
     126,
     127
    ]
   },
   {
-   "pool": "actions",
-   "shard": 64,
+   "pool": "circleci",
+   "shard": 54,
    "openings": [
     128,
     129
    ]
   },
   {
-   "pool": "actions",
-   "shard": 65,
+   "pool": "circleci",
+   "shard": 55,
    "openings": [
     130,
     131
    ]
   },
   {
-   "pool": "actions",
-   "shard": 66,
+   "pool": "circleci",
+   "shard": 56,
    "openings": [
     132,
     133
    ]
   },
   {
-   "pool": "actions",
-   "shard": 67,
+   "pool": "circleci",
+   "shard": 57,
    "openings": [
     134,
     135
    ]
   },
   {
-   "pool": "actions",
-   "shard": 68,
+   "pool": "circleci",
+   "shard": 58,
    "openings": [
     136,
     137
    ]
   },
   {
-   "pool": "actions",
-   "shard": 69,
+   "pool": "circleci",
+   "shard": 59,
    "openings": [
     138,
     139
    ]
   },
   {
-   "pool": "actions",
-   "shard": 70,
+   "pool": "circleci",
+   "shard": 60,
    "openings": [
     140,
     141
    ]
   },
   {
-   "pool": "actions",
-   "shard": 71,
+   "pool": "circleci",
+   "shard": 61,
    "openings": [
     142,
     143
    ]
   },
   {
-   "pool": "actions",
-   "shard": 72,
+   "pool": "circleci",
+   "shard": 62,
    "openings": [
     144,
     145
    ]
   },
   {
-   "pool": "actions",
-   "shard": 73,
+   "pool": "circleci",
+   "shard": 63,
    "openings": [
     146,
     147
    ]
   },
   {
-   "pool": "actions",
-   "shard": 74,
+   "pool": "circleci",
+   "shard": 64,
    "openings": [
     148,
     149
    ]
   }
- ]
+ ],
+ "moved_from": "r45-bug03-screen(actions run 52558689868 queued shards, 2026-12-30 01:40 CST snapshot)"
 }
