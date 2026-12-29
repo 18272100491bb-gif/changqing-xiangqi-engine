@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: dispatch-guard
+        run: python3 dispatch_guard.py r45-buildpulse-probe
       - name: build+attest
         run: |
           gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
