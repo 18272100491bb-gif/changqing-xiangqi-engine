@@ -1,0 +1,41 @@
+name: r45-bug02-screen-rescue
+# r45 bugfix 筛选 Actions 侧:20片x4局。触发只有两条路:
+# 主线走 dispatch.py go 后把票(.dispatch/r45-bug02-screen-rescue.json)推上本分支,或手动 workflow_dispatch。
+on:
+  workflow_dispatch:
+  push:
+    branches: [bugfix/r45-bug02-rescue-rescue]
+    paths: ['.dispatch/r45-bug02-screen-rescue.json']
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dispatch_guard.py r45-bug02-screen-rescue
+  shards:
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build+attest
+        run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          MODE=attest MANIFEST=match_manifest_bugfix02.json python3 run_bugfix_h2h.py
+      - run: bash bugfix_shard.sh actions ${{ matrix.idx }} 4 match_manifest_bugfix02.json bugfix_assign.json r45-bug02-screen-rescue
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r45-bug02-screen-rescue-a${{ matrix.idx }}
+          path: out-actions-s${{ matrix.idx }}/
