@@ -1,0 +1,14 @@
+{
+ "match_id": "r45-runloft-probe",
+ "manifest": "match_manifest_probe100k.json",
+ "games_total": 2,
+ "shards": [
+  {
+   "pool": "runloft",
+   "shard": 0,
+   "openings": [
+    15
+   ]
+  }
+ ]
+}
