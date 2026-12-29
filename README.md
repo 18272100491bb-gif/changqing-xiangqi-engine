@@ -71,7 +71,7 @@ board, turn = cengine.parse_fen(cengine.START_FEN)
 move = engine.best_move(board, turn)
 ```
 
-The exact parameters used in the ladder matches are recorded in the match manifest on the `ladder/r44-search-ladder2000` branch. Search switches default to off in the code so that older versions reproduce their recorded behaviour exactly; the measured configuration enables them explicitly.
+The example above uses the repository's default configuration (join15 network, v2 black book, at most 24 feature dimensions, no see_mode/q_mode). It is not the configuration used in the round-44 matches, and the default settings do not load the nextsp-s7 network. The round-44 competition configuration is recorded in `round44-nextnet/manifest-h2h.json` (NEW arm): nextsp-s7 network, v3 opening book, 24 threat features plus 30 offense features, see_mode=3, q_mode=5, and a 6,049,792-node search budget per move. The exact parameters used in the ladder matches are recorded in the match manifest on the `ladder/r44-search-ladder2000` branch. Search switches default to off in the code so that older versions reproduce their recorded behaviour exactly; the measured configuration enables them explicitly.
 
 ## License
 

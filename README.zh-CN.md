@@ -71,7 +71,7 @@ board, turn = cengine.parse_fen(cengine.START_FEN)
 move = engine.best_move(board, turn)
 ```
 
-天梯比赛使用的确切参数记录在 `ladder/r44-search-ladder2000` 分支的比赛清单里。搜索开关在代码里默认关闭，以保证旧版本能逐位复现其记录行为；实测配置是显式打开的。
+上面的示例用的是仓库默认配置（join15 网络、v2 黑方书、至多 24 维特征、无 see_mode/q_mode），不是第 44 轮比赛用的配置，默认设置也加载不了 nextsp-s7 网络。第 44 轮比赛配置记录在 `round44-nextnet/manifest-h2h.json`（NEW 臂）：nextsp-s7 网络、v3 开局书、24 维威胁特征加 30 维进攻特征、see_mode=3、q_mode=5、每步 6,049,792 节点搜索预算。天梯比赛使用的确切参数记录在 `ladder/r44-search-ladder2000` 分支的比赛清单里。搜索开关在代码里默认关闭，以保证旧版本能逐位复现其记录行为；实测配置是显式打开的。
 
 ## 许可证
 
