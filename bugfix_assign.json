@@ -1,0 +1,607 @@
+{
+ "match_id": "r45-bug03-screen",
+ "manifest": "match_manifest_bugfix03.json",
+ "games_total": 300,
+ "shards": [
+  {
+   "pool": "actions",
+   "shard": 0,
+   "openings": [
+    0,
+    1
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 1,
+   "openings": [
+    2,
+    3
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 2,
+   "openings": [
+    4,
+    5
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 3,
+   "openings": [
+    6,
+    7
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 4,
+   "openings": [
+    8,
+    9
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 5,
+   "openings": [
+    10,
+    11
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 6,
+   "openings": [
+    12,
+    13
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 7,
+   "openings": [
+    14,
+    15
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 8,
+   "openings": [
+    16,
+    17
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 9,
+   "openings": [
+    18,
+    19
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 10,
+   "openings": [
+    20,
+    21
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 11,
+   "openings": [
+    22,
+    23
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 12,
+   "openings": [
+    24,
+    25
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 13,
+   "openings": [
+    26,
+    27
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 14,
+   "openings": [
+    28,
+    29
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 15,
+   "openings": [
+    30,
+    31
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 16,
+   "openings": [
+    32,
+    33
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 17,
+   "openings": [
+    34,
+    35
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 18,
+   "openings": [
+    36,
+    37
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 19,
+   "openings": [
+    38,
+    39
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 20,
+   "openings": [
+    40,
+    41
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 21,
+   "openings": [
+    42,
+    43
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 22,
+   "openings": [
+    44,
+    45
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 23,
+   "openings": [
+    46,
+    47
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 24,
+   "openings": [
+    48,
+    49
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 25,
+   "openings": [
+    50,
+    51
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 26,
+   "openings": [
+    52,
+    53
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 27,
+   "openings": [
+    54,
+    55
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 28,
+   "openings": [
+    56,
+    57
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 29,
+   "openings": [
+    58,
+    59
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 30,
+   "openings": [
+    60,
+    61
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 31,
+   "openings": [
+    62,
+    63
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 32,
+   "openings": [
+    64,
+    65
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 33,
+   "openings": [
+    66,
+    67
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 34,
+   "openings": [
+    68,
+    69
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 35,
+   "openings": [
+    70,
+    71
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 36,
+   "openings": [
+    72,
+    73
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 37,
+   "openings": [
+    74,
+    75
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 38,
+   "openings": [
+    76,
+    77
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 39,
+   "openings": [
+    78,
+    79
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 40,
+   "openings": [
+    80,
+    81
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 41,
+   "openings": [
+    82,
+    83
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 42,
+   "openings": [
+    84,
+    85
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 43,
+   "openings": [
+    86,
+    87
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 44,
+   "openings": [
+    88,
+    89
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 45,
+   "openings": [
+    90,
+    91
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 46,
+   "openings": [
+    92,
+    93
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 47,
+   "openings": [
+    94,
+    95
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 48,
+   "openings": [
+    96,
+    97
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 49,
+   "openings": [
+    98,
+    99
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 50,
+   "openings": [
+    100,
+    101
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 51,
+   "openings": [
+    102,
+    103
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 52,
+   "openings": [
+    104,
+    105
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 53,
+   "openings": [
+    106,
+    107
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 54,
+   "openings": [
+    108,
+    109
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 55,
+   "openings": [
+    110,
+    111
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 56,
+   "openings": [
+    112,
+    113
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 57,
+   "openings": [
+    114,
+    115
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 58,
+   "openings": [
+    116,
+    117
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 59,
+   "openings": [
+    118,
+    119
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 60,
+   "openings": [
+    120,
+    121
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 61,
+   "openings": [
+    122,
+    123
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 62,
+   "openings": [
+    124,
+    125
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 63,
+   "openings": [
+    126,
+    127
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 64,
+   "openings": [
+    128,
+    129
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 65,
+   "openings": [
+    130,
+    131
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 66,
+   "openings": [
+    132,
+    133
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 67,
+   "openings": [
+    134,
+    135
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 68,
+   "openings": [
+    136,
+    137
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 69,
+   "openings": [
+    138,
+    139
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 70,
+   "openings": [
+    140,
+    141
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 71,
+   "openings": [
+    142,
+    143
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 72,
+   "openings": [
+    144,
+    145
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 73,
+   "openings": [
+    146,
+    147
+   ]
+  },
+  {
+   "pool": "actions",
+   "shard": 74,
+   "openings": [
+    148,
+    149
+   ]
+  }
+ ]
+}
