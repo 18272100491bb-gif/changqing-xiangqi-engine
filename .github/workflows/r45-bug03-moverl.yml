@@ -1,0 +1,41 @@
+name: r45-bug03-moverl
+# bug03 筛选开局142-149 挪 Runloft:原魔搭分工,魔搭已取消,Actions 原片还排队(替补)。
+# 触发:dispatch.py go 后把票(.dispatch/r45-bug03-moverl.json)推上本分支,或手动 workflow_dispatch。
+on:
+  workflow_dispatch:
+  push:
+    branches: [bugfix/r45-bug03-moverl]
+    paths: ['.dispatch/r45-bug03-moverl.json']
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dispatch_guard.py r45-bug03-moverl
+  shards:
+    needs: guard
+    runs-on: runloft-ubuntu-24.04-4cpu
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build+attest
+        run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          MODE=attest MANIFEST=match_manifest_bugfix03.json python3 run_bugfix_h2h.py
+      - run: bash bugfix_shard.sh runloft ${{ matrix.idx }} 4 match_manifest_bugfix03.json bugfix_assign_moverl.json r45-bug03-moverl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r45-bug03-moverl-a${{ matrix.idx }}
+          path: out-runloft-s${{ matrix.idx }}/
