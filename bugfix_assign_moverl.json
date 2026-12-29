@@ -1,0 +1,11 @@
+{
+ "match_id": "r45-bug03-moverl",
+ "manifest": "match_manifest_bugfix03.json",
+ "games_total": 16,
+ "shards": [
+  {"pool": "runloft", "shard": 0, "openings": [142, 143]},
+  {"pool": "runloft", "shard": 1, "openings": [144, 145]},
+  {"pool": "runloft", "shard": 2, "openings": [146, 147]},
+  {"pool": "runloft", "shard": 3, "openings": [148, 149]}
+ ]
+}
