@@ -1,0 +1,33 @@
+version: 2.1
+parameters:
+  run_wave:
+    type: string
+    default: "no"
+jobs:
+  shard:
+    docker: [{image: cimg/python:3.12}]
+    resource_class: large
+    parameters: {idx: {type: string, default: "0"}}
+    steps:
+      - checkout
+      - run:
+          name: guard+build+attest
+          command: |
+            python3 dispatch_guard.py r45-bug02-screen
+            command -v gcc >/dev/null || (sudo apt-get update && sudo apt-get install -y build-essential)
+            gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+            MODE=attest MANIFEST=match_manifest_bugfix02.json python3 run_bugfix_h2h.py
+      - run:
+          name: play
+          no_output_timeout: 90m
+          command: bash bugfix_shard.sh circleci << parameters.idx >> 4 match_manifest_bugfix02.json bugfix_assign.json r45-bug02-screen
+      - store_artifacts:
+          path: out-circleci-s<< parameters.idx >>
+workflows:
+  version: 2
+  bugfix:
+    when: {equal: ["yes", << pipeline.parameters.run_wave >>]}
+    jobs:
+      - shard:
+          matrix: {parameters: {idx: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29"]}}
+          filters: {branches: {only: bugfix/r45-bug02-screen}}
