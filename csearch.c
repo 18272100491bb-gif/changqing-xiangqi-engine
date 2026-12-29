@@ -478,6 +478,18 @@ static void order_into(const int *moves, int n, int color, int ply,
 /* ---------------- 置换表 ---------------- */
 static int g_tt_on = 1;
 void cs_set_tt(int on) { g_tt_on = on; }
+/* r45 bug02（审计补丁02）：TT 原先直接存根相对杀棋分，同一局面换一条
+ * 路径在不同 ply 命中时不折算，杀棋距离被带偏。修法：存入时换成距当前
+ * 局面的距离，读回时按当前 ply 还原。开关默认开；关=旧行为，供筛选赛
+ * 在同一二进制里 A/B（关时与未修版逐位一致）。 */
+/* TT stores mate distances from the position, independent of root ply. */
+static int g_ttmate_fix = 1;
+void cs_set_ttmate_fix(int on) { g_ttmate_fix = on; }
+static int tt_shift_mate(int value, int offset) {
+    if (value >= 100000 - MAXPLY && value <= 100000) return value + offset;
+    if (value <= -100000 + MAXPLY && value >= -100000) return value - offset;
+    return value;
+}
 static int tt_probe(uint64_t h, int *ed, int *ev, int *eflag, int *emove) {
     if (!g_tt_on) return 0;
     uint64_t idx = h & (TT_SIZE - 1);
@@ -714,6 +726,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
     if (ply > 0) {
         int ed, ev, eflag, emove;
         if (tt_probe(h, &ed, &ev, &eflag, &emove)) {
+            if (g_ttmate_fix) ev = tt_shift_mate(ev, -ply);
             tt_move = emove;
             if (ed >= depth) {
                 if (eflag == 0) return ev;
@@ -902,7 +915,7 @@ static int cs_search(int color, int depth, int alpha, int beta, int ply,
         }
     }
     int flag = (best <= alpha0) ? 2 : (best >= beta ? 1 : 0);
-    tt_store(h, depth, best, flag, bestm);
+    tt_store(h, depth, g_ttmate_fix ? tt_shift_mate(best, ply) : best, flag, bestm);
     return best;
 }
 
