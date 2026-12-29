@@ -5,12 +5,12 @@ on:
   workflow_dispatch:
   push:
     branches: [bugfix/r45-bug03-moverl]
-    paths: ['.dispatch/r45-bug03-moverl.json']
+    paths: ['.dispatch/r45-bug03-moverl.json', 'moverl-trigger.txt']
 permissions:
   contents: read
 jobs:
   guard:
-    runs-on: ubuntu-latest
+    runs-on: runloft-ubuntu-24.04-4cpu
     steps:
       - uses: actions/checkout@v4
       - run: python3 dispatch_guard.py r45-bug03-moverl
