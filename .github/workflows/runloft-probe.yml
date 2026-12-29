@@ -1,0 +1,34 @@
+name: r45-runloft-probe
+# Runloft 探针:bug03 开局15、node_budget=100000 小预算 2 局 + 1M 节点定速测。
+# 只许 workflow_dispatch 手动触发;runner 必须是 runloft 的 4cpu 标签。
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: runloft-ubuntu-24.04-4cpu
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build+attest
+        run: |
+          gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
+          MODE=attest MANIFEST=match_manifest_probe100k.json python3 run_bugfix_h2h.py
+      - name: speed-probe
+        run: python3 speed_probe.py | tee speed-probe.log
+      - name: play
+        run: bash bugfix_shard.sh runloft 0 4 match_manifest_probe100k.json bugfix_assign_runloft.json r45-runloft-probe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r45-runloft-probe-out
+          path: |
+            out-runloft-s0/
+            speed-probe.json
+            speed-probe.log
