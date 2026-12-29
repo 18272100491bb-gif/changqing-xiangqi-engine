@@ -1,342 +1,446 @@
 {
- "meta": {
-  "id": "r45-bug02-screen-rescue",
-  "branch": "bugfix/r45-bug02-rescue",
-  "manifest": "match_manifest_bugfix02.json",
-  "note": "补跑 r45-bug02-screen 的 GitLab 阵亡开局（缺 40-80,82-149；81 已由原单 GitLab 片41 完成）"
- },
- "pools": {
-  "actions": 55
- },
- "assign": {
-  "0": {
-   "actions": [
+ "match_id": "r45-bug02-screen-rescue",
+ "manifest": "match_manifest_bugfix02.json",
+ "games_total": 218,
+ "shards": [
+  {
+   "pool": "actions",
+   "shard": 0,
+   "openings": [
     40,
     41
    ]
   },
-  "1": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 1,
+   "openings": [
     42,
     43
    ]
   },
-  "2": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 2,
+   "openings": [
     44,
     45
    ]
   },
-  "3": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 3,
+   "openings": [
     46,
     47
    ]
   },
-  "4": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 4,
+   "openings": [
     48,
     49
    ]
   },
-  "5": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 5,
+   "openings": [
     50,
     51
    ]
   },
-  "6": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 6,
+   "openings": [
     52,
     53
    ]
   },
-  "7": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 7,
+   "openings": [
     54,
     55
    ]
   },
-  "8": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 8,
+   "openings": [
     56,
     57
    ]
   },
-  "9": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 9,
+   "openings": [
     58,
     59
    ]
   },
-  "10": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 10,
+   "openings": [
     60,
     61
    ]
   },
-  "11": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 11,
+   "openings": [
     62,
     63
    ]
   },
-  "12": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 12,
+   "openings": [
     64,
     65
    ]
   },
-  "13": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 13,
+   "openings": [
     66,
     67
    ]
   },
-  "14": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 14,
+   "openings": [
     68,
     69
    ]
   },
-  "15": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 15,
+   "openings": [
     70,
     71
    ]
   },
-  "16": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 16,
+   "openings": [
     72,
     73
    ]
   },
-  "17": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 17,
+   "openings": [
     74,
     75
    ]
   },
-  "18": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 18,
+   "openings": [
     76,
     77
    ]
   },
-  "19": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 19,
+   "openings": [
     78,
     79
    ]
   },
-  "20": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 20,
+   "openings": [
     80,
     82
    ]
   },
-  "21": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 21,
+   "openings": [
     83,
     84
    ]
   },
-  "22": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 22,
+   "openings": [
     85,
     86
    ]
   },
-  "23": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 23,
+   "openings": [
     87,
     88
    ]
   },
-  "24": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 24,
+   "openings": [
     89,
     90
    ]
   },
-  "25": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 25,
+   "openings": [
     91,
     92
    ]
   },
-  "26": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 26,
+   "openings": [
     93,
     94
    ]
   },
-  "27": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 27,
+   "openings": [
     95,
     96
    ]
   },
-  "28": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 28,
+   "openings": [
     97,
     98
    ]
   },
-  "29": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 29,
+   "openings": [
     99,
     100
    ]
   },
-  "30": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 30,
+   "openings": [
     101,
     102
    ]
   },
-  "31": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 31,
+   "openings": [
     103,
     104
    ]
   },
-  "32": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 32,
+   "openings": [
     105,
     106
    ]
   },
-  "33": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 33,
+   "openings": [
     107,
     108
    ]
   },
-  "34": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 34,
+   "openings": [
     109,
     110
    ]
   },
-  "35": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 35,
+   "openings": [
     111,
     112
    ]
   },
-  "36": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 36,
+   "openings": [
     113,
     114
    ]
   },
-  "37": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 37,
+   "openings": [
     115,
     116
    ]
   },
-  "38": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 38,
+   "openings": [
     117,
     118
    ]
   },
-  "39": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 39,
+   "openings": [
     119,
     120
    ]
   },
-  "40": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 40,
+   "openings": [
     121,
     122
    ]
   },
-  "41": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 41,
+   "openings": [
     123,
     124
    ]
   },
-  "42": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 42,
+   "openings": [
     125,
     126
    ]
   },
-  "43": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 43,
+   "openings": [
     127,
     128
    ]
   },
-  "44": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 44,
+   "openings": [
     129,
     130
    ]
   },
-  "45": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 45,
+   "openings": [
     131,
     132
    ]
   },
-  "46": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 46,
+   "openings": [
     133,
     134
    ]
   },
-  "47": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 47,
+   "openings": [
     135,
     136
    ]
   },
-  "48": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 48,
+   "openings": [
     137,
     138
    ]
   },
-  "49": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 49,
+   "openings": [
     139,
     140
    ]
   },
-  "50": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 50,
+   "openings": [
     141,
     142
    ]
   },
-  "51": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 51,
+   "openings": [
     143,
     144
    ]
   },
-  "52": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 52,
+   "openings": [
     145,
     146
    ]
   },
-  "53": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 53,
+   "openings": [
     147,
     148
    ]
   },
-  "54": {
-   "actions": [
+  {
+   "pool": "actions",
+   "shard": 54,
+   "openings": [
     149
    ]
   }
- }
+ ]
 }
