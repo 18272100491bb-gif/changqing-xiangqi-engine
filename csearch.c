@@ -699,6 +699,8 @@ static int is_killer(int ply, int move) {
             (killers_n[ply] > 1 && killers_mv[ply][1] == move));
 }
 
+static int g_qstalemate_fix = 1;
+void cs_set_qstalemate_fix(int on) { g_qstalemate_fix = on; }
 static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
                       int qchecks_left, int threats_left, int qd);
 
@@ -946,6 +948,11 @@ static int cs_qsearch(int color, int alpha, int beta, int ply, int checked,
         }
         return alpha;
     }
+    /* r45 bug03（审计补丁03）：主搜索转入静态搜索时（qd==0）已查合法着，
+     * 但递归到的未被将军节点若无合法着（困毙）原先不判、直接用静态分
+     * 截断——象棋困毙判负。开关默认开；关=旧行为，供筛选赛同二进制 A/B。 */
+    /* cs_search already checks qd==0. Recursive quiet nodes may be stalemate. */
+    if (g_qstalemate_fix && qd > 0 && !bd_has_legal(color, 0)) return -100000 + ply;
     if (g_qthreat > 0 && qd <= 4 && ply <= 24 && has_mate1(opp, ply)) {
         /* 被杀招威胁：不许 stand pat，全部应招（同被将军） */
         int n = gen_legal(color, 0, 0, mv, pseudo_buf[ply]);

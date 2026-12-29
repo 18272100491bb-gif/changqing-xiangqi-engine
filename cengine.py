@@ -70,6 +70,8 @@ def _load():
     lib.cs_set_flags.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_int]
     lib.cs_set_ttmate_fix.restype = None
     lib.cs_set_ttmate_fix.argtypes = [ctypes.c_int]
+    lib.cs_set_qstalemate_fix.restype = None
+    lib.cs_set_qstalemate_fix.argtypes = [ctypes.c_int]
     lib.cs_set_root_flags.restype = None
     lib.cs_set_root_flags.argtypes = [ctypes.c_int, ctypes.c_int]
     lib.cs_set_rc.restype = None
@@ -151,7 +153,7 @@ class Engine:
                  lmr_base_milli=750, lmr_div_milli=2500,
                  lmr_hist1=2000, lmr_hist2=12000, real_king=0, placebo_tie=0,
                  see_mode=0, lmr_off=False, q_mode=0,
-                 ttmate_fix=True):
+                 ttmate_fix=True, qstalemate_fix=True):
         if tt_mode != 'flat':
             raise ValueError('C engine implements flat TT only')
         self.depth = depth
@@ -181,6 +183,9 @@ class Engine:
         # r45 bug02（审计补丁02）：TT 杀棋分存入换距当前局面距离、读回
         # 按 ply 还原。默认开；关=未修旧行为，供筛选赛同二进制 A/B。
         self.ttmate_fix = ttmate_fix
+        # r45 bug03（审计补丁03）：静态搜索递归未被将节点补困毙判负。
+        # 默认开；关=未修旧行为，供筛选赛同二进制 A/B。
+        self.qstalemate_fix = qstalemate_fix
         self.lazyeval = lazyeval
         self.node_budget = node_budget
         # 第四十一轮小网络开关（默认关）。开开关必须给权重路径，
@@ -492,6 +497,7 @@ class Engine:
         lib.cs_q_set(int(self.q_mode))  # r44 q150;同上,每步重声明
         lib.cs_set_real_king(int(self.real_king))  # r44 幻影将帅;每步重声明,不继承对手臂
         lib.cs_set_ttmate_fix(1 if self.ttmate_fix else 0)  # r45 bug02;每步重声明,不继承对手臂
+        lib.cs_set_qstalemate_fix(1 if self.qstalemate_fix else 0)  # r45 bug03;每步重声明,不继承对手臂
         lib.cs_set_check_order(1 if self.check_order else 0)
         lib.cs_set_qthreat(int(self.qthreat))
         lib.cs_set_qcheck_bounds(int(self.qcheck_qdmax),
