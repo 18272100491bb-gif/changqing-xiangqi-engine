@@ -2,47 +2,55 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-A xiangqi (Chinese chess) engine. The search core is written in C (`csearch.c`, `cboard.c`, `eval_c.c`, `nnue.c`) and loaded from Python through `cengine.py`, which also handles the opening books. Evaluation combines hand-written terms with a small neural network that takes piece placement and threat relations (which pieces attack which) as input.
+Changqing is an open-source xiangqi (Chinese chess) engine that combines a C search and evaluation core with neural-network evaluation and a Python interface. The project develops and evaluates engine improvements through self-play, controlled matches against Pikafish, and documented training and acceptance procedures.
 
-Development stopped on 2026-12-25 and the project is archived in this state.
+## Architecture
 
-## Measured results
+- **Search and board representation:** `csearch.c`, `cboard.c`
+- **Hybrid evaluation:** `eval_c.c`, `nnue.c` combine handcrafted evaluation terms with a compact neural network using piece placement and threat relations (which pieces attack which).
+- **Python interface and opening books:** `cengine.py` loads the C core and manages the opening books.
 
-The reference opponent for all measurements below is Pikafish (2023-03-05). In every run the opponent was pinned by node count (`go nodes 120000` per move), not by clock. Adjudication: perpetual check and perpetual chase lose; games are capped at 240 plies.
+## Benchmark results
 
-**Previous configuration — 2,560 games vs Pikafish at UCI_Elo 2000** (2026-12-21; two batches of 640 and 1,920 games under identical conditions, 1,280 paired opening indices with colours swapped):
+The external reference opponent is Pikafish (2023-03-05), configured with `UCI_Elo=2000` and a fixed budget of 120,000 nodes per move (`go nodes 120000`), rather than a time limit. Games are adjudicated as losses for perpetual check or perpetual chase and capped at 240 plies.
 
-| | Games | W | D | L | Rating [95%] |
-|---|---|---|---|---|---|
-| Overall | 2560 | 1058 | 580 | 922 | 2018.5 [2006.6, 2030.3] |
-| As Red | 1280 | 583 | 277 | 420 | 2044.5 [2027.5, 2061.4] |
-| As Black | 1280 | 475 | 303 | 502 | 1992.7 [1976.0, 2009.3] |
+### Previous configuration: 2,560 games vs Pikafish
 
-**Final network selection — head-to-head, 2,000 games:** the final network `nextsp-s7-net.bin` played the previous candidate network `cnball-s7-net.bin` at 6,049,792 nodes per move on both sides: 457 wins, 1182 draws, 361 losses, **+16.7 Elo, 95% CI [1.5, 31.9]**. The win line of +15 Elo was fixed before the match.
+Tested on 2026-12-21 in two batches of 640 and 1,920 games under identical conditions, using 1,280 paired opening indices with colours swapped.
 
-**cnball-s7 ladder check — 384 games:** under the same pinned-node protocol against Pikafish at UCI_Elo 2000, `cnball-s7` scored **2081.1, 95% CI [2049.5, 2112.6]** (as Red 2110.3, as Black 2052.9). This is cnball-s7's result. `nextsp-s7` has no ladder measurement; its only measured result is the head-to-head above.
+| Side | Games | Wins | Draws | Losses | Rating (95% CI) |
+|---|---:|---:|---:|---:|---:|
+| Overall | 2,560 | 1,058 | 580 | 922 | 2018.5 [2006.6, 2030.3] |
+| Red | 1,280 | 583 | 277 | 420 | 2044.5 [2027.5, 2061.4] |
+| Black | 1,280 | 475 | 303 | 502 | 1992.7 [1976.0, 2009.3] |
 
-Note: Pikafish's UCI_Elo 2000 is an engine setting, not a human rating. No human calibration has been performed for this engine, and no amateur grade labels are assigned to it.
+### Round 44: ladder evaluation of cnball-s7
 
-## The final network
+Under the same fixed-node protocol against Pikafish, `cnball-s7` achieved an estimated rating of **2081.1 (95% CI [2049.5, 2112.6])** over 384 games. Its estimated ratings as Red and Black were 2110.3 and 2052.9, respectively.
 
-`nextsp-s7-net.bin` (SHA-256 `9e519c21192d28a891fe364d0db5fe556e3143e291a066b7b9b31a5faac20c67`) is a sparse-accumulator network with a dense branch and auxiliary heads, trained on self-play data labelled by Pikafish at depth 16: 8,800 games, 155,605 rows (145,695 training / 9,910 holdout), roughly one quarter contrast pairs and three quarters quiet positions. Eight seeds were trained; seed 7 was selected by a pre-registered holdout exam and then confirmed by the head-to-head above. A further 7,200 self-play games (126,784 rows) were generated afterwards and archived unused.
+### Round 44: nextsp-s7 vs cnball-s7
 
-Data, audit procedure, training recipe and acceptance gates are documented in [TRAINING.md](TRAINING.md).
+The selected network, `nextsp-s7-net.bin`, was tested against the previous candidate, `cnball-s7-net.bin`, over 2,000 games, with both sides limited to 6,049,792 nodes per move.
 
-## Repository contents
+| Wins | Draws | Losses | Relative Elo (95% CI) |
+|---:|---:|---:|---:|
+| 457 | 1,182 | 361 | **+16.7 [1.5, 31.9]** |
 
-- `csearch.c`, `cboard.c`, `eval_c.c`, `nnue.c` — the C search and evaluation core
-- `cengine.py` — Python loader for the C core; handles opening books
-- `nextsp-s7-net.bin` — the final network; `combo-net.bin`, `join15-net.bin`, `small-net2.bin` are earlier networks
-- `red-book-full.json`, `black-book-v2.json` — opening books for Red and Black
-- `engine_v514.py` … `engine_v529.py`, `our_engine.py` — earlier pure-Python engine versions
-- `TRAINING.md`, `TRAINING.zh-CN.md` — how the final network was trained and accepted
-- `round44-nextnet/` — the final round's raw records (tallies, manifests, closeout report)
-- `ablation-r28/`, `r40_variants/`, `s4-main/`, `s4-cal/`, `stage5-losses/`, `review-data/` — records of earlier rounds and experiments
-- `LICENSE` — MIT license
+The point estimate exceeded the pre-registered +15 Elo acceptance threshold; the confidence interval does not establish that the improvement is at least +15 Elo.
 
-The repository keeps the records of all rounds, including failed experiments. The top level is correspondingly large.
+**Interpretation:** The 2081.1 ladder rating belongs to cnball-s7. Nextsp-s7 has not undergone a separate ladder evaluation; its measured improvement is the head-to-head result above. Pikafish's UCI_Elo setting is not a human rating, and Changqing has not been calibrated against human players.
+
+## Round 44 selected network
+
+`nextsp-s7-net.bin` is a sparse-accumulator network with a dense branch and auxiliary heads.
+
+- Training source: 8,800 self-play games labelled by Pikafish at depth 16.
+- Dataset: 155,605 rows (145,695 training / 9,910 holdout), approximately one quarter contrast pairs and three quarters quiet positions.
+- Selection: eight training seeds; seed 7 was selected through a pre-registered holdout evaluation and the head-to-head match above.
+- Additional data: 7,200 self-play games (126,784 rows), generated afterwards and retained unused.
+- SHA-256: `9e519c21192d28a891fe364d0db5fe556e3143e291a066b7b9b31a5faac20c67`.
+
+See [TRAINING.md](TRAINING.md) for the data, audit procedures, training recipe and acceptance gates. Round 44 raw results and manifests are retained in [round44-nextnet/](round44-nextnet/).
 
 ## Building and running
 
@@ -71,8 +79,24 @@ board, turn = cengine.parse_fen(cengine.START_FEN)
 move = engine.best_move(board, turn)
 ```
 
-The example above uses the repository's default configuration (join15 network, v2 black book, at most 24 feature dimensions, no see_mode/q_mode). It is not the configuration used in the round-44 matches, and the default settings do not load the nextsp-s7 network. The round-44 competition configuration is recorded in `round44-nextnet/manifest-h2h.json` (NEW arm): nextsp-s7 network, v3 opening book, 24 threat features plus 30 offense features, see_mode=3, q_mode=5, and a 6,049,792-node search budget per move. The exact parameters used in the ladder matches are recorded in the match manifest on the `ladder/r44-search-ladder2000` branch. Search switches default to off in the code so that older versions reproduce their recorded behaviour exactly; the measured configuration enables them explicitly.
+**Quick-start configuration vs benchmark configuration.** The example above uses the repository's default configuration (join15 network, v2 black book, at most 24 feature dimensions, no see_mode/q_mode). It is not the configuration used in the round-44 matches, and the default settings do not load the nextsp-s7 network. The round-44 competition configuration is recorded in `round44-nextnet/manifest-h2h.json` (NEW arm): nextsp-s7 network, v3 Black opening book, 24 threat features plus 30 offense features, see_mode=3, q_mode=5, and a 6,049,792-node search budget per move. The exact ladder parameters are recorded in the match manifest on the [ladder/r44-search-ladder2000](https://github.com/18272100491bb-gif/changqing-xiangqi-engine/tree/ladder/r44-search-ladder2000) branch. Search switches default to off in the code so that older versions reproduce their recorded behaviour exactly; the measured configuration enables them explicitly.
+
+## Repository guide
+
+| Path | Purpose |
+|---|---|
+| `csearch.c`, `cboard.c`, `eval_c.c`, `nnue.c` | C search and evaluation core |
+| `cengine.py` | Python interface and opening-book management |
+| `nextsp-s7-net.bin` | Round 44 selected network |
+| `combo-net.bin`, `join15-net.bin`, `small-net2.bin` | Earlier networks |
+| `red-book-full.json`, `black-book-v2.json` | Red and Black opening books |
+| `engine_v514.py` … `engine_v529.py`, `our_engine.py` | Earlier Python-only engine versions |
+| [TRAINING.md](TRAINING.md), [TRAINING.zh-CN.md](TRAINING.zh-CN.md) | Training and acceptance procedures |
+| [round44-nextnet/](round44-nextnet/) | Round 44 tallies, manifests and closeout report |
+| `ablation-r28/`, `r40_variants/`, `s4-main/`, `s4-cal/`, `stage5-losses/`, `review-data/` | Earlier experimental records |
+
+The repository retains successful and unsuccessful experiments so that the development history and evaluation decisions can be reviewed.
 
 ## License
 
-MIT.
+[MIT](LICENSE).
