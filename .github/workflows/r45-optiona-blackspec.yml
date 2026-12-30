@@ -1,12 +1,12 @@
-name: r44-blackspec-400
-# 只执黑专项 Actions 侧:160片x1局(开局0-159)。触发路径只有两个——
-# 主线把 dispatch 票(.dispatch/r44-blackspec-400.json)推上本分支,或手动 workflow_dispatch。
+name: r45-optiona-blackspec
+# A方案只执黑考试 Actions 侧:160片x1局(开局0-159)。触发路径只有两个——
+# 主线把 dispatch 票(.dispatch/r45-optiona-blackspec.json)推上本分支,或手动 workflow_dispatch。
 # 备配置的 push 不碰票路径,不会误触发。CircleCI 侧 120 片在 .circleci/config.yml,靠 run_wave=yes 触发。
 on:
   workflow_dispatch:
   push:
-    branches: [blackspec/r44-blackspec-400]
-    paths: ['.dispatch/r44-blackspec-400.json']
+    branches: [blackspec/r45-optiona-400]
+    paths: ['.dispatch/r45-optiona-blackspec.json']
 permissions:
   contents: write
 jobs:
@@ -14,11 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 dispatch_guard.py r44-blackspec-400
+      - run: python3 dispatch_guard.py r45-optiona-blackspec
   shards:
     needs: guard
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -40,10 +40,10 @@ jobs:
           mv pika-elo-tmp/pikafish.nnue pika-elo/pikafish.nnue
           chmod +x pika-elo/pikafish
           gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I.
-          MODE=attest MANIFEST=match_manifest_blackspec.json python3 run_blackspec.py
-      - run: bash blackspec_shard.sh actions ${{ matrix.idx }} ${{ matrix.idx }} 1
+          MODE=attest MANIFEST=match_manifest_optiona.json python3 run_blackspec.py
+      - run: bash optiona_shard.sh actions ${{ matrix.idx }} ${{ matrix.idx }} 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: blackspec-a${{ matrix.idx }}
+          name: optiona-a${{ matrix.idx }}
           path: out-${{ matrix.idx }}/
