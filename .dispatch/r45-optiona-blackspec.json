@@ -1,0 +1,9 @@
+{
+ "id": "r45-optiona-blackspec",
+ "split": {
+  "actions": 160,
+  "circleci": 120
+ },
+ "by": "optiona-coord",
+ "issued_at": "2026-12-30T11:53:13+00:00"
+}
