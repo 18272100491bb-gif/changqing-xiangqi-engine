@@ -1,0 +1,55 @@
+{
+ "match_id": "r45-bug03-moveav",
+ "manifest": "match_manifest_bugfix03.json",
+ "games_total": 24,
+ "shards": [
+  {
+   "pool": "avrea",
+   "shard": 0,
+   "openings": [
+    130,
+    131
+   ]
+  },
+  {
+   "pool": "avrea",
+   "shard": 1,
+   "openings": [
+    132,
+    133
+   ]
+  },
+  {
+   "pool": "avrea",
+   "shard": 2,
+   "openings": [
+    134,
+    135
+   ]
+  },
+  {
+   "pool": "avrea",
+   "shard": 3,
+   "openings": [
+    136,
+    137
+   ]
+  },
+  {
+   "pool": "avrea",
+   "shard": 4,
+   "openings": [
+    138,
+    139
+   ]
+  },
+  {
+   "pool": "avrea",
+   "shard": 5,
+   "openings": [
+    140,
+    141
+   ]
+  }
+ ]
+}
