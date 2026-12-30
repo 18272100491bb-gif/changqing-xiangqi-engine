@@ -1,0 +1,47 @@
+{
+ "match_id": "r45-pika-selfplay-400",
+ "file_prefix": "pikaself",
+ "criterion": "皮卡鱼自对弈红黑差基线(拐子2026-12-31问\"皮卡鱼自己对弈红黑差多少\"):双边同用黑专项的皮卡鱼对手配置(Pikafish-2023-03-05、UCI_LimitStrength、UCI_Elo 2000、Threads 1、Hash 128、go nodes 120000),红黑各一个常驻皮卡鱼进程。开局=openings-h2h.json前400个12半步平衡前缀,与r44-blackspec-400/r45-optiona-blackspec同一批,每开局只打1局——双边同引擎同设置是确定性的,换边重打只会打出同一局,不许浪费片数。裁判逐字照黑专项:adjudication.py长将长捉判负+子力不足和/240半步上限/保险丝截断只标truncated不判和;truncated不许算进得分率,点名补跑。产出:400局红得分率、黑得分率、红黑差与胜和负拆分。对表基准:nextsp-s7在同批400开局只执黑54.00%(A方案配对考试口径;原黑专项409局54.28%)。",
+ "seed_base": 202612460,
+ "openings": {
+  "file": "openings-h2h.json",
+  "n": 1000,
+  "rule": "前400个开局各打一局,我方全执黑,12半步前缀回放后接引擎对局;咱引擎无随机,同开局只打一局不重复"
+ },
+ "opponent": {
+  "type": "pikafish_uci_elo",
+  "release": "Pikafish-2023-03-05",
+  "release_zip_sha256": "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769",
+  "binary": "pika-elo/pikafish",
+  "binary_sha256": "2d2c73c740b01b8e6d525492712c09015629442a84d6d6392d58beadda22b188",
+  "nnue": "pika-elo/pikafish.nnue",
+  "nnue_sha256": "9bed5ed4f2f356d361c859728c68b1f9103fa982e5d9fe658b38f71dcbcec0a9",
+  "options": {
+   "Threads": 1,
+   "Hash": 128,
+   "UCI_LimitStrength": true,
+   "UCI_Elo": 2000
+  },
+  "go_nodes": 120000,
+  "why_nodes": "沿用现行天梯口径(v3-512/cnball384/nextsp384同值):限强在固定层挑着,钉节点保证任何池子同一强度;agg-r44的1800档+movetime1000已被2026-12-20天梯口径门退役(池差约100分),不再用。"
+ },
+ "sides": {
+  "red": "opponent",
+  "black": "opponent",
+  "note": "双边逐项同一份opponent配置;红黑各开一个常驻进程,各自Hash跨局内保持,与黑专项里皮卡鱼执红的进程形态一致。"
+ },
+ "caliber_sha256": {
+  "cengine.py": "d2161d710361a8afefd9dfaab8f9d947fd1e6495c4c9f6a44484ef306e00b6af",
+  "cboard.py": "7f87b0737c1e07f46a200f0c7f65f349f18cd0bc0eccdff018cfbb06db1988b6",
+  "csearch.c": "66bfdbcb6f65b39a35b5f23ff2b3bf346baa94e501e516b06206ccf4dfc7ee6a",
+  "cboard.c": "7d5f12f90780cdfc961b527ae7eda78281e3343b53a023eefbcd8c860ae77d84",
+  "eval_c.c": "f6ad9108f978659cd7748df6dc077877ed4c17c1d3160189268de1989aaa5d7d",
+  "nnue.c": "c03f893fdf19281caa9be8b279cebd15ffefd203fe05a079cd98662679c3d5c9",
+  "eval_tables.h": "81cb2db104513271831e3819afc80de58488413502853d4153800fcd47130589",
+  "zobrist_tables.h": "401bc539920e834b3efb336da5245f83bebb4365d2fa3482fba3004f314c91eb",
+  "openings-h2h.json": "0d401ea2d5431f0fbcc8d22826dddb6b4c003795b468e206cda79bb149049360",
+  "adjudication.py": "c46e3762a8278b016bfb103d63bd5d48d140de9ce3306d4b9f94d4e8fdb8b93e",
+  "match_runner.py": "b311ce8bab6f3ef7a11739a5c96f7c74e8dcf1a08c51631f5ffdb741db86a6b7",
+  "run_stage3_v514.py": "2ea91a96217870f10eb73689195373f8597aae1e6965c46e4e1354ab91198c81"
+ }
+}
