@@ -1,0 +1,8 @@
+{
+ "id": "r45-pika-selfplay-baseline",
+ "split": {
+  "actions": 100
+ },
+ "by": "pika-baseline",
+ "issued_at": "2026-12-30T16:07:09+00:00"
+}
