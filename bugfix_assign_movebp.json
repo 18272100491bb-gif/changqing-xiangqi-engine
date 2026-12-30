@@ -1,0 +1,79 @@
+{
+ "match_id": "r45-bug03-movebp",
+ "manifest": "match_manifest_bugfix03.json",
+ "games_total": 36,
+ "shards": [
+  {
+   "pool": "buildpulse",
+   "shard": 0,
+   "openings": [
+    36,
+    37
+   ]
+  },
+  {
+   "pool": "buildpulse",
+   "shard": 1,
+   "openings": [
+    52,
+    53
+   ]
+  },
+  {
+   "pool": "buildpulse",
+   "shard": 2,
+   "openings": [
+    56,
+    57
+   ]
+  },
+  {
+   "pool": "buildpulse",
+   "shard": 3,
+   "openings": [
+    60,
+    61
+   ]
+  },
+  {
+   "pool": "buildpulse",
+   "shard": 4,
+   "openings": [
+    88,
+    89
+   ]
+  },
+  {
+   "pool": "buildpulse",
+   "shard": 5,
+   "openings": [
+    96,
+    97
+   ]
+  },
+  {
+   "pool": "buildpulse",
+   "shard": 6,
+   "openings": [
+    118,
+    119
+   ]
+  },
+  {
+   "pool": "buildpulse",
+   "shard": 7,
+   "openings": [
+    124,
+    125
+   ]
+  },
+  {
+   "pool": "buildpulse",
+   "shard": 8,
+   "openings": [
+    128,
+    129
+   ]
+  }
+ ]
+}
