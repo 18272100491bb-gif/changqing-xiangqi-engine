@@ -96,7 +96,13 @@ def main():
  res_stm=np.where(side==0,result,1-result)
  p=np.where(np.isnan(result),p,0.7*p+0.3*res_stm)
  tgt=torch.tensor(p.astype(np.float32))
- wrow=np.ones(sum(ns),np.float32); wrow[ns[0]:ns[0]+ns[1]]=4.0; wrow=torch.tensor(wrow)
+ wrow=np.ones(sum(ns),np.float32); wrow[ns[0]:ns[0]+ns[1]]=4.0
+ # A方案(数据构成配平,设计文档composition-fix-design.md):按(块,黑走,stm<=-150)查weights-a.json保留系数降权,其余配方逐字不动
+ _wa=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'weights-a.json')))
+ _stm=np.where(side==0,cp,-cp); _ret=np.ones(sum(ns),np.float32); _off=0
+ for _i,_n in enumerate(parts):
+  _m=(side[_off:_off+ns[_i]]==1)&(_stm[_off:_off+ns[_i]]<=-150); _ret[_off:_off+ns[_i]][_m]=_wa['f'][_n]; _off+=ns[_i]
+ wrow=torch.tensor(wrow*_ret)
  auxrow=np.full(sum(ns),-1,np.int64); auxrow[:ns[0]]=D['train__auxrow']; auxrow=torch.tensor(auxrow)
  aux_t=dict(cap=torch.tensor(D['aux_cap'].astype(np.float32)),chk=torch.tensor(D['aux_chk'].astype(np.float32)),
   typ=torch.tensor(D['aux_typ'].astype(np.int64)),gap=torch.tensor(D['aux_gap'].astype(np.float32)))
@@ -112,6 +118,10 @@ def main():
  pool=np.concatenate([pool,_add+sum(ns[:4]),_sp+sum(ns[:5])])
  pstats=dict(pstats,cnb_added_rows=int(len(_add)),selfplay_rows=int(ns[5]),
   selfplay_added_rows=int(len(_sp)),selfplay_dose=2.0,pool_rows_total=int(len(pool)))
+ _pb=_ret[pool]; _ps=side[pool]; _pt=_stm[pool]; _bm=_ps==1
+ _share=float(_pb[_bm&(_pt<=-150)].sum()/_pb[_bm].sum())
+ print(f'OPTION-A composition check: black stm<=-150 weighted share={_share:.4f} (target 0.3312)',flush=True)
+ assert abs(_share-0.3312)<0.003, _share
  total=math.ceil(len(pool)/BS)
  net=Net(a.seed,NS,54,combo,auxw>0)
  decay=[q for n_,q in net.named_parameters() if q.ndim>1 and not n_.startswith(('tsp','tdn','h_'))]
@@ -164,7 +174,7 @@ def main():
  final={k:v.detach().clone() for k,v in net.state_dict().items()}
  net.load_state_dict(best[1])
  preds={k:predict(net,tensors(k)) for k in ('ext','leafho','oldho','humho','cnbho','spho')}
- meta=dict(arm=a.arm,seed=a.seed,steps=total,auxw=auxw,ns=dict(zip(parts,ns)),
+ meta=dict(arm=a.arm,seed=a.seed,steps=total,option_a_weights=_wa['f'],option_a_black_band_share=_share,auxw=auxw,ns=dict(zip(parts,ns)),
   leaf_frac=pstats['leaf_share'],pool=pstats,source_bias_hum_points=float(net.source_bias_hum)*S,source_bias_sp_points=float(net.source_bias_sp)*S,best_step=best[2],best_val=best[0],
   val_hist=hist,source_bias_points=float(net.source_bias)*S,nsparse=NS,
   dn_mu=mu.tolist(),dn_sd=sd.tolist(),torch=torch.__version__,

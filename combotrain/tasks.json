@@ -1,10 +1,1 @@
-[
- {"arm":"NEXTSP","seed":7,"script":"train_nextnet.py","data":"slim-join15.npz"},
- {"arm":"NEXTSP","seed":42,"script":"train_nextnet.py","data":"slim-join15.npz"},
- {"arm":"NEXTSP","seed":20261217,"script":"train_nextnet.py","data":"slim-join15.npz"},
- {"arm":"NEXTSP","seed":1,"script":"train_nextnet.py","data":"slim-join15.npz"},
- {"arm":"NEXTSP","seed":2,"script":"train_nextnet.py","data":"slim-join15.npz"},
- {"arm":"NEXTSP","seed":3,"script":"train_nextnet.py","data":"slim-join15.npz"},
- {"arm":"NEXTSP","seed":4,"script":"train_nextnet.py","data":"slim-join15.npz"},
- {"arm":"NEXTSP","seed":5,"script":"train_nextnet.py","data":"slim-join15.npz"}
-]
+[{"arm":"NEXTSP","data":"slim-join15.npz","script":"train_nextnet.py","seed":7},{"arm":"NEXTSP","data":"slim-join15.npz","script":"train_nextnet.py","seed":42},{"arm":"NEXTSP","data":"slim-join15.npz","script":"train_nextnet.py","seed":20261217}]

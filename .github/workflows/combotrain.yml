@@ -1,20 +1,27 @@
-name: r44-nextnet-train
+name: r45-optiona-train
+# A方案对照网训练3片(种子7/42/20261217):只许主线走 dispatch.py go 后推票触发,或手动 workflow_dispatch。
+# runner 必须是 BuildPulse 的 4x 标签(经 GitHub Actions 触发,门账记 actions 池)。
 on:
-  push: {branches: [nnue/r44-nextnet-train]}
+  workflow_dispatch:
+  push:
+    branches: [nnue/r45-optiona-train]
+    paths: ['.dispatch/r45-optiona-train.json']
+permissions:
+  contents: read
 jobs:
   shard:
-    runs-on: ubuntu-latest
+    runs-on: bp-ubuntu-latest-x64-4x
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        idx: ["0", "1", "2", "3", "4", "5", "6", "7"]
+        idx: ["0", "1", "2"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: |
-          python3 dispatch_guard.py r44-nextnet-train
+          python3 dispatch_guard.py r45-optiona-train
           bash combotrain/run_shard.sh ${{ matrix.idx }}
       - if: always()
         uses: actions/upload-artifact@v4

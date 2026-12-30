@@ -1,0 +1,44 @@
+{
+ "band": "stm <= -150, stm = cp if side==0 else -cp",
+ "target_rows": "side==1 (black to move) and stm <= -150",
+ "f": {
+  "train": 0.9367991750982443,
+  "fork": 0.3564616859203955,
+  "leaf": 0.8552771940243958,
+  "hum": 0.994347127369624,
+  "cnb": 0.7386733516165975,
+  "sp": 0.39385397262084654
+ },
+ "counts": {
+  "train": {
+   "black_rows": 230805,
+   "black_band_rows": 89634,
+   "red_band_share": 0.37296364886104433
+  },
+  "fork": {
+   "black_rows": 5304,
+   "black_band_rows": 1505,
+   "red_band_share": 0.12374073370081734
+  },
+  "leaf": {
+   "black_rows": 10727,
+   "black_band_rows": 2360,
+   "red_band_share": 0.19435396308360478
+  },
+  "hum": {
+   "black_rows": 51134,
+   "black_band_rows": 10104,
+   "red_band_share": 0.19670118282650514
+  },
+  "cnb": {
+   "black_rows": 21724,
+   "black_band_rows": 5995,
+   "red_band_share": 0.2196889699529615
+  },
+  "sp": {
+   "black_rows": 74346,
+   "black_band_rows": 32981,
+   "red_band_share": 0.23898022396950203
+  }
+ }
+}
