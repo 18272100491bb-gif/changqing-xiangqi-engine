@@ -2,7 +2,7 @@ name: r45-crosspair-black-rescue2
 on:
   workflow_dispatch:
   push:
-    branches: [blackspec/r45-crosspair-black-rescue2]
+    branches: [blackspec/r45-crosspair-black-rescue]
     paths: ['.dispatch/r45-crosspair-black-rescue2.json']
 jobs:
   guard:
