@@ -1,0 +1,28 @@
+name: r45-crosspair-black-rescue
+on:
+  push:
+    branches: [blackspec/r45-crosspair-black-rescue]
+    paths: ['.dispatch/r45-crosspair-black-rescue.json']
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 dispatch_guard.py r45-crosspair-black-rescue
+  rescue:
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: rescue shard (cnball openings 78,79,212,213)
+        run: |
+          export DISPATCH_ID=r45-crosspair-black-rescue POOL_NAME=actions
+          bash crosspair_shard.sh actions match_manifest_crosspair_cnball.json "78,79,212,213" rescue 4 cnball
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghx-rescue-cnball
+          path: out-cnball-rescue/
+          if-no-files-found: error
