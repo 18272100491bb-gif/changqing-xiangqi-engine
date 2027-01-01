@@ -1,0 +1,9 @@
+{
+ "id": "nextsp-ladder1536-calib",
+ "split": {
+  "gitlab": 6,
+  "actions": 10
+ },
+ "by": "changqing-prep",
+ "issued_at": "2027-01-01T07:19:34+00:00"
+}
