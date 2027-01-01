@@ -1,0 +1,86 @@
+[
+ {
+  "id": "normal-00",
+  "category": "normal",
+  "fen": "2bakabn1/1r7/2nR4r/p1p1p1p1p/9/2P6/P3P1P1P/3C1cN2/9/1NBAKAB2 w",
+  "side": "r",
+  "shard": 0
+ },
+ {
+  "id": "normal-01",
+  "category": "normal",
+  "fen": "2baka3/4n4/4b1n2/p7p/3N2P2/5R2P/P3P4/2p1C4/4A2r1/1r1AK1B2 b",
+  "side": "b",
+  "shard": 0
+ },
+ {
+  "id": "normal-02",
+  "category": "normal",
+  "fen": "rcbak1b2/4a3r/6Cc1/4R1p1p/p1p6/9/P1P1P1P1P/2N6/9/2BAKABNR b",
+  "side": "b",
+  "shard": 1
+ },
+ {
+  "id": "normal-03",
+  "category": "normal",
+  "fen": "C3kab2/4a4/2n1b4/1R2p3p/6p2/P8/4P1n1r/C7B/4A4/2rAK1R2 b",
+  "side": "b",
+  "shard": 1
+ },
+ {
+  "id": "tactical-00",
+  "category": "tactical",
+  "fen": "2P5P/3k5/9/4c4/9/6B2/9/1r1ABA3/9/3K5 w",
+  "side": "r",
+  "shard": 2
+ },
+ {
+  "id": "tactical-01",
+  "category": "tactical",
+  "fen": "2ba3R1/3rak3/4c4/1R2N3p/P1p3C2/9/2P1P3P/1c7/9/1NBAKAr2 w",
+  "side": "r",
+  "shard": 2
+ },
+ {
+  "id": "tactical-02",
+  "category": "tactical",
+  "fen": "1r2ka3/4a4/9/2R1R4/2P6/3N1p3/P3P4/9/4A4/2B1KABrc w",
+  "side": "r",
+  "shard": 3
+ },
+ {
+  "id": "tactical-03",
+  "category": "tactical",
+  "fen": "1nbakcb2/1C2aR3/2r1c3n/pR2C1p1p/2pr5/6P2/P1P1P3P/6N2/4N4/2BAKAB2 w",
+  "side": "r",
+  "shard": 3
+ },
+ {
+  "id": "disaster-00",
+  "category": "disaster",
+  "fen": "R2ak4/4a4/4b4/9/4r4/2N1CR3/7p1/4B4/4AK3/3A2rc1 b",
+  "side": "b",
+  "shard": 4
+ },
+ {
+  "id": "disaster-01",
+  "category": "disaster",
+  "fen": "4ka3/4a4/9/p3R4/6N2/P7P/3p2C2/1n2B3B/4AK3/3A2r1c b",
+  "side": "b",
+  "shard": 4
+ },
+ {
+  "id": "disaster-02",
+  "category": "disaster",
+  "fen": "1n1a1kb2/2P1ar3/r3b4/p3C2cp/1R7/6p2/P3P3P/2Nn2C2/4K4/2BA1ABNR w",
+  "side": "r",
+  "shard": 5
+ },
+ {
+  "id": "disaster-03",
+  "category": "disaster",
+  "fen": "1C3k3/C1R1a4/5a3/p7p/9/8P/P3pn3/n7B/4A2r1/3A1K3 b",
+  "side": "b",
+  "shard": 5
+ }
+]
