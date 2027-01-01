@@ -1,0 +1,10 @@
+{
+ "id": "nextsp-ladder1536-pools",
+ "split": {
+  "actions": 74,
+  "circleci": 110,
+  "gitlab": 184
+ },
+ "by": "changqing",
+ "issued_at": "2027-01-01T17:27:03+08:00"
+}
