@@ -4,6 +4,9 @@ name: nextsp-ladder1536-bp-rescue
 # 触发:主线推 dispatch 票(.dispatch/nextsp-ladder1536-pools.json)或 workflow_dispatch。备配置 push 不碰票路径。
 on:
   workflow_dispatch:
+  push:
+    branches: [ladder/r45-nextsp-ladder1536]
+    paths: ['.github/workflows/nextsp-ladder1536-bp-rescue.yml']
 permissions:
   contents: read
 jobs:
