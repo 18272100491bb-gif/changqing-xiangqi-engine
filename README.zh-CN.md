@@ -60,6 +60,18 @@
 gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I .
 ```
 
+### 默认运行（nextsp-s7）
+
+在仓库根目录运行：
+
+```bash
+python changqing.py --smoke
+# 正常运行使用原公开参赛清单的 NEW 参数（包括 6,049,792 节点上限）：
+python changqing.py
+```
+
+默认入口在独立的 `engine/` 目录启动原公开冻结版本，先核验源码和权重等文件 SHA-256，再运行。可用 `--fen`、`--nodes`、`--depth`、`--no-book` 做显式诊断覆盖；这些覆盖不是正式比赛成绩。旧根目录 `cengine.py` 保留原历史API和源码，不与新入口混用。
+
 ### 先跑通当前 master 的历史 API
 ```python
 import cengine
@@ -72,7 +84,7 @@ print(cengine.move_to_uci(move), score)
 该快速冒烟仅验证旧 API 和 join15 权重能运行，不代表比赛棋力。终局可能返回 `(None, score)`；正常返回值是 `(move, score)` 二元组。
 
 ### 运行已公开的 nextsp-s7 冻结参赛构建
-当前 master 的旧 C 核心不能直接加载完整的参赛配置。使用隔离工作树检出已公开的 `79ac014af2820b21e74e7fabcd63abe7d990607b`，而不是从不同版本拼凑文件（以下命令在仓库根目录运行）：
+根目录的历史 C 核心不能直接加载完整的参赛配置。使用隔离工作树检出已公开的 `79ac014af2820b21e74e7fabcd63abe7d990607b`，而不是从不同版本拼凑文件（以下命令在仓库根目录运行）：
 
 ```bash
 git worktree add --detach ../changqing-pinned 79ac014af2820b21e74e7fabcd63abe7d990607b
@@ -94,18 +106,19 @@ PYCODE
 
 正式比赛使用冻结构建和清单原参数（含 6,049,792 节点、v3 黑方书、24+30 稠密特征、`see_mode=3`、`q_mode=5`），而非上面的快速冒烟。原参赛验身请见 [固定构建](https://github.com/18272100491bb-gif/changqing-xiangqi-engine/tree/79ac014af2820b21e74e7fabcd63abe7d990607b) 的 `pinned-lock.json` 与 `run_pinned.py`；1536 局 nextsp 天梯清单见 [对应分支](https://github.com/18272100491bb-gif/changqing-xiangqi-engine/tree/ladder/r45-nextsp-ladder1536)。本仓库的公开记录尚不等同于完整训练数据包、评估产物与外部调度环境。
 
-本次仓库规整分阶段进行；[迁移清单与验收边界](docs/REPOSITORY_LAYOUT.md) 记录尚未实施的移动计划。
+本次仓库规整分阶段进行；[迁移清单与验收边界](docs/REPOSITORY_LAYOUT.md)、[实际移动逐文件映射](docs/repository-moves.tsv) 区分计划与已实施移动。
 
 ## 仓库导览
 
 | 路径 | 内容 |
 |---|---|
-| `csearch.c`、`cboard.c`、`eval_c.c`、`nnue.c` | C 搜索及评估核心 |
+| `changqing.py`、`engine/` | 默认 nextsp-s7 入口及公开冻结运行时 |
+| `csearch.c`、`cboard.c`、`eval_c.c`、`nnue.c` | 历史 C 搜索及评估核心 |
 | `cengine.py` | Python 接口及开局库管理 |
 | `nextsp-s7-net.bin` | 第 44 轮入选网络 |
 | `combo-net.bin`、`join15-net.bin`、`small-net2.bin` | 历史网络 |
 | `red-book-full.json`、`black-book-v2.json` | 红、黑方开局库 |
-| `engine_v514.py` … `engine_v529.py`、`our_engine.py` | 历史纯 Python 引擎版本 |
+| [archive/legacy-root/](archive/legacy-root/) 及仍有引用的根目录文件 | 历史纯 Python 引擎版本、实验脚本与结果；原路径见迁移映射 |
 | [TRAINING.md](TRAINING.md)、[TRAINING.zh-CN.md](TRAINING.zh-CN.md) | 训练与验收方法 |
 | [round44-nextnet/](round44-nextnet/) | 第 44 轮对局记录、清单、总结 |
 | `ablation-r28/`、`r40_variants/`、`s4-main/`、`s4-cal/`、`stage5-losses/`、`review-data/` | 历史实验记录 |

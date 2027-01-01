@@ -60,6 +60,18 @@ Requirements: Python 3 and a C compiler. The loader builds the shared library on
 gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I .
 ```
 
+### Default runnable nextsp-s7 entrypoint
+
+From the repository root:
+
+```bash
+python changqing.py --smoke
+# Normal execution uses the public competition manifest NEW parameters (6,049,792-node cap):
+python changqing.py
+```
+
+The launcher uses the isolated `engine/` directory and verifies SHA-256 for the public pinned runtime files before loading. Use `--fen`, `--nodes`, `--depth`, or `--no-book` for explicit diagnostics, not competition ratings. The legacy root `cengine.py` API and implementation remain available unchanged; they are not mixed with the default launcher.
+
 ### Smoke-test the historical API on master
 
 ```python
@@ -75,7 +87,7 @@ This smoke test exercises the historical join15 configuration, not competition s
 
 ### Run the public frozen nextsp-s7 competition build
 
-The historical C core on master cannot load the full competition configuration. Use the public pinned commit in a detached worktree rather than mixing files from different revisions. From the repository root:
+The historical root C core cannot load the full competition configuration. Use the public pinned commit in a detached worktree rather than mixing files from different revisions. From the repository root:
 
 ```bash
 git worktree add --detach ../changqing-pinned 79ac014af2820b21e74e7fabcd63abe7d990607b
@@ -97,18 +109,19 @@ PYCODE
 
 Competition uses the exact frozen manifest (6,049,792 nodes per move, v3 Black book, 24+30 dense features, `see_mode=3`, `q_mode=5`), not these smoke overrides. See the [pinned revision](https://github.com/18272100491bb-gif/changqing-xiangqi-engine/tree/79ac014af2820b21e74e7fabcd63abe7d990607b) for `pinned-lock.json` and `run_pinned.py`, and the [nextsp 1536-game ladder branch](https://github.com/18272100491bb-gif/changqing-xiangqi-engine/tree/ladder/r45-nextsp-ladder1536) for its manifest. The public repository is not a complete training dataset, evaluation artifact bundle, or dispatch environment.
 
-The repository cleanup is staged: [migration inventory and acceptance boundaries](docs/REPOSITORY_LAYOUT.md) documents proposed, not yet executed moves.
+The repository cleanup is staged: [migration inventory and acceptance boundaries](docs/REPOSITORY_LAYOUT.md) and the [actual relocation map](docs/repository-moves.tsv) distinguish planned and executed moves.
 
 ## Repository guide
 
 | Path | Purpose |
 |---|---|
-| `csearch.c`, `cboard.c`, `eval_c.c`, `nnue.c` | C search and evaluation core |
+| `changqing.py`, `engine/` | Default nextsp-s7 entrypoint and public frozen runtime |
+| `csearch.c`, `cboard.c`, `eval_c.c`, `nnue.c` | Historical C search and evaluation core |
 | `cengine.py` | Python interface and opening-book management |
 | `nextsp-s7-net.bin` | Round 44 selected network |
 | `combo-net.bin`, `join15-net.bin`, `small-net2.bin` | Earlier networks |
 | `red-book-full.json`, `black-book-v2.json` | Red and Black opening books |
-| `engine_v514.py` … `engine_v529.py`, `our_engine.py` | Earlier Python-only engine versions |
+| [archive/legacy-root/](archive/legacy-root/) and retained root dependencies | Historical Python engines and experiment scripts/results; original paths in relocation map |
 | [TRAINING.md](TRAINING.md), [TRAINING.zh-CN.md](TRAINING.zh-CN.md) | Training and acceptance procedures |
 | [round44-nextnet/](round44-nextnet/) | Round 44 tallies, manifests and closeout report |
 | `ablation-r28/`, `r40_variants/`, `s4-main/`, `s4-cal/`, `stage5-losses/`, `review-data/` | Earlier experimental records |
