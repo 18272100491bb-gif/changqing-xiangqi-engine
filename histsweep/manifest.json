@@ -1,6 +1,7 @@
 {
- "task": "hist-sweep-stage1",
- "fen_file_sha256": "4b60216a2cc00f669f9fd41feeeaa7d5ad57ab10125c5ec1ae8caed86ad62a4c",
+ "task": "hist-sweep-stage2",
+ "fen_file": "fens72.jsonl",
+ "fen_file_sha256": "3c7e3759c7bbf86c74ef2c40afb01c75ab6d4051a78c18393fae531377ba62df",
  "depths": [
   6,
   8
@@ -13,20 +14,12 @@
    "file_sha256": "96b1a0d8926a45eeac52c5d5ca650253e33a7e1f591289a9e4407b889b1a87ea",
    "net": "none (handcrafted eval, self-contained python)"
   },
+  "engine_v515": {
+   "file_sha256": "a0939ddfc7f8c60e4c6b6b4d6333674413ef7f948086379477ae5e748f1ebe30",
+   "net": "none (handcrafted eval, self-contained python)"
+  },
   "engine_v516r": {
    "file_sha256": "0cd6dd88f2bf409961df9b60a9fa30a46fa59f4448c12572b59fee8f506d0f87",
-   "net": "none (handcrafted eval, self-contained python)"
-  },
-  "engine_v522": {
-   "file_sha256": "c066b8940da095de841a8838d6df0af364bb023dfd37298c057cdb7efea46b3b",
-   "net": "none (handcrafted eval, self-contained python)"
-  },
-  "engine_v528": {
-   "file_sha256": "a25b2e4b04e25463671a741f19a75912f5bacfedb9fe8f5adc87fd364ffe900d",
-   "net": "none (handcrafted eval, self-contained python)"
-  },
-  "engine_v529": {
-   "file_sha256": "e791ddc2328a0b8475142338e59ca13bb4b1b77fc7c72250b7e07b7f0cca9018",
    "net": "none (handcrafted eval, self-contained python)"
   }
  }

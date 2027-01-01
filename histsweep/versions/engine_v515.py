@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-"""v5.16r (round28 ablation A control) = v5.16 final + search() check-extension ply cap fix ONLY.
-v5.16 = v5.15 + 第十九轮复盘/深度探针结论的根选着层三项（评估一字未动）：
-①mate_scan 改型：threat=2 维持硬否决；threat=1 取消 350 罚分，降为同分带
-（≤10cp）内的次级排序键（同分优先 threat 低者）——依据：threat=1 罚分在同分
-平台上锁死正招、放行静步毒着（关扫描翻转率 84-87% vs 开扫描 60%）；
-②根同分平台打破：与最高分差距 ≤10cp 的候选组全窗重搜取精确分（同深度），
-仍同分（组≤4）再 +1 深度重搜——治同分平台盲选（14 条 tie-flip、#22/#39 型）；
-③基线 depth5→6、单步时限 4s→6s（depth7 实测无增益不上）。
-第二十一轮预算保护（第二十轮探针 #44 故障：主搜索吃满 6.0s 顶格，复核与
-主搜索共用同一 deadline，复核组 6 个只跑完 4 个被截断，半成品精确分打乱
-顺序、坏手登顶）：mate_scan 开时主搜索 deadline 提前到总时限的 72%，
-剩余 28% 专留复核，复核 deadline 仍为硬顶 t_start+总时限；复核（含 +1
-深度深挖）任一步超时则整组精确分作废、回退 scout 排序——半成品精确分
-不许混入排序。评估与 mate_scan 改型逐字未动，总口径仍 depth6/6s。
-v5.15 = v5.14 + 第十五轮复盘清单逐项探针后保留的改动（逐项可消融，
+"""v5.15 = v5.14 + 第十五轮复盘清单逐项探针后保留的改动（逐项可消融，
 开关见 _AB/_NEW 与 Engine(tt_mode/mate_scan)）：
 ①去泡沫二期：bench_v515 校准定位的第二泡沫源单项（结果见报告第十六轮）；
 ②防杀盲：根节点杀棋威胁扫描（mate_scan，探针局 blk3#2/blk3#31/blk2#44）；
@@ -39,8 +25,6 @@ has_legal_move 早退判绝杀。目标 depth5 在 4s 时限内打实。
 坐标：x=0..8（左到右），y=0..9（上黑方底线到下红方底线）。
 红大写、黑小写：R车 N马 B象/相 A士/仕 K将/帅 C炮 P卒/兵。
 UCI 坐标：file a-i 对应 x0-8，rank 0-9 对应 y9-y0（红方视角底线为0）。
-
-v5.29（第三十五轮）：v5.16r 基底，仅改 qsearch 亏交换剪枝一处——落子后测守备（原落子前测恒假、剪枝从未触发）。其余逐字同 v5.16r。
 """
 import sys, time, random, os
 from array import array as _array
@@ -761,8 +745,8 @@ def order_moves(board, moves, color):
 class Engine:
     """v5.6 搜索：v5.4 的置换表/杀手/历史/将军延伸/LMR/NMP/PVS/qsearch
     SEE 近似全部保留；提速靠预置表+Zobrist键+TT先探+qsearch只生成吃子。
-    默认 depth=6、time_limit=6.0（v5.16 口径，防重复罚400）。"""
-    def __init__(self, depth=6, time_limit=6.0, use_book=True,
+    默认 depth=5、time_limit=4.0（v5.4 时限口径，防重复罚400）。"""
+    def __init__(self, depth=5, time_limit=4.0, use_book=True,
                  tt_mode='flat', mate_scan=True):
         self.depth = depth
         self.time_limit = time_limit
@@ -836,107 +820,6 @@ class Engine:
                 board[frm] = piece; board[to] = cap
         return worst
 
-    def _root_move_value(self, board, color, m, depth, h0, big_r, big_b,
-                         seen):
-        """根候选复核：全窗 (-INF, INF) 按根迭代同口径重搜一手取精确分
-        （含防重复罚400）。根迭代用的是 scout 窗 (-INF, -alpha)，
-        非最优候选的根评分只是上界，同分平台里真假难辨——复核把
-        并列候选的分都打实。调用方负责 deadline 兜底。"""
-        opp = 'b' if color == 'r' else 'r'
-        frm, to = m
-        piece = board[frm]
-        cap = board[to]
-        board[to] = piece; board[frm] = None
-        nh = h0 ^ ZOBRIST_SIDE ^ ZOBRIST[piece][frm] ^ ZOBRIST[piece][to]
-        nbr, nbb = big_r, big_b
-        if cap is not None:
-            nh ^= ZOBRIST[cap][to]
-            if cap in 'RNCrnc':
-                if cap in 'RNBAKCP':
-                    nbr -= 1
-                else:
-                    nbb -= 1
-        try:
-            val = -self.search(board, opp, depth - 1, -INF, INF, 1,
-                               nh, nbr, nbb)
-            if seen and val > -50 and to_fen(board, opp) in seen:
-                val -= 400
-        finally:
-            board[frm] = piece; board[to] = cap
-        return val
-
-    def _root_select(self, board, color, h0, big_r, big_b, seen, completed,
-                     t_start):
-        """v5.16 根选着层（第十九轮：病灶在根选着不在深度）：
-        1) mate_scan 改型：threat=2 硬否决（有 threat<2 的替代时不用）；
-           threat=1 取消 350 罚分，只作同分带（≤10cp）内的次级排序键，
-           同带内 threat 低者优先。
-        2) 根同分平台打破：与最高分差距 ≤10cp 的候选组全窗重搜取精确分
-           （同深度）；仍同分（组≤4）再 +1 深度重搜。治同分平台盲选。
-        返回 (bestm, best_score, stats)。"""
-        cands = sorted(self._root_scores, key=lambda x: -x[0])[:8]
-        info = []
-        for i, (val, m) in enumerate(cands):
-            piece = board[m[0]]
-            cap = board[m[1]]
-            board[m[1]] = piece; board[m[0]] = None
-            try:
-                w = self._mate_threat(board, color)
-            finally:
-                board[m[0]] = piece; board[m[1]] = cap
-            info.append({'move': m, 'score': val, 'threat': w, 'ord': i,
-                         'exact': None})
-        pool = [c for c in info if c['threat'] < 2] or info
-        top = max(c['score'] for c in pool)
-        group = [c for c in pool if c['score'] >= top - 10]
-        rechecked = deepened = 0
-        aborted = 0
-        if len(group) > 1 and completed >= 2:
-            saved_deadline = self.deadline
-            self.deadline = (t_start + self.time_limit
-                             if self.time_limit else None)
-            ok = True
-            try:
-                for c in group:
-                    c['exact'] = self._root_move_value(
-                        board, color, c['move'], completed, h0, big_r,
-                        big_b, seen)
-                    rechecked += 1
-                t2 = max(c['exact'] for c in group)
-                tied = [c for c in group if c['exact'] >= t2 - 10]
-                if 1 < len(tied) <= 4:
-                    for c in tied:
-                        c['exact'] = self._root_move_value(
-                            board, color, c['move'], completed + 1, h0,
-                            big_r, big_b, seen)
-                        deepened += 1
-            except TimeoutError:
-                # 第二十一轮原子性：复核没整组跑完（含深挖阶段）就整组
-                # 作废，回退 scout 排序——半成品精确分混入比不复核更糟
-                # （第二十轮 #44 实证：4/6 半成品把坏手送上顶）。
-                ok = False
-            finally:
-                self.deadline = saved_deadline
-            if ok:
-                for c in group:
-                    if c['exact'] is not None:
-                        c['score'] = c['exact']
-            else:
-                aborted = 1
-                rechecked = deepened = 0
-                for c in group:
-                    c['exact'] = None
-        best_score = max(c['score'] for c in pool)
-        band = [c for c in pool if c['score'] >= best_score - 10]
-        pick = min(band, key=lambda c: (c['threat'], -c['score'], c['ord']))
-        stats = {'mate_scan_worst': pick['threat'],
-                 'root_tie_group': len(group),
-                 'root_rechecked': rechecked,
-                 'root_deepened': deepened,
-                 'root_recheck_aborted': aborted,
-                 'root_band': len(band)}
-        return pick['move'], pick['score'], stats
-
     def _order(self, board, moves, color, ply, tt_move=None):
         killers = self.killers.get(ply, ())
         valp = VALP
@@ -971,13 +854,8 @@ class Engine:
         opp = 'b' if color == 'r' else 'r'
         checked = in_check(board, color)
         if depth == 0 and ply > 0:
-            if checked and ply < 64:
-                depth = 1  # extension, ply hard cap 64 (round28 fix:
-                # search tree has no repetition guard, perpetual-check
-                # loops could extend ply forever -> RecursionError, hit
-                # in round27 stage4 game #38; ply>=64 falls to qsearch,
-                # whose in-check branch truncates statically at ply>24,
-                # so recursion is bounded. Normal lines never reach 64.)
+            if checked:
+                depth = 1  # 将军延伸
             else:
                 if not has_legal_move(board, color, checked):
                     return -100000 + ply
@@ -1097,20 +975,12 @@ class Engine:
             cap = board[to]
             if stand + VALP[cap] + 200 < alpha:
                 continue
+            if VALP[board[frm]] > VALP[cap] + 150 \
+                    and is_attacked(board, to, opp) and not is_attacked(board, to, color):
+                continue
             piece = board[frm]
             board[to] = piece; board[frm] = None
             try:
-                # v5.29 修复（第三十五轮，参谋初审发现 #4）：亏交换剪枝
-                # 改在落子后测守备。旧版在落子前测
-                # not is_attacked(board, to, color)，但吃子方本身即攻击
-                # to 格，该条件恒为假——剪枝永不触发（死剪枝，与 v5.28
-                # _order 三十三轮修过的同款错误）。落子后测：to 格被
-                # 对方攻击（有守）且我方无其他子力支援，且吃子方子力
-                # 比被吃子高 150 以上，才跳过该吃子。
-                if VALP[piece] > VALP[cap] + 150 \
-                        and is_attacked(board, to, opp) \
-                        and not is_attacked(board, to, color):
-                    continue
                 val = -self.qsearch(board, opp, -beta, -alpha, ply + 1)
             finally:
                 board[frm] = piece; board[to] = cap
@@ -1155,13 +1025,7 @@ class Engine:
         big_r = sum(1 for p in board if p is not None and p in 'RNC')
         big_b = sum(1 for p in board if p is not None and p in 'rnc')
         completed = 0
-        # 第二十一轮预算保护：mate_scan 开且有限时，主搜索只用总时限的
-        # 72%，剩余 28% 专留 _root_select 复核（复核 deadline 仍是硬顶
-        # t_start+总时限）。主搜索吃满顶格会把复核饿死（#44 故障）。
-        main_budget = self.time_limit
-        if self.time_limit and self.mate_scan:
-            main_budget = self.time_limit * 0.72
-        self.deadline = t_start + main_budget if self.time_limit else None
+        self.deadline = _time() + self.time_limit if self.time_limit else None
         try:
             for d in range(1, self.depth + 1):
                 iter_t0 = _time()
@@ -1201,32 +1065,40 @@ class Engine:
                     now = _time()
                     if now > self.deadline:
                         break
-                    # 软停：下一层预计耗时（本层x2）超主搜索预算则不再
-                    # 开新层，省下注定超时丢弃的搜索时间（不改已完成层
-                    # 结果）；预算口径与 deadline 一致（复核预留后 72%）
+                    # 软停：下一层预计耗时（本层x2）超限则不再开新层，
+                    # 省下注定超时丢弃的搜索时间（不改已完成层结果）
                     if d >= 3 and d < self.depth and \
-                            (now - t_start) + (now - iter_t0) * 2.0 > main_budget:
+                            (now - t_start) + (now - iter_t0) * 2.0 > self.time_limit:
                         break
         except TimeoutError:
             pass
         finally:
             self.deadline = None
-        # v5.16 根选着层：mate_scan 改型（threat=2 硬否决、threat=1 只作
-        # 同分带次级键）+ 根同分平台全窗复核，统一在 _root_select 里选。
-        # （v5.15 旧式 50000/350 罚分重选已废：第十九轮实测罚分锁死坏手。）
+        # v5.15 ②根节点杀棋扫描：对搜索前列候选复核下一步被绝杀/仅一应着，
+        # 扣分后重选（探针：blk3#2 将步自陷类）
         scan_worst = None
-        root_stats = {}
         if self.mate_scan and self._root_scores:
-            bestm, best, root_stats = self._root_select(
-                board, color, h0, big_r, big_b, seen, completed, t_start)
-            scan_worst = root_stats['mate_scan_worst']
+            chosen = None
+            cands = sorted(self._root_scores, key=lambda x: -x[0])[:8]
+            for val, m in cands:
+                piece = board[m[0]]
+                cap = board[m[1]]
+                board[m[1]] = piece; board[m[0]] = None
+                try:
+                    w = self._mate_threat(board, color)
+                finally:
+                    board[m[0]] = piece; board[m[1]] = cap
+                pen = 50000 if w == 2 else (350 if w == 1 else 0)
+                if chosen is None or val - pen > chosen[0]:
+                    chosen = (val - pen, m, val, w)
+            if chosen is not None:
+                bestm, best, scan_worst = chosen[1], chosen[2], chosen[3]
         self.last_stats = {'completed_depth': completed, 'book': False,
                            'nodes': self.nodes,
                            'tt_size': (len(self.tt) if self.tt_mode == 'dict'
                                        else self.tt_count),
                            'mate_scan_worst': scan_worst,
                            'seconds': round(_time() - t_start, 3)}
-        self.last_stats.update(root_stats)
         return bestm, best
 
 def sq_to_uci(sq):

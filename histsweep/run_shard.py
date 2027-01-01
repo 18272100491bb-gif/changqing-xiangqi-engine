@@ -1,7 +1,7 @@
 import importlib.util, json, os, sys, time, hashlib
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-VERSIONS = ["engine_v514", "engine_v516r", "engine_v522", "engine_v528", "engine_v529"]
+VERSIONS = ["engine_v514", "engine_v515", "engine_v516r"]
 DEPTHS = [6, 8]
 TIME_CAP = 120
 
@@ -13,7 +13,7 @@ def load(path, name):
 
 def main():
     s = int(sys.argv[1])
-    recs = [json.loads(l) for l in open(os.path.join(BASE, "fens12.jsonl"))]
+    recs = [json.loads(l) for l in open(os.path.join(BASE, "fens72.jsonl"))]
     rec = recs[s]
     fen = rec["fen"]
     out = open(os.path.join(BASE, f"out-{s}.json"), "w")
