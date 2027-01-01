@@ -128,6 +128,10 @@ The repository cleanup is staged: [migration inventory and acceptance boundaries
 
 The repository retains successful and unsuccessful experiments so that the development history and evaluation decisions can be reviewed.
 
+## Minimal regression checks
+
+Run `python3 tests/ci_smoke.py` on Linux with GCC. It compiles the public pinned runtime, checks deterministic perft, terminal and TT paths, adjudication and the nextsp smoke. The two known frozen search defects are explicit expected failures, not passes; see [CI and expectations](docs/CI.md).
+
 ## License
 
 [MIT](LICENSE).
