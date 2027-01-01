@@ -70,7 +70,7 @@ python changqing.py --smoke
 python changqing.py
 ```
 
-The launcher uses the isolated `engine/` directory and verifies SHA-256 for the public pinned runtime files before loading. Use `--fen`, `--nodes`, `--depth`, or `--no-book` for explicit diagnostics, not competition ratings. The legacy root `cengine.py` API and implementation remain available unchanged; they are not mixed with the default launcher.
+The launcher uses the isolated `engine/` directory and verifies SHA-256 for the public pinned runtime files before loading. Use `--fen`, `--nodes`, `--depth`, or `--no-book` for explicit diagnostics, not competition ratings. `--smoke` and `--no-book` disable all three book flags (built-in red, deep red, deep black). CLI JSON distinguishes books enabled (`opening_book`) from a real book hit (`book_hit`) and reports actual `search_nodes`. The legacy root `cengine.py` API and implementation remain available unchanged; they are not mixed with the default launcher.
 
 ### Smoke-test the historical API on master
 
@@ -98,7 +98,7 @@ import cengine
 from pathlib import Path
 kwargs = json.loads(Path("match_manifest_h2h.json").read_text())["arms"]["NEW"]["kwargs"]
 # Fast smoke only: 1000 nodes, depth 2, no opening book.
-kwargs.update(depth=2, node_budget=1000, use_book=False)
+kwargs.update(depth=2, node_budget=1000, use_book=False, red_book=False, black_book=False)
 engine = cengine.Engine(**kwargs)
 board, turn = cengine.parse_fen(cengine.START_FEN)
 move, score = engine.best_move(board, turn, max_nodes=1000)

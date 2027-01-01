@@ -13,7 +13,7 @@ The workflow runs only on relevant pull request paths, uses one standard GitHub-
 - Initial-position C move-generation perft depths 0–2: 1, 44, 1,920. The first is the definition; 44 is independently enumerable (rook 4, knight 4, elephant 4, advisor 2, king 1, cannon 24, pawn 5). Depths 1 and 2 were cross-checked via a separate Pikafish dev 2023-03-05 UCI `position startpos` and `go perft 1` / `go perft 2` run; the output was 44 / 1,920. [Official Pikafish repository](https://github.com/official-pikafish/Pikafish). The CI itself only needs the small numerical fixtures, not an external executable or network.
 - Terminal checkmate and stalemate fixtures are synthetic, with no legal moves; both are losses under Xiangqi rules. Root API must return no move, score -100000. The checked recursive qsearch must return -99997 at ply 3. Cold mate scores at differing ply must reflect the true distance.
 - Adjudication uses the existing `test_adjudication.py` script; it is a script with assertions, not a unittest discovery suite.
-- A 1,000-node depth-2 book-disabled nextsp inference checks the default launcher and the exact pinned public runtime SHA-256; the independent public-pinned reference move/score was c0e2/120.
+- A 1,000-node depth-2 book-disabled nextsp inference checks the default launcher and the exact pinned public runtime SHA-256; the independent public-pinned reference move/score was c0e2/120. Separate legal red and black book positions require a real hit with books enabled (zero search nodes), and real search with both `--smoke` and `--no-book` (no book hit, positive search nodes). Neither check alters the pinned engine or manifest.
 
 ## Frozen expected failures / 冻结版已知缺口
 

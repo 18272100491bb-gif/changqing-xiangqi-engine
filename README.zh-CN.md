@@ -70,7 +70,7 @@ python changqing.py --smoke
 python changqing.py
 ```
 
-默认入口在独立的 `engine/` 目录启动原公开冻结版本，先核验源码和权重等文件 SHA-256，再运行。可用 `--fen`、`--nodes`、`--depth`、`--no-book` 做显式诊断覆盖；这些覆盖不是正式比赛成绩。旧根目录 `cengine.py` 保留原历史API和源码，不与新入口混用。
+默认入口在独立的 `engine/` 目录启动原公开冻结版本，先核验源码和权重等文件 SHA-256，再运行。可用 `--fen`、`--nodes`、`--depth`、`--no-book` 做显式诊断覆盖；这些覆盖不是正式比赛成绩。`--smoke` 与 `--no-book` 同时关闭三种开局库（红方内置、红方深库、黑方深库）。CLI JSON 的 `opening_book` 表示开局库开关，`book_hit` 表示实际命中，`search_nodes` 为实搜节点。旧根目录 `cengine.py` 保留原历史API和源码，不与新入口混用。
 
 ### 先跑通当前 master 的历史 API
 ```python
@@ -95,7 +95,7 @@ import cengine
 from pathlib import Path
 kwargs = json.loads(Path("match_manifest_h2h.json").read_text())["arms"]["NEW"]["kwargs"]
 # 冒烟只用 1000 节点、深度 2、禁用查书，不是参赛计分。
-kwargs.update(depth=2, node_budget=1000, use_book=False)
+kwargs.update(depth=2, node_budget=1000, use_book=False, red_book=False, black_book=False)
 engine = cengine.Engine(**kwargs)
 board, turn = cengine.parse_fen(cengine.START_FEN)
 move, score = engine.best_move(board, turn, max_nodes=1000)

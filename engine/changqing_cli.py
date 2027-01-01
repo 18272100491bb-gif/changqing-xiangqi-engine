@@ -38,14 +38,15 @@ def main():
     except (OSError, ValueError, KeyError) as exc:
         parser.exit(2, f"Cannot load public nextsp-s7 runtime: {exc}\n")
     if args.smoke:
-        kwargs.update(depth=2, node_budget=1000, use_book=False)
+        kwargs.update(depth=2, node_budget=1000)
     else:
         if args.nodes is not None:
             kwargs["node_budget"] = args.nodes
         if args.depth is not None:
             kwargs["depth"] = args.depth
-        if args.no_book:
-            kwargs["use_book"] = False
+    if args.no_book or args.smoke:
+        # The three flags are independent in the pinned C/Python runtime.
+        kwargs.update(use_book=False, red_book=False, black_book=False)
     # This script executes in the pinned runtime directory, isolated from the legacy
     # root import path by the launcher. The C loader builds its own shared library.
     import cengine
@@ -54,7 +55,15 @@ def main():
     move, score = engine.best_move(board, turn, max_nodes=kwargs["node_budget"])
     if move is not None and move not in cengine.legal_moves(board, turn):
         raise RuntimeError("Engine returned an illegal move")
-    print(json.dumps({"network": kwargs["nnue_weights"], "move": cengine.move_to_uci(move) if move is not None else None, "score": score, "node_budget": kwargs["node_budget"], "depth_limit": kwargs["depth"], "opening_book": kwargs["use_book"]}))
+    opening_book = any(kwargs[name] for name in ("use_book", "red_book", "black_book"))
+    book_hit = bool(engine.last_stats["book"])
+    if not opening_book and book_hit:
+        raise RuntimeError("Opening book hit despite all books being disabled")
+    print(json.dumps({"network": kwargs["nnue_weights"],
+                      "move": cengine.move_to_uci(move) if move is not None else None,
+                      "score": score, "node_budget": kwargs["node_budget"],
+                      "depth_limit": kwargs["depth"], "opening_book": opening_book,
+                      "book_hit": book_hit, "search_nodes": engine.last_stats["nodes"]}))
 
 if __name__ == "__main__":
     main()
