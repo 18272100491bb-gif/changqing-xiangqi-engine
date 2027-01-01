@@ -38,7 +38,7 @@ The selected network, `nextsp-s7-net.bin`, was tested against the previous candi
 
 The point estimate exceeded the pre-registered +15 Elo acceptance threshold; the confidence interval does not establish that the improvement is at least +15 Elo.
 
-**Interpretation:** The 2081.1 ladder rating belongs to cnball-s7. Nextsp-s7 has not undergone a separate ladder evaluation; its measured improvement is the head-to-head result above. Pikafish's UCI_Elo setting is not a human rating, and Changqing has not been calibrated against human players.
+**Interpretation:** The 2081.1 ladder rating belongs to cnball-s7. Do not assign that rating to nextsp-s7; the head-to-head above is the result retained in this public Round-44 report. The separate nextsp ladder manifest is linked below; a public final tally is not included in this snapshot. Pikafish's UCI_Elo setting is not a human rating, and Changqing has not been calibrated against human players.
 
 ## Round 44 selected network
 
@@ -60,26 +60,44 @@ Requirements: Python 3 and a C compiler. The loader builds the shared library on
 gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I .
 ```
 
-Usage:
+### Smoke-test the historical API on master
 
 ```python
 import cengine
-
-engine = cengine.Engine(
-    real_king=1,
-    futility=True,
-    fut_margin1=250,
-    fut_margin2=450,
-    fut_lmp1=-1,
-    fut_lmp2=-1,
-    fut_ex_pressure=0,
-    lmr2=True,
-)
+engine = cengine.Engine(depth=2, use_book=False, node_budget=1000)
 board, turn = cengine.parse_fen(cengine.START_FEN)
-move = engine.best_move(board, turn)
+move, score = engine.best_move(board, turn, max_nodes=1000)
+assert move in cengine.legal_moves(board, turn)
+print(cengine.move_to_uci(move), score)
 ```
 
-**Quick-start configuration vs benchmark configuration.** The example above uses the repository's default configuration (join15 network, v2 black book, at most 24 feature dimensions, no see_mode/q_mode). It is not the configuration used in the round-44 matches, and the default settings do not load the nextsp-s7 network. The round-44 competition configuration is recorded in `round44-nextnet/manifest-h2h.json` (NEW arm): nextsp-s7 network, v3 Black opening book, 24 threat features plus 30 offense features, see_mode=3, q_mode=5, and a 6,049,792-node search budget per move. The exact ladder parameters are recorded in the match manifest on the [ladder/r44-search-ladder2000](https://github.com/18272100491bb-gif/changqing-xiangqi-engine/tree/ladder/r44-search-ladder2000) branch. Search switches default to off in the code so that older versions reproduce their recorded behaviour exactly; the measured configuration enables them explicitly.
+This smoke test exercises the historical join15 configuration, not competition strength. The return value is a `(move, score)` tuple; terminal positions may return `(None, score)`.
+
+### Run the public frozen nextsp-s7 competition build
+
+The historical C core on master cannot load the full competition configuration. Use the public pinned commit in a detached worktree rather than mixing files from different revisions. From the repository root:
+
+```bash
+git worktree add --detach ../changqing-pinned 79ac014af2820b21e74e7fabcd63abe7d990607b
+cd ../changqing-pinned
+python - <<'PYCODE'
+import json
+import cengine
+from pathlib import Path
+kwargs = json.loads(Path("match_manifest_h2h.json").read_text())["arms"]["NEW"]["kwargs"]
+# Fast smoke only: 1000 nodes, depth 2, no opening book.
+kwargs.update(depth=2, node_budget=1000, use_book=False)
+engine = cengine.Engine(**kwargs)
+board, turn = cengine.parse_fen(cengine.START_FEN)
+move, score = engine.best_move(board, turn, max_nodes=1000)
+assert move in cengine.legal_moves(board, turn)
+print(cengine.move_to_uci(move), score)
+PYCODE
+```
+
+Competition uses the exact frozen manifest (6,049,792 nodes per move, v3 Black book, 24+30 dense features, `see_mode=3`, `q_mode=5`), not these smoke overrides. See the [pinned revision](https://github.com/18272100491bb-gif/changqing-xiangqi-engine/tree/79ac014af2820b21e74e7fabcd63abe7d990607b) for `pinned-lock.json` and `run_pinned.py`, and the [nextsp 1536-game ladder branch](https://github.com/18272100491bb-gif/changqing-xiangqi-engine/tree/ladder/r45-nextsp-ladder1536) for its manifest. The public repository is not a complete training dataset, evaluation artifact bundle, or dispatch environment.
+
+The repository cleanup is staged: [migration inventory and acceptance boundaries](docs/REPOSITORY_LAYOUT.md) documents proposed, not yet executed moves.
 
 ## Repository guide
 

@@ -2,7 +2,7 @@
 
 **English** | [简体中文](TRAINING.zh-CN.md)
 
-This document writes down, once and in full, how this engine was trained, how each step is implemented, and where every number comes from. The headline results live in the [README](README.md); this is the method and the ledger. The complete raw record for the final Round-44 network (nextsp-s7) is in `round44-nextnet/` — plan, data audit, training report, and the head-to-head tallies, stage by stage, all checkable.
+This document writes down, once and in full, how this engine was trained, how each step is implemented, and where every number comes from. The headline results live in the [README](README.md); this is the method and the ledger. The public Round-44 record is in `round44-nextnet/`: plan, audit summary, training report and head-to-head tallies. Several original inputs and scoring artifacts are not included in this checkout; see the reproducibility limitations in §8.
 
 ## 1. Overview: how one round turns
 
@@ -44,7 +44,7 @@ Dirty data makes everything downstream worthless. The audit script is `round44-n
 - **Split**: 145,695 training rows, 9,910 held out (contrast pairs and quiet positions held out separately). The holdout never enters training.
 - **Zero deletions**: the audit counts and reports (e.g. 245 extreme rows with |cp| > 1200 were kept as-is); it never quietly deletes rows to make the data look cleaner.
 
-Verdict: all checks passed, 0 rows deleted. The raw audit JSON and logs are in the training record (`selfplay-audit.json`, `prep-w11.log`).
+Verdict: all checks passed, 0 rows deleted. The historical record refers to `selfplay-audit.json` and `prep-w11.log`; those raw files are not present in this public checkout. The closeout reports 1,244 holdout contrast pairs + 7,422 quiet rows (= 9,910 rows); the training report labels the scored contrast exam as 1,234 pairs. Keep both denominators separately, not as interchangeable counts. The exact ten-pair difference cannot be established without the original scoring input/metadata and analyzer outputs.
 
 ## 5. Network architecture and training recipe
 
@@ -73,7 +73,7 @@ Exam gains are not playing strength. Only games decide.
 
 ### Ladder (the crash check)
 
-The winner then played 384 games against the Pikafish 2000 rung: **2081.1, 95% CI [2049.5, 2112.6]** (Red 2110.3 / Black 2052.9). Same protocol as always: Pikafish pinned to 120,000 nodes per move, never clock-limited — under a clock, Pikafish on a slow machine measured roughly 100 points weaker; that is not noise, that is a different opponent. The ladder only answers "consistent with the head-to-head, or not"; no extra games are bought for it.
+The preceding cnball-s7 configuration played 384 games against the Pikafish 2000 rung: **2081.1, 95% CI [2049.5, 2112.6]** (Red 2110.3 / Black 2052.9). Same protocol as always: Pikafish pinned to 120,000 nodes per move, never clock-limited — under a clock, Pikafish on a slow machine measured roughly 100 points weaker; that is not noise, that is a different opponent. The ladder only answers "consistent with the head-to-head, or not"; no extra games are bought for it.
 
 For reference, the previous configuration measured 2018.5 [2006.6, 2030.3] over 2,560 games under the identical protocol. The two numbers are different configurations at different sample sizes and are not subtracted to claim a gain; the gain is the head-to-head's +16.7 and the paired comparisons.
 
@@ -81,13 +81,14 @@ For reference, the previous configuration measured 2018.5 [2006.6, 2030.3] over 
 
 - **Current strongest**: `nextsp-s7-net.bin` (398,260 bytes, sha256 `9e519c21…c67`), now in this repository's root.
 - **Self-play ledger**: the training corpus was 8,800 games / 155,605 rows, fully used. After the win, a further 7,200 games / 126,784 rows were collected for the next iteration; collection finished and the data is archived, unused — the textbook for the next network is ready whenever the project restarts.
-- **Shutdown**: on 2026-12-25 the project was stopped and archived as planned, and the effort moved elsewhere. This repository is the archive: code, data specs, and every round's reports and ledgers. The built-in opponent in the Xiangqi space is still the Round-44 engine and plays normally.
+- **Historical checkpoint**: the project was paused and archived on 2026-12-25. The public restart/pinned branch is a separate frozen competition revision; see the README for the exact commit and manifest. The archive is not proof that every later experiment or deployment is included.
 - **Not done**: human calibration for amateur levels 1–9 has not started. Every rating here is an engine rating against Pikafish, not a human rating; until real players calibrate it, this engine carries no amateur grade.
 
 ## 8. Reproducing / continuing the training
 
-1. Building the engine: see "If you want to run it" in the README.
+1. Building the engine: see [Building and running](README.md#building-and-running), including the separate pinned nextsp smoke.
 2. Data pipeline: `round44-nextnet/prep_selfplay.py` (audit + features); input is a self-play `dataset.jsonl.gz`; the spec is §3 above.
 3. Training: `round44-nextnet/train_nextnet.py`; recipe and dosage in §5; the candidate seed is fixed at 7.
 4. Acceptance: `round44-nextnet/manifest-h2h.json` holds the thresholds verbatim, `openings-h2h.json` is the opening set, `final-2000-tally.json` is the final stage-by-stage tally.
-5. Dispatch discipline: every cloud match / labelling / training job is registered, ticket-checked, deduplicated, and kept from piling into one pool — `dispatch.py` in this repo is that gate, and the accidents that built it are on record.
+5. Dispatch discipline: every cloud match / labelling / training job is registered, ticket-checked, and deduplicated. The public pinned revision contains `dispatch_guard.py`; `dispatch.py` is referenced by historical records but not present here.
+6. **Reproduction limits**: `pool_spec.py`, `cnb-features.npz`, `selfplay-features.npz`, `initiative-X.npz`, the earlier feature bundles, `spho-meta.json`, original scoring scripts/results/predictions and audit logs are not present in this checkout. These are required for a complete training/exam reproduction; do not fabricate replacements. See [inventory](docs/REPOSITORY_LAYOUT.md).

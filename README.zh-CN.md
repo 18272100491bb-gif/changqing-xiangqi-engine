@@ -38,7 +38,7 @@
 
 点估计超过了赛前预设的 +15 Elo 验收线，但置信区间并不能证明实际提升至少为 +15 Elo。
 
-**成绩口径说明：** 2081.1 分属于 cnball-s7；nextsp-s7 尚未进行单独天梯测试，其已测成绩仅为上述头对头对局。皮卡鱼 UCI_Elo 2000 是软件设置档位，不等同于真人棋力。本引擎尚未完成人类棋手棋力校准，不标注业余等级。
+**成绩口径说明：** 2081.1 分属于 cnball-s7；不能把这一分数归给 nextsp-s7；上述头对头结果是本公开第 44 轮报告所保留的实测记录。nextsp 单独天梯的清单链接见下文，本快照尚无该场公开最终汇总。皮卡鱼 UCI_Elo 2000 是软件设置档位，不等同于真人棋力。本引擎尚未完成人类棋手棋力校准，不标注业余等级。
 
 ## 第 44 轮入选网络
 
@@ -60,26 +60,41 @@
 gcc -O3 -shared -fPIC -o _csearch.so csearch.c eval_c.c -I .
 ```
 
-用法：
-
+### 先跑通当前 master 的历史 API
 ```python
 import cengine
-
-engine = cengine.Engine(
-    real_king=1,
-    futility=True,
-    fut_margin1=250,
-    fut_margin2=450,
-    fut_lmp1=-1,
-    fut_lmp2=-1,
-    fut_ex_pressure=0,
-    lmr2=True,
-)
+engine = cengine.Engine(depth=2, use_book=False, node_budget=1000)
 board, turn = cengine.parse_fen(cengine.START_FEN)
-move = engine.best_move(board, turn)
+move, score = engine.best_move(board, turn, max_nodes=1000)
+assert move in cengine.legal_moves(board, turn)
+print(cengine.move_to_uci(move), score)
+```
+该快速冒烟仅验证旧 API 和 join15 权重能运行，不代表比赛棋力。终局可能返回 `(None, score)`；正常返回值是 `(move, score)` 二元组。
+
+### 运行已公开的 nextsp-s7 冻结参赛构建
+当前 master 的旧 C 核心不能直接加载完整的参赛配置。使用隔离工作树检出已公开的 `79ac014af2820b21e74e7fabcd63abe7d990607b`，而不是从不同版本拼凑文件（以下命令在仓库根目录运行）：
+
+```bash
+git worktree add --detach ../changqing-pinned 79ac014af2820b21e74e7fabcd63abe7d990607b
+cd ../changqing-pinned
+python - <<'PYCODE'
+import json
+import cengine
+from pathlib import Path
+kwargs = json.loads(Path("match_manifest_h2h.json").read_text())["arms"]["NEW"]["kwargs"]
+# 冒烟只用 1000 节点、深度 2、禁用查书，不是参赛计分。
+kwargs.update(depth=2, node_budget=1000, use_book=False)
+engine = cengine.Engine(**kwargs)
+board, turn = cengine.parse_fen(cengine.START_FEN)
+move, score = engine.best_move(board, turn, max_nodes=1000)
+assert move in cengine.legal_moves(board, turn)
+print(cengine.move_to_uci(move), score)
+PYCODE
 ```
 
-**快速运行与实测配置的区别：** 上面的示例用的是仓库默认配置（join15 网络、v2 黑方书、至多 24 维特征、无 see_mode/q_mode），不是第 44 轮比赛用的配置，默认设置也加载不了 nextsp-s7 网络。第 44 轮比赛配置记录在 `round44-nextnet/manifest-h2h.json`（NEW 实验组）：nextsp-s7 网络、v3 黑方开局库、24 维威胁特征加 30 维进攻特征、see_mode=3、q_mode=5、每步 6,049,792 节点搜索预算。天梯比赛使用的确切参数记录在 [ladder/r44-search-ladder2000](https://github.com/18272100491bb-gif/changqing-xiangqi-engine/tree/ladder/r44-search-ladder2000) 分支的比赛清单里。搜索开关在代码里默认关闭，以保证旧版本能逐位复现其记录行为；实测配置是显式打开的。
+正式比赛使用冻结构建和清单原参数（含 6,049,792 节点、v3 黑方书、24+30 稠密特征、`see_mode=3`、`q_mode=5`），而非上面的快速冒烟。原参赛验身请见 [固定构建](https://github.com/18272100491bb-gif/changqing-xiangqi-engine/tree/79ac014af2820b21e74e7fabcd63abe7d990607b) 的 `pinned-lock.json` 与 `run_pinned.py`；1536 局 nextsp 天梯清单见 [对应分支](https://github.com/18272100491bb-gif/changqing-xiangqi-engine/tree/ladder/r45-nextsp-ladder1536)。本仓库的公开记录尚不等同于完整训练数据包、评估产物与外部调度环境。
+
+本次仓库规整分阶段进行；[迁移清单与验收边界](docs/REPOSITORY_LAYOUT.md) 记录尚未实施的移动计划。
 
 ## 仓库导览
 
