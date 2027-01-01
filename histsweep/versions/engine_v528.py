@@ -1,0 +1,1569 @@
+#!/usr/bin/env python3
+"""v5.28 (round33 step3.5) = v5.27b + NMP 防护（连空禁止/残局禁用）+ persistent TT（代际老化，默认开）。
+v5.27b (round33 step3.4 修正) = v5.27 去掉 val>=beta 的全深验证重搜（实测该验证令固定深度节点 +7.3%，吃掉全部 LMR 收益；fail-high 重搜保留 PVS 原义：alpha<val<beta 全窗重搜）。
+v5.27 (round33 step3.4) = v5.26 + 防护版 LMR（i>=4、防护名单、fail-high 全深验证）。
+v5.26 (round33 step3.2) = v5.26a + 排序强化单项（_order 亏交换吃子降分，同 v5.25 已验逻辑）。
+v5.26a (round33 基线回退重铸) = v5.16r 评估逐字 + v5.24 的 step3.1
+惰性搜索层（search/qsearch/_legal_one 与 engine_v524 逐字一致，
+evaluate 与 engine_v516r 逐字一致，AST 拼接核验过）。背景：step1
+大样本 pooled 对照 v5.23 76.50% vs v5.16r 76.75%，未达预注册的
+"不回退"线，基线维持 v5.16r，提速栈改铸到 v5.16r 基底。
+v5.24 (round33 step3.1) = v5.23 + 纯速度步：搜索/静态搜索改惰性
+着法生成+惰性合法性（伪合法全量同键排序、合法性轮到才验、qsearch
+吃子与应将同理），语义与 v5.23 逐项等价，验证标准 = 普查套件
+nodes/val/best 全等 + NPS 对比。评估与根选着逐字未动。
+v5.23 (round32) = v5.16r + 评估删三项静态危险罚（kthreat 帅中路受威胁
+-100/200、hang 悬子 30% 子力、palace_mid 残局中路 -170）。依据：7272 局面
+Pikafish depth16/20 离线校准——三项残差相关最负（-0.172/-0.186/-0.206）、
+逐项消融与分半泛化均改善、三项全删 Pearson 0.743->0.765、校准 MAE
+360.5->341.7。搜索/根选着与 v5.16r 逐字一致。
+v5.16r (round28 ablation A control) = v5.16 final + search() check-extension ply cap fix ONLY.
+v5.16 = v5.15 + 第十九轮复盘/深度探针结论的根选着层三项（评估一字未动）：
+①mate_scan 改型：threat=2 维持硬否决；threat=1 取消 350 罚分，降为同分带
+（≤10cp）内的次级排序键（同分优先 threat 低者）——依据：threat=1 罚分在同分
+平台上锁死正招、放行静步毒着（关扫描翻转率 84-87% vs 开扫描 60%）；
+②根同分平台打破：与最高分差距 ≤10cp 的候选组全窗重搜取精确分（同深度），
+仍同分（组≤4）再 +1 深度重搜——治同分平台盲选（14 条 tie-flip、#22/#39 型）；
+③基线 depth5→6、单步时限 4s→6s（depth7 实测无增益不上）。
+第二十一轮预算保护（第二十轮探针 #44 故障：主搜索吃满 6.0s 顶格，复核与
+主搜索共用同一 deadline，复核组 6 个只跑完 4 个被截断，半成品精确分打乱
+顺序、坏手登顶）：mate_scan 开时主搜索 deadline 提前到总时限的 72%，
+剩余 28% 专留复核，复核 deadline 仍为硬顶 t_start+总时限；复核（含 +1
+深度深挖）任一步超时则整组精确分作废、回退 scout 排序——半成品精确分
+不许混入排序。评估与 mate_scan 改型逐字未动，总口径仍 depth6/6s。
+v5.15 = v5.14 + 第十五轮复盘清单逐项探针后保留的改动（逐项可消融，
+开关见 _AB/_NEW 与 Engine(tt_mode/mate_scan)）：
+①去泡沫二期：bench_v515 校准定位的第二泡沫源单项（结果见报告第十六轮）；
+②防杀盲：根节点杀棋威胁扫描（mate_scan，探针局 blk3#2/blk3#31/blk2#44）；
+③马/象位置项（_NEW 'deepknight'）；④吃子回扣（_NEW 'caprebate'）；
+⑤TT 定长化（tt_mode='flat'，设计 v515-tt-design-2026-12-15.md）。
+v5.14 = v5.13 + 评估去泡沫单项：删九宫安全块三重计数（守子 g*70 与缺守 missing^2*80 双重计数、压宫 pr^2*65+pr*missing*50 平方放大、无仕 -180 三重计数）；仕象子力值/帅受威胁罚/逃逸格/残局中路罚保留，搜索同 v5.13。依据：78局复盘6781局面离线校准（bench_v514_defoam.py），与Pikafish depth16评估 Pearson 0.195->0.591、校准MAE 337->279、自评均值泡沫+2002->+643。Q13 病灶=贪攻有评估依据：压宫平方项奖励孤子深入。
+v5.13 = v5.8 基线（评估一字不改）+ 搜索层单项：qsearch 被将军时
+禁止 stand-pat、生成全部应将着（无应着判绝杀分）。依据 Q13 复盘：
+78 局大漏手大量一手走到 mate 分，旧 qsearch 被将仍可 stand-pat 且
+只看吃子，叶节点看不见绝杀/困毙威胁（将军延伸只在 depth==0 入口，
+qsearch 递归层无此保护）。逐项可消融：与 v5.8 唯一差异即此。
+v5.8 = v5.6 基线 + 第七轮验证有效的帅步项 + 仕象早动管束（棋理Q1/Q4）
+原 v5.6 = v5.4 基线（时限4s、防重复罚400）+ 提速 + 自建小开局库。
+提速（不改评估语义，评估公式与 v5.4 逐项一致）：
+预置着法/射线/马腿表、evaluate 单趟收集子力+攻击图一次算清悬子、
+Zobrist 增量哈希作置换表键、qsearch 只生成吃子着、TT 先探后生成着法、
+has_legal_move 早退判绝杀。目标 depth5 在 4s 时限内打实。
+开局库：自建通用开局线（中炮对屏风马/反宫马/顺炮/列炮/飞象/士角炮/
+卒底炮、兵三/兵七进一等），只借鉴通用开局思路，未复制他人代码/数据。
+复刻棋王档思路的 Python 象棋引擎：alpha-beta + 评估。
+评估项：子力、位置、九宫安全、马活跃度、贪吃惩罚、组合进攻、
+帅不进中宫、象不堵车路、优势压迫。
+坐标：x=0..8（左到右），y=0..9（上黑方底线到下红方底线）。
+红大写、黑小写：R车 N马 B象/相 A士/仕 K将/帅 C炮 P卒/兵。
+UCI 坐标：file a-i 对应 x0-8，rank 0-9 对应 y9-y0（红方视角底线为0）。
+"""
+import sys, time, random, os
+from array import array as _array
+
+# v5.15 探针开关：_AB=被消融（关闭）的 v5.14 评估项组；_NEW=启用的新项组。
+# 默认全关/全开与最终定版一致；探针脚本用环境变量切换做单项消融。
+_AB = frozenset(x for x in os.environ.get('EVAL_ABLATE', '').split(',') if x)
+_NEW = frozenset(x for x in os.environ.get('EVAL_NEW',
+    '').split(',') if x)
+# 定版（第十六轮探针结论）：③deepknight、④caprebate 探针均未过，默认全关；
+# ①去泡沫二期消融未定位到单一泡沫源项，评估与 v5.14 完全一致；
+# 保留项 = ②mate_scan（Engine 默认开）+ ⑤flat TT（Engine 默认）。
+
+START_FEN = "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+# v5.2 子力重标：车≈双马/马炮，兵过河渐涨（原车600/兵60 换子判断失真）
+VAL = {'R': 900, 'N': 450, 'C': 450, 'P': 100, 'B': 200, 'A': 200, 'K': 100000}
+INF = 10 ** 9
+
+# ---------- v5.6 预置表 ----------
+RED = frozenset('RNBAKCP')
+TYPE = {p: p.upper() for p in 'rnbakcpRNBAKCP'}
+VALP = {p: VAL[p.upper()] for p in 'rnbakcpRNBAKCP'}
+BIG = frozenset('RNCrnc')
+SQ_X = [i % 9 for i in range(90)]
+SQ_Y = [i // 9 for i in range(90)]
+RAYS = []
+KNIGHT_DEST = []
+KNIGHT_ATTACKERS = [[] for _ in range(90)]
+BISHOP_DEST = {'r': [], 'b': []}
+ADVISOR_DEST = {'r': [], 'b': []}
+KING_DEST = {'r': [], 'b': []}
+PAWN_DEST = {'r': [], 'b': []}
+for _i in range(90):
+    _x, _y = _i % 9, _i // 9
+    _rays = []
+    for _dx, _dy in ((1,0),(-1,0),(0,1),(0,-1)):
+        _ray, _nx, _ny = [], _x+_dx, _y+_dy
+        while 0 <= _nx < 9 and 0 <= _ny < 10:
+            _ray.append(_ny*9+_nx); _nx += _dx; _ny += _dy
+        _rays.append(tuple(_ray))
+    RAYS.append(tuple(_rays))
+    _kd = []
+    for _dx,_dy,_lx,_ly in ((1,-2,0,-1),(-1,-2,0,-1),(1,2,0,1),(-1,2,0,1),
+                             (2,-1,1,0),(2,1,1,0),(-2,-1,-1,0),(-2,1,-1,0)):
+        if 0 <= _x+_dx < 9 and 0 <= _y+_dy < 10 and 0 <= _x+_lx < 9 and 0 <= _y+_ly < 10:
+            _kd.append(((_y+_dy)*9+_x+_dx, (_y+_ly)*9+_x+_lx))
+    KNIGHT_DEST.append(tuple(_kd))
+    for _dest, _leg in _kd:
+        KNIGHT_ATTACKERS[_dest].append((_i, _leg))
+    for _c in ('r','b'):
+        _bd = []
+        for _dx,_dy in ((2,2),(2,-2),(-2,2),(-2,-2)):
+            _nx,_ny = _x+_dx,_y+_dy
+            if 0 <= _nx < 9 and 0 <= _ny < 10 and ((_ny>=5) if _c=='r' else (_ny<=4)):
+                _bd.append((_ny*9+_nx, (_y+_dy//2)*9+_x+_dx//2))
+        BISHOP_DEST[_c].append(tuple(_bd))
+        ADVISOR_DEST[_c].append(tuple((_y+_dy)*9+_x+_dx for _dx,_dy in ((1,1),(1,-1),(-1,1),(-1,-1))
+            if 3 <= _x+_dx <= 5 and ((7<=_y+_dy<=9) if _c=='r' else (0<=_y+_dy<=2))))
+        KING_DEST[_c].append(tuple((_y+_dy)*9+_x+_dx for _dx,_dy in ((1,0),(-1,0),(0,1),(0,-1))
+            if 3 <= _x+_dx <= 5 and ((7<=_y+_dy<=9) if _c=='r' else (0<=_y+_dy<=2))))
+        _fwd = -1 if _c=='r' else 1
+        _pd = []
+        if 0 <= _y+_fwd < 10:
+            _pd.append((_y+_fwd)*9+_x)
+        if (_y<=4 if _c=='r' else _y>=5):
+            if _x>0: _pd.append(_y*9+_x-1)
+            if _x<8: _pd.append(_y*9+_x+1)
+        PAWN_DEST[_c].append(tuple(_pd))
+KNIGHT_ATTACKERS = [tuple(v) for v in KNIGHT_ATTACKERS]
+_rng = random.Random(20261215)
+ZOBRIST = {p: [_rng.getrandbits(64) for _ in range(90)] for p in 'rnbakcpRNBAKCP'}
+ZOBRIST_SIDE = _rng.getrandbits(64)
+
+# ---------- 等语义提速预置表（只把原公式的静态部分预计算，权重/条件不变） ----------
+_time = time.time
+SQ_XY = tuple((i % 9, i // 9) for i in range(90))
+BISHOP_DEST_R, BISHOP_DEST_B = BISHOP_DEST['r'], BISHOP_DEST['b']
+ADVISOR_DEST_R, ADVISOR_DEST_B = ADVISOR_DEST['r'], ADVISOR_DEST['b']
+KING_DEST_R, KING_DEST_B = KING_DEST['r'], KING_DEST['b']
+PAWN_DEST_R, PAWN_DEST_B = PAWN_DEST['r'], PAWN_DEST['b']
+# PAWN_ATTACKERS[by][sq] = 能攻击 sq 的 by 方兵所在格（同 is_attacked 兵逻辑）
+PAWN_ATTACKERS = {'r': [], 'b': []}
+for _i in range(90):
+    _x, _y = _i % 9, _i // 9
+    for _c in ('r', 'b'):
+        _src = []
+        _byy = _y + 1 if _c == 'r' else _y - 1
+        if 0 <= _byy < 10:
+            _src.append(_byy * 9 + _x)
+        if (_y <= 4 if _c == 'r' else _y >= 5):
+            if _x > 0:
+                _src.append(_i - 1)
+            if _x < 8:
+                _src.append(_i + 1)
+        PAWN_ATTACKERS[_c].append(tuple(_src))
+PAWN_ATTACKERS_R, PAWN_ATTACKERS_B = PAWN_ATTACKERS['r'], PAWN_ATTACKERS['b']
+# FAR_FROM_KING[kp][sq]: sq 与帅不同行不同列且不贴帅；OFF_LINE[kp][sq]: 不同行不同列
+FAR_FROM_KING = []
+OFF_LINE = []
+for _kp in range(90):
+    _kx, _ky = _kp % 9, _kp // 9
+    FAR_FROM_KING.append(bytes(
+        1 if (i % 9 != _kx and i // 9 != _ky
+              and not (abs(i % 9 - _kx) <= 1 and abs(i // 9 - _ky) <= 1)) else 0
+        for i in range(90)))
+    OFF_LINE.append(bytes(
+        1 if (i % 9 != _kx and i // 9 != _ky) else 0 for i in range(90)))
+# evaluate 静态分/动态项系数表：_BASE[p][i] 含子力+无条件位置分；
+# 其余表只编码原条件里与局面无关的部分，动态条件（opening/threat/support/
+# total_big/mob/堵车）仍在 evaluate 里按原公式判断。
+_BASE, _C_PEN, _R_CORNER = {}, {}, {}
+_B_EARLY, _B_BLOCK, _A_BONUS, _A_EARLY, _K_HOME, _K_ADV = {}, {}, {}, {}, {}, {}
+_HANG_PEN = {p: VALP[p] * 3 // 10 for p in 'RNCrnc'}
+_CAPREBATE = {'R': 70, 'N': 50, 'C': 50, 'r': 70, 'n': 50, 'c': 50}
+for _p in 'rnbakcpRNBAKCP':
+    _red = _p in 'RNBAKCP'
+    _t = TYPE[_p]
+    _base, _cpen, _rcorner = [], [], []
+    _bearly, _bblock, _abonus, _aearly, _khome, _kadv = [], [], [], [], [], []
+    for _i in range(90):
+        _x, _y = _i % 9, _i // 9
+        _v = VAL[_t]
+        _cp = _rc = _be = _ae = _kh = 0
+        _bb, _ab, _ka = -1, 0, 0
+        if _t == 'P':
+            if (_y <= 4 if _red else _y >= 5):
+                _adv = (4 - _y) if _red else (_y - 5)
+                _v += 60 + _adv * 30 + (4 - abs(_x - 4)) * 8
+            elif _x == 4:
+                _v += 15
+        elif _t == 'N':
+            _v += (4 - abs(_x - 4)) * 10
+            if (_y <= 4 if _red else _y >= 5):
+                _v += 55
+        elif _t == 'C':
+            _v += (4 - abs(_x - 4)) * 7
+            if _x == 4:
+                _v += 25
+            if _x in (0, 8):
+                _v -= 45
+            if (_y <= 4 if _red else _y >= 5):
+                _cp = 120 if (_y <= 2 if _red else _y >= 7) else 70
+        elif _t == 'R':
+            _v += (4 - abs(_x - 4)) * 5
+            if (_y <= 4 if _red else _y >= 5):
+                _v += 40
+            _rc = 1 if (_x in (0, 8)
+                        and _y == (9 if _red else 0)) else 0
+        elif _t == 'B':
+            _center = _x == 4 and _y == (7 if _red else 2)
+            if _center:
+                _v += 60
+            _home_b = _x in (2, 6) and _y == (9 if _red else 0)
+            _be = 0 if (_home_b or _center) else 1
+            if _x in (0, 8) or (_x in (2, 6)
+                                and _y == (9 if _red else 0)):
+                _bb = (81 if _red else 0) if _x <= 2 else (89 if _red else 8)
+        elif _t == 'A':
+            _cy = 8 if _red else 1
+            _hy = 9 if _red else 0
+            _ab = 90 if (_x == 4 and _y == _cy) else (40 if _y != _hy else 0)
+            _ae = 0 if (_x in (3, 5) and _y == _hy) else 1
+        elif _t == 'K':
+            _kh = 1 if (_x == 4 and _y == (9 if _red else 0)) else 0
+            _ka = ((9 - _y) if _red else _y) * 45 + (35 if _x == 4 else 0)
+        _base.append(_v); _cpen.append(_cp); _rcorner.append(_rc)
+        _bearly.append(_be); _bblock.append(_bb); _abonus.append(_ab)
+        _aearly.append(_ae); _khome.append(_kh); _kadv.append(_ka)
+    _BASE[_p] = tuple(_base); _C_PEN[_p] = tuple(_cpen)
+    _R_CORNER[_p] = bytes(_rcorner); _B_EARLY[_p] = bytes(_bearly)
+    _B_BLOCK[_p] = tuple(_bblock); _A_BONUS[_p] = tuple(_abonus)
+    _A_EARLY[_p] = bytes(_aearly); _K_HOME[_p] = bytes(_khome)
+    _K_ADV[_p] = tuple(_kadv)
+
+def zobrist(board, color):
+    h = ZOBRIST_SIDE if color == 'b' else 0
+    for i, p in enumerate(board):
+        if p is not None:
+            h ^= ZOBRIST[p][i]
+    return h
+
+def parse_fen(fen):
+    parts = fen.split()
+    rows = parts[0].split('/')
+    board = [None] * 90
+    for y, row in enumerate(rows):
+        x = 0
+        for ch in row:
+            if ch.isdigit():
+                x += int(ch)
+            else:
+                board[y * 9 + x] = ch
+                x += 1
+    turn = 'r' if len(parts) < 2 or parts[1] == 'w' else 'b'
+    return board, turn
+
+def to_fen(board, turn):
+    rows = []
+    for y in range(10):
+        row, empty = '', 0
+        for x in range(9):
+            p = board[y * 9 + x]
+            if p is None:
+                empty += 1
+            else:
+                if empty:
+                    row += str(empty); empty = 0
+                row += p
+        if empty:
+            row += str(empty)
+        rows.append(row)
+    return '/'.join(rows) + (' w' if turn == 'r' else ' b')
+
+def color_of(p):
+    return 'r' if p.isupper() else 'b'
+
+def in_palace(x, y, color):
+    if x < 3 or x > 5:
+        return False
+    return (7 <= y <= 9) if color == 'r' else (0 <= y <= 2)
+
+def own_half(y, color):
+    return y >= 5 if color == 'r' else y <= 4
+
+def pseudo_moves(board, color, captures_only=False):
+    moves = []
+    append = moves.append
+    rays = RAYS
+    knight_dest = KNIGHT_DEST
+    if color == 'r':
+        own, enemy = 'RNBAKCP', 'rnbakcp'
+        bishop_dest, advisor_dest = BISHOP_DEST_R, ADVISOR_DEST_R
+        king_dest, pawn_dest = KING_DEST_R, PAWN_DEST_R
+    else:
+        own, enemy = 'rnbakcp', 'RNBAKCP'
+        bishop_dest, advisor_dest = BISHOP_DEST_B, ADVISOR_DEST_B
+        king_dest, pawn_dest = KING_DEST_B, PAWN_DEST_B
+    for i, p in enumerate(board):
+        if p is None or p not in own:
+            continue
+        if p in 'Rr':
+            for ray in rays[i]:
+                for to in ray:
+                    q = board[to]
+                    if q is None:
+                        if not captures_only:
+                            append((i, to))
+                    else:
+                        if q in enemy:
+                            append((i, to))
+                        break
+        elif p in 'Cc':
+            for ray in rays[i]:
+                screen = False
+                for to in ray:
+                    q = board[to]
+                    if not screen:
+                        if q is None:
+                            if not captures_only:
+                                append((i, to))
+                        else:
+                            screen = True
+                    elif q is not None:
+                        if q in enemy:
+                            append((i, to))
+                        break
+        elif p in 'Nn':
+            for to, leg in knight_dest[i]:
+                if board[leg] is None:
+                    q = board[to]
+                    if q is None:
+                        if not captures_only:
+                            append((i, to))
+                    elif q in enemy:
+                        append((i, to))
+        elif p in 'Bb':
+            for to, eye in bishop_dest[i]:
+                if board[eye] is None:
+                    q = board[to]
+                    if q is None:
+                        if not captures_only:
+                            append((i, to))
+                    elif q in enemy:
+                        append((i, to))
+        elif p in 'Aa':
+            for to in advisor_dest[i]:
+                q = board[to]
+                if q is None:
+                    if not captures_only:
+                        append((i, to))
+                elif q in enemy:
+                    append((i, to))
+        elif p in 'Kk':
+            for to in king_dest[i]:
+                q = board[to]
+                if q is None:
+                    if not captures_only:
+                        append((i, to))
+                elif q in enemy:
+                    append((i, to))
+        else:  # P/p
+            for to in pawn_dest[i]:
+                q = board[to]
+                if q is None:
+                    if not captures_only:
+                        append((i, to))
+                elif q in enemy:
+                    append((i, to))
+    return moves
+
+def king_pos(board, color):
+    try:
+        return board.index('K' if color == 'r' else 'k')
+    except ValueError:
+        return -1
+
+def is_attacked(board, sq, by):
+    """sq 是否被 by 方攻击（含飞将）。语义与 v5.4 一致（不含仕象攻击）。"""
+    if by == 'r':
+        rook, king, cannon, horse, pawn = 'R', 'K', 'C', 'N', 'P'
+        pawn_src = PAWN_ATTACKERS_R[sq]
+    else:
+        rook, king, cannon, horse, pawn = 'r', 'k', 'c', 'n', 'p'
+        pawn_src = PAWN_ATTACKERS_B[sq]
+    for ray in RAYS[sq]:
+        screens = 0
+        for to in ray:
+            q = board[to]
+            if q is not None:
+                if screens == 0:
+                    if q == rook or q == king:
+                        return True
+                    screens = 1
+                else:
+                    if q == cannon:
+                        return True
+                    break
+    for hsq, leg in KNIGHT_ATTACKERS[sq]:
+        if board[hsq] == horse and board[leg] is None:
+            return True
+    for psq in pawn_src:
+        if board[psq] == pawn:
+            return True
+    return False
+
+def _legal_filter(board, color, cand, checked=None):
+    opp = 'b' if color == 'r' else 'r'
+    try:
+        kp = board.index('K' if color == 'r' else 'k')
+    except ValueError:
+        return []
+    if checked is None:
+        checked = is_attacked(board, kp, opp)
+    res = []
+    append = res.append
+    far = FAR_FROM_KING[kp]
+    off = OFF_LINE[kp]
+    attacked = is_attacked
+    for frm, to in cand:
+        captured = board[to]
+        if captured is not None and captured in 'Kk':
+            continue
+        if not checked and frm != kp and far[frm] and off[to]:
+            append((frm, to))
+            continue
+        board[to] = board[frm]; board[frm] = None
+        nkp = to if frm == kp else kp
+        if not attacked(board, nkp, opp):
+            append((frm, to))
+        board[frm] = board[to]; board[to] = captured
+    return res
+
+def _legal_one(board, color, frm, to, checked, kp):
+    """v5.24 单步合法性：与 _legal_filter 对单个候选的判定逐项同语义
+    （吃将非法；未被将且 frm 远离将位、to 不在将线 → 快速合法；
+    否则做/撤销验将）。供搜索内惰性合法性使用：截断后未轮到的着法
+    永不付验将成本。checked 必须为具体 bool，kp 为本方将位。"""
+    captured = board[to]
+    if captured is not None and captured in 'Kk':
+        return False
+    if not checked and frm != kp and FAR_FROM_KING[kp][frm] \
+            and OFF_LINE[kp][to]:
+        return True
+    opp = 'b' if color == 'r' else 'r'
+    board[to] = board[frm]; board[frm] = None
+    nkp = to if frm == kp else kp
+    ok = not is_attacked(board, nkp, opp)
+    board[frm] = board[to]; board[to] = captured
+    return ok
+
+
+def legal_moves(board, color, checked=None):
+    return _legal_filter(board, color, pseudo_moves(board, color), checked)
+
+def legal_captures(board, color, checked=None):
+    return _legal_filter(board, color, pseudo_moves(board, color, True), checked)
+
+def has_legal_move(board, color, checked=None):
+    opp = 'b' if color == 'r' else 'r'
+    try:
+        kp = board.index('K' if color == 'r' else 'k')
+    except ValueError:
+        return False
+    if checked is None:
+        checked = is_attacked(board, kp, opp)
+    far = FAR_FROM_KING[kp]
+    off = OFF_LINE[kp]
+    attacked = is_attacked
+    for frm, to in pseudo_moves(board, color):
+        captured = board[to]
+        if captured is not None and captured in 'Kk':
+            continue
+        if not checked and frm != kp and far[frm] and off[to]:
+            return True
+        board[to] = board[frm]; board[frm] = None
+        nkp = to if frm == kp else kp
+        ok = not attacked(board, nkp, opp)
+        board[frm] = board[to]; board[to] = captured
+        if ok:
+            return True
+    return False
+
+def in_check(board, color):
+    try:
+        kp = board.index('K' if color == 'r' else 'k')
+    except ValueError:
+        return False
+    return is_attacked(board, kp, 'b' if color == 'r' else 'r')
+
+# ---------- 评估（红方视角，正分红优；公式与 v5.4 逐项一致，仅提速） ----------
+def evaluate(board):
+    pieces = [(i, p) for i, p in enumerate(board) if p is not None]
+    # 单趟统计（标量替代 dict）：压宫 press、仕象、攻击者、大子、炮照应、帅位，
+    # 并同趟建攻击图（语义同 is_attacked：车/飞将第一子、炮隔子、马蹩腿、
+    # 兵进/横；不含仕象攻击），供悬子惩罚用。
+    press_r = press_b = 0       # press_r = 黑子压入红九宫区的子数，反之亦然
+    guards_r = guards_b = 0
+    advisors_r = advisors_b = 0
+    attackers_r = attackers_b = 0
+    big_r = big_b = 0
+    support_r = support_b = False  # 己方车马是否已进对方半场（炮照应）
+    king_r = king_b = -1
+    att_r = bytearray(90)
+    att_b = bytearray(90)
+    rays = RAYS
+    knight_dest = KNIGHT_DEST
+    sq_xy = SQ_XY
+    for i, p in pieces:
+        x, y = sq_xy[i]
+        if p in 'RNBAKCP':
+            att = att_r
+            if p == 'K':
+                king_r = i
+            elif p in 'AB':
+                guards_r += 1
+                if p == 'A':
+                    advisors_r += 1
+            if p in 'RNCP' and 2 <= x <= 6 and y <= 3:
+                press_b += 1
+            if p in 'RNC':
+                big_r += 1
+                if y <= 4:
+                    attackers_r += 1
+                    if p in 'RN':
+                        support_r = True
+        else:
+            att = att_b
+            if p == 'k':
+                king_b = i
+            elif p in 'ab':
+                guards_b += 1
+                if p == 'a':
+                    advisors_b += 1
+            if p in 'rncp' and 2 <= x <= 6 and y >= 6:
+                press_r += 1
+            if p in 'rnc':
+                big_b += 1
+                if y >= 5:
+                    attackers_b += 1
+                    if p in 'rn':
+                        support_b = True
+        if p in 'RKrk':
+            for ray in rays[i]:
+                for to in ray:
+                    att[to] = 1
+                    if board[to] is not None:
+                        break
+        elif p in 'Cc':
+            for ray in rays[i]:
+                screen = False
+                for to in ray:
+                    if board[to] is not None:
+                        if screen:
+                            att[to] = 1
+                            break
+                        screen = True
+        elif p in 'Nn':
+            for to, leg in knight_dest[i]:
+                if board[leg] is None:
+                    att[to] = 1
+        elif p in 'Pp':
+            for to in (PAWN_DEST_R[i] if p == 'P' else PAWN_DEST_B[i]):
+                att[to] = 1
+    # 九宫实际威胁 = press + 中路车/炮直瞄（帅在五路时）
+    threat_r, threat_b = press_r, press_b
+    if king_r >= 0 and sq_xy[king_r][0] == 4:
+        sq, screens = king_r - 9, 0
+        while sq >= 0:
+            q = board[sq]
+            if q is not None:
+                if screens == 0:
+                    if q == 'r':
+                        threat_r += 1
+                    screens = 1
+                else:
+                    if q == 'c':
+                        threat_r += 1
+                    break
+            sq -= 9
+    if king_b >= 0 and sq_xy[king_b][0] == 4:
+        sq, screens = king_b + 9, 0
+        while sq < 90:
+            q = board[sq]
+            if q is not None:
+                if screens == 0:
+                    if q == 'R':
+                        threat_b += 1
+                    screens = 1
+                else:
+                    if q == 'C':
+                        threat_b += 1
+                    break
+            sq += 9
+    total_big = big_r + big_b
+    opening = total_big >= 10
+    score = 0
+    base_tab, c_pen, r_corner = _BASE, _C_PEN, _R_CORNER
+    b_early, b_block = _B_EARLY, _B_BLOCK
+    a_bonus, a_early, k_home, k_adv = _A_BONUS, _A_EARLY, _K_HOME, _K_ADV
+    for i, p in pieces:
+        v = base_tab[p][i]
+        if p in 'RNBAKCP':
+            threat, support = threat_r, support_r
+            if p == 'N':
+                x, y = sq_xy[i]
+                mob = 0
+                for to, leg in knight_dest[i]:
+                    if board[leg] is None:
+                        q = board[to]
+                        if q is None or q in 'rnbakcp':
+                            mob += 1
+                v += mob * 9 if 'mob' not in _AB else 0
+                if 'knightbonus' not in _AB:
+                    if y == 9:
+                        v -= 80 if opening else 35
+                    elif opening:
+                        v += 70
+            elif p == 'C':
+                pen = c_pen[p][i]
+                if pen and not support:
+                    v -= pen
+            elif p == 'R':
+                mob = 0
+                for ray in rays[i]:
+                    for to in ray:
+                        mob += 1
+                        if board[to] is not None:
+                            break
+                v += mob * 5 if 'mob' not in _AB else 0
+                if opening:
+                    v += -30 if r_corner[p][i] else 30
+            elif p == 'B':
+                # v5.8 仕象早动管束（棋理Q1：仕象原位是围墙，无威胁别乱动；飞象中路豁免）
+                if total_big >= 8 and threat == 0 and b_early[p][i]:
+                    v -= 60
+                corner = b_block[p][i]
+                if corner >= 0 and board[corner] == 'R':
+                    v -= 65
+            elif p == 'A':
+                if threat >= 1:
+                    v += a_bonus[p][i]
+                elif total_big >= 8 and a_early[p][i]:
+                    v -= 80  # v5.8 无威胁早动仕罚（防帅病转移到仕象，第七轮仕漏135cp）
+            elif p == 'K':
+                if sq_xy[i][0] == 4 and threat >= 1:
+                    v -= 100 if threat == 1 else 200
+                # v5.8 移植第七轮验证有效的帅步项：中局帅离位重罚，残局帅参战
+                if total_big >= 7 and not k_home[p][i]:
+                    v -= 280
+                elif total_big <= 4 and threat == 0:
+                    v += k_adv[p][i]
+            score += v
+        else:
+            threat, support = threat_b, support_b
+            if p == 'n':
+                x, y = sq_xy[i]
+                mob = 0
+                for to, leg in knight_dest[i]:
+                    if board[leg] is None:
+                        q = board[to]
+                        if q is None or q in 'RNBAKCP':
+                            mob += 1
+                v += mob * 9 if 'mob' not in _AB else 0
+                if 'knightbonus' not in _AB:
+                    if y == 0:
+                        v -= 80 if opening else 35
+                    elif opening:
+                        v += 70
+            elif p == 'c':
+                pen = c_pen[p][i]
+                if pen and not support:
+                    v -= pen
+            elif p == 'r':
+                mob = 0
+                for ray in rays[i]:
+                    for to in ray:
+                        mob += 1
+                        if board[to] is not None:
+                            break
+                v += mob * 5 if 'mob' not in _AB else 0
+                if opening:
+                    v += -30 if r_corner[p][i] else 30
+            elif p == 'b':
+                if total_big >= 8 and threat == 0 and b_early[p][i]:
+                    v -= 60
+                corner = b_block[p][i]
+                if corner >= 0 and board[corner] == 'r':
+                    v -= 65
+            elif p == 'a':
+                if threat >= 1:
+                    v += a_bonus[p][i]
+                elif total_big >= 8 and a_early[p][i]:
+                    v -= 80
+            elif p == 'k':
+                if sq_xy[i][0] == 4 and threat >= 1:
+                    v -= 100 if threat == 1 else 200
+                if total_big >= 7 and not k_home[p][i]:
+                    v -= 280
+                elif total_big <= 4 and threat == 0:
+                    v += k_adv[p][i]
+            score -= v
+    # 牵制：己子挡在帅与对方车之间，或作为对方炮的唯一炮架
+    for kp, sign, own_big, opp_rc in ((king_r, 1, 'RNC', 'rc'),
+                                      (king_b, -1, 'rnc', 'RC')):
+        if kp < 0 or 'pin' in _AB:
+            continue
+        for ray in rays[kp]:
+            first = None
+            for to in ray:
+                q = board[to]
+                if q is not None:
+                    if first is None:
+                        first = q
+                    else:
+                        if q in opp_rc and first in own_big:
+                            score -= sign * (90 if q in 'Rr' else 60)
+                        break
+    # 悬子惩罚（攻击图已在首趟算清）
+    hang_pen = _HANG_PEN
+    if 'hang' not in _AB:
+        for i, p in pieces:
+            if p in 'RNC':
+                if att_b[i] and not att_r[i]:
+                    score -= hang_pen[p]
+                    # v5.15 ④吃子回扣：悬子且对方正压宫（有即时反击），再罚
+                    if 'caprebate' in _NEW and threat_r >= 1:
+                        score -= _CAPREBATE[p]
+            elif p in 'rnc':
+                if att_r[i] and not att_b[i]:
+                    score += hang_pen[p]
+                    if 'caprebate' in _NEW and threat_b >= 1:
+                        score += _CAPREBATE[p]
+    # v5.15 ③马/象位置项：中盘（大子>=8）己方九宫无威胁时，
+    # 马深入敌半无根、象踞边位各罚（第十五轮：不归点马6象3）
+    if 'deepknight' in _NEW and total_big >= 8:
+        for i, p in pieces:
+            if p == 'N':
+                if threat_r == 0 and sq_xy[i][1] <= 3 and not att_r[i]:
+                    score -= 55
+            elif p == 'n':
+                if threat_b == 0 and sq_xy[i][1] >= 6 and not att_b[i]:
+                    score += 55
+            elif p == 'B':
+                if threat_r == 0 and sq_xy[i][0] in (0, 8):
+                    score -= 40
+            elif p == 'b':
+                if threat_b == 0 and sq_xy[i][0] in (0, 8):
+                    score += 40
+    # 组合进攻
+    if 'combo' not in _AB:
+        if attackers_r >= 2:
+            score += (attackers_r - 1) * 70
+        if attackers_b >= 2:
+            score -= (attackers_b - 1) * 70
+    # 九宫安全
+    for g, adv_cnt, pr, kp, sign, king_dest, threat in (
+            (guards_r, advisors_r, press_r, king_r, 1, KING_DEST_R, threat_r),
+            (guards_b, advisors_b, press_b, king_b, -1, KING_DEST_B, threat_b)):
+        missing = 4 - g
+        pass  # v5.14 九宫去泡沫删项
+        pass  # v5.14 九宫去泡沫删项
+        if kp >= 0:
+            if sq_xy[kp][0] == 4 and total_big <= 6 and threat >= 1:
+                score -= sign * 170
+            escapes = 0
+            for to in king_dest[kp]:
+                if board[to] is None:
+                    escapes += 1
+            score += sign * escapes * 20
+    if 'advamp' not in _AB:
+        if score > 300:
+            score += attackers_r * 15
+        elif score < -300:
+            score -= attackers_b * 15
+    return score
+
+def order_moves(board, moves, color):
+    valp = VALP
+    def key(m):
+        frm, to = m
+        cap = board[to]
+        s = 0
+        if cap is not None:
+            s = 10 * valp[cap] - valp[board[frm]] // 10
+            # 贪吃惩罚：吃小子且深入对方半场、己方九宫被压时降序（评估层再扣）
+            if valp[cap] <= 60 and board[frm] in 'RCrc':
+                s -= 150
+            # 贪吃扩到吃仕象：车炮冲对方底线区吃仕象降序，吃完九宫空虚被反杀的老剧本
+            if cap in 'ABab' and board[frm] in 'RCrc':
+                ty = SQ_Y[to]
+                deep = (color == 'r' and ty <= 2) or (color == 'b' and ty >= 7)
+                if deep:
+                    s -= 260
+        return -s
+    return sorted(moves, key=key)
+
+class Engine:
+    """v5.6 搜索：v5.4 的置换表/杀手/历史/将军延伸/LMR/NMP/PVS/qsearch
+    SEE 近似全部保留；提速靠预置表+Zobrist键+TT先探+qsearch只生成吃子。
+    默认 depth=6、time_limit=6.0（v5.16 口径，防重复罚400）。"""
+    def __init__(self, depth=6, time_limit=6.0, use_book=True,
+                 tt_mode='flat', mate_scan=True, tt_persistent=True):
+        self.depth = depth
+        self.time_limit = time_limit
+        self.use_book = use_book
+        self.nodes = 0
+        self.tt = {}
+        self.tt_mode = tt_mode
+        self.mate_scan = mate_scan
+        self.tt_persistent = tt_persistent
+        self._root_scores = []
+        # v5.15 ⑤定长 TT（设计 v515-tt-design）：扁平数组，内存写死约 8.9MB
+        self.TT_SIZE = 1 << 19
+        if tt_mode == 'flat':
+            n = self.TT_SIZE
+            self.tt_keys = _array('Q', bytes(8 * n))
+            self.tt_scores = _array('i', bytes(4 * n))
+            self.tt_moves = _array('h', bytes(2 * n))
+            self.tt_depths = bytearray(n)
+            self.tt_flags = bytearray(n)
+            self.tt_occ = bytearray(n)
+            self.tt_gen = bytearray(n)
+            self.tt_count = 0
+            self.tt_gen_cur = 1
+        self.killers = {}
+        self.history = {}
+        self.deadline = None
+        self.last_stats = {}
+
+    def _tt_age_step(self):
+        """代际老化一步（v5.21 已验设计）：代际 +1，旧条目变陈旧
+        （探针仍可命中全键一致的真置换；存入时异键陈旧条目让位）。
+        代际回绕时整表清空，防代际别名误认。"""
+        if self.tt_gen_cur >= 255:
+            self.tt_occ = bytearray(self.TT_SIZE)
+            self.tt_gen = bytearray(self.TT_SIZE)
+            self.tt_count = 0
+            self.tt_gen_cur = 1
+        else:
+            self.tt_gen_cur += 1
+
+    def new_game(self):
+        """整局复用同一实例时新局调用一次（等价老化一步；runner
+        每局新建实例时可不调用）。"""
+        if self.tt_mode == 'flat':
+            self._tt_age_step()
+        else:
+            self.tt.clear()
+
+    def _tt_probe(self, h):
+        if self.tt_mode == 'flat':
+            idx = h & (self.TT_SIZE - 1)
+            if self.tt_occ[idx] and self.tt_keys[idx] == h:
+                bm = self.tt_moves[idx]
+                return (self.tt_depths[idx], self.tt_scores[idx],
+                        self.tt_flags[idx], (bm // 90, bm % 90))
+            return None
+        return self.tt.get(h)
+
+    def _tt_store(self, h, depth, val, flag, bestm):
+        if self.tt_mode == 'flat':
+            idx = h & (self.TT_SIZE - 1)
+            if not self.tt_occ[idx]:
+                self.tt_occ[idx] = 1
+                self.tt_count += 1
+            elif self.tt_keys[idx] != h \
+                    and self.tt_gen[idx] == self.tt_gen_cur \
+                    and self.tt_depths[idx] > depth:
+                return  # 深度优先替换：同代浅层不挤掉深层异键条目；
+                # 非本代的异键旧条目直接让位（代际老化）
+            self.tt_keys[idx] = h
+            self.tt_scores[idx] = val
+            self.tt_depths[idx] = depth
+            self.tt_flags[idx] = flag
+            self.tt_moves[idx] = bestm[0] * 90 + bestm[1]
+            self.tt_gen[idx] = self.tt_gen_cur
+            return
+        if len(self.tt) < 400000:
+            self.tt[h] = (depth, val, flag, bestm)
+
+    def _mate_threat(self, board, color):
+        """v5.15 ②根节点杀棋扫描：我方刚走完、轮到对方走时，
+        对方将军着的最危险档：2=有将军着令我方无应着（下步被绝杀）；
+        1=有将军着令我方仅 1 个应着；0=无此威胁。"""
+        opp = 'b' if color == 'r' else 'r'
+        worst = 0
+        for frm, to in legal_moves(board, opp):
+            piece = board[frm]
+            cap = board[to]
+            board[to] = piece; board[frm] = None
+            try:
+                if in_check(board, color):
+                    n = len(legal_moves(board, color, True))
+                    if n == 0:
+                        return 2
+                    if n == 1:
+                        worst = 1
+            finally:
+                board[frm] = piece; board[to] = cap
+        return worst
+
+    def _root_move_value(self, board, color, m, depth, h0, big_r, big_b,
+                         seen):
+        """根候选复核：全窗 (-INF, INF) 按根迭代同口径重搜一手取精确分
+        （含防重复罚400）。根迭代用的是 scout 窗 (-INF, -alpha)，
+        非最优候选的根评分只是上界，同分平台里真假难辨——复核把
+        并列候选的分都打实。调用方负责 deadline 兜底。"""
+        opp = 'b' if color == 'r' else 'r'
+        frm, to = m
+        piece = board[frm]
+        cap = board[to]
+        board[to] = piece; board[frm] = None
+        nh = h0 ^ ZOBRIST_SIDE ^ ZOBRIST[piece][frm] ^ ZOBRIST[piece][to]
+        nbr, nbb = big_r, big_b
+        if cap is not None:
+            nh ^= ZOBRIST[cap][to]
+            if cap in 'RNCrnc':
+                if cap in 'RNBAKCP':
+                    nbr -= 1
+                else:
+                    nbb -= 1
+        try:
+            val = -self.search(board, opp, depth - 1, -INF, INF, 1,
+                               nh, nbr, nbb)
+            if seen and val > -50 and to_fen(board, opp) in seen:
+                val -= 400
+        finally:
+            board[frm] = piece; board[to] = cap
+        return val
+
+    def _root_select(self, board, color, h0, big_r, big_b, seen, completed,
+                     t_start):
+        """v5.16 根选着层（第十九轮：病灶在根选着不在深度）：
+        1) mate_scan 改型：threat=2 硬否决（有 threat<2 的替代时不用）；
+           threat=1 取消 350 罚分，只作同分带（≤10cp）内的次级排序键，
+           同带内 threat 低者优先。
+        2) 根同分平台打破：与最高分差距 ≤10cp 的候选组全窗重搜取精确分
+           （同深度）；仍同分（组≤4）再 +1 深度重搜。治同分平台盲选。
+        返回 (bestm, best_score, stats)。"""
+        cands = sorted(self._root_scores, key=lambda x: -x[0])[:8]
+        info = []
+        for i, (val, m) in enumerate(cands):
+            piece = board[m[0]]
+            cap = board[m[1]]
+            board[m[1]] = piece; board[m[0]] = None
+            try:
+                w = self._mate_threat(board, color)
+            finally:
+                board[m[0]] = piece; board[m[1]] = cap
+            info.append({'move': m, 'score': val, 'threat': w, 'ord': i,
+                         'exact': None})
+        pool = [c for c in info if c['threat'] < 2] or info
+        top = max(c['score'] for c in pool)
+        group = [c for c in pool if c['score'] >= top - 10]
+        rechecked = deepened = 0
+        aborted = 0
+        if len(group) > 1 and completed >= 2:
+            saved_deadline = self.deadline
+            self.deadline = (t_start + self.time_limit
+                             if self.time_limit else None)
+            ok = True
+            try:
+                for c in group:
+                    c['exact'] = self._root_move_value(
+                        board, color, c['move'], completed, h0, big_r,
+                        big_b, seen)
+                    rechecked += 1
+                t2 = max(c['exact'] for c in group)
+                tied = [c for c in group if c['exact'] >= t2 - 10]
+                if 1 < len(tied) <= 4:
+                    for c in tied:
+                        c['exact'] = self._root_move_value(
+                            board, color, c['move'], completed + 1, h0,
+                            big_r, big_b, seen)
+                        deepened += 1
+            except TimeoutError:
+                # 第二十一轮原子性：复核没整组跑完（含深挖阶段）就整组
+                # 作废，回退 scout 排序——半成品精确分混入比不复核更糟
+                # （第二十轮 #44 实证：4/6 半成品把坏手送上顶）。
+                ok = False
+            finally:
+                self.deadline = saved_deadline
+            if ok:
+                for c in group:
+                    if c['exact'] is not None:
+                        c['score'] = c['exact']
+            else:
+                aborted = 1
+                rechecked = deepened = 0
+                for c in group:
+                    c['exact'] = None
+        best_score = max(c['score'] for c in pool)
+        band = [c for c in pool if c['score'] >= best_score - 10]
+        pick = min(band, key=lambda c: (c['threat'], -c['score'], c['ord']))
+        stats = {'mate_scan_worst': pick['threat'],
+                 'root_tie_group': len(group),
+                 'root_rechecked': rechecked,
+                 'root_deepened': deepened,
+                 'root_recheck_aborted': aborted,
+                 'root_band': len(band)}
+        return pick['move'], pick['score'], stats
+
+    def _order(self, board, moves, color, ply, tt_move=None):
+        killers = self.killers.get(ply, ())
+        valp = VALP
+        history_get = self.history.get
+        scored = []
+        append = scored.append
+        for frm, to in moves:
+            cap = board[to]
+            if (frm, to) == tt_move:
+                sc = 10 ** 7
+            elif cap is not None:
+                sc = 100000 + 10 * valp[cap] - valp[board[frm]] // 10
+                # v5.26 排序强化（同 v5.25）：明显亏交换的吃子（攻子贵
+                # 于被吃子 150+ 且落点被对方攻击、无己方守）降 25000
+                # 分（落到 killer 之下）。落点守备按落子后局面判：
+                # 落子前攻子自身就"攻击"着目标格，直测恒真、降分
+                # 永不触发（v5.25 首版实测全树零触发的教训）。
+                if valp[board[frm]] > valp[cap] + 150:
+                    opp = 'b' if color == 'r' else 'r'
+                    piece = board[frm]
+                    board[to] = piece; board[frm] = None
+                    bad = is_attacked(board, to, opp) \
+                        and not is_attacked(board, to, color)
+                    board[frm] = piece; board[to] = cap
+                    if bad:
+                        sc -= 25000
+                if valp[cap] <= 60 and board[frm] in 'RCrc':
+                    sc -= 150
+                if cap in 'ABab' and board[frm] in 'RCrc':
+                    ty = SQ_Y[to]
+                    if (color == 'r' and ty <= 2) or (color == 'b' and ty >= 7):
+                        sc -= 260
+            elif (frm, to) in killers:
+                sc = 90000
+            else:
+                sc = history_get((color, frm, to), 0)
+            append((-sc, frm, to))
+        scored.sort()
+        return [(frm, to) for _, frm, to in scored]
+
+    def search(self, board, color, depth, alpha, beta, ply, h, big_r, big_b,
+               allow_null=True):
+        self.nodes += 1
+        if self.deadline is not None and (self.nodes & 2047) == 0 \
+                and _time() > self.deadline:
+            raise TimeoutError
+        opp = 'b' if color == 'r' else 'r'
+        checked = in_check(board, color)
+        if depth == 0 and ply > 0:
+            if checked and ply < 64:
+                depth = 1  # extension, ply hard cap 64 (round28 fix:
+                # search tree has no repetition guard, perpetual-check
+                # loops could extend ply forever -> RecursionError, hit
+                # in round27 stage4 game #38; ply>=64 falls to qsearch,
+                # whose in-check branch truncates statically at ply>24,
+                # so recursion is bounded. Normal lines never reach 64.)
+            else:
+                if not has_legal_move(board, color, checked):
+                    return -100000 + ply
+                return self.qsearch(board, color, alpha, beta, ply, checked)
+        alpha0 = alpha
+        tt_move = None
+        if ply > 0:
+            ent = self._tt_probe(h)
+            if ent is not None:
+                ed, ev, eflag, tt_move = ent
+                if ed >= depth:
+                    if eflag == 0:
+                        return ev
+                    if eflag == 1 and ev >= beta:
+                        return ev
+                    if eflag == 2 and ev <= alpha:
+                        return ev
+        # 空着裁剪（v5.28 防护：禁止连续两次空着 allow_null、残局
+        # 双方大子合计<=5 禁用；其余同 v5.4 条件 R=2）
+        if depth >= 3 and ply > 0 and beta < 90000 and not checked \
+                and allow_null and big_r + big_b > 5:
+            big = big_r if color == 'r' else big_b
+            if big >= 3:
+                static = evaluate(board) * (1 if color == 'r' else -1)
+                if static >= beta:
+                    val = -self.search(board, opp, depth - 3, -beta, -beta + 1,
+                                       ply + 1, h ^ ZOBRIST_SIDE, big_r, big_b,
+                                       allow_null=False)
+                    if val >= beta:
+                        return beta
+        # v5.24 惰性着法生成+惰性合法性：伪合法着法按旧 _order 同键
+        # 全量打分排序（排序键含 frm/to，合法子集的相对次序与旧版
+        # legal_moves+_order 完全一致），合法性逐个在轮到时才验；
+        # i 只数已验合法并搜索的着法（与旧 enumerate(legal) 同口径，
+        # LMR/killer 语义不变）。无任何合法着法 → 绝杀/困毙分，
+        # 且不写 TT（与旧版 moves 为空直接返回同语义）。
+        try:
+            kp = board.index('K' if color == 'r' else 'k')
+        except ValueError:
+            return -100000 + ply
+        best, bestm = -INF, None
+        i = -1
+        for frm, to in self._order(board, pseudo_moves(board, color),
+                                   color, ply, tt_move):
+            if not _legal_one(board, color, frm, to, checked, kp):
+                continue
+            i += 1
+            if bestm is None:
+                bestm = (frm, to)
+            piece = board[frm]
+            cap = board[to]
+            board[to] = piece; board[frm] = None
+            nh = h ^ ZOBRIST_SIDE ^ ZOBRIST[piece][frm] ^ ZOBRIST[piece][to]
+            nbr, nbb = big_r, big_b
+            if cap is not None:
+                nh ^= ZOBRIST[cap][to]
+                if cap in 'RNCrnc':
+                    if cap in 'RNBAKCP':
+                        nbr -= 1
+                    else:
+                        nbb -= 1
+            try:
+                if i == 0:
+                    val = -self.search(board, opp, depth - 1, -beta, -alpha,
+                                       ply + 1, nh, nbr, nbb)
+                else:
+                    # v5.27 防护版 LMR（第三十三轮 step3.4）：depth>=3、
+                    # 序号>=4（原 >=6）、仅安静着法；绝不减吃子、killer、
+                    # TT 着法、被将时着法与给将着法（落子后测对方被将）；
+                    # fail-high（val>=beta）先全深验证再截断，
+                    # alpha<val<beta 走原全窗重搜。上线前实测现行 LMR
+                    # fail-high 率仅 0.69%（门限 15%），有放宽余量。
+                    _lmr = False
+                    if i >= 4 and depth >= 3 and cap is None and ply > 0 \
+                            and not checked and (frm, to) != tt_move \
+                            and (frm, to) not in self.killers.get(ply, ()):
+                        _lmr = not in_check(board, opp)
+                    if _lmr:
+                        val = -self.search(board, opp, depth - 2, -alpha - 1, -alpha,
+                                           ply + 1, nh, nbr, nbb)
+                    else:
+                        val = -self.search(board, opp, depth - 1, -alpha - 1, -alpha,
+                                           ply + 1, nh, nbr, nbb)
+                    if alpha < val < beta:
+                        val = -self.search(board, opp, depth - 1, -beta, -alpha,
+                                           ply + 1, nh, nbr, nbb)
+            finally:
+                board[frm] = piece; board[to] = cap
+            if val > best:
+                best, bestm = val, (frm, to)
+            if best > alpha:
+                alpha = best
+            if alpha >= beta:
+                if cap is None:
+                    ks = self.killers.setdefault(ply, [])
+                    if (frm, to) not in ks:
+                        ks.insert(0, (frm, to))
+                        del ks[2:]
+                    hk = (color, frm, to)
+                    self.history[hk] = self.history.get(hk, 0) + depth * depth
+                break
+        if bestm is None:
+            return -100000 + ply
+        flag = 2 if best <= alpha0 else (1 if best >= beta else 0)
+        self._tt_store(h, depth, best, flag, bestm)
+        return best
+
+    def qsearch(self, board, color, alpha, beta, ply, checked=None):
+        self.nodes += 1
+        if self.deadline is not None and (self.nodes & 2047) == 0 \
+                and _time() > self.deadline:
+            raise TimeoutError
+        opp = 'b' if color == 'r' else 'r'
+        if checked is None:
+            checked = in_check(board, color)
+        if checked:
+            # v5.13: 被将军禁止 stand-pat，必须搜全部应将着；
+            # 无应着 = 绝杀/困毙。旧版此处 stand-pat + 只看吃子，
+            # 叶节点对绝杀威胁全盲（Q13 大漏手一手到 mate 分的主因之一）。
+            # v5.24 惰性应将：语义同旧版（无应着=绝杀分、ply>24 静态
+            # 截断、逐着全窗），合法性逐个验；ply>24 时只判存在性。
+            if ply > 24:
+                if not has_legal_move(board, color, True):
+                    return -100000 + ply
+                return evaluate(board) * (1 if color == 'r' else -1)
+            try:
+                kp = board.index('K' if color == 'r' else 'k')
+            except ValueError:
+                return -100000 + ply
+            found = False
+            for frm, to in self._order(board, pseudo_moves(board, color),
+                                       color, ply):
+                if not _legal_one(board, color, frm, to, True, kp):
+                    continue
+                found = True
+                piece = board[frm]
+                cap = board[to]
+                board[to] = piece; board[frm] = None
+                try:
+                    val = -self.qsearch(board, opp, -beta, -alpha, ply + 1)
+                finally:
+                    board[frm] = piece; board[to] = cap
+                if val >= beta:
+                    return beta
+                if val > alpha:
+                    alpha = val
+            if not found:
+                return -100000 + ply
+            return alpha
+        stand = evaluate(board) * (1 if color == 'r' else -1)
+        if stand >= beta:
+            return beta
+        if stand > alpha:
+            alpha = stand
+        if ply > 24:
+            return alpha
+        # v5.24 惰性吃子：伪合法吃子按旧 _order 同键排序，两道剪枝
+        # 跳过与旧版同序同条件，合法性在真正要搜前才验（语义等价：
+        # 旧版 legal_captures 过滤掉的着法在此被 _legal_one 逐个拒）。
+        try:
+            kp = board.index('K' if color == 'r' else 'k')
+        except ValueError:
+            return alpha
+        for frm, to in self._order(board, pseudo_moves(board, color, True),
+                                   color, ply):
+            cap = board[to]
+            if stand + VALP[cap] + 200 < alpha:
+                continue
+            if VALP[board[frm]] > VALP[cap] + 150 \
+                    and is_attacked(board, to, opp) and not is_attacked(board, to, color):
+                continue
+            if not _legal_one(board, color, frm, to, checked, kp):
+                continue
+            piece = board[frm]
+            board[to] = piece; board[frm] = None
+            try:
+                val = -self.qsearch(board, opp, -beta, -alpha, ply + 1)
+            finally:
+                board[frm] = piece; board[to] = cap
+            if val >= beta:
+                return beta
+            if val > alpha:
+                alpha = val
+        return alpha
+
+    def best_move(self, board, color, seen=None):
+        board = board[:]
+        t_start = _time()
+        self.nodes = 0
+        if self.tt_persistent:
+            if self.tt_mode == 'flat':
+                self._tt_age_step()  # 跨步保留：不清空，只老化一代
+        elif self.tt_mode == 'flat':
+            self.tt_occ = bytearray(self.TT_SIZE)
+            self.tt_gen = bytearray(self.TT_SIZE)
+            self.tt_count = 0
+            self.tt_gen_cur = 1
+        else:
+            self.tt.clear()
+        self.killers.clear(); self.history.clear()
+        moves = legal_moves(board, color)
+        if not moves:
+            self.last_stats = {'completed_depth': 0, 'book': False, 'nodes': 0,
+                               'seconds': 0.0}
+            return None, -100000
+        # 开局库（仅红方；走进已出现局面则弃库走搜索）
+        if self.use_book and color == 'r':
+            bm = BOOK.get(to_fen(board, color))
+            if bm is not None and bm in moves:
+                cap = board[bm[1]]
+                board[bm[1]] = board[bm[0]]; board[bm[0]] = None
+                repeat = bool(seen) and to_fen(board, 'b') in seen
+                board[bm[0]] = board[bm[1]]; board[bm[1]] = cap
+                if not repeat:
+                    self.last_stats = {'completed_depth': 0, 'book': True,
+                                       'nodes': 0,
+                                       'seconds': round(_time() - t_start, 3)}
+                    return bm, evaluate(board)
+        opp = 'b' if color == 'r' else 'r'
+        ordered = self._order(board, moves, color, 0)
+        bestm, best = ordered[0], -INF
+        h0 = zobrist(board, color)
+        big_r = sum(1 for p in board if p is not None and p in 'RNC')
+        big_b = sum(1 for p in board if p is not None and p in 'rnc')
+        completed = 0
+        # 第二十一轮预算保护：mate_scan 开且有限时，主搜索只用总时限的
+        # 72%，剩余 28% 专留 _root_select 复核（复核 deadline 仍是硬顶
+        # t_start+总时限）。主搜索吃满顶格会把复核饿死（#44 故障）。
+        main_budget = self.time_limit
+        if self.time_limit and self.mate_scan:
+            main_budget = self.time_limit * 0.72
+        self.deadline = t_start + main_budget if self.time_limit else None
+        try:
+            for d in range(1, self.depth + 1):
+                iter_t0 = _time()
+                alpha, cur_best, cur_m = -INF, -INF, ordered[0]
+                scores = []
+                for frm, to in ordered:
+                    piece = board[frm]
+                    cap = board[to]
+                    board[to] = piece; board[frm] = None
+                    nh = h0 ^ ZOBRIST_SIDE ^ ZOBRIST[piece][frm] ^ ZOBRIST[piece][to]
+                    nbr, nbb = big_r, big_b
+                    if cap is not None:
+                        nh ^= ZOBRIST[cap][to]
+                        if cap in 'RNCrnc':
+                            if cap in 'RNBAKCP':
+                                nbr -= 1
+                            else:
+                                nbb -= 1
+                    try:
+                        val = -self.search(board, opp, d - 1, -INF, -alpha, 1,
+                                           nh, nbr, nbb)
+                        # 防重复：v5.4 口径罚400（v5.5 的600已回退）
+                        if seen and val > -50 and to_fen(board, opp) in seen:
+                            val -= 400
+                    finally:
+                        board[frm] = piece; board[to] = cap
+                    scores.append((val, (frm, to)))
+                    if val > cur_best:
+                        cur_best, cur_m = val, (frm, to)
+                    if cur_best > alpha:
+                        alpha = cur_best
+                bestm, best = cur_m, cur_best
+                completed = d
+                self._root_scores = list(scores)
+                ordered = [m for _, m in sorted(scores, key=lambda x: -x[0])]
+                if self.deadline:
+                    now = _time()
+                    if now > self.deadline:
+                        break
+                    # 软停：下一层预计耗时（本层x2）超主搜索预算则不再
+                    # 开新层，省下注定超时丢弃的搜索时间（不改已完成层
+                    # 结果）；预算口径与 deadline 一致（复核预留后 72%）
+                    if d >= 3 and d < self.depth and \
+                            (now - t_start) + (now - iter_t0) * 2.0 > main_budget:
+                        break
+        except TimeoutError:
+            pass
+        finally:
+            self.deadline = None
+        # v5.16 根选着层：mate_scan 改型（threat=2 硬否决、threat=1 只作
+        # 同分带次级键）+ 根同分平台全窗复核，统一在 _root_select 里选。
+        # （v5.15 旧式 50000/350 罚分重选已废：第十九轮实测罚分锁死坏手。）
+        scan_worst = None
+        root_stats = {}
+        if self.mate_scan and self._root_scores:
+            bestm, best, root_stats = self._root_select(
+                board, color, h0, big_r, big_b, seen, completed, t_start)
+            scan_worst = root_stats['mate_scan_worst']
+        self.last_stats = {'completed_depth': completed, 'book': False,
+                           'nodes': self.nodes,
+                           'tt_size': (len(self.tt) if self.tt_mode == 'dict'
+                                       else self.tt_count),
+                           'mate_scan_worst': scan_worst,
+                           'seconds': round(_time() - t_start, 3)}
+        self.last_stats.update(root_stats)
+        return bestm, best
+
+def sq_to_uci(sq):
+    return chr(ord('a') + sq % 9) + str(9 - sq // 9)
+
+def uci_to_sq(s):
+    return (9 - int(s[1])) * 9 + (ord(s[0]) - ord('a'))
+
+def move_to_uci(m):
+    return sq_to_uci(m[0]) + sq_to_uci(m[1])
+
+def uci_to_move(s):
+    return (uci_to_sq(s[:2]), uci_to_sq(s[2:4]))
+
+
+# ---------- v5.6 自建小开局库 ----------
+# 通用开局思路自建线（中炮对屏风马/顺炮/列炮/飞象/士角炮/卒底炮/进卒/
+# 补士/边马，兵三/兵七进一转中炮等），未复制他人代码或数据文件。
+# 每条线为完整 UCI 着法序列（红黑交替），红方回合局面 -> 红方着法入书；
+# 左右镜像线自动生成（炮八平五/兵七进一）。书外局面走搜索。
+_BOOK_LINES = [
+    # 中炮（炮二平五）对屏风马及换序
+    "h2e2 h9g7 h0g2 b9c7 i0h0 c6c5 g3g4 i9h9 b0c2 g6g5 c3c4",
+    "h2e2 h9g7 h0g2 b9c7 i0h0 g6g5 g3g4 c6c5 b0c2 a9b9 c3c4",
+    "h2e2 b9c7 h0g2 h9g7 i0h0 c6c5 g3g4 i9h9 b0c2 g6g5 c3c4",
+    "h2e2 h9g7 h0g2 i9h9 i0h0 c6c5 g3g4 b9c7 b0c2 g6g5 c3c4",
+    "h2e2 h9g7 h0g2 c6c5 i0h0 b9c7 g3g4 i9h9 b0c2",
+    "h2e2 h9g7 h0g2 g6g5 g3g4 b9c7 i0h0 c6c5 b0c2",
+    # 中炮对顺炮/列炮（黑炮平中）
+    "h2e2 h7e7 h0g2 b9c7 i0h0 h9g7 b0c2 c6c5 g3g4",
+    "h2e2 h7e7 h0g2 h9g7 i0h0 b9c7 b0c2 g6g5 g3g4",
+    "h2e2 b7e7 h0g2 h9g7 i0h0 b9c7 b0c2 c6c5 g3g4",
+    "h2e2 b7e7 h0g2 b9c7 b0c2 h9g7 i0h0 g6g5 g3g4",
+    # 中炮对飞象
+    "h2e2 c9e7 h0g2 h9g7 i0h0 b9c7 g3g4 c6c5 b0c2",
+    "h2e2 g9e7 h0g2 b9c7 b0c2 h9g7 i0h0 c6c5 g3g4",
+    "h2e2 c9e7 h0g2 b9c7 b0c2 h9g7 i0h0 g6g5 g3g4",
+    # 中炮对士角炮/卒底炮
+    "h2e2 b7d7 h0g2 h9g7 i0h0 b9c7 g3g4 c6c5 b0c2",
+    "h2e2 h7f7 h0g2 b9c7 b0c2 h9g7 i0h0 c6c5 g3g4",
+    "h2e2 b7b6 h0g2 h9g7 i0h0 b9c7 g3g4 g6g5 b0c2",
+    "h2e2 h7h6 h0g2 b9c7 b0c2 h9g7 i0h0 c6c5 g3g4",
+    # 中炮对进卒/中卒/补士/边马/边车
+    "h2e2 c6c5 h0g2 h9g7 i0h0 b9c7 g3g4 g6g5 b0c2",
+    "h2e2 g6g5 g3g4 h9g7 h0g2 b9c7 i0h0 c6c5 b0c2",
+    "h2e2 e6e5 h0g2 h9g7 i0h0 b9c7 g3g4 c6c5 b0c2",
+    "h2e2 d9e8 h0g2 h9g7 i0h0 b9c7 g3g4 c6c5 b0c2",
+    "h2e2 f9e8 h0g2 b9c7 b0c2 h9g7 i0h0 c6c5 g3g4",
+    "h2e2 b9a7 h0g2 h9g7 i0h0 c6c5 g3g4 b7e7 b0c2",
+    "h2e2 h9i7 h0g2 b9c7 b0c2 c6c5 g3g4 i9h9 i0h0",
+    "h2e2 a9a8 h0g2 h9g7 i0h0 b9c7 g3g4 c6c5 b0c2",
+    "h2e2 i9i8 h0g2 b9c7 b0c2 h9g7 i0h0 c6c5 g3g4",
+    # 兵三进一：转中炮/出马
+    "g3g4 g6g5 h2e2 h9g7 h0g2 b9c7 i0h0 c6c5 b0c2",
+    "g3g4 c6c5 h2e2 h9g7 h0g2 b9c7 i0h0 g6g5 b0c2",
+    "g3g4 h7e7 h0g2 b9c7 i0h0 h9g7 b0c2 c6c5 c3c4",
+    "g3g4 b7e7 h0g2 h9g7 i0h0 b9c7 b0c2 g6g5 c3c4",
+    "g3g4 h9g7 h2e2 b9c7 h0g2 c6c5 i0h0 g6g5 b0c2",
+    "g3g4 b9c7 h2e2 h9g7 h0g2 g6g5 i0h0 c6c5 b0c2",
+    "g3g4 c9e7 h2e2 h9g7 h0g2 b9c7 i0h0 c6c5 b0c2",
+    "g3g4 e6e5 h2e2 h9g7 h0g2 b9c7 i0h0 c6c5 b0c2",
+    "g3g4 d9e8 h2e2 h9g7 h0g2 b9c7 i0h0 c6c5 b0c2",
+    # 炮八平五交叉应对（黑方不按镜像应招时）
+    "b2e2 h9g7 b0c2 b9c7 a0b0 g6g5 c3c4 i9h9 h0g2",
+    "b2e2 h7e7 b0c2 b9c7 a0b0 h9g7 h0g2 c6c5 c3c4",
+    "b2e2 g6g5 c3c4 b9c7 b0c2 h9g7 a0b0 c6c5 h0g2",
+]
+
+def _mirror_uci(u):
+    return ''.join(chr(ord('a') + 8 - (ord(u[i]) - ord('a'))) + u[i+1]
+                   for i in (0, 2))
+
+
+# depth16 验书后剔除的局面（书着漏分>=80cp，出书走搜索；见 book-vet.json）
+_BOOK_EXCLUDE = {
+    '1nbakab1r/r8/1c4nc1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C1N2/9/RNBAKAB1R w',
+    '1nbakabnr/r8/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w',
+    '1nbakabnr/r8/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/4C2C1/9/RNBAKABNR w',
+    '1rbakab1r/9/1cn3nc1/p3p1p1p/2p6/6P2/P1P1P3P/1C2C1N2/9/RNBAKABR1 w',
+    '1rbakab1r/9/1cn3nc1/p3p3p/2p3p2/2P6/P3P1P1P/2N1C1NC1/9/1RBAKAB1R w',
+    '1rbakab1r/9/1cn3nc1/p3p3p/2p3p2/6P2/P1P1P3P/1CN1C1N2/9/R1BAKABR1 w',
+    '2bakab1r/r8/1cn3nc1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C1N2/9/RNBAKABR1 w',
+    '2bakab1r/r8/1cn3nc1/p1p1p3p/6p2/9/P1P1P1P1P/2N1C1NC1/9/1RBAKAB1R w',
+    '2bakab1r/r8/1cn3nc1/p3p1p1p/2p6/6P2/P1P1P3P/1C2C1N2/9/RNBAKABR1 w',
+    'r1b1kab1r/4a4/1cn3nc1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C1N2/9/RNBAKABR1 w',
+    'r1b1kab1r/4a4/1cn3nc1/p1p1p3p/6p2/9/P1P1P1P1P/2N1C1NC1/9/1RBAKAB1R w',
+    'r1b1kab1r/4a4/1cn3nc1/p3p1p1p/2p6/6P2/P1P1P3P/1C2C1N2/9/RNBAKABR1 w',
+    'r1bak1b1r/4a4/1cn3nc1/p1p1p1p1p/9/9/P1P1P1P1P/2N1C2C1/9/1RBAKABNR w',
+    'r1bak1b1r/4a4/1cn3nc1/p1p1p3p/6p2/2P6/P3P1P1P/2N1C2C1/9/1RBAKABNR w',
+    'r1bak1b1r/4a4/1cn3nc1/p3p1p1p/2p6/9/P1P1P1P1P/1CN1C1N2/9/R1BAKABR1 w',
+    'r1baka2r/9/1cn1b1nc1/p1p1p1p1p/9/9/P1P1P1P1P/2N1C2C1/9/1RBAKABNR w',
+    'r1baka2r/9/1cn1b1nc1/p1p1p3p/6p2/2P6/P3P1P1P/2N1C2C1/9/1RBAKABNR w',
+    'r1baka2r/9/1cn1b1nc1/p3p1p1p/2p6/9/P1P1P1P1P/1CN1C1N2/9/R1BAKABR1 w',
+    'r1baka2r/9/1cn1b1nc1/p3p1p1p/2p6/9/P1P1P1P1P/2N1C1NC1/9/1RBAKAB1R w',
+    'r1bakab1r/9/1cn1c1n2/p1p1p1p1p/9/2P6/P3P1P1P/1CN4C1/9/1RBAKABNR w',
+    'r1bakab1r/9/1cn1c1n2/p1p1p3p/6p2/9/P1P1P1P1P/1CN1C1N2/9/R1BAKABR1 w',
+    'r1bakab1r/9/1cn1c1n2/p3p1p1p/2p6/2P6/P3P1P1P/1CN3NC1/9/1RBAKAB1R w',
+    'r1bakab1r/9/1cn1c1n2/p3p1p1p/2p6/6P2/P1P1P3P/1CN3NC1/9/R1BAKABR1 w',
+    'r1bakab1r/9/1cn1c1n2/p3p1p1p/2p6/9/P1P1P1P1P/2N1C1NC1/9/1RBAKAB1R w',
+    'r1bakab1r/9/1cn3n2/p1p1p1pcp/9/9/P1P1P1P1P/2N1C2C1/9/1RBAKABNR w',
+    'r1bakab1r/9/1cn3n2/p3p1pcp/2p6/2P6/P3P1P1P/2N1C2C1/9/1RBAKABNR w',
+    'r1bakab1r/9/1cn3n2/p3p1pcp/2p6/9/P1P1P1P1P/1CN1C1N2/9/R1BAKABR1 w',
+    'r1bakab1r/9/1cn3nc1/p1p1p3p/6p2/6P2/P1P1P3P/1C2C1N2/9/RNBAKAB1R w',
+    'r1bakab1r/9/1cn3nc1/p1p1p3p/6p2/9/P1P1P1P1P/1C2C1N2/9/RNBAKABR1 w',
+    'r1bakab1r/9/1cn3nc1/p1p1p3p/6p2/9/P1P1P1P1P/2N1C2C1/9/1RBAKABNR w',
+    'r1bakab1r/9/1cn3nc1/p1p3p1p/4p4/2P6/P3P1P1P/2N1C2C1/9/R1BAKABNR w',
+    'r1bakab1r/9/1cn3nc1/p1p3p1p/4p4/6P2/P1P1P3P/1C2C1N2/9/RNBAKAB1R w',
+    'r1bakab1r/9/1cn3nc1/p1p3p1p/4p4/9/P1P1P1P1P/1C2C1N2/9/RNBAKABR1 w',
+    'r1bakab1r/9/1cn3nc1/p1p3p1p/4p4/9/P1P1P1P1P/2N1C2C1/9/1RBAKABNR w',
+    'r1bakab1r/9/1cn3nc1/p1p5p/4p1p2/2P6/P3P1P1P/2N1C2C1/9/1RBAKABNR w',
+    'r1bakab1r/9/1cn3nc1/p3p1p1p/2p6/2P6/P3P1P1P/2N1C2C1/9/R1BAKABNR w',
+    'r1bakab1r/9/1cn3nc1/p3p1p1p/2p6/9/P1P1P1P1P/1C2C1N2/9/RNBAKABR1 w',
+    'r1bakab1r/9/1cn3nc1/p3p1p1p/2p6/9/P1P1P1P1P/2N1C2C1/9/1RBAKABNR w',
+    'r1bakab1r/9/1cn3nc1/p3p3p/2p3p2/2P6/P3P1P1P/2N1C2C1/9/1RBAKABNR w',
+    'r1bakab1r/9/1cn3nc1/p3p3p/2p3p2/6P2/P1P1P3P/1C2C1N2/9/RNBAKABR1 w',
+    'r1bakab1r/9/1cn3nc1/p5p1p/2p1p4/6P2/P1P1P3P/1C2C1N2/9/RNBAKABR1 w',
+    'r1bakab1r/9/2n1c1nc1/p1p1p1p1p/9/6P2/P1P1P3P/1C4NC1/9/RNBAKABR1 w',
+    'r1bakab1r/9/2n1c1nc1/p1p1p3p/6p2/2P6/P3P1P1P/1CN3NC1/9/1RBAKAB1R w',
+    'r1bakab1r/9/2n1c1nc1/p1p1p3p/6p2/6P2/P1P1P3P/1CN3NC1/9/R1BAKABR1 w',
+    'r1bakab1r/9/2n1c1nc1/p1p1p3p/6p2/9/P1P1P1P1P/1CN1C1N2/9/R1BAKABR1 w',
+    'r1bakab1r/9/2n1c1nc1/p3p1p1p/2p6/9/P1P1P1P1P/2N1C1NC1/9/1RBAKAB1R w',
+    'r1bakab1r/9/2n3nc1/pcp1p1p1p/9/9/P1P1P1P1P/1C2C1N2/9/RNBAKABR1 w',
+    'r1bakab1r/9/2n3nc1/pcp1p3p/6p2/6P2/P1P1P3P/1C2C1N2/9/RNBAKABR1 w',
+    'r1bakab1r/9/2n3nc1/pcp1p3p/6p2/9/P1P1P1P1P/2N1C1NC1/9/1RBAKAB1R w',
+    'r1bakab2/8r/1cn3nc1/p1p1p1p1p/9/9/P1P1P1P1P/2N1C2C1/9/1RBAKABNR w',
+    'r1bakab2/8r/1cn3nc1/p1p1p3p/6p2/2P6/P3P1P1P/2N1C2C1/9/1RBAKABNR w',
+    'r1bakab2/8r/1cn3nc1/p3p1p1p/2p6/9/P1P1P1P1P/1CN1C1N2/9/R1BAKABR1 w',
+    'r1bakabn1/8r/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/2N1C2C1/9/R1BAKABNR w',
+    'r1bakabnr/9/1cn1c4/p1p1p1p1p/9/2P6/P3P1P1P/1CN4C1/9/R1BAKABNR w',
+    'r1bakabnr/9/1cn4c1/p1p3p1p/4p4/2P6/P3P1P1P/4C2C1/9/RNBAKABNR w',
+    'r1bakabnr/9/1cn4c1/p3p1p1p/2p6/2P6/P3P1P1P/4C2C1/9/RNBAKABNR w',
+    'r1bakabnr/9/1cn4c1/p3p1p1p/2p6/9/P1P1P1P1P/2N1C2C1/9/R1BAKABNR w',
+    'r1bakabnr/9/1cn6/p1p1p1pcp/9/9/P1P1P1P1P/1C2C1N2/9/RNBAKAB1R w',
+    'r1bakabnr/9/nc5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w',
+    'r1bakabnr/9/nc5c1/p1p1p1p1p/9/9/P1P1P1P1P/4C2C1/9/RNBAKABNR w',
+    'r1bakabr1/9/1cn3nc1/p1p1p3p/6p2/2P6/P3P1P1P/2N1C2C1/9/1RBAKABNR w',
+    'r1bakabr1/9/1cn3nc1/p3p3p/2p3p2/2P6/P3P1P1P/2N1C1NC1/9/1RBAKAB1R w',
+    'r1bakabr1/9/1cn3nc1/p3p3p/2p3p2/6P2/P1P1P3P/1CN1C1N2/9/R1BAKABR1 w',
+    'r2akab1r/9/1cn1b1nc1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C1N2/9/RNBAKABR1 w',
+    'r2akab1r/9/1cn1b1nc1/p1p1p3p/6p2/9/P1P1P1P1P/1CN1C1N2/9/R1BAKABR1 w',
+    'r2akab1r/9/1cn1b1nc1/p1p1p3p/6p2/9/P1P1P1P1P/2N1C1NC1/9/1RBAKAB1R w',
+    'r2akab1r/9/1cn1b1nc1/p3p1p1p/2p6/6P2/P1P1P3P/1C2C1N2/9/RNBAKABR1 w',
+    'rnbakab1r/9/1c4nc1/p1p1p3p/6p2/6P2/P1P1P3P/1C2C4/9/RNBAKABNR w',
+    'rnbakab1r/9/1c4nc1/p1p1p3p/6p2/9/P1P1P1P1P/1C2C1N2/9/RNBAKAB1R w',
+    'rnbakab1r/9/1c4nc1/p1p3p1p/4p4/6P2/P1P1P3P/1C2C4/9/RNBAKABNR w',
+    'rnbakab1r/9/1c5cn/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w',
+    'rnbakab1r/9/1c5cn/p1p1p1p1p/9/9/P1P1P1P1P/4C2C1/9/RNBAKABNR w',
+    'rnbakab1r/9/4c1nc1/p1p1p1p1p/9/6P2/P1P1P3P/1C4NC1/9/RNBAKAB1R w',
+    'rnbakab1r/9/6nc1/pcp1p1p1p/9/9/P1P1P1P1P/2N1C2C1/9/R1BAKABNR w',
+    'rnbakabn1/8r/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w',
+    'rnbakabn1/8r/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/4C2C1/9/RNBAKABNR w',
+    'rnbakabnr/9/1c3c3/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w',
+    'rnbakabnr/9/1c3c3/p1p1p1p1p/9/9/P1P1P1P1P/4C2C1/9/RNBAKABNR w',
+    'rnbakabnr/9/1c5c1/p1p1p3p/6p2/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w',
+    'rnbakabnr/9/1c5c1/p1p1p3p/6p2/9/P1P1P1P1P/4C2C1/9/RNBAKABNR w',
+    'rnbakabnr/9/1c5c1/p1p3p1p/4p4/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w',
+    'rnbakabnr/9/1c5c1/p1p3p1p/4p4/9/P1P1P1P1P/4C2C1/9/RNBAKABNR w',
+    'rnbakabnr/9/1c5c1/p3p1p1p/2p6/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w',
+    'rnbakabnr/9/1c5c1/p3p1p1p/2p6/9/P1P1P1P1P/4C2C1/9/RNBAKABNR w',
+    'rnbakabnr/9/3c3c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w',
+    'rnbakabnr/9/3c3c1/p1p1p1p1p/9/9/P1P1P1P1P/4C2C1/9/RNBAKABNR w',
+}
+
+def _build_book():
+    book = {}
+    lines = list(_BOOK_LINES)
+    lines += [' '.join(_mirror_uci(u) for u in line.split())
+              for line in _BOOK_LINES]
+    for line in lines:
+        board, _ = parse_fen(START_FEN)
+        for ply, u in enumerate(line.split()):
+            color = 'r' if ply % 2 == 0 else 'b'
+            move = uci_to_move(u)
+            if move not in legal_moves(board, color):
+                raise ValueError(f'book line illegal: {line} at {u}')
+            if color == 'r':
+                fen = to_fen(board, 'r')
+                if fen not in _BOOK_EXCLUDE:
+                    book.setdefault(fen, move)
+            board[move[1]] = board[move[0]]
+            board[move[0]] = None
+    return book
+
+BOOK = _build_book()
+
+def perft(board, color, depth):
+    if depth == 0:
+        return 1
+    opp = 'b' if color == 'r' else 'r'
+    n = 0
+    for frm, to in legal_moves(board, color):
+        cap = board[to]
+        board[to] = board[frm]; board[frm] = None
+        n += perft(board, opp, depth-1)
+        board[frm] = board[to]; board[to] = cap
+    return n
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'perft':
+        b, t = parse_fen(START_FEN)
+        for d in (1, 2, 3):
+            t0 = time.time()
+            print(d, perft(b, t, d), round(time.time()-t0, 2), 's')
+    elif len(sys.argv) > 1 and sys.argv[1] == 'selftest':
+        b, t = parse_fen(START_FEN)
+        eng = Engine(depth=5)
+        t0 = time.time()
+        m, s = eng.best_move(b, 'b') if False else (None, None)
+        # 黑方在红炮二平五之后应招
+        b2, _ = parse_fen(START_FEN)
+        frm, to = uci_to_move('h2e2')  # 炮二平五（红右炮到中）
+        b2[to] = b2[frm]; b2[frm] = None
+        m, s = eng.best_move(b2, 'b')
+        print('black reply to 炮二平五:', move_to_uci(m), 'score', s,
+              'nodes', eng.nodes, 'time', round(time.time()-t0, 2))
