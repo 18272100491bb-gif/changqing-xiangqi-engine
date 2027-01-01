@@ -1,0 +1,38 @@
+stages: [.pre, run]
+default:
+  tags: [saas-linux-small-amd64]
+  interruptible: false
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_PIPELINE_SOURCE == "trigger"'
+    - if: '$CI_PIPELINE_SOURCE == "api"'
+    - when: never
+guard:
+  stage: .pre
+  image: python:3.12-slim
+  script: python3 dispatch_guard.py nextsp-ladder1536-calib
+shard:
+  stage: run
+  needs: [guard]
+  image: python:3.12
+  timeout: 4h
+  parallel:
+    matrix:
+      - S: ["0", "1", "128", "192", "193", "320"]
+  script:
+    - python3 -c "import urllib.request;urllib.request.urlretrieve('https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2023-03-05/Pikafish.2023-03-05.zip','pika.zip')"
+    - echo "cdc80f14a2903826041ceecfb36784f2d5eeb763b6a515c74a76014daf43b769  pika.zip" | sha256sum -c -
+    - mkdir -p pika-elo
+    - python3 -c "import zipfile;z=zipfile.ZipFile('pika.zip');z.extract('Linux/pikafish','pika-elo-tmp');z.extract('pikafish.nnue','pika-elo-tmp')"
+    - mv pika-elo-tmp/Linux/pikafish pika-elo/pikafish
+    - mv pika-elo-tmp/pikafish.nnue pika-elo/pikafish.nnue
+    - chmod +x pika-elo/pikafish
+    - bash pool_env_gate.sh
+    - echo "PLAY_START $(date -u +%s)" > shard-timing.txt
+    - bash nextsp_shard.sh $S gitlab 2
+    - echo "PLAY_END $(date -u +%s)" >> shard-timing.txt
+  artifacts:
+    when: always
+    paths: ["out-$S/", "shard-timing.txt", "pinned.log", "attest.log", "l7.log", "smoke-out.json"]
+    expire_in: 30 days
