@@ -49,3 +49,7 @@ This stage implements the default public nextsp-s7 entrypoint as `python changqi
 [repository-moves.tsv](repository-moves.tsv) records 198 byte-identical relocations to archive/legacy-root and 36 candidates retained because they are directly or transitively referenced by retained code/data, based on exact filename/module references, generated-shard prefix checks and Python AST imports/string literals. This is a conservative static dependency check, not a proof that arbitrary external untracked scripts use no paths; historical reproductions should use their original commit. The original inventory remains unmodified as a review baseline.
 
 [engine-switch-inventory.tsv](engine-switch-inventory.tsv) records the constructor defaults and NEW manifest settings. Explicit manifest options are active recorded configuration; implicit options are candidates for caller/coverage analysis, not proven dead. No switch is removed or redefined here.
+
+## Stage C minimal CI / 极简CI
+
+[CI and expectations](CI.md) documents the single PR-only public runner, independent perft reference, adjudication and inference smoke, and explicit frozen expected failures. No engine, network, or experiment source is rewritten in Stage C.
