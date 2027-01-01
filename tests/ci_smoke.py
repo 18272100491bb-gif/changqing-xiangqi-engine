@@ -14,6 +14,11 @@ START = "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
 MATE = "3k5/3RR4/9/9/9/9/9/4K4/9/9 b"
 STALEMATE = "8R/6R2/3k5/9/9/9/9/4K2P1/9/9 b"
 TT_POSITION = "3k5/9/9/9/2R6/2P6/9/4RK3/9/9 w"
+# Exact legal positions in the pinned v3 black and full red books.
+BOOK_POSITIONS = [
+    ("black-book-v3.json", "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/4C2C1/9/RNBAKABNR b", "h9g7"),
+    ("red-book-full.json", "rnbakabnr/9/7c1/p1p1C1p1p/9/9/P1P1P1P1P/c6C1/9/R1BAKABNR w", "h2h4"),
+]
 
 
 def encode(fen):
@@ -97,6 +102,20 @@ def search_probe(lib):
     print("Known-defect characterization: 2 expected failures; 0 unexpected differences.")
 
 
+def test_opening_books():
+    for filename, fen, move in BOOK_POSITIONS:
+        assert json.loads((ENGINE / filename).read_text())["moves"][fen] == move
+        enabled = run_cli("--fen", fen, "--nodes", "1000", "--depth", "2")
+        assert enabled["opening_book"] and enabled["book_hit"], enabled
+        assert enabled["move"] == move and enabled["search_nodes"] == 0, enabled
+        for args in [("--smoke",), ("--no-book", "--nodes", "1000", "--depth", "2")]:
+            disabled = run_cli("--fen", fen, *args)
+            assert not disabled["opening_book"] and not disabled["book_hit"], disabled
+            assert disabled["move"] is not None and 0 < disabled["search_nodes"], disabled
+            assert disabled["node_budget"] == 1000 and disabled["depth_limit"] == 2, disabled
+        print("PASS: enabled book hit and both disabled CLI paths search:", filename)
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="cq-ci-") as td:
         out = Path(td) / "probe.so"
@@ -109,9 +128,13 @@ def main():
         search_probe(lib)
     subprocess.run([sys.executable, str(ROOT / "test_adjudication.py")], cwd=ROOT, check=True)
     v = run_cli("--smoke")
+    search_nodes = v.pop("search_nodes")
+    assert search_nodes > 0, search_nodes
     assert v == {"network": "nextsp-s7-net.bin", "move": "c0e2", "score": 120,
-                 "node_budget": 1000, "depth_limit": 2, "opening_book": False}, v
-    print("PASS: public entrypoint NNUE smoke", v)
+                 "node_budget": 1000, "depth_limit": 2, "opening_book": False,
+                 "book_hit": False}, v
+    print("PASS: public entrypoint NNUE smoke", v, "search_nodes", search_nodes)
+    test_opening_books()
 
 
 if __name__ == "__main__":
