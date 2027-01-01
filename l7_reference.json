@@ -1,0 +1,2082 @@
+{
+ "packaged": [
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "c4d4",
+     "score_type": "cp",
+     "score": 875,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 9029,
+     "pv": [
+      "c4d4",
+      "e3b3",
+      "h6e6"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "h6d6",
+     "score_type": "cp",
+     "score": 834,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 9029,
+     "pv": [
+      "h6d6",
+      "e3b3",
+      "h9h0",
+      "d0e1",
+      "h0g0",
+      "e2f4",
+      "c4d4",
+      "c0e2"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "h6f6",
+     "score_type": "cp",
+     "score": 677,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 9029,
+     "pv": [
+      "h6f6",
+      "e3e4",
+      "h9h0",
+      "g0i2"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "h9f9",
+     "score_type": "cp",
+     "score": 592,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 9029,
+     "pv": [
+      "h9f9",
+      "e3d3",
+      "b6a4",
+      "d0e1",
+      "f9f6",
+      "d3b3"
+     ]
+    }
+   ],
+   "max_depth": 11,
+   "bestmove": "h6f6",
+   "final_top1": {
+    "multipv": 1,
+    "move": "h6f6",
+    "score_type": "cp",
+    "score": 813,
+    "bound": "",
+    "seldepth": 12,
+    "nodes": 120138,
+    "pv": [
+     "h6f6",
+     "e3e4",
+     "c4c3",
+     "c2a2",
+     "f6f3",
+     "e4e6",
+     "b6a4",
+     "e6a6"
+    ]
+   },
+   "fen": "2bak2r1/4a4/4b4/pn5rp/9/P1p6/4R1P1P/2C1NC3/9/2BAKAB2 b"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "d6e6",
+     "score_type": "cp",
+     "score": -12,
+     "bound": "",
+     "seldepth": 4,
+     "nodes": 6568,
+     "pv": [
+      "d6e6",
+      "c4d4",
+      "e4d6",
+      "f4f2",
+      "d6c8",
+      "e9f9"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "d6h6",
+     "score_type": "cp",
+     "score": -1106,
+     "bound": "",
+     "seldepth": 8,
+     "nodes": 6568,
+     "pv": [
+      "d6h6",
+      "f4e4",
+      "f2f8",
+      "g0g3",
+      "f8c8"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "d6d8",
+     "score_type": "cp",
+     "score": -1387,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 6568,
+     "pv": [
+      "d6d8",
+      "f4e4",
+      "d8c8",
+      "g0g3",
+      "e2e1",
+      "e4f4",
+      "f2e2"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "d6c6",
+     "score_type": "cp",
+     "score": -1499,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 6568,
+     "pv": [
+      "d6c6",
+      "f4e4",
+      "c6c8",
+      "g0g3",
+      "e2e1"
+     ]
+    }
+   ],
+   "max_depth": 12,
+   "bestmove": "d6e6",
+   "final_top1": {
+    "multipv": 1,
+    "move": "d6e6",
+    "score_type": "cp",
+    "score": -1295,
+    "bound": "upperbound",
+    "seldepth": 15,
+    "nodes": 120016,
+    "pv": [
+     "d6e6",
+     "c4d4"
+    ]
+   },
+   "fen": "3ak4/2n1a4/b3b4/p2R4p/9/P1p1Nr3/6P1P/4CC3/9/2BAKAr2 w"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "c5c2",
+     "score_type": "cp",
+     "score": 792,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 8993,
+     "pv": [
+      "c5c2",
+      "c0c2",
+      "d2c2",
+      "h4f4"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "d2d1",
+     "score_type": "cp",
+     "score": 611,
+     "bound": "",
+     "seldepth": 8,
+     "nodes": 8993,
+     "pv": [
+      "d2d1",
+      "f0e1",
+      "c5c3",
+      "c0d0",
+      "d1d0",
+      "c2d0",
+      "c3e3"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "f9e8",
+     "score_type": "cp",
+     "score": 504,
+     "bound": "",
+     "seldepth": 9,
+     "nodes": 8993,
+     "pv": [
+      "f9e8",
+      "h4f4",
+      "h7h3",
+      "f2e1",
+      "d2d3",
+      "c0d0",
+      "d3d0",
+      "c2d0",
+      "c5c3"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "d2c2",
+     "score_type": "cp",
+     "score": 493,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 8993,
+     "pv": [
+      "d2c2",
+      "c0c2",
+      "c5c2",
+      "h4f4",
+      "h7h3"
+     ]
+    }
+   ],
+   "max_depth": 12,
+   "bestmove": "c5c2",
+   "final_top1": {
+    "multipv": 1,
+    "move": "d2c2",
+    "score_type": "cp",
+    "score": 1869,
+    "bound": "",
+    "seldepth": 15,
+    "nodes": 120115,
+    "pv": [
+     "d2c2",
+     "c0c2",
+     "c5c2",
+     "h4f4",
+     "h7h3",
+     "f4f8",
+     "c2c3",
+     "g2g9",
+     "f9e8",
+     "g9i9",
+     "c3e3",
+     "f8g8",
+     "e3a3"
+    ]
+   },
+   "fen": "3akab2/9/2c1b2c1/p3p3p/2r6/7R1/P3PnN2/2NrBAC2/9/2R1KAB2 b"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "d0e1",
+     "score_type": "cp",
+     "score": -2921,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 739,
+     "pv": [
+      "d0e1",
+      "c5h5",
+      "f3f6",
+      "h0i0"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "e2c0",
+     "score_type": "cp",
+     "score": -3497,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 739,
+     "pv": [
+      "e2c0",
+      "c5h5",
+      "e3e4",
+      "h0i0"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "e0e1",
+     "score_type": "mate",
+     "score": -1,
+     "bound": "",
+     "seldepth": 3,
+     "nodes": 739,
+     "pv": [
+      "e0e1",
+      "c5c1"
+     ]
+    }
+   ],
+   "max_depth": 14,
+   "bestmove": "d0e1",
+   "final_top1": {
+    "multipv": 1,
+    "move": "d0e1",
+    "score_type": "cp",
+    "score": -2777,
+    "bound": "",
+    "seldepth": 19,
+    "nodes": 120000,
+    "pv": [
+     "d0e1",
+     "c5h5",
+     "g2g6",
+     "d9e8",
+     "i2g4",
+     "i6i5",
+     "g6i6",
+     "h0i0",
+     "i6i0",
+     "b0i0"
+    ]
+   },
+   "fen": "3akab2/9/4b4/p3p3p/2r4N1/9/P3PR3/4BAC1B/9/1c1AK2c1 w"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "e8f9",
+     "score_type": "cp",
+     "score": -1594,
+     "bound": "",
+     "seldepth": 5,
+     "nodes": 93,
+     "pv": [
+      "e8f9",
+      "d9d3"
+     ]
+    }
+   ],
+   "max_depth": 16,
+   "bestmove": "e8f9",
+   "final_top1": {
+    "multipv": 1,
+    "move": "e8f9",
+    "score_type": "cp",
+    "score": -1054,
+    "bound": "upperbound",
+    "seldepth": 21,
+    "nodes": 120087,
+    "pv": [
+     "e8f9",
+     "d9d2"
+    ]
+   },
+   "fen": "3Ck2R1/4a4/br7/p3p3p/9/4c4/P1P3P1P/2n1B1N2/4A4/2BAK4 b"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "h5e5",
+     "score_type": "cp",
+     "score": 1533,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 3068,
+     "pv": [
+      "h5e5",
+      "d7d3",
+      "e5e4",
+      "d3g3"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "d3e3",
+     "score_type": "cp",
+     "score": 1219,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 3068,
+     "pv": [
+      "d3e3",
+      "d7d3",
+      "h5h3",
+      "c2e3",
+      "h3e3",
+      "d3e3",
+      "g2e3"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "h5h9",
+     "score_type": "cp",
+     "score": 1172,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 3068,
+     "pv": [
+      "h5h9",
+      "e8f9",
+      "h9h3",
+      "d7d4"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "h5h3",
+     "score_type": "cp",
+     "score": 1039,
+     "bound": "",
+     "seldepth": 4,
+     "nodes": 3068,
+     "pv": [
+      "h5h3",
+      "a7c9",
+      "g2f4",
+      "e4e3"
+     ]
+    }
+   ],
+   "max_depth": 14,
+   "bestmove": "d3e3",
+   "final_top1": {
+    "multipv": 1,
+    "move": "h5e5",
+    "score_type": "cp",
+    "score": 1572,
+    "bound": "",
+    "seldepth": 15,
+    "nodes": 120050,
+    "pv": [
+     "h5e5",
+     "d7d3",
+     "e5e4",
+     "d3g3",
+     "g2f0",
+     "g3c3",
+     "e1d2",
+     "c2a3",
+     "e2c4",
+     "a3c4",
+     "e4e8",
+     "e9d9",
+     "e8e9",
+     "d9d8"
+    ]
+   },
+   "fen": "4k4/4a4/b2r5/p7p/4p2R1/4c1P2/P1PC4P/2n1B1N2/4A4/2BAK4 w"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "e3e4",
+     "score_type": "cp",
+     "score": 35,
+     "bound": "",
+     "seldepth": 8,
+     "nodes": 8220,
+     "pv": [
+      "e3e4",
+      "f4g6",
+      "d7d1"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "e7g5",
+     "score_type": "cp",
+     "score": 10,
+     "bound": "",
+     "seldepth": 9,
+     "nodes": 8220,
+     "pv": [
+      "e7g5",
+      "f0e1",
+      "d7d1",
+      "i0f0",
+      "e3e4",
+      "f0f3"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "c6c5",
+     "score_type": "cp",
+     "score": 7,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 8220,
+     "pv": [
+      "c6c5",
+      "c4c5",
+      "e7c5",
+      "f0e1",
+      "d7d1",
+      "i0f0",
+      "e3a3"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "d7d4",
+     "score_type": "cp",
+     "score": 5,
+     "bound": "",
+     "seldepth": 8,
+     "nodes": 8220,
+     "pv": [
+      "d7d4",
+      "f0e1",
+      "i7i3"
+     ]
+    }
+   ],
+   "max_depth": 12,
+   "bestmove": "e3e4",
+   "final_top1": {
+    "multipv": 1,
+    "move": "i7f7",
+    "score_type": "cp",
+    "score": 22,
+    "bound": "",
+    "seldepth": 12,
+    "nodes": 120048,
+    "pv": [
+     "i7f7",
+     "h2g4",
+     "e7g5",
+     "f0e1",
+     "e3e4",
+     "f4g6",
+     "e4e6",
+     "g6e5",
+     "f7e7",
+     "e5d3"
+    ]
+   },
+   "fen": "4kab2/4a4/3cb3c/2p5p/9/2P2N3/P3r3P/4B2N1/9/2BAKA2R b"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "e3g2",
+     "score_type": "cp",
+     "score": -14,
+     "bound": "",
+     "seldepth": 5,
+     "nodes": 4628,
+     "pv": [
+      "e3g2",
+      "e7g7",
+      "i0i2"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "e3c2",
+     "score_type": "cp",
+     "score": -40,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 4628,
+     "pv": [
+      "e3c2",
+      "c6c5",
+      "i0g0",
+      "c5c4",
+      "g0g3"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "i3i4",
+     "score_type": "cp",
+     "score": -2001,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 4628,
+     "pv": [
+      "i3i4",
+      "e4e3",
+      "i4i5",
+      "e3c3",
+      "e0f0",
+      "c3f3",
+      "f0e0"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "a3a4",
+     "score_type": "cp",
+     "score": -2250,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 4628,
+     "pv": [
+      "a3a4",
+      "e4e3",
+      "i3i4",
+      "e3c3",
+      "e0f0",
+      "c3f3",
+      "f0e0"
+     ]
+    }
+   ],
+   "max_depth": 13,
+   "bestmove": "e3g2",
+   "final_top1": {
+    "multipv": 1,
+    "move": "e3g2",
+    "score_type": "cp",
+    "score": -8,
+    "bound": "",
+    "seldepth": 13,
+    "nodes": 120053,
+    "pv": [
+     "e3g2",
+     "e7g7",
+     "i0i2",
+     "c6c5",
+     "i2h2",
+     "c5c4",
+     "g2h4",
+     "e4f4",
+     "h4i6",
+     "g7e7",
+     "h2h4",
+     "f4f6",
+     "h4c4"
+    ]
+   },
+   "fen": "4ka3/4a4/4c3b/2p5p/6b2/4r4/P3N3P/4B4/4A4/2BAK3R w"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "f3f1",
+     "score_type": "cp",
+     "score": 78,
+     "bound": "",
+     "seldepth": 8,
+     "nodes": 6637,
+     "pv": [
+      "f3f1",
+      "e2g2",
+      "d7d5",
+      "g2g9",
+      "e8g9",
+      "g1g9",
+      "e9e8"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "a6a5",
+     "score_type": "cp",
+     "score": 72,
+     "bound": "",
+     "seldepth": 5,
+     "nodes": 6637,
+     "pv": [
+      "a6a5",
+      "g6i6",
+      "f3f1"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "d7d4",
+     "score_type": "cp",
+     "score": -5,
+     "bound": "",
+     "seldepth": 5,
+     "nodes": 6637,
+     "pv": [
+      "d7d4",
+      "e6d6",
+      "c9e7",
+      "d6c6"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "d7d1",
+     "score_type": "cp",
+     "score": -14,
+     "bound": "",
+     "seldepth": 5,
+     "nodes": 6637,
+     "pv": [
+      "d7d1",
+      "g1d1",
+      "d3c3"
+     ]
+    }
+   ],
+   "max_depth": 11,
+   "bestmove": "f3f1",
+   "final_top1": {
+    "multipv": 1,
+    "move": "f3f1",
+    "score_type": "cp",
+    "score": 86,
+    "bound": "",
+    "seldepth": 13,
+    "nodes": 120272,
+    "pv": [
+     "f3f1",
+     "g1g9",
+     "e8g9",
+     "e6d6",
+     "d7e7",
+     "g6g9",
+     "d3d6",
+     "e2e7",
+     "c9e7",
+     "g9g3",
+     "c7e6",
+     "g3e3",
+     "e6g5",
+     "i2g3",
+     "f1f3"
+    ]
+   },
+   "fen": "2bakab2/4n4/2nc5/p1p1P1R1p/9/2P1c4/P2r1r2P/R3C3N/3NA1C2/2BK1AB2 b"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "e4d4",
+     "score_type": "cp",
+     "score": 685,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 4686,
+     "pv": [
+      "e4d4",
+      "c9e7",
+      "d6d7",
+      "c0c1",
+      "d1d0"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "d6d7",
+     "score_type": "cp",
+     "score": 315,
+     "bound": "",
+     "seldepth": 5,
+     "nodes": 4686,
+     "pv": [
+      "d6d7",
+      "b1b4",
+      "e4e6",
+      "c0c4"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "i2g3",
+     "score_type": "cp",
+     "score": 191,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 4686,
+     "pv": [
+      "i2g3",
+      "e9d9",
+      "e4d4",
+      "b1b4"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "e4g4",
+     "score_type": "cp",
+     "score": 86,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 4686,
+     "pv": [
+      "e4g4",
+      "e9d9",
+      "g4g9",
+      "c0c1",
+      "d1d0",
+      "c1c4",
+      "g9g3"
+     ]
+    }
+   ],
+   "max_depth": 12,
+   "bestmove": "d6d7",
+   "final_top1": {
+    "multipv": 1,
+    "move": "d6d7",
+    "score_type": "cp",
+    "score": 842,
+    "bound": "",
+    "seldepth": 11,
+    "nodes": 120119,
+    "pv": [
+     "d6d7",
+     "b1b2",
+     "e2e1",
+     "b2i2",
+     "g0i2"
+    ]
+   },
+   "fen": "2b1kan2/4a4/2n6/p1pP4p/9/2P1R4/P7P/3AC3N/1c1K5/2r3B2 w"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "i9i7",
+     "score_type": "cp",
+     "score": -52,
+     "bound": "",
+     "seldepth": 5,
+     "nodes": 5685,
+     "pv": [
+      "i9i7",
+      "c6c9",
+      "i7e7",
+      "g2f4"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "i9h9",
+     "score_type": "cp",
+     "score": -72,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 5685,
+     "pv": [
+      "i9h9",
+      "c6c9",
+      "c7c4",
+      "c3c4",
+      "a3g3"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "g9e7",
+     "score_type": "cp",
+     "score": -169,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 5685,
+     "pv": [
+      "g9e7",
+      "c6b6",
+      "c7c4",
+      "c3c4",
+      "i9g9",
+      "b6b9",
+      "c9a7"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "a3a5",
+     "score_type": "cp",
+     "score": -222,
+     "bound": "",
+     "seldepth": 8,
+     "nodes": 5685,
+     "pv": [
+      "a3a5",
+      "c6c9",
+      "i9i7",
+      "c9b9",
+      "c7c4",
+      "c3c4",
+      "i7g7"
+     ]
+    }
+   ],
+   "max_depth": 11,
+   "bestmove": "a3a5",
+   "final_top1": {
+    "multipv": 1,
+    "move": "g9e7",
+    "score_type": "cp",
+    "score": -26,
+    "bound": "",
+    "seldepth": 14,
+    "nodes": 120100,
+    "pv": [
+     "g9e7",
+     "c6b6",
+     "c7c4",
+     "c3c4",
+     "i9g9",
+     "g2e1",
+     "g9g1",
+     "b6b9",
+     "c9a7",
+     "b9b1"
+    ]
+   },
+   "fen": "2b1kab1r/4a4/2r6/p1C1R3p/9/2R6/c1P5P/6N2/9/2BAKAB1c b"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "h5g7",
+     "score_type": "cp",
+     "score": 221,
+     "bound": "",
+     "seldepth": 4,
+     "nodes": 5076,
+     "pv": [
+      "h5g7",
+      "c0f0",
+      "g0e2",
+      "f0f5",
+      "g7f5"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "h5f6",
+     "score_type": "cp",
+     "score": 56,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 5076,
+     "pv": [
+      "h5f6",
+      "c0c1",
+      "e1e2",
+      "c1d1",
+      "g0i2"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "h5i7",
+     "score_type": "cp",
+     "score": 55,
+     "bound": "",
+     "seldepth": 9,
+     "nodes": 5076,
+     "pv": [
+      "h5i7",
+      "c0c1",
+      "e1e2",
+      "c1d1",
+      "c4c5",
+      "e9d9",
+      "f5d5",
+      "d1d5",
+      "c5d5",
+      "a0g0"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "e1d1",
+     "score_type": "cp",
+     "score": 14,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 5076,
+     "pv": [
+      "e1d1"
+     ]
+    }
+   ],
+   "max_depth": 12,
+   "bestmove": "h5g7",
+   "final_top1": {
+    "multipv": 1,
+    "move": "f5d5",
+    "score_type": "cp",
+    "score": 215,
+    "bound": "",
+    "seldepth": 17,
+    "nodes": 120113,
+    "pv": [
+     "f5d5",
+     "c0c1",
+     "e1e2",
+     "i0f0",
+     "h5f6",
+     "c1f1",
+     "e2d2",
+     "f0d0",
+     "d5c5",
+     "a0c0",
+     "f6g8",
+     "f1f8"
+    ]
+   },
+   "fen": "2b1ka3/4a4/4b4/p3C3p/5R1N1/2P6/8P/9/4K4/c1r2AB1c w"
+  }
+ ],
+ "rebuilt": [
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "c4d4",
+     "score_type": "cp",
+     "score": 875,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 9029,
+     "pv": [
+      "c4d4",
+      "e3b3",
+      "h6e6"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "h6d6",
+     "score_type": "cp",
+     "score": 834,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 9029,
+     "pv": [
+      "h6d6",
+      "e3b3",
+      "h9h0",
+      "d0e1",
+      "h0g0",
+      "e2f4",
+      "c4d4",
+      "c0e2"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "h6f6",
+     "score_type": "cp",
+     "score": 677,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 9029,
+     "pv": [
+      "h6f6",
+      "e3e4",
+      "h9h0",
+      "g0i2"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "h9f9",
+     "score_type": "cp",
+     "score": 592,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 9029,
+     "pv": [
+      "h9f9",
+      "e3d3",
+      "b6a4",
+      "d0e1",
+      "f9f6",
+      "d3b3"
+     ]
+    }
+   ],
+   "max_depth": 11,
+   "bestmove": "c4d4",
+   "final_top1": {
+    "multipv": 1,
+    "move": "h6f6",
+    "score_type": "cp",
+    "score": 813,
+    "bound": "",
+    "seldepth": 12,
+    "nodes": 120138,
+    "pv": [
+     "h6f6",
+     "e3e4",
+     "c4c3",
+     "c2a2",
+     "f6f3",
+     "e4e6",
+     "b6a4",
+     "e6a6"
+    ]
+   },
+   "fen": "2bak2r1/4a4/4b4/pn5rp/9/P1p6/4R1P1P/2C1NC3/9/2BAKAB2 b"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "d6e6",
+     "score_type": "cp",
+     "score": -12,
+     "bound": "",
+     "seldepth": 4,
+     "nodes": 6568,
+     "pv": [
+      "d6e6",
+      "c4d4",
+      "e4d6",
+      "f4f2",
+      "d6c8",
+      "e9f9"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "d6h6",
+     "score_type": "cp",
+     "score": -1106,
+     "bound": "",
+     "seldepth": 8,
+     "nodes": 6568,
+     "pv": [
+      "d6h6",
+      "f4e4",
+      "f2f8",
+      "g0g3",
+      "f8c8"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "d6d8",
+     "score_type": "cp",
+     "score": -1387,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 6568,
+     "pv": [
+      "d6d8",
+      "f4e4",
+      "d8c8",
+      "g0g3",
+      "e2e1",
+      "e4f4",
+      "f2e2"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "d6c6",
+     "score_type": "cp",
+     "score": -1499,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 6568,
+     "pv": [
+      "d6c6",
+      "f4e4",
+      "c6c8",
+      "g0g3",
+      "e2e1"
+     ]
+    }
+   ],
+   "max_depth": 12,
+   "bestmove": "d6e6",
+   "final_top1": {
+    "multipv": 1,
+    "move": "d6e6",
+    "score_type": "cp",
+    "score": -1295,
+    "bound": "upperbound",
+    "seldepth": 15,
+    "nodes": 120016,
+    "pv": [
+     "d6e6",
+     "c4d4"
+    ]
+   },
+   "fen": "3ak4/2n1a4/b3b4/p2R4p/9/P1p1Nr3/6P1P/4CC3/9/2BAKAr2 w"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "c5c2",
+     "score_type": "cp",
+     "score": 792,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 8993,
+     "pv": [
+      "c5c2",
+      "c0c2",
+      "d2c2",
+      "h4f4"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "d2d1",
+     "score_type": "cp",
+     "score": 611,
+     "bound": "",
+     "seldepth": 8,
+     "nodes": 8993,
+     "pv": [
+      "d2d1",
+      "f0e1",
+      "c5c3",
+      "c0d0",
+      "d1d0",
+      "c2d0",
+      "c3e3"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "f9e8",
+     "score_type": "cp",
+     "score": 504,
+     "bound": "",
+     "seldepth": 9,
+     "nodes": 8993,
+     "pv": [
+      "f9e8",
+      "h4f4",
+      "h7h3",
+      "f2e1",
+      "d2d3",
+      "c0d0",
+      "d3d0",
+      "c2d0",
+      "c5c3"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "d2c2",
+     "score_type": "cp",
+     "score": 493,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 8993,
+     "pv": [
+      "d2c2",
+      "c0c2",
+      "c5c2",
+      "h4f4",
+      "h7h3"
+     ]
+    }
+   ],
+   "max_depth": 12,
+   "bestmove": "d2c2",
+   "final_top1": {
+    "multipv": 1,
+    "move": "d2c2",
+    "score_type": "cp",
+    "score": 1869,
+    "bound": "",
+    "seldepth": 15,
+    "nodes": 120115,
+    "pv": [
+     "d2c2",
+     "c0c2",
+     "c5c2",
+     "h4f4",
+     "h7h3",
+     "f4f8",
+     "c2c3",
+     "g2g9",
+     "f9e8",
+     "g9i9",
+     "c3e3",
+     "f8g8",
+     "e3a3"
+    ]
+   },
+   "fen": "3akab2/9/2c1b2c1/p3p3p/2r6/7R1/P3PnN2/2NrBAC2/9/2R1KAB2 b"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "d0e1",
+     "score_type": "cp",
+     "score": -2921,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 739,
+     "pv": [
+      "d0e1",
+      "c5h5",
+      "f3f6",
+      "h0i0"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "e2c0",
+     "score_type": "cp",
+     "score": -3497,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 739,
+     "pv": [
+      "e2c0",
+      "c5h5",
+      "e3e4",
+      "h0i0"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "e0e1",
+     "score_type": "mate",
+     "score": -1,
+     "bound": "",
+     "seldepth": 3,
+     "nodes": 739,
+     "pv": [
+      "e0e1",
+      "c5c1"
+     ]
+    }
+   ],
+   "max_depth": 14,
+   "bestmove": "d0e1",
+   "final_top1": {
+    "multipv": 1,
+    "move": "d0e1",
+    "score_type": "cp",
+    "score": -2777,
+    "bound": "",
+    "seldepth": 19,
+    "nodes": 120000,
+    "pv": [
+     "d0e1",
+     "c5h5",
+     "g2g6",
+     "d9e8",
+     "i2g4",
+     "i6i5",
+     "g6i6",
+     "h0i0",
+     "i6i0",
+     "b0i0"
+    ]
+   },
+   "fen": "3akab2/9/4b4/p3p3p/2r4N1/9/P3PR3/4BAC1B/9/1c1AK2c1 w"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "e8f9",
+     "score_type": "cp",
+     "score": -1594,
+     "bound": "",
+     "seldepth": 5,
+     "nodes": 93,
+     "pv": [
+      "e8f9",
+      "d9d3"
+     ]
+    }
+   ],
+   "max_depth": 16,
+   "bestmove": "e8f9",
+   "final_top1": {
+    "multipv": 1,
+    "move": "e8f9",
+    "score_type": "cp",
+    "score": -1054,
+    "bound": "upperbound",
+    "seldepth": 21,
+    "nodes": 120087,
+    "pv": [
+     "e8f9",
+     "d9d2"
+    ]
+   },
+   "fen": "3Ck2R1/4a4/br7/p3p3p/9/4c4/P1P3P1P/2n1B1N2/4A4/2BAK4 b"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "h5e5",
+     "score_type": "cp",
+     "score": 1533,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 3068,
+     "pv": [
+      "h5e5",
+      "d7d3",
+      "e5e4",
+      "d3g3"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "d3e3",
+     "score_type": "cp",
+     "score": 1219,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 3068,
+     "pv": [
+      "d3e3",
+      "d7d3",
+      "h5h3",
+      "c2e3",
+      "h3e3",
+      "d3e3",
+      "g2e3"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "h5h9",
+     "score_type": "cp",
+     "score": 1172,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 3068,
+     "pv": [
+      "h5h9",
+      "e8f9",
+      "h9h3",
+      "d7d4"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "h5h3",
+     "score_type": "cp",
+     "score": 1039,
+     "bound": "",
+     "seldepth": 4,
+     "nodes": 3068,
+     "pv": [
+      "h5h3",
+      "a7c9",
+      "g2f4",
+      "e4e3"
+     ]
+    }
+   ],
+   "max_depth": 14,
+   "bestmove": "h5h9",
+   "final_top1": {
+    "multipv": 1,
+    "move": "h5e5",
+    "score_type": "cp",
+    "score": 1572,
+    "bound": "",
+    "seldepth": 15,
+    "nodes": 120050,
+    "pv": [
+     "h5e5",
+     "d7d3",
+     "e5e4",
+     "d3g3",
+     "g2f0",
+     "g3c3",
+     "e1d2",
+     "c2a3",
+     "e2c4",
+     "a3c4",
+     "e4e8",
+     "e9d9",
+     "e8e9",
+     "d9d8"
+    ]
+   },
+   "fen": "4k4/4a4/b2r5/p7p/4p2R1/4c1P2/P1PC4P/2n1B1N2/4A4/2BAK4 w"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "e3e4",
+     "score_type": "cp",
+     "score": 35,
+     "bound": "",
+     "seldepth": 8,
+     "nodes": 8220,
+     "pv": [
+      "e3e4",
+      "f4g6",
+      "d7d1"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "e7g5",
+     "score_type": "cp",
+     "score": 10,
+     "bound": "",
+     "seldepth": 9,
+     "nodes": 8220,
+     "pv": [
+      "e7g5",
+      "f0e1",
+      "d7d1",
+      "i0f0",
+      "e3e4",
+      "f0f3"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "c6c5",
+     "score_type": "cp",
+     "score": 7,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 8220,
+     "pv": [
+      "c6c5",
+      "c4c5",
+      "e7c5",
+      "f0e1",
+      "d7d1",
+      "i0f0",
+      "e3a3"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "d7d4",
+     "score_type": "cp",
+     "score": 5,
+     "bound": "",
+     "seldepth": 8,
+     "nodes": 8220,
+     "pv": [
+      "d7d4",
+      "f0e1",
+      "i7i3"
+     ]
+    }
+   ],
+   "max_depth": 12,
+   "bestmove": "e3e4",
+   "final_top1": {
+    "multipv": 1,
+    "move": "i7f7",
+    "score_type": "cp",
+    "score": 22,
+    "bound": "",
+    "seldepth": 12,
+    "nodes": 120048,
+    "pv": [
+     "i7f7",
+     "h2g4",
+     "e7g5",
+     "f0e1",
+     "e3e4",
+     "f4g6",
+     "e4e6",
+     "g6e5",
+     "f7e7",
+     "e5d3"
+    ]
+   },
+   "fen": "4kab2/4a4/3cb3c/2p5p/9/2P2N3/P3r3P/4B2N1/9/2BAKA2R b"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "e3g2",
+     "score_type": "cp",
+     "score": -14,
+     "bound": "",
+     "seldepth": 5,
+     "nodes": 4628,
+     "pv": [
+      "e3g2",
+      "e7g7",
+      "i0i2"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "e3c2",
+     "score_type": "cp",
+     "score": -40,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 4628,
+     "pv": [
+      "e3c2",
+      "c6c5",
+      "i0g0",
+      "c5c4",
+      "g0g3"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "i3i4",
+     "score_type": "cp",
+     "score": -2001,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 4628,
+     "pv": [
+      "i3i4",
+      "e4e3",
+      "i4i5",
+      "e3c3",
+      "e0f0",
+      "c3f3",
+      "f0e0"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "a3a4",
+     "score_type": "cp",
+     "score": -2250,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 4628,
+     "pv": [
+      "a3a4",
+      "e4e3",
+      "i3i4",
+      "e3c3",
+      "e0f0",
+      "c3f3",
+      "f0e0"
+     ]
+    }
+   ],
+   "max_depth": 13,
+   "bestmove": "e3g2",
+   "final_top1": {
+    "multipv": 1,
+    "move": "e3g2",
+    "score_type": "cp",
+    "score": -8,
+    "bound": "",
+    "seldepth": 13,
+    "nodes": 120053,
+    "pv": [
+     "e3g2",
+     "e7g7",
+     "i0i2",
+     "c6c5",
+     "i2h2",
+     "c5c4",
+     "g2h4",
+     "e4f4",
+     "h4i6",
+     "g7e7",
+     "h2h4",
+     "f4f6",
+     "h4c4"
+    ]
+   },
+   "fen": "4ka3/4a4/4c3b/2p5p/6b2/4r4/P3N3P/4B4/4A4/2BAK3R w"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "f3f1",
+     "score_type": "cp",
+     "score": 78,
+     "bound": "",
+     "seldepth": 8,
+     "nodes": 6637,
+     "pv": [
+      "f3f1",
+      "e2g2",
+      "d7d5",
+      "g2g9",
+      "e8g9",
+      "g1g9",
+      "e9e8"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "a6a5",
+     "score_type": "cp",
+     "score": 72,
+     "bound": "",
+     "seldepth": 5,
+     "nodes": 6637,
+     "pv": [
+      "a6a5",
+      "g6i6",
+      "f3f1"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "d7d4",
+     "score_type": "cp",
+     "score": -5,
+     "bound": "",
+     "seldepth": 5,
+     "nodes": 6637,
+     "pv": [
+      "d7d4",
+      "e6d6",
+      "c9e7",
+      "d6c6"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "d7d1",
+     "score_type": "cp",
+     "score": -14,
+     "bound": "",
+     "seldepth": 5,
+     "nodes": 6637,
+     "pv": [
+      "d7d1",
+      "g1d1",
+      "d3c3"
+     ]
+    }
+   ],
+   "max_depth": 11,
+   "bestmove": "f3f1",
+   "final_top1": {
+    "multipv": 1,
+    "move": "f3f1",
+    "score_type": "cp",
+    "score": 86,
+    "bound": "",
+    "seldepth": 13,
+    "nodes": 120272,
+    "pv": [
+     "f3f1",
+     "g1g9",
+     "e8g9",
+     "e6d6",
+     "d7e7",
+     "g6g9",
+     "d3d6",
+     "e2e7",
+     "c9e7",
+     "g9g3",
+     "c7e6",
+     "g3e3",
+     "e6g5",
+     "i2g3",
+     "f1f3"
+    ]
+   },
+   "fen": "2bakab2/4n4/2nc5/p1p1P1R1p/9/2P1c4/P2r1r2P/R3C3N/3NA1C2/2BK1AB2 b"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "e4d4",
+     "score_type": "cp",
+     "score": 685,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 4686,
+     "pv": [
+      "e4d4",
+      "c9e7",
+      "d6d7",
+      "c0c1",
+      "d1d0"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "d6d7",
+     "score_type": "cp",
+     "score": 315,
+     "bound": "",
+     "seldepth": 5,
+     "nodes": 4686,
+     "pv": [
+      "d6d7",
+      "b1b4",
+      "e4e6",
+      "c0c4"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "i2g3",
+     "score_type": "cp",
+     "score": 191,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 4686,
+     "pv": [
+      "i2g3",
+      "e9d9",
+      "e4d4",
+      "b1b4"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "e4g4",
+     "score_type": "cp",
+     "score": 86,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 4686,
+     "pv": [
+      "e4g4",
+      "e9d9",
+      "g4g9",
+      "c0c1",
+      "d1d0",
+      "c1c4",
+      "g9g3"
+     ]
+    }
+   ],
+   "max_depth": 12,
+   "bestmove": "e4d4",
+   "final_top1": {
+    "multipv": 1,
+    "move": "d6d7",
+    "score_type": "cp",
+    "score": 842,
+    "bound": "",
+    "seldepth": 11,
+    "nodes": 120119,
+    "pv": [
+     "d6d7",
+     "b1b2",
+     "e2e1",
+     "b2i2",
+     "g0i2"
+    ]
+   },
+   "fen": "2b1kan2/4a4/2n6/p1pP4p/9/2P1R4/P7P/3AC3N/1c1K5/2r3B2 w"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "i9i7",
+     "score_type": "cp",
+     "score": -52,
+     "bound": "",
+     "seldepth": 5,
+     "nodes": 5685,
+     "pv": [
+      "i9i7",
+      "c6c9",
+      "i7e7",
+      "g2f4"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "i9h9",
+     "score_type": "cp",
+     "score": -72,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 5685,
+     "pv": [
+      "i9h9",
+      "c6c9",
+      "c7c4",
+      "c3c4",
+      "a3g3"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "g9e7",
+     "score_type": "cp",
+     "score": -169,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 5685,
+     "pv": [
+      "g9e7",
+      "c6b6",
+      "c7c4",
+      "c3c4",
+      "i9g9",
+      "b6b9",
+      "c9a7"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "a3a5",
+     "score_type": "cp",
+     "score": -222,
+     "bound": "",
+     "seldepth": 8,
+     "nodes": 5685,
+     "pv": [
+      "a3a5",
+      "c6c9",
+      "i9i7",
+      "c9b9",
+      "c7c4",
+      "c3c4",
+      "i7g7"
+     ]
+    }
+   ],
+   "max_depth": 11,
+   "bestmove": "i9h9",
+   "final_top1": {
+    "multipv": 1,
+    "move": "g9e7",
+    "score_type": "cp",
+    "score": -26,
+    "bound": "",
+    "seldepth": 14,
+    "nodes": 120100,
+    "pv": [
+     "g9e7",
+     "c6b6",
+     "c7c4",
+     "c3c4",
+     "i9g9",
+     "g2e1",
+     "g9g1",
+     "b6b9",
+     "c9a7",
+     "b9b1"
+    ]
+   },
+   "fen": "2b1kab1r/4a4/2r6/p1C1R3p/9/2R6/c1P5P/6N2/9/2BAKAB1c b"
+  },
+  {
+   "layer7": [
+    {
+     "multipv": 1,
+     "move": "h5g7",
+     "score_type": "cp",
+     "score": 221,
+     "bound": "",
+     "seldepth": 4,
+     "nodes": 5076,
+     "pv": [
+      "h5g7",
+      "c0f0",
+      "g0e2",
+      "f0f5",
+      "g7f5"
+     ]
+    },
+    {
+     "multipv": 2,
+     "move": "h5f6",
+     "score_type": "cp",
+     "score": 56,
+     "bound": "",
+     "seldepth": 7,
+     "nodes": 5076,
+     "pv": [
+      "h5f6",
+      "c0c1",
+      "e1e2",
+      "c1d1",
+      "g0i2"
+     ]
+    },
+    {
+     "multipv": 3,
+     "move": "h5i7",
+     "score_type": "cp",
+     "score": 55,
+     "bound": "",
+     "seldepth": 9,
+     "nodes": 5076,
+     "pv": [
+      "h5i7",
+      "c0c1",
+      "e1e2",
+      "c1d1",
+      "c4c5",
+      "e9d9",
+      "f5d5",
+      "d1d5",
+      "c5d5",
+      "a0g0"
+     ]
+    },
+    {
+     "multipv": 4,
+     "move": "e1d1",
+     "score_type": "cp",
+     "score": 14,
+     "bound": "",
+     "seldepth": 6,
+     "nodes": 5076,
+     "pv": [
+      "e1d1"
+     ]
+    }
+   ],
+   "max_depth": 12,
+   "bestmove": "h5i7",
+   "final_top1": {
+    "multipv": 1,
+    "move": "f5d5",
+    "score_type": "cp",
+    "score": 215,
+    "bound": "",
+    "seldepth": 17,
+    "nodes": 120113,
+    "pv": [
+     "f5d5",
+     "c0c1",
+     "e1e2",
+     "i0f0",
+     "h5f6",
+     "c1f1",
+     "e2d2",
+     "f0d0",
+     "d5c5",
+     "a0c0",
+     "f6g8",
+     "f1f8"
+    ]
+   },
+   "fen": "2b1ka3/4a4/4b4/p3C3p/5R1N1/2P6/8P/9/4K4/c1r2AB1c w"
+  }
+ ],
+ "determinism": {
+  "0": true,
+  "5": true
+ }
+}

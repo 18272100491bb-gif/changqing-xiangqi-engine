@@ -1,0 +1,8 @@
+{
+ "purpose": "r45 restart pinned competition version lock",
+ "base_commit": "3c99e1ac (competition commit; all 15 manifest fingerprint files verified sha256-identical here and at blackspec tip)",
+ "manifest": "match_manifest_h2h.json",
+ "manifest_note": "same content as master:round44-nextnet/manifest-h2h.json (match_id r44-nextnet-h2h, NEW arm kwargs/fingerprint/extra_files sha256 all equal)",
+ "arm": "NEW",
+ "cengine.py_sha256": "d2161d710361a8afefd9dfaab8f9d947fd1e6495c4c9f6a44484ef306e00b6af"
+}
